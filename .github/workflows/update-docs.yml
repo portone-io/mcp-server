@@ -27,7 +27,13 @@ jobs:
         run: git clone --depth 1 https://github.com/portone-io/developers.portone.io.git "$RUNNER_TEMP/developers"
 
       - name: Clone help repo
-        run: git clone --depth 1 "https://x-access-token:${HELP_REPO_PAT}@github.com/${HELP_REPO}.git" "$RUNNER_TEMP/help"
+        shell: bash
+        run: |
+          auth="$(printf 'x-access-token:%s' "$HELP_REPO_PAT" | base64 -w0)"
+          printf '::add-mask::%s\n' "$auth"
+          GIT_AUTH_HEADER="Authorization: Basic $auth" \
+            git --config-env=http.https://github.com/.extraheader=GIT_AUTH_HEADER \
+            clone --depth 1 "https://github.com/${HELP_REPO}.git" "$RUNNER_TEMP/help"
         env:
           HELP_REPO: ${{ secrets.HELP_REPO }}
           HELP_REPO_PAT: ${{ secrets.HELP_REPO_PAT }}
