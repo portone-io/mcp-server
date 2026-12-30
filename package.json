@@ -39,7 +39,7 @@
     "js-yaml": "^4.3.3",
     "open": "^10.2.0",
     "ts-pattern": "^5.9.0",
-    "zod": "^3.25.76"
+    "zod": "^4.6.7"
   },
   "packageManager": "pnpm@12.26.0+sha512.5b4e5e08e703dcbc8bfe091e747d1cf70b3449d96da39137b050cb4904f3eaa4ce3cf9e45fb09a3290a64f03d8e8b370f95b90ef9a937fd00fb39f83348345a9",
   "devDependencies": {
