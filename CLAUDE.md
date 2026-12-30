@@ -32,7 +32,6 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 Key dependencies include:
 - `@modelcontextprotocol/sdk`: MCP server framework
-- `@portone/server-sdk`: PortOne SDK for server-side operations
 - `graphql` & `graphql-request`: GraphQL client for API communication
 - `h3`: HTTP server for OAuth callback handling
 - `open`: Cross-platform library for opening URLs in browser

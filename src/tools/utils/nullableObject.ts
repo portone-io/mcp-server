@@ -1,6 +1,6 @@
 import type z from "zod";
 
-export function nullableObject<T extends z.ZodRawShape>(
+export function nullableObject<T extends Record<string, z.ZodType>>(
   shape: T,
 ): {
   [K in keyof T]: z.ZodNullable<T[K]>;

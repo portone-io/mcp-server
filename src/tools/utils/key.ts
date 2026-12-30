@@ -58,7 +58,7 @@ export class TokenProvider {
   private readonly app = new H3().get("/oauth/mcp", async (event) => {
     const query = getQuery(event);
     const { code, error, error_description: errorDescription } = query;
-    if (code == null) {
+    if (typeof code !== "string") {
       const message = errorDescription == null ? error : errorDescription;
       return `OAuth Error: ${message}`;
     }
