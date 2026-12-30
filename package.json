@@ -48,7 +48,6 @@
     "@types/js-yaml": "^4.0.9",
     "@types/node": "^22.20.8",
     "tsup": "^9.0.0",
-    "type-fest": "^5.10.0",
     "typescript": "^5.9.3",
     "vitest": "^4.1.12"
   },
