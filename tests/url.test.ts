@@ -4,6 +4,7 @@ const OVERRIDE_VARS = [
   "PORTONE_CONSOLE_URL",
   "PORTONE_MERCHANT_SERVICE_URL",
   "PORTONE_CHANNEL_SERVICE_URL",
+  "PORTONE_ONBOARDING_SERVICE_URL",
   "PORTONE_GRAPHQL_URL",
 ] as const;
 
@@ -35,6 +36,9 @@ describe("엔드포인트 오버라이드", () => {
     expect(urls.CHANNEL_SERVICE_URL).toBe(
       "https://channel-service.prod.iamport.co",
     );
+    expect(urls.ONBOARDING_SERVICE_URL).toBe(
+      "https://onboarding-service.prod.iamport.co",
+    );
     expect(urls.GRAPHQL_URL).toBe("https://api.portone.io/graphql");
   });
 
@@ -43,11 +47,13 @@ describe("엔드포인트 오버라이드", () => {
       PORTONE_CONSOLE_URL: "https://console.example.test",
       PORTONE_MERCHANT_SERVICE_URL: "https://merchant.example.test",
       PORTONE_CHANNEL_SERVICE_URL: "https://channel.example.test",
+      PORTONE_ONBOARDING_SERVICE_URL: "https://onboarding.example.test",
       PORTONE_GRAPHQL_URL: "https://gateway.example.test/graphql",
     });
     expect(urls.CONSOLE_URL).toBe("https://console.example.test");
     expect(urls.MERCHANT_SERVICE_URL).toBe("https://merchant.example.test");
     expect(urls.CHANNEL_SERVICE_URL).toBe("https://channel.example.test");
+    expect(urls.ONBOARDING_SERVICE_URL).toBe("https://onboarding.example.test");
     expect(urls.GRAPHQL_URL).toBe("https://gateway.example.test/graphql");
   });
 

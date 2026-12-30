@@ -6,6 +6,7 @@
  * - `PORTONE_CONSOLE_URL`          : 콘솔 (OAuth authorize / 브라우저 로그인)
  * - `PORTONE_MERCHANT_SERVICE_URL` : 머천트 서비스 (OAuth token 교환·갱신)
  * - `PORTONE_CHANNEL_SERVICE_URL`  : 채널 서비스 (채널 조회·추가)
+ * - `PORTONE_ONBOARDING_SERVICE_URL` : 온보딩 서비스 (전자결제 신청 조회)
  * - `PORTONE_GRAPHQL_URL`          : GraphQL 게이트웨이 (스토어·결제·거래대사·정산)
  *
  * 문서/헬프센터 URL은 환경과 무관하므로 오버라이드하지 않습니다.
@@ -32,6 +33,10 @@ export const MERCHANT_SERVICE_URL = urlFromEnv(
 export const CHANNEL_SERVICE_URL = urlFromEnv(
   "PORTONE_CHANNEL_SERVICE_URL",
   "https://channel-service.prod.iamport.co",
+);
+export const ONBOARDING_SERVICE_URL = urlFromEnv(
+  "PORTONE_ONBOARDING_SERVICE_URL",
+  "https://onboarding-service.prod.iamport.co",
 );
 export const GRAPHQL_URL = urlFromEnv(
   "PORTONE_GRAPHQL_URL",

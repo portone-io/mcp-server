@@ -16,6 +16,7 @@ import {
   getSettlementStatistics,
   getSettlementSummaries,
   listDocs,
+  listPgApplications,
   listSharedTestChannels,
   listStores,
   readDoc,
@@ -106,6 +107,11 @@ export async function runServer() {
     getChannelsOfStore.name,
     getChannelsOfStore.config,
     getChannelsOfStore.init(tokenProvider),
+  );
+  mcp.registerTool(
+    listPgApplications.name,
+    listPgApplications.config,
+    listPgApplications.init(tokenProvider),
   );
   mcp.registerTool(
     addTestChannel.name,

@@ -5,6 +5,7 @@
 이외에도 포트원 콘솔에서 제공하는 기능 중 일부를 수행할 수 있습니다.
 
 - 채널 목록 조회
+- 전자결제 신청 내역 및 상태 조회
 - 테스트 채널 추가
 - 하위 상점 조회
 - 결제 내역 조회
@@ -98,6 +99,7 @@
 - `PORTONE_CONSOLE_URL`: 콘솔 (OAuth 브라우저 로그인)
 - `PORTONE_MERCHANT_SERVICE_URL`: 머천트 서비스 (OAuth 토큰 교환·갱신)
 - `PORTONE_CHANNEL_SERVICE_URL`: 채널 서비스 (채널 조회·추가)
+- `PORTONE_ONBOARDING_SERVICE_URL`: 온보딩 서비스 (전자결제 신청 조회)
 - `PORTONE_GRAPHQL_URL`: GraphQL 게이트웨이 (스토어·결제·거래대사·정산)
 
 ```json
