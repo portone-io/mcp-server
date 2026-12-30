@@ -6,6 +6,7 @@ export * as getReconciliationsByFilter from "./getReconciliationsByFilter.ts";
 export * as getSettlementStatistics from "./getSettlementStatistics.ts";
 export * as getSettlementSummaries from "./getSettlementSummaries.ts";
 export * as listDocs from "./listDocs.ts";
+export * as listPgApplications from "./listPgApplications.ts";
 export * as listSharedTestChannels from "./listSharedTestChannels.ts";
 export * as listStores from "./listStores.ts";
 export * as readDoc from "./readDoc.ts";

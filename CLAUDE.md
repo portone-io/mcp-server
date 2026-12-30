@@ -68,6 +68,7 @@ Available tools:
 - `list_stores`: Lists available stores (requires OAuth authentication)
 - `list_shared_test_channels`: Lists available shared test channels (requires OAuth authentication)
 - `get_channels_of_store`: Gets all channels for a specific store (requires OAuth authentication)
+- `listPgApplications`: Lists PG applications and their statuses (requires OAuth authentication)
 - `add_test_channel`: Adds a test channel to a store (requires OAuth authentication)
 - `get_payments_by_filter`: Searches payments with filters (requires OAuth authentication)
 - `getReconciliationsByFilter`: Lists per-transaction reconciliation records for a store, including discrepancy reasons (requires OAuth authentication)
