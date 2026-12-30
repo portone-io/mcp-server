@@ -36,7 +36,7 @@
     "graphql-request": "^7.4.0",
     "gray-matter": "^4.0.3",
     "h3": "2.0.1-rc.2",
-    "js-yaml": "^4.1.1",
+    "js-yaml": "^4.3.3",
     "open": "^10.2.0",
     "ts-pattern": "^5.9.0",
     "zod": "^3.25.76"
