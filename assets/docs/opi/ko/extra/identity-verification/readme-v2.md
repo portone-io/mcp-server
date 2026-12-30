@@ -236,3 +236,9 @@ app.post("/identity-verifications", async (req, res) => {
   }
 });
 ```
+
+<div class="hint" data-style="info">
+
+포트원에 저장된 개인정보를 일정 기간 후 자동으로 삭제하려면 [본인인증 개인정보 보관기간](https://developers.portone.io/opi/ko/console/guide/channel-manage?v=v2#본인인증-개인정보-보관기간)을 설정해 주세요.
+
+</div>

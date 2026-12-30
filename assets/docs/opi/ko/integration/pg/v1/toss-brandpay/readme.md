@@ -4,6 +4,7 @@ title: 토스페이먼츠 브랜드페이
 description: 토스페이먼츠 브랜드페이 연동 방법을 안내합니다.
 targetVersions:
   - v1
+targetPg: toss_brandpay
 ---
 
 브랜드페이의 카드·계좌를 이용한 정기결제는 [브랜드페이 정기결제](https://developers.portone.io/opi/ko/integration/pg/v1/toss-brandpay/billing) 문서를 참고하세요.
@@ -125,7 +126,7 @@ IMP.request_pay(
 
 - name: string
 
-  **주문명**
+  주문명
 
 - amount: number
 
@@ -135,7 +136,7 @@ IMP.request_pay(
 
 - buyer_name?: string
 
-  **구매자 이름**
+  구매자 이름
 
 - buyer_email?: string
 
@@ -143,27 +144,27 @@ IMP.request_pay(
 
 - buyer_tel?: string
 
-  **구매자 연락처**
+  구매자 연락처
 
 - buyer_addr?: string
 
-  **구매자 주소**
+  구매자 주소
 
 - buyer_postcode?: string
 
-  **구매자 우편번호**
+  구매자 우편번호
 
 - tax_free?: number
 
-  **면세금액**
+  면세 금액
 
 - notice_url?: string | string\[]
 
-  **웹훅 수신 URL**
+  웹훅 URL
 
 - confirm_url?: string
 
-  **Confirm process URL**
+  Confirm URL
 
 - custom_data?: object
 
@@ -177,6 +178,8 @@ IMP.request_pay(
   UUID 등 유추가 불가능한 무작위 값을 사용하시길 권장드립니다.
 
 - bypass?: object
+
+  결제창 호출시, PG사로 bypass 하는 값
 
   - isCulturalExpense?: boolean
 
@@ -236,44 +239,56 @@ IMP.request_pay(
 
 - bypass?: object
 
+  결제창 호출시, PG사로 bypass 하는 값
+
   - toss_brandpay?: object
+
+    토스 브랜드페이 bypass 파라미터
 
     - brandpayOptions?: object
 
-      - buttonStyle?: string
+      loadBrandpay 호출시 전달하는 세번째 파라미터
 
-        **버튼스타일 구분코드**
+      - ui?: object
 
-        - 버튼 스타일입니다. 값을 넣지 않으면 기본값인 `default`로 설정됩니다.
-        - `default`로 설정하면 모서리가 둥글고 주변에 여백을 가진 버튼을 사용할 수 있고, `full`로 설정하면 하단 영역이 전부 채워지는 형태의 버튼을 사용할 수 있습니다.
+        - buttonStyle?: string
 
-      - highlightColor?: string
+          **버튼스타일 구분코드**
 
-        **UI 메인 색상**
+          - 버튼 스타일입니다. 값을 넣지 않으면 기본값인 `default`로 설정됩니다.
+          - `default`로 설정하면 모서리가 둥글고 주변에 여백을 가진 버튼을 사용할 수 있고, `full`로 설정하면 하단 영역이 전부 채워지는 형태의 버튼을 사용할 수 있습니다.
 
-        - UI의 메인 색상입니다.
-        - 값을 넣지 않으면 기본 색상인 `#3182f6`로 설정됩니다.
-        - [웹에서 사용할 수 있는 색상 코드 형식](http://developer.mozilla.org/ko/docs/Web/CSS/color_value)을 모두 사용할 수 있습니다.
+        - highlightColor?: string
 
-      - navigationBar.visible?: boolean
+          **UI 메인 색상**
 
-        **내비게이션 바 사용 여부**
+          - UI의 메인 색상입니다.
+          - 값을 넣지 않으면 기본 색상인 `#3182f6`로 설정됩니다.
+          - [웹에서 사용할 수 있는 색상 코드 형식](http://developer.mozilla.org/ko/docs/Web/CSS/color_value)을 모두 사용할 수 있습니다.
 
-        - 화면 뒤로 가기 기능을 제공하는 내비게이션 바 사용 여부입니다.
-        - 값을 넣지 않으면 기본값인 `true`로 설정됩니다.
-        - 내비게이션 바를 사용하지 않으려면 `false`로 설정해야 합니다.
+        - navigationBar?: object
 
-      - navigationBar.paddingTop?: number
+          - visible?: boolean
 
-        **내비게이션 바 상단 여백**
+            **내비게이션 바 사용 여부**
 
-        - 내비게이션 바 위쪽에 설정할 여백 값입니다. 값의 단위는 `px`입니다.
+            - 화면 뒤로 가기 기능을 제공하는 내비게이션 바 사용 여부입니다.
+            - 값을 넣지 않으면 기본값인 `true`로 설정됩니다.
+            - 내비게이션 바를 사용하지 않으려면 `false`로 설정해야 합니다.
 
-      - labels.oneTouchPay?: string
+          - paddingTop?: number
 
-        **원터치결제 대체 텍스트**
+            **내비게이션 바 상단 여백**
 
-        - UI에 표시되는 `원터치결제`를 대신해 사용할 텍스트입니다. 값을 넣지 않으면 `원터치결제`로 표시됩니다.
+            - 내비게이션 바 위쪽에 설정할 여백 값입니다. 값의 단위는 `px`입니다.
+
+        - labels?: object
+
+          - oneTouchPay?: string
+
+            **원터치결제 대체 텍스트**
+
+            - UI에 표시되는 `원터치결제`를 대신해 사용할 텍스트입니다. 값을 넣지 않으면 `원터치결제`로 표시됩니다.
 
 </div>
 
@@ -365,6 +380,8 @@ IMP.request_pay(
 
 - bypass?: object
 
+  결제창 호출시, PG사로 bypass 하는 값
+
   - cashReceiptType?: string
 
     **현금영수증 발급 타입**
@@ -380,6 +397,8 @@ IMP.request_pay(
     - 현금영수증 종류에 따라 휴대폰번호, 사업자등록번호, 현금영수증 카드번호를 입력할 수 있습니다.
 
   - toss_brandpay?: object
+
+    토스 브랜드페이 bypass 파라미터
 
     - discountCode?: string
 

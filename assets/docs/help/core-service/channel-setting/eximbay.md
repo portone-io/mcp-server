@@ -290,8 +290,8 @@ datetime: 2024-01-25T15:00:00.000Z
 
 <Indent level="1">
 
-- 포트원 내부에서는 pay\_method : vbank 로 기록됨 \* Econtext 등록이
-  완료되었다는 콜백함수 및 웹훅 전송 (status : ready 상태 / vbank\_num 은
+- 포트원 내부에서는 pay_method : vbank 로 기록됨 \* Econtext 등록이
+  완료되었다는 콜백함수 및 웹훅 전송 (status : ready 상태 / vbank_num 은
   unknown 으로 고정) \* Econtext 로부터 입금확인이 되면 포트원에서 엑심베이로부터
   응답을 받아 status : paid 로 변경 후 결제완료처리에 대한 웹훅 전송
 
@@ -303,7 +303,7 @@ datetime: 2024-01-25T15:00:00.000Z
 
 <Indent level="1">
 
-- 엑심베이 테스트모드 ON상태에서 결제창 호출 진행 \* 콜백 응답 중 pg\_tid 값을
+- 엑심베이 테스트모드 ON상태에서 결제창 호출 진행 \* 콜백 응답 중 pg_tid 값을
   별도로 메모 (포트원관리자페이지상에서는 PG사승인번호 컬럼에서 확인 가능) \*
   [엑심베이 테스트 화면 ↗](https://form.int.econ.ne.jp/paynotice "테스트") 로
   이동 후 계정 로그인 \ (아이디 : ectest / 비번 : #Gwecn25 )

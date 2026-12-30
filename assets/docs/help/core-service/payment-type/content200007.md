@@ -126,7 +126,7 @@ DCC는 고객이 카드를 발급받은 국가에 따라 결제시 자국의 화
 
 <Callout title="글로벌_페이레터_해외결제 제한 업종 보러가기 ↗" />
 
-#### **글로벌\_페이레터 연동방법**
+#### **글로벌_페이레터 연동방법**
 
 - [글로벌 포트원 가입 ↗ ](https://admin.portone.cloud/register) > 가입 후 테스트 연동을 위한 \[[글로벌 포트원 콘솔 ↗](https://admin.portone.cloud/)] 채널(PSP)정보 설정 및 결제 테스트 진행
 - 참고가이드
@@ -135,8 +135,8 @@ DCC는 고객이 카드를 발급받은 국가에 따라 결제시 자국의 화
 
 - [글로벌 포트원 콘솔 채널(PG) 정보 설정 방법  보러가기↗](https://www.docs.portone.cloud/docs/cross_border/cross_border_integration)
 - [글로벌 포트원 결제 연동 메뉴얼 보러가기↗](https://www.docs.portone.cloud/docs/cross_border/cross_border_integration)
-- [글로벌 포트원\_페이레터 테스트 연동정보 보러가기↗](https://www.docs.portone.cloud/docs/cross_border/cross_border_integration)
-- [글로벌 포트원\_통합 콘솔 가이드 보러가기↗](https://docs.portone.cloud/docs/getting-started-2)
+- [글로벌 포트원_페이레터 테스트 연동정보 보러가기↗](https://www.docs.portone.cloud/docs/cross_border/cross_border_integration)
+- [글로벌 포트원_통합 콘솔 가이드 보러가기↗](https://docs.portone.cloud/docs/getting-started-2)
 
 </Indent>
 

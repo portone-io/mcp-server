@@ -3,6 +3,7 @@ title: KG이니시스
 description: KG이니시스 결제창 연동 가이드입니다.
 targetVersions:
   - v1
+targetPg: inicis
 versionVariants:
   v2: /opi/ko/integration/pg/v2/inicis-v2
 ---
@@ -125,7 +126,7 @@ IMP.request_pay(
 
 - name: string
 
-  **주문명**
+  주문명
 
 - amount: number
 
@@ -135,11 +136,11 @@ IMP.request_pay(
 
 - buyer_name?: string
 
-  **구매자 이름**
+  구매자 이름
 
 - buyer_email?: string
 
-  **구매자 이메일**
+  구매자 이메일 주소
 
 - buyer_tel: string
 
@@ -149,19 +150,19 @@ IMP.request_pay(
 
 - buyer_addr?: string
 
-  **구매자 주소**
+  구매자 주소
 
 - buyer_postcode?: string
 
-  **구매자 우편번호**
+  구매자 우편번호
 
 - escrow?: boolean
 
-  **에스크로 결제 여부**
+  에스크로 결제 여부
 
 - tax_free?: number
 
-  **면세금액**
+  면세 금액
 
 - vbank_due?: string
 
@@ -185,7 +186,7 @@ IMP.request_pay(
 
 - confirm_url?: string
 
-  **Confirm process URL**
+  Confirm URL
 
 - custom_data?: object
 
@@ -195,7 +196,7 @@ IMP.request_pay(
 
 - customer_id?: string
 
-  **구매자 고유 ID**
+  구매자 고유 ID
 
 - digital?: boolean
 
@@ -358,15 +359,15 @@ IMP.request_pay(
 
 - buyer_name?: string
 
-  **구매자 이름**
+  구매자 이름
 
 - buyer_email?: string
 
-  **구매자 이메일**
+  구매자 이메일 주소
 
 - buyer_tel?: string
 
-  **구매자 연락처**
+  구매자 연락처
 
 - m_redirect_url?: string
 
@@ -378,7 +379,7 @@ IMP.request_pay(
 
 - notice_url?: string | string\[]
 
-  **웹훅 수신 URL**
+  웹훅 URL
 
 - custom_data?: object
 
@@ -386,7 +387,7 @@ IMP.request_pay(
 
 - customer_id?: string
 
-  **구매자 고유 ID**
+  구매자 고유 ID
 
 - bypass?: object
 
@@ -523,7 +524,11 @@ curl -H "Content-Type: application/json" \
 
 - card?: object
 
+  카드 결제 세부 옵션
+
   - direct?: object
+
+    카드사 다이렉트 호출시, 카드 옵션 정보
 
     - code?: string
 
@@ -536,6 +541,39 @@ curl -H "Content-Type: application/json" \
       **할부 개월 수**
 
       일시불일 시 0 으로 설정됩니다.
+
+</div>
+
+<div class="tabs-content" data-title="카드통합포인트 결제창 바로 호출">
+
+```json
+{
+  "pay_method": "card",
+  "card": {
+    "useCardPointOnly": true
+  }
+}
+```
+
+**파라미터 설명**
+
+- card?: object
+
+  카드 결제 세부 옵션
+
+  - useCardPointOnly?: boolean
+
+    **카드 포인트 전용 결제창 호출 여부**
+
+    `true`로 설정하면 KG이니시스의 카드통합포인트 결제창을 바로 호출합니다.
+
+<div class="hint" data-style="info">
+
+- `pay_method`가 `card`인 경우에만 적용됩니다.
+- 카드통합포인트로 결제한 건은 카드 결제로 처리되며, 결제 조회 시 카드번호, 카드사, 승인번호 등 카드 상세 정보가 포함되지 않습니다.
+- KG이니시스의 카드통합포인트 서비스를 이용할 수 있는 상점에서만 사용할 수 있습니다.
+
+</div>
 
 </div>
 

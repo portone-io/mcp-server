@@ -43,7 +43,7 @@ headers = {
 'Content-Type': 'application/json'
 }
 
-orderTransferResponse =requests.post('https://api.portone.io/platform/transfer/order', headers=headers, json=orderTransferData)
+orderTransferResponse =requests.post('https://api.portone.io/platform/transfers/order', headers=headers, json=orderTransferData)
 ```
 
 </div>
@@ -65,7 +65,7 @@ const orderTransferData = {
 };
 
 axios
-  .post("https://api.portone.io/platform/transfer/order", orderTransferData, {
+  .post("https://api.portone.io/platform/transfers/order", orderTransferData, {
     headers: {
       "Content-Type": "application/json",
       Authorization: `PortOne ${PORTONE_API_SECRET}`,
@@ -186,7 +186,7 @@ headers = {
 'Content-Type': 'application/json'
 }
 
-orderCancelTransferResponse =requests.post('https://api.portone.io/platform/transfer/order', headers=headers, json=orderCancelTransferData)
+orderCancelTransferResponse =requests.post('https://api.portone.io/platform/transfers/order', headers=headers, json=orderCancelTransferData)
 ```
 
 </div>
@@ -215,7 +215,7 @@ const orderCancelTransferData = {
 
 axios
   .post(
-    "https://api.portone.io/platform/transfer/order",
+    "https://api.portone.io/platform/transfers/order",
     orderCancelTransferData,
     {
       headers: {
@@ -356,7 +356,7 @@ headers = {
 'Content-Type': 'application/json'
 }
 
-orderTransferResponse =requests.post('https://api.portone.io/platform/transfer/order', headers=headers, json=orderTransferData)
+orderTransferResponse =requests.post('https://api.portone.io/platform/transfers/order', headers=headers, json=orderTransferData)
 ```
 
 </div>
@@ -404,7 +404,7 @@ const headers = {
 };
 
 axios
-  .post("https://api.portone.io/platform/transfer/order", orderTransferData, {
+  .post("https://api.portone.io/platform/transfers/order", orderTransferData, {
     headers: headers,
   })
   .then((response) => {
@@ -567,7 +567,7 @@ headers = {
 'Content-Type': 'application/json'
 }
 
-orderCancelTransferResponse =requests.post('https://api.portone.io/platform/transfer/order', headers=headers, json=orderCancelTransferData)
+orderCancelTransferResponse =requests.post('https://api.portone.io/platform/transfers/order', headers=headers, json=orderCancelTransferData)
 ```
 
 </div>
@@ -602,7 +602,7 @@ const orderCancelTransferData = {
 
 axios
   .post(
-    "https://api.portone.io/platform/transfer/order",
+    "https://api.portone.io/platform/transfers/order",
     orderCancelTransferData,
     {
       headers: {
@@ -729,7 +729,7 @@ headers = {
 'Content-Type': 'application/json'
 }
 
-orderTransferResponse_A =requests.post('https://api.portone.io/platform/transfer/order', headers=headers, json=orderTransferData_A)
+orderTransferResponse_A =requests.post('https://api.portone.io/platform/transfers/order', headers=headers, json=orderTransferData_A)
 
 orderTransferData_B ={
 "partnerId": "partner_B", # 파트너 B 파트너 아이디 등록 가정
@@ -741,7 +741,7 @@ orderTransferData_B ={
 "isForTest": False # 테스트 정산 여부
 }
 
-orderTransferResponse_B =requests.post('https://api.portone.io/platform/transfer/order', headers=headers, json=orderTransferData_B)
+orderTransferResponse_B =requests.post('https://api.portone.io/platform/transfers/order', headers=headers, json=orderTransferData_B)
 ```
 
 </div>
@@ -781,7 +781,7 @@ const headers = {
 async function sendOrderTransfer(data) {
   try {
     const response = await axios.post(
-      "https://api.portone.io/platform/transfer/order",
+      "https://api.portone.io/platform/transfers/order",
       data,
       {
         headers: headers,
@@ -1140,7 +1140,7 @@ headers = {
 'Content-Type': 'application/json'
 }
 
-orderTransfer_A =requests.post('https://api.portone.io/platform/transfer/order', headers=headers, json=orderTransfer_payload)
+orderTransfer_A =requests.post('https://api.portone.io/platform/transfers/order', headers=headers, json=orderTransfer_payload)
 ```
 
 </div>
@@ -1316,7 +1316,7 @@ headers = {
 'Content-Type': 'application/json'
 }
 
-orderTransfer_A =requests.post('https://api.portone.io/platform/transfer/order', headers=headers, json=orderTransfer_payload)
+orderTransfer_A =requests.post('https://api.portone.io/platform/transfers/order', headers=headers, json=orderTransfer_payload)
 ```
 
 </div>
@@ -1569,7 +1569,7 @@ headers = {
 'Content-Type': 'application/json'
 }
 
-orderTransferResponse =requests.post('https://api.portone.io/platform/transfer/order', headers=headers, json=orderTransfer_payload)
+orderTransferResponse =requests.post('https://api.portone.io/platform/transfers/order', headers=headers, json=orderTransfer_payload)
 ```
 
 </div>
@@ -1596,7 +1596,7 @@ const headers = {
 async function sendOrderTransfer(data) {
   try {
     const response = await axios.post(
-      "https://api.portone.io/platform/transfer/order",
+      "https://api.portone.io/platform/transfers/order",
       data,
       {
         headers: headers,

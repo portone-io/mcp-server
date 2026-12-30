@@ -6,30 +6,29 @@ targetVersions:
   - v2
 ---
 
-## <span id="registration">1. 포트원 회원가입 하기</span>포트원 관리자 콘솔은 **별도 계약 없이 무료로** 회원가입이 가능합니다.* 포트원 콘솔 화면에서 \[가입하기]를 클릭해 주세요. [→ 포트원 콘솔 바로 가기](https://admin.portone.io)(이미지 첨부: 로그인 화면 예시)* 포트원에서 사용할 이메일 주소 및 비밀번호를 입력한 후 \[가입]을 눌러주세요.(이미지 첨부: 회원가입 화면 예시)* 가입 완료 후 입력하신 이메일로 인증 메일이 발송됩니다. 메일 인증 전까지 로그인이 불가능하오니 꼭 인증 후 로그인을 시도해 주세요.(이미지 첨부: 인증 메일 내용 예시)<div class="hint" data-style="info">메일을 받지 못하신 경우 스팸메일함을 확인해주세요.</div><br />## 2. 전자결제 신청하기비지니스 정보(사업자 정보) 등록 후 이용할 결제대행사 및 결제수단 신청합니다.* 로그인 후 \[홈]화면에서 왼쪽 상단에 \[전자결제 신청]을 클릭해 주세요.
-* 약관 동의 후 \[시작하기!]를 클릭해 주세요.(이미지 첨부: 약관동의 화면 예시)* \[비지니스 인증] 정보를 단계에 따라 입력합니다.
-* \[전자결제 신청] 정보를 단계에 따라 선택합니다.**아직 전자결제 신청 전이라면 상세 가이드를 참고하여 전자결제를 신청해보세요!** [→ 전자결제 신청 상세 가이드 바로가기](http://help.portone.io/category/procedure/pg-application)<div class="hint" data-style="info">
+## <span id="registration">1. 포트원 회원가입 하기</span>포트원 관리자 콘솔은 **별도 계약 없이 무료로** 회원가입이 가능합니다.* 포트원 콘솔 화면에서 \[가입하기]를 클릭해 주세요. [→ 포트원 콘솔 바로 가기](https://admin.portone.io)
+* 포트원에서 사용할 이메일 주소 및 비밀번호를 입력한 후 \[가입]을 눌러주세요.
+* 가입 완료 후 입력하신 이메일로 인증 메일이 발송됩니다. 메일 인증 전까지 로그인이 불가능하오니 꼭 인증 후 로그인을 시도해 주세요.<div class="hint" data-style="info">메일을 받지 못하신 경우 스팸메일함을 확인해주세요.</div><br />## 2. 전자결제 신청하기비지니스 정보(사업자 정보) 등록 후 이용할 결제대행사 및 결제수단 신청합니다.* 관리자 콘솔에 로그인한 뒤 사이드바 하단의 \[전자결제 신청] 카드에서 [신청하기](https://admin.portone.io/onboarding)를 클릭해 주세요.
+* 약관 동의 후 \[동의하고 신청하기]를 클릭해 주세요.
+* \[비지니스 인증] 정보를 단계에 따라 입력합니다.
+* \[전자결제 신청] 정보를 단계에 따라 선택합니다.**아직 전자결제 신청 전이라면 상세 가이드를 참고하여 전자결제를 신청해보세요!** [→ 전자결제 신청 상세 가이드 바로가기](https://help.portone.io/category/procedure/pg-application)<div class="hint" data-style="info">
 
 전자결제 신청 전 테스트를 하고싶으신 분은 아래 결제대행사 채널 설정하기를
 참고하신 후 테스트 환경으로 채널 추가하여 테스트를 진행하실 수 있습니다.
 
-</div>## <span id="channel-config">3. 결제대행사 채널 설정하기</span>결제 연동 시 사용할 결제대행사 채널을 추가합니다.* 관리자 콘솔 화면에서 \[결제 연동] → \[연동 관리] → \[채널 관리] 메뉴에서 연동하고자 하는 결제대행사 및 결제 모듈을 선택하여 채널을 추가합니다.### 3-1. 연동 방법<div class="tabs-container">
+</div>## <span id="channel-config">3. 결제대행사 채널 설정하기</span>결제 연동 시 사용할 결제대행사 채널을 추가합니다.* 관리자 콘솔 화면에서 \[결제 연동] → \[연동 정보] → [채널 관리](https://admin.portone.io/integration-v2/manage/channel)에서 \[채널 추가]를 클릭합니다.### 3-1. 연동 방법<div class="tabs-container">
 
 <div class="tabs-content" data-title="테스트 연동">
 
 #### 테스트 환경 채널 연동 방법
 
-(관련 이미지 첨부)
+1. `환경`을 `테스트`로 선택해 주세요.
 
-1. 연동 모드를 `테스트`로 변경해 주세요.
 2. 사용할 `결제대행사`를 선택해 주세요.
 
-(관련 이미지 첨부)
+3. 연동할 결제방식 및 결제수단에 따라 `결제 모듈`을 선택해 주세요.
 
-5. 연동할 결제방식 및 결제수단에 따라 `결제 모듈`을 선택해 주세요.
-6. `다음` 버튼을 클릭해 주세요.
-
-(관련 이미지 첨부)
+4. `다음` 버튼을 클릭해 주세요.
 
 5. `채널 이름`은 원하시는 이름으로 입력해 주세요. 채널 이름은 채널 목록에 표시되므로 사용자가 구분할 수 있는 값으로 입력하여 사용해 주세요. ex) KCP 정기결제용
    (공용 테스트 채널이 제공되는 결제대행사의 경우 MID 선택 시 자동으로 표시됩니다.)
@@ -42,7 +41,7 @@ targetVersions:
 
 9. `과세구분`을 선택해 주세요. 과세 혹은 면세 설정 시 \[결제사 정산] 메뉴에서 부가세 신고 참고 자료용 데이터에 적용됩니다.
 
-10. `저장`버튼을 눌러 채널을 추가를 완료합니다.
+10. `저장` 버튼을 눌러 채널 추가를 완료합니다.
 
 <div class="hint" data-style="info">
 
@@ -56,23 +55,15 @@ targetVersions:
 
 #### 운영 환경 채널 연동 방법
 
-(관련 이미지 첨부)
-
-1. 연동 모드를 `실연동`으로 변경해 주세요.
+1. `환경`을 `실연동`으로 선택해 주세요.
 2. 사용할 `결제대행사`를 선택해 주세요.
-
-(관련 이미지 첨부)
-
 3. 연동할 결제방식 및 결제수단에 따라 `결제 모듈`을 선택해 주세요.
 4. `다음` 버튼을 클릭해 주세요.
-
-(관련 이미지 첨부)
-
 5. `채널 이름`은 원하시는 이름으로 입력해 주세요. 채널 이름은 채널 목록에 표시되므로 사용자가 구분할 수 있는 값으로 입력하여 사용해 주세요. ex) KCP 정기결제용
 6. `채널 속성`을 선택해 주세요. 기본적으로 `결제`가 선택됩니다. 본인인증 용도로 채널을 연동하시는 경우 `본인인증`을 선택해 주세요.
 7. 결제대행사와 계약 후 발급 받은 `상점 아이디`와 추가 정보를 입력해 주세요.
 8. `과세구분`을 선택해 주세요. 과세 혹은 면세 설정 시 \[결제사 정산]메뉴에서 부가세 신고 참고 자료용 데이터에 적용됩니다.
-9. `저장`버튼을 눌러 채널을 추가를 완료합니다.
+9. `저장` 버튼을 눌러 채널 추가를 완료합니다.
 
 <div class="hint" data-style="info">
 
@@ -905,7 +896,11 @@ PG 거래대사 메뉴를 사용하시는 경우 \[대사 시크릿 키] 항목�
 &#x20;   \</Details.Content>
 \</VersionGate>
 \</Details>
-\*/## <span id="integration-identifiers">4. 포트원 연동정보 확인하기</span>포트원을 이용한 결제 연동 시 필요한 연동정보를 확인합니다.<!-- VERSION-SPECIFIC: V1 ONLY CONTENT START -->* 관리자 콘솔 화면에서 \[결제 연동] → \[연동 관리] → \[식별코드·API Keys] 메뉴에서 \[V1 API]를 선택하여 고객사 식별코드, REST API Key, REST API Secret을 확인할 수 있습니다." "(관련 이미지 첨부)<div class="hint" data-style="info">
+\*/## <span id="integration-identifiers">4. 포트원 연동정보 확인하기</span>포트원을 이용한 결제 연동 시 필요한 연동정보를 확인합니다.<!-- VERSION-SPECIFIC: V1 ONLY CONTENT START -->
+
+- 관리자 콘솔 화면에서 \[결제 연동] → \[연동 정보] → [식별코드 ・ API Keys](https://admin.portone.io/integration-v2/manage/api-keys) 메뉴에서 \[V1 API]를 선택하여 고객사 식별코드, REST API Key, REST API Secret을 확인할 수 있습니다.
+
+<div class="hint" data-style="info">
 
 **고객사 식별코드란?**
 
@@ -913,18 +908,24 @@ PG 거래대사 메뉴를 사용하시는 경우 \[대사 시크릿 키] 항목�
 - 결제창 연동 시 사용되며, 결제 호출 시 \[객체 초기화]에 사용됩니다.
 - **기술 문의** 시 해당 값을 공유해 주시면 빠르게 문제 해결을 도와드릴 수 있습니다.
 
-</div><div class="hint" data-style="info">
+</div>
+
+<div class="hint" data-style="info">
 
 **REST API Key, REST API Secret란?**
 
 - V1 API 호출 시 사용되는 Access Token을 발급할 때 사용되는 값입니다.
 - REST API Secret은 재발급이 가능하며, 재발급 즉시 기존의 Secret은 사용이 불가능합니다.
 
-</div><div class="hint" data-style="danger">
+</div>
+
+<div class="hint" data-style="danger">
 
 REST API Key, REST API Secret **결제 거래 건을 컨트롤할 수 있는 민감 정보**로 외부로 유출되지 않도록 주의가 필요합니다.
 
-</div><!-- VERSION-SPECIFIC: V1 ONLY CONTENT END --><!-- VERSION-SPECIFIC: V2 ONLY CONTENT START -->### 4-1. 상점 아이디(Store ID) 복사하기포트원을 이용한 결제 연동 시 필요한 상점 아이디(Store ID)를 복사할 수 있습니다." "(관련 이미지 첨부)* 관리자 콘솔 화면에서 \[결제 연동] → \[연동 관리] 화면에서 상점 아이디를 복사할 수 있습니다.
+</div>
+
+<!-- VERSION-SPECIFIC: V1 ONLY CONTENT END --><!-- VERSION-SPECIFIC: V2 ONLY CONTENT START -->### 4-1. 상점 아이디(Store ID) 복사하기포트원을 이용한 결제 연동 시 필요한 상점 아이디(Store ID)를 복사할 수 있습니다.* 관리자 콘솔 화면에서 \[결제 연동] → \[연동 정보] → [식별코드 ・ API Keys](https://admin.portone.io/integration-v2/manage/api-keys) 메뉴에서 \[V2 API]를 선택하면 `Store ID` 항목에서 상점 아이디를 복사할 수 있습니다.
 
   <div class="hint" data-style="info">
 
@@ -936,10 +937,9 @@ REST API Key, REST API Secret **결제 거래 건을 컨트롤할 수 있는 민
   - **기술 문의 시 해당 값을 공유**해 주시면 빠르게 문제 해결을 도와드릴 수 있습니다.
 
   </div>### 4-2. V2 API Secret 발급하기V2 API를 연동하기 위해서는 V2 API Secret을 별도로 발급한 후 사용이 가능합니다.
-V2 API Secret 은 **Owner, Admin** 계정에서만 발급 및 삭제가 가능합니다." "(관련 이미지 첨부)* 관리자 콘솔 화면에서 \[결제연동] → \[연동 관리] → \[식별코드·API Keys] 메뉴에서 \[V2 API]를 선택합니다.
-* `새로운 API Secret 발급`을 클릭합니다.
-* Secret 목록에 표시될 `Secret 이름`을 입력하고 `만료 기한`을 선택한 후 `생성`을 클릭합니다.
-* 생성된 Secret을 복사합니다. `API Secret을 확인했습니다`를 누른 후엔 Secret 값을 확인할 수 없으니 주의해 주세요." "<div class="hint" data-style="danger">
+V2 API Secret 은 **Owner, Admin** 계정에서만 발급 및 삭제가 가능합니다.* 관리자 콘솔 화면에서 \[결제 연동] → \[연동 정보] → [식별코드 ・ API Keys](https://admin.portone.io/integration-v2/manage/api-keys) 메뉴에서 \[V2 API]를 선택합니다.
+* Secret 목록에 표시될 `V2 Secret 이름`을 입력하고 `만료 기한`을 선택한 후 `발급`을 클릭합니다.
+* 화면에 표시된 Secret을 복사합니다. `확인`을 누르거나 페이지를 벗어난 후에는 Secret 값을 다시 확인할 수 없으니 주의해 주세요." "<div class="hint" data-style="danger">
 
 API Secret 발급 직후에만 값을 확인할 수 있습니다. 페이지를 벗어나면 API Secret
 확인이 불가하오니 복사한 후 임의의 장소에 저장하여 사용하세요. 만약, API

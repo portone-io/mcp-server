@@ -3,6 +3,7 @@ title: Triple-A
 description: Triple-A 결제 연동 방법을 안내합니다.
 targetVersions:
   - v2
+targetPg: triple_a
 ---
 
 ## 채널 설정하기
@@ -43,12 +44,15 @@ PortOne.requestPayment({
 
   **상점 아이디**
 
+  포트원 계정에 생성된 상점을 식별하는 고유한 값으로 [관리자 콘솔 > 연동 정보](https://admin.portone.io/integration-v2/manage/channel) 우측 상단에서 확인할 수 있습니다.
+
 - paymentId: string
 
-  **고객사 주문 고유 번호**
+  **결제 ID**
 
-  - 고객사가 채번하는 주문 고유 번호입니다.
-  - 이미 승인된 `paymentId`로 결제를 시도하는 경우 에러가 발생합니다.
+  고객사에서 결제마다 고유한 ID를 정합니다.
+
+  이미 결제 완료된 `paymentId`로 결제를 요청하는 경우 실패합니다.
 
 - orderName: string
 
@@ -60,7 +64,11 @@ PortOne.requestPayment({
 
   **채널 키**
 
-  Triple-A 채널의 채널키를 입력합니다.
+  포트원에 등록된 결제 채널 중 하나를 지정합니다.
+
+  [관리자 콘솔 > 연동 정보](https://admin.portone.io/integration-v2/manage/channel)에서 채널 연동 후 채널 키를 확인할 수 있습니다.
+
+  채널 키와 채널 그룹 ID 중 하나를 지정해야 합니다.
 
 - totalAmount: number
 
@@ -71,100 +79,105 @@ PortOne.requestPayment({
   해외 통화의 경우 통화의 최소 단위(minor unit)를 기준으로 합니다. 예를 들어, USD의 최소 단위는 센트(0.01 USD)이므로, 6 USD의 경우 100배하여 600으로 입력합니다.
 
   최소 단위는 [ISO 4217](https://www.iso.org/iso-4217-currency-codes.html)에 표준화된 것을 기준으로 합니다.
-
   - KRW: 1배
   - USD: 100배
   - JPY: 1배
 
 - currency: string
 
-  **결제 통화 코드**
+  **결제 통화**
 
-  - ISO 4217 통화 코드
-  - [ISO 4217](https://en.wikipedia.org/wiki/ISO_4217)
-  - Triple-A에서 사용 가능한 통화 목록은 [Triple-A 공식 문서](https://developers.triple-a.io/docs/triplea-api-doc/8974dfffa9418-presentment-currencies-for-crypto-payments)에서 확인할 수 있습니다.
+  원화 결제 시 `KRW`입니다.
+
+  Triple-A에서 사용 가능한 통화 목록은 [Triple-A 공식 문서](https://developers.triple-a.io/docs/triplea-api-doc/8974dfffa9418-presentment-currencies-for-crypto-payments)에서 확인할 수 있습니다.
 
 - locale?: Locale
 
-  **결제창 언어**
+  **UI 언어**
 
-  - `EN_US`: 영어
-  - `ZH_CN`: 중국어 (중국 본토)
-  - `JA_JP`: 일본어
-  - `RU_RU`: 러시아어
-  - `VI_VN`: 베트남어
-  - `ID_ID`: 인도네시아어
-  - `FR_FR`: 프랑스어
-  - `NL_NL`: 네덜란드어
-  - `ES_ES`: 스페인어
-  - `PT_PT`: 포르투갈어
-  - `DE_DE`: 독일어
-  - `IT_IT`: 이탈리아어
-  - `PL_PL`: 폴란드어
-  - `AR_001`: 현대 표준 아랍어
+  KG이니시스, NHN KCP, KICC, 스마트로, KSNET, 웰컴페이먼츠 (PC), 한국결제네트웍스, 엑심베이, Triple-A, 페이먼트월에서 설정 가능하며, PG마다 지원하는 언어 목록은 차이가 있습니다.
+
+  Triple-A에서 지원하는 언어는 아래와 같습니다.
+  - 영어: `EN_US`
+  - 중국어(중국 본토): `ZH_CN`
+  - 일본어: `JA_JP`
+  - 러시아어: `RU_RU`
+  - 베트남어: `VI_VN`
+  - 인도네시아어: `ID_ID`
+  - 프랑스어: `FR_FR`
+  - 네덜란드어: `NL_NL`
+  - 스페인어: `ES_ES`
+  - 포르투갈어: `PT_PT`
+  - 독일어: `DE_DE`
+  - 이탈리아어: `IT_IT`
+  - 폴란드어: `PL_PL`
+  - 현대 표준 아랍어: `AR_001`
 
 - customer?: object
 
-  **고객 정보**
+  **구매자 정보**
 
   - customerId?: string
 
     **구매자 ID**
 
-    구매자를 식별하는 고유한 값으로, 값이 없으면 포트원에서 자동으로 생성합니다.
+    고객사에서 구매자를 식별하기 위해 정한 고유한 ID입니다.
 
+    Triple-A에 전달됩니다. 값이 없으면 포트원에서 자동으로 생성합니다.
   - fullName?: string
 
     **구매자 전체 이름**
 
-    `fullName`이 없고 `firstName`과 `lastName`이 있는 경우 `${lastName} ${firstName}`이 대신 사용됩니다.
+    `fullName`이 사용되는 PG에서 `fullName`이 없고 `firstName`과 `lastName`이 있는 경우 `{firstName} {lastName}`이 대신 사용됩니다.
+    `fullName`과 `firstName`, `lastName`을 모두 입력하면 `fullName`을 사용합니다.
 
+    Triple-A에 전달됩니다.
   - firstName?: string
 
-    **구매자 이름**
+    **구매자 성이 아닌 이름**
 
-    `firstName`을 입력하는 경우 `lastName`도 필수로 입력해야 합니다. `fullName`이 없고,
-    `firstName`과 `lastName`이 존재하는 경우 `{firstName} {lastName}`으로 저장됩니다.
-
+    `fullName` 없이 `firstName`을 입력하는 경우 `lastName`도 함께 입력해야 합니다.
   - lastName?: string
 
     **구매자 성**
 
-    `lastName`을 입력하는 경우 `firstName`도 필수로 입력해야 합니다.
-
+    `fullName` 없이 `lastName`을 입력하는 경우 `firstName`도 함께 입력해야 합니다.
   - phoneNumber?: string
 
     **구매자 휴대전화 번호**
 
-    `+6591234567`과 같이 `+(국가코드)`로 시작하는 [E.164](https://www.itu.int/rec/T-REC-E.164/) 형식의 전화번호를 입력합니다.
-
+    Triple-A에 전달됩니다. `+6591234567`과 같이 `+(국가코드)`로 시작하는 [E.164](https://www.itu.int/rec/T-REC-E.164/) 형식의 전화번호를 입력합니다.
   - email?: string
 
     **구매자 이메일 주소**
+
+    올바른 형식의 이메일 주소여야 합니다.
+
+    Triple-A에 전달됩니다.
 
 - products?: object\[]
 
   **구매 상품 정보**
 
-  입력 시 결제창에 상품 정보가 표시됩니다.
+  Triple-A에서는 입력하면 결제창에 상품 정보가 표시됩니다.
 
   - id: string
 
     **상품 ID**
 
     상품 정보의 각 항목을 고유하게 식별하는 값입니다.
-
   - name: string
 
     **상품명**
 
+    Triple-A에 전달됩니다.
   - code: string
 
     **상품 코드**
 
-    상품의 종류를 고유하게 식별하는 값입니다.
-    상품 정보 내의 여러 항목이 같은 코드를 공유할 수 있습니다.
+    상품의 종류를 고유하게 식별하는 값입니다. 상품 정보 내의 여러 항목이 같은 코드를 공유할 수 있습니다.
 
+    Triple-A의 경우 필수입니다.
   - amount: number
 
     **상품 단위 가격**
@@ -174,20 +187,24 @@ PortOne.requestPayment({
     해외 통화의 경우 통화의 최소 단위(minor unit)를 기준으로 합니다. 예를 들어, USD의 최소 단위는 센트(0.01 USD)이므로, 6 USD의 경우 100배하여 600으로 입력합니다.
 
     최소 단위는 [ISO 4217](https://www.iso.org/iso-4217-currency-codes.html)에 표준화된 것을 기준으로 합니다.
-
     - KRW: 1배
     - USD: 100배
     - JPY: 1배
 
+    Triple-A에 전달됩니다.
   - quantity: number
 
     **상품 수량**
 
+    Triple-A에 전달됩니다.
+
 - bypass?: oneof object
+
+  **PG사 결제창 호출 시 PG사로 그대로 bypass할 값들의 모음**
 
   - triple_a?: object
 
-    **Triple-A 특수 파라미터**
+    **Triple-A bypass 파라미터**
 
     - payer_poi?: string
 
@@ -196,7 +213,6 @@ PortOne.requestPayment({
       신분증, 여권 등 결제자의 신원을 증명할 수 있는 자료의 URL을 입력합니다.
 
       SGD 1500 이상의 결제 등 결제자 신원 조회가 필요한 경우에, `payer_poi`를 입력하면 별도의 신원 요청 과정을 거치지 않고 결제가 진행됩니다.
-
     - shipping_cost?: number
 
       **배송비**
@@ -207,18 +223,15 @@ PortOne.requestPayment({
       해외 통화의 경우 통화의 최소 단위(minor unit)를 기준으로 합니다. 예를 들어, USD의 최소 단위는 센트(0.01 USD)이므로, 6 USD의 경우 100배하여 600으로 입력합니다.
 
       최소 단위는 [ISO 4217](https://www.iso.org/iso-4217-currency-codes.html)에 표준화된 것을 기준으로 합니다.
-
       - KRW: 1배
       - USD: 100배
       - JPY: 1배
-
     - shipping_discount?: number
 
       **배송비 할인 금액**
 
       결제창에 표시할 배송비 할인 금액을 정수로 나타냅니다.
       `products`가 지정된 경우에만 사용할 수 있습니다.
-
     - tax_cost?: number
 
       **세금**
@@ -242,7 +255,7 @@ API로 취소 요청 시, 구매자의 이메일 주소를 전달하면 해당 �
 
 ```ts
 const response = await fetch(
-  `https://api.portone.io/payments/${paymentId}/cancel`,
+  `https://api.portone.io/payments/${encodeURIComponent(paymentId)}/cancel`,
   {
     method: "POST",
     headers: {
@@ -320,7 +333,7 @@ const {
 
 ```ts
 const response = await fetch(
-  `https://api.portone.io/payments/${paymentId}/cancellations/${cancellationId}/stop`,
+  `https://api.portone.io/payments/${encodeURIComponent(paymentId)}/cancellations/${encodeURIComponent(cancellationId)}/stop`,
   {
     method: "POST",
     headers: { Authorization: `PortOne ${PORTONE_API_SECRET}` },

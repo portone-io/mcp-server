@@ -46,3 +46,9 @@ datetime: 2024-03-18T06:45:29.257Z
 - 단, 사업자는 반드시 국내사업자(해외사업자 불가)여야 하는 점 참고해주세요!
 - 정기결제는 지원 되지 않습니다.
 
+
+
+- [KG이니시스 해외카드 서비스 이용안내↗ ](https://help.portone.io/content/inicis-international)
+- [NHN KCP 해외결제 서비스 이용방법↗](https://help.portone.io/content/kcp-international)
+- [토스페이먼츠 해외결제 서비스 이용안내↗](https://help.portone.io/content/tosspayment-international)
+- [나이스정보통신 해외결제 서비스 이용안내↗](https://help.portone.io/content/nice-international)

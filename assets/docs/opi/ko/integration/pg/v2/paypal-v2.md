@@ -3,6 +3,7 @@ title: 페이팔
 description: 페이팔 결제 연동 방법을 안내합니다.
 targetVersions:
   - v2
+targetPg: paypal
 versionVariants:
   v1: /opi/ko/integration/pg/v1/spb/readme
 ---
@@ -742,19 +743,21 @@ _({
   - name: string
 
     **상품명**
-
   - amount: number
 
     **상품 단위 가격**
 
-    - 결제를 원하는 통화(currency)별 scale factor(소수점 몇번째 자리까지 유효한지)를 고려한 number 형식만 허용됩니다.
-    - 1000 만큼 원화(KRW) 결제를 하는 경우, scale factor가 0이기 때문에 **1000 \* (10의 0승) = 1000**을 전달해야 합니다.
-    - 1.50 만큼 달러(USD) 결제를 하는 경우, scale factor가 2이기 때문에 **1.50 \* (10의 2승) = 150**을 전달해야 합니다.
-    - 이렇게 전달 된 값은 실제로 PG사에 결제를 요청할때 currency에 따라 올바른 값으로 변환되기 때문에 반드시 currency값을 필수로 입력해야 합니다.
+    상품의 단위당 가격을 정수로 나타냅니다.
 
+    해외 통화의 경우 통화의 최소 단위(minor unit)를 기준으로 합니다. 예를 들어, USD의 최소 단위는 센트(0.01 USD)이므로, 6 USD의 경우 100배하여 600으로 입력합니다.
+
+    최소 단위는 [ISO 4217](https://www.iso.org/iso-4217-currency-codes.html)에 표준화된 것을 기준으로 합니다.
+    - KRW: 1배
+    - USD: 100배
+    - JPY: 1배
   - quantity: number
 
-    상품 수량
+    **상품 수량**
 
 - currency: string
 
@@ -777,19 +780,22 @@ _({
 
     **구매자 전체 이름**
 
-    `fullName`과 `firstName` / `lastName`이 모두 입력된 경우 `fullName`으로 기록됩니다.
-
+    `fullName`이 사용되는 PG에서 `fullName`이 없고 `firstName`과 `lastName`이 있는 경우 `{firstName} {lastName}`이 대신 사용됩니다.
+    `fullName`과 `firstName`, `lastName`을 모두 입력하면 `fullName`을 사용합니다.
   - firstName?: string
 
-    **구매자 이름**
+    **구매자 성이 아닌 이름**
 
-    `firstName`을 입력하는 경우 `lastName`도 필수로 입력해야 합니다. `fullName`이 없고, `firstName`과 `lastName`을 입력한 경우 `{firstName} {lastName}`으로 저장됩니다.
+    `fullName` 없이 `firstName`을 입력하는 경우 `lastName`도 함께 입력해야 합니다.
 
+    페이팔에서 구매자 페이팔 계정 소유자의 이름을 지정합니다.
   - lastName?: string
 
     **구매자 성**
 
-    `lastName`을 입력하는 경우 `firstName`도 필수로 입력해야 합니다.
+    `fullName` 없이 `lastName`을 입력하는 경우 `firstName`도 함께 입력해야 합니다.
+
+    페이팔에서 구매자 페이팔 계정 소유자의 성을 지정합니다.
 
 - bypass?: oneof object
 
@@ -797,13 +803,13 @@ _({
 
   - paypal_v2?: object
 
-    **페이팔에서 제공하는 파라미터 모음**
+    **Paypal bypass 파라미터**
 
     - style?: object
 
-      **페이팔 버튼 커스텀마이징**
+      **페이팔 버튼 커스터마이징**
 
-      페이팔 결제 버튼을 커스텀마이징 할 경우 자세한 내용은 페이팔에서 제공하는 문서([https://developer.paypal.com/sdk/js/reference/#link-style](http://developer.paypal.com/sdk/js/reference/#link-style))를 참고하세요.
+      페이팔 결제 버튼을 커스터마이징 할 경우 자세한 내용은 페이팔에서 제공하는 문서(<https://developer.paypal.com/sdk/js/reference/#link-style>)를 참고하세요.
 
       - layout?: string
 
@@ -835,7 +841,6 @@ _({
       - color?: string
 
         **페이팔 버튼 색상**
-
         - `gold`, `blue`, `silver`, `white`, `black` 중 선택할 수 있습니다.
         - 기본적으로는 `gold`로 표시됩니다.
 
@@ -854,7 +859,6 @@ _({
       - label?: string
 
         **페이팔 버튼 라벨**
-
         - `paypal`, `checkout`, `buynow`, `pay`, `installment` 중 선택할 수 있습니다.
         - 기본적으로 `paypal`로 표시됩니다.
         - `installment`는 결제 국가가 `MX`혹은 `BR`인 경우에만 유효합니다.
@@ -988,27 +992,25 @@ _({
 
             **도로명 주소, ex) `200 N Spring St`**
 
+            입력하지 않으면 구매자가 입력한 주소를 덮어쓰지 않습니다.
           - address_line_2?: string
 
             **번지 혹은 건물 호수, ex) `Los Angeles City Hall 1`**
-
           - admin_area_1?: string
 
             **주와 같은 큰 단위의 주소, ex) `CA`, `NY`**
-
             - country(UK)
             - state(US)
             - province(Canada)
             - 특별시/광역시/도(Korea)
-
           - admin_area_2?: string
 
             **도시, 마을 등 중간 단위의 주소, ex) `Los Angeles`**
 
+            필수입니다. 입력하지 않으면 주문 생성에 실패합니다.
           - postal_code?: string
 
             **우편 번호**
-
           - country_code: string
 
             **국가 코드, ex) `KR`**
@@ -1025,19 +1027,17 @@ _({
 
           **구매자 세금 ID**
 
+          브라질 구매자는 필수로 입력해야 합니다.
         - tax_id_type?: string
 
           **구매자 세금 유형**
 
           브라질(에서 접속한 또는 브라질 계정으로 로그인 한) 구매자인 경우 `bypass.paypal_v2.payer.tax_info` 정보를 필수로 입력해야 합니다.
-
-          ```ts title="예시 코드"
-          _({
-            tax_info: {
-              tax_id: "examplestring",
-              tax_id_type: "BR_CPF",
-            },
-          });
+          ```ts
+          tax_info: {
+            tax_id: "examplestring",
+            tax_id_type: "BR_CPF",
+          }
           ```
 
       - address?: object
@@ -1209,28 +1209,22 @@ _({
         - address_line_1?: string
 
           **도로명 주소, ex) `200 N Spring St`**
-
         - address_line_2?: string
 
           **번지 혹은 건물 호수, ex) `Los Angeles City Hall 1`**
-
         - admin_area_1?: string
 
           **주와 같은 큰 단위의 주소, ex) `CA`, `NY`**
-
           - country(UK)
           - state(US)
           - province(Canada)
           - 특별시/광역시/도(Korea)
-
         - admin_area_2?: string
 
           **도시, 마을 등 중간 단위의 주소, ex) `Los Angeles`**
-
         - postal_code?: string
 
-          **우편 번호**
-
+          우편번호
         - country_code: string
 
           **국가 코드, ex) `KR`**

@@ -134,7 +134,7 @@ datetime: 2024-03-07T15:00:00.000Z
 
 결제대행사와 계약 전에 미리 연동/개발이 가능한 테스트 연동환경입니다. 테스트 연동은 기본적인 결제 로직을 구현하실 수 있도록 미리 제공되는 범용적인 Key 입니다. 보다 자세한 테스트 연동 환경의 특징은 아래 가이드를 자세히 참조해주세요.
 
-- [테스트 연동 특징 보러가기↗](https://help.portone.io/category/procedure/test-mode?page=1)
+- [테스트 연동 특징 보러가기↗](https://help.portone.io/category/procedure/payment-integration/test)
 
 <Callout content="나이스정보통신 테스트 모드의 경우 실제 출금 되지만 매일 23:00~23:50분 사이 자동 취소됩니다.
 (테스트 환경에서는 **부분취소가 정상 반영되지 않으므로**, 테스트 시에는 전체 취소 테스트만 진행해주시기 바랍니다.)

@@ -3,6 +3,7 @@ title: 토스페이
 description: 토스페이 간편결제 연동 방법을 안내합니다.
 targetVersions:
   - v2
+targetPg: tosspay
 versionVariants:
   v1: /opi/ko/integration/pg/v1/tosspay-v2/readme
 ---
@@ -53,69 +54,82 @@ function requestPayment() {
 
   **상점 아이디**
 
-  포트원 계정에 생성된 상점을 식별하는 고유한 값으로 관리자 콘솔에서 확인할 수 있습니다.
+  포트원 계정에 생성된 상점을 식별하는 고유한 값으로 [관리자 콘솔 > 연동 정보](https://admin.portone.io/integration-v2/manage/channel) 우측 상단에서 확인할 수 있습니다.
 
 - channelKey: string
 
   **채널 키**
 
-  포트원 콘솔 내 \[연동 관리] > \[연동 정보] > \[채널 관리] 화면에서 채널 추가 시 생성되는 값입니다. 결제 호출 시 채널을 지정할 때 사용됩니다.
+  포트원에 등록된 결제 채널 중 하나를 지정합니다.
+
+  [관리자 콘솔 > 연동 정보](https://admin.portone.io/integration-v2/manage/channel)에서 채널 연동 후 채널 키를 확인할 수 있습니다.
+
+  채널 키와 채널 그룹 ID 중 하나를 지정해야 합니다.
 
 - paymentId: string
 
-  **고객사 주문 고유 번호**
+  **결제 ID**
 
-  고객사에서 채번하는 주문 고유 번호로 매번 고유하게 채번되어야 합니다. 이미 승인 완료된 `paymentId`로 결제를 시도하는 경우 에러가 발생합니다.
+  고객사에서 결제마다 고유한 ID를 정합니다.
+
+  이미 결제 완료된 `paymentId`로 결제를 요청하는 경우 실패합니다.
 
 - orderName: string
 
   **주문명**
 
-  주문명으로 고객사에서 자유롭게 입력합니다.
+  토스페이에서는 최대 255자까지 입력할 수 있습니다. 공백으로만 설정할 수 없고, `\`와 `,`를 포함할 수 없습니다.
 
 - totalAmount: number
 
   **결제 금액**
 
-  결제 금액으로 결제를 원하는 통화(currency)별 scale factor(소수점 몇번째 자리까지 유효한지)를 고려한 number 형식만 허용됩니다.
+  결제 금액을 정수로 나타냅니다.
+
+  해외 통화의 경우 통화의 최소 단위(minor unit)를 기준으로 합니다. 예를 들어, USD의 최소 단위는 센트(0.01 USD)이므로, 6 USD의 경우 100배하여 600으로 입력합니다.
+
+  최소 단위는 [ISO 4217](https://www.iso.org/iso-4217-currency-codes.html)에 표준화된 것을 기준으로 합니다.
+  - KRW: 1배
+  - USD: 100배
+  - JPY: 1배
 
 - currency: string
 
   **결제 통화**
 
-  결제통화로 원화 결제 시 `KRW`로 입력해야 합니다.
+  원화 결제 시 `KRW`입니다.
+
+  토스페이는 `KRW`만 지원합니다.
 
 - payMethod: string
 
   **결제수단 구분코드**
 
-  결제 호출 시 결제수단을 지정할 때 사용됩니다.
+  PG사별 지원되는 결제수단이 모두 상이합니다.
 
-  간편 결제의 경우 `EASY_PAY`로 입력해야 합니다.
+  [각 PG사별 결제 연동 가이드](https://developers.portone.io/opi/ko/integration/pg/v2/readme?v=v2)를 참고하세요
+
+  간편결제(`EASY_PAY`)만 지원합니다.
 
 - bypass?: object
 
-  **PG사 결제창 호출 시 PG사로 그대로 bypass할 파라미터들의 모음**
+  **PG사 결제창 호출 시 PG사로 그대로 bypass할 값들의 모음**
 
   - tosspay_v2?: object
 
-    **토스페이에서 제공하는 파라미터**
+    **토스페이 bypass 파라미터**
 
     - expiredTime?: string
 
       **결제 만료 기한**
 
-      `yyyy-MM-dd HH:mm:ss` 의 형식으로 입력해야 합니다.
-
-      입력하지 않을 경우, 기본값인 15분으로 설정됩니다. 최대 60분까지 설정할 수 있습니다.
-
+      `yyyy-MM-dd HH:mm:ss` 형식으로 입력합니다. 입력하지 않으면 15분으로 설정되며, 최대 60분까지 설정할 수 있습니다.
     - cashReceiptTradeOption?: string
 
       **현금영수증 발급 대상 타입**
-
-      전달하지 않을경우, 기본값은 GENERAL 입니다.
-
-      일반 (default) : `GENERAL` / 문화비 : `CULTURE` / 교통비 : `PUBLIC_TP`
+      - `GENERAL`: 일반 (기본값)
+      - `CULTURE`: 문화비
+      - `PUBLIC_TP`: 교통비
 
 ### 유의사항
 
@@ -169,35 +183,41 @@ function requestIssueBillingKey() {
 
   **상점 아이디**
 
-  포트원 계정에 생성된 상점을 식별하는 고유한 값으로 관리자 콘솔에서 확인할 수 있습니다.
+  포트원 계정에 생성된 상점을 식별하는 고유한 값으로 [관리자 콘솔 > 연동 정보](https://admin.portone.io/integration-v2/manage/channel) 우측 상단에서 확인할 수 있습니다.
 
 - channelKey: string
 
   **채널 키**
 
-  포트원 콘솔 내 \[연동 관리] > \[연동 정보] > \[채널 관리] 화면에서 채널 추가 시 생성되는 값입니다. 결제 호출 시 채널을 지정할 때 사용됩니다.
+  포트원에 등록된 결제 채널 중 하나를 지정합니다.
+
+  [관리자 콘솔 > 연동 정보](https://admin.portone.io/integration-v2/manage/channel)에서 채널 연동 후 채널 키를 확인할 수 있습니다.
+
+  채널 키와 채널 그룹 ID 중 하나를 지정해야 합니다.
 
 - billingKeyMethod: string
 
-  **빌링키 발급수단**
+  **빌링키 발급 수단**
 
-  토스페이는 빌링키 발급 수단으로 간편결제(토스페이)만을 지원하므로 해당 파라미터는 `EASY_PAY`로 고정해야 합니다.
+  토스페이는 간편결제(`EASY_PAY`)만 지원합니다.
 
 - customer?: object
 
-  **고객 정보**
+  **구매자 정보**
 
   - customerId?: string
 
-    **구매자 고유 ID**
+    **구매자 ID**
 
-    - 토스페이의 경우 구매자 ID를 필수로 입력해야 합니다.
+    고객사에서 구매자를 식별하기 위해 정한 고유한 ID입니다.
+
+    토스페이 빌링키 발급에서는 필수입니다.
 
 - redirectUrl: string
 
-  **빌링키 발급 후 이동할 URL**
+  **리디렉션 방식에서 결제 완료 후 이동할 URL**
 
-  모바일 환경의 경우, 필수 입력입니다.
+  결제사 페이지로 이동하여 진행하는 리디렉션 방식의 경우 필수로 설정해야 합니다. 대부분의 모바일 환경이 리디렉션 방식에 해당됩니다.
 
 ### 유의사항
 
@@ -231,7 +251,7 @@ function requestIssueBillingKey() {
 
 ## API 빌링키 단건 결제 요청하기
 
-발급된 빌링키로 단건 결제를 진행하려면 `POST /payments/${PAYMENT_ID_HERE}/billing-key` API를 이용하여 결제를 요청하실 수 있습니다.
+발급된 빌링키로 단건 결제를 진행하려면 `POST /payments/{paymentId}/billing-key` API를 이용하여 결제를 요청하실 수 있습니다.
 
 토스페이 기준으로 작성한 예시 코드는 아래와 같습니다.
 
@@ -324,13 +344,13 @@ const response = await axios({
 
 ## API 빌링키 예약/반복 결제 요청하기
 
-예약 결제를 진행하려면 `POST /payments/${PAYMENT_ID_HERE}/schedule` API를 이용하여 결제를 예약하실 수 있습니다.
+예약 결제를 진행하려면 `POST /payments/{paymentId}/schedule` API를 이용하여 결제를 예약하실 수 있습니다.
 
 토스페이 기준으로 작성한 예시 코드는 아래와 같습니다.
 
 ```typescript title="API 예약/반복 결제"
 const response = await axios({
-  url: `https://api.portone.io/payments/${PAYMENT_ID_HERE}/schedule`,
+  url: `https://api.portone.io/payments/${encodeURIComponent(PAYMENT_ID_HERE)}/schedule`,
   method: "post",
   headers: { Authorization: `PortOne ${PORTONE_API_SECRET}` },
   data: {

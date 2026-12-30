@@ -3,6 +3,7 @@ title: 페이팔(Smart Payment Buttons) 일반결제
 description: 페이팔(Smart Payment Buttons) 일반결제 연동 방법을 안내합니다.
 targetVersions:
   - v1
+targetPg: paypal
 versionVariants:
   v2: /opi/ko/integration/pg/v2/paypal-v2
 ---
@@ -243,7 +244,7 @@ attribute가 `paypal-spb`인 elemente도 2개 이상인 경우, “동일한 dat
 
 - buyer_email?: string
 
-  **구매자 이메일 주소**
+  구매자 이메일 주소
 
 - notice_url?: string | string\[]
 
@@ -306,8 +307,8 @@ attribute가 `paypal-spb`인 elemente도 2개 이상인 경우, “동일한 dat
 결제 취소 API를 통해 취소 요청을 한 경우 API 응답의 status와 cancel_history 값을 기준으로 취소 승인 여부를 판단해야 합니다.
 status가 cancelled 이고 cancel_history에 취소 요청 내역이 있는 경우 취소가 승인된 것이고 그렇지 않은 경우 취소 승인대기 상태입니다.
 
-콘솔을 통한 취소 요청이 승인대기인 경우 결제내역에서 결제상태는 결제취소로 변경되지 않고
-진행중인 취소요청 내역이 있음이 표시되며 결제내역 상세 화면에서 취소요청내역이 조회됩니다.
+콘솔을 통한 취소 요청이 승인대기인 경우 결제내역 목록에는 별도 표시 없이 기존 결제상태가 유지되며,
+\[통합 결제]의 \[최종 결제상태] 보기에서 \[결제내역 상세] - \[취소요청내역] 탭을 통해 취소 요청을 확인할 수 있습니다.
 취소 요청이 승인대기 상태인 경우 최종적으로 승인되거나 승인되지 않을 수 있기 때문에
 고객사는 최종 취소 처리 결과를 전달받기 위해 고객사 통보 웹훅 기능을 연동해야 합니다.
 

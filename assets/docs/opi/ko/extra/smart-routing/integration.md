@@ -184,31 +184,339 @@ PortOne.requestPayment({
 
 - storeId: string
 
-  **고객사 ID**
+  **상점 아이디**
+
+  포트원 계정에 생성된 상점을 식별하는 고유한 값으로 [관리자 콘솔 > 연동 정보](https://admin.portone.io/integration-v2/manage/channel) 우측 상단에서 확인할 수 있습니다.
 
 - paymentId: string
 
-  **고객사 주문 고유 번호**
+  **결제 ID**
+
+  고객사에서 결제마다 고유한 ID를 정합니다.
+
+  이미 결제 완료된 `paymentId`로 결제를 요청하는 경우 실패합니다.
+  <!-- CONDITIONAL CONTENT pgName=(name) => name === 'toss' START -->
+
+  토스페이먼츠에서는 6\~64자의 영문 대소문자, 숫자, 특수문자 `-`, `_`, `=`를 사용할 수 있습니다.
+
+  <!-- CONDITIONAL CONTENT pgName=(name) => name === 'toss' END -->
+  <!-- CONDITIONAL CONTENT pgName=(name) => name === 'kcp' START -->
+
+  KCP에서는 40자 이하의 영문 대소문자, 숫자를 사용할 수 있습니다.
+
+  <!-- CONDITIONAL CONTENT pgName=(name) => name === 'kcp' END -->
+  <!-- CONDITIONAL CONTENT pgName=(name) => name === 'smartro' START -->
+
+  스마트로에서는 40자 이하의 영문 대소문자, 숫자를 사용할 수 있습니다.
+
+  <!-- CONDITIONAL CONTENT pgName=(name) => name === 'smartro' END -->
+  <!-- CONDITIONAL CONTENT pgName=(name) => name === 'kpn' START -->
+
+  한국결제네트웍스에서는 32자 이하의 영문 대소문자, 숫자를 사용할 수 있습니다.
+
+  <!-- CONDITIONAL CONTENT pgName=(name) => name === 'kpn' END -->
+  <!-- CONDITIONAL CONTENT pgName=(name) => name === 'inicis' START -->
+
+  KG이니시스에서는 40자 이하의 ASCII 문자를 사용할 수 있습니다.
+
+  <!-- CONDITIONAL CONTENT pgName=(name) => name === 'inicis' END -->
+  <!-- CONDITIONAL CONTENT pgName=(name) => name === 'kicc' START -->
+
+  KICC에서는 40자 이하의 영문 대소문자, 숫자, 특수문자 `-`, `_`를 사용할 수 있습니다.
+
+  <!-- CONDITIONAL CONTENT pgName=(name) => name === 'kicc' END -->
+  <!-- CONDITIONAL CONTENT pgName=(name) => name === 'payletter' START -->
+
+  페이레터에서는 50자 이하의 영문 대소문자, 숫자를 사용할 수 있습니다.
+
+  <!-- CONDITIONAL CONTENT pgName=(name) => name === 'payletter' END -->
+  <!-- CONDITIONAL CONTENT pgName=(name) => name === 'galaxia' START -->
+
+  갤럭시아머니트리에서는 최대 64자까지 입력할 수 있습니다.
+
+  <!-- CONDITIONAL CONTENT pgName=(name) => name === 'galaxia' END -->
 
 - orderName: string
 
   **주문명**
+  <!-- CONDITIONAL CONTENT pgName=(name) => name === 'toss' START -->
+
+  토스페이먼츠에서는 최대 100자까지 입력할 수 있습니다.
+
+  <!-- CONDITIONAL CONTENT pgName=(name) => name === 'toss' END -->
+  <!-- CONDITIONAL CONTENT pgName=(name) => name === 'nice' START -->
+
+  나이스페이먼츠의 경우 최대 40바이트까지 입력할 수 있으며, 사용 가능한 특수문자는 아래와 같습니다.
+
+  - 사용 가능: `_`
+  - 사용 불가: `% & | $ - + = [ ]`
+  - 사용 가능하나 권장하지 않음: `( )`
+
+  <!-- CONDITIONAL CONTENT pgName=(name) => name === 'nice' END -->
+  <!-- CONDITIONAL CONTENT pgName=(name) => name === 'kcp' START -->
+
+  NHN KCP에서는 최대 100바이트까지 입력할 수 있습니다.
+
+  <!-- CONDITIONAL CONTENT pgName=(name) => name === 'kcp' END -->
+  <!-- CONDITIONAL CONTENT pgName=(name) => name === 'smartro' START -->
+
+  스마트로에서는 최대 40바이트까지 입력할 수 있습니다.
+
+  <!-- CONDITIONAL CONTENT pgName=(name) => name === 'smartro' END -->
+  <!-- CONDITIONAL CONTENT pgName=(name) => name === 'kpn' START -->
+
+  한국결제네트웍스에서는 최대 256바이트까지 입력할 수 있습니다.
+
+  <!-- CONDITIONAL CONTENT pgName=(name) => name === 'kpn' END -->
+  <!-- CONDITIONAL CONTENT pgName=(name) => name === 'inicis' START -->
+
+  KG이니시스에서는 최대 40바이트까지 입력할 수 있으며, 40바이트 초과시 37바이트에서 잘리고 "..."가 추가됩니다.
+
+  <!-- CONDITIONAL CONTENT pgName=(name) => name === 'inicis' END -->
+  <!-- CONDITIONAL CONTENT pgName=(name) => name === 'welcome' START -->
+
+  웰컴페이먼츠에서는 최대 40바이트까지 입력할 수 있으며, 40바이트 초과시 37바이트에서 잘리고 "..."가 추가됩니다.
+
+  <!-- CONDITIONAL CONTENT pgName=(name) => name === 'welcome' END -->
+  <!-- CONDITIONAL CONTENT pgName=(name) => name === 'ksnet' START -->
+
+  KSNET에서는 EUC-KR 기준 최대 50바이트까지 입력할 수 있습니다.
+
+  <!-- CONDITIONAL CONTENT pgName=(name) => name === 'ksnet' END -->
+  <!-- CONDITIONAL CONTENT pgName=(name) => name === 'naver' START -->
+
+  네이버페이에서는 최대 128자까지 입력할 수 있습니다.
+  `bypass.naverpay.productItems`의 개수에 따라 주문명 뒤에 `외 X개`가 붙으므로,
+  주문명을 `bypass.naverpay.productItems[0].name`과 똑같이 입력하는 것이 권장됩니다.
+
+  <!-- CONDITIONAL CONTENT pgName=(name) => name === 'naver' END -->
+  <!-- CONDITIONAL CONTENT pgName=(name) => name === 'kakao' START -->
+
+  카카오페이에서는 최대 100자까지 입력할 수 있습니다.
+
+  <!-- CONDITIONAL CONTENT pgName=(name) => name === 'kakao' END -->
+  <!-- CONDITIONAL CONTENT pgName=(name) => name === 'tosspay' START -->
+
+  토스페이에서는 최대 255자까지 입력할 수 있습니다. 공백으로만 설정할 수 없고, `\`와 `,`를 포함할 수 없습니다.
+
+  <!-- CONDITIONAL CONTENT pgName=(name) => name === 'tosspay' END -->
+  <!-- CONDITIONAL CONTENT pgName=(name) => name === 'hyphen' START -->
+
+  하이픈에서는 최대 1000바이트까지 입력할 수 있습니다.
+
+  <!-- CONDITIONAL CONTENT pgName=(name) => name === 'hyphen' END -->
+  <!-- CONDITIONAL CONTENT pgName=(name) => name === 'mobilians' START -->
+
+  모빌리언스에서 최대 255바이트까지 입력할 수 있습니다.
+  모빌리언스 상품권결제에서 최대 50bytes까지 입력할 수 있습니다.
+
+  <!-- CONDITIONAL CONTENT pgName=(name) => name === 'mobilians' END -->
+  <!-- CONDITIONAL CONTENT pgName=(name) => name === 'kicc' START -->
+
+  KICC에는 50바이트까지만 전달됩니다. 해외 결제의 위챗페이, 알리페이 플러스에서는 영문만 사용하는 것을 권장합니다.
+
+  <!-- CONDITIONAL CONTENT pgName=(name) => name === 'kicc' END -->
+  <!-- CONDITIONAL CONTENT pgName=(name) => name === 'payletter' START -->
+
+  페이레터에서는 최대 100자까지 입력할 수 있습니다. `<`, `>`와 제어 문자는 사용할 수 없습니다.
+
+  <!-- CONDITIONAL CONTENT pgName=(name) => name === 'payletter' END -->
+  <!-- CONDITIONAL CONTENT pgName=(name) => name === 'hecto_global' START -->
+
+  헥토파이낸셜 해외결제에서는 UTF-8 기준 최대 128바이트까지 입력할 수 있습니다.
+
+  <!-- CONDITIONAL CONTENT pgName=(name) => name === 'hecto_global' END -->
+  <!-- CONDITIONAL CONTENT pgName=(name) => name === 'triple_a' START -->
+
+  Triple-A로 전달되지 않으며 포트원 결제 내역 확인 시에만 사용됩니다.
+
+  <!-- CONDITIONAL CONTENT pgName=(name) => name === 'triple_a' END -->
 
 - totalAmount: number
 
   **결제 금액**
 
+  결제 금액을 정수로 나타냅니다.
+
+  해외 통화의 경우 통화의 최소 단위(minor unit)를 기준으로 합니다. 예를 들어, USD의 최소 단위는 센트(0.01 USD)이므로, 6 USD의 경우 100배하여 600으로 입력합니다.
+
+  최소 단위는 [ISO 4217](https://www.iso.org/iso-4217-currency-codes.html)에 표준화된 것을 기준으로 합니다.
+  - KRW: 1배
+  - USD: 100배
+  - JPY: 1배
+
 - currency: string
 
   **결제 통화**
+
+  원화 결제 시 `KRW`입니다.
+  <!-- CONDITIONAL CONTENT pgName=(name) => ['toss'].includes(name) START -->
+
+  토스페이먼츠는 `KRW`만 지원합니다. 페이팔 결제에서는 `USD`만 지원합니다.
+
+  <!-- CONDITIONAL CONTENT pgName=(name) => ['toss'].includes(name) END -->
+  <!-- CONDITIONAL CONTENT pgName=(name) => ['nice'].includes(name) START -->
+
+  나이스페이먼츠는 `KRW`와 `USD`를 지원합니다.
+
+  <!-- CONDITIONAL CONTENT pgName=(name) => ['nice'].includes(name) END -->
+  <!-- CONDITIONAL CONTENT pgName=(name) => ['smartro'].includes(name) START -->
+
+  스마트로는 `KRW`와 `USD`를 지원합니다. 상점 아이디의 설정에 따라 결제 통화가 고정되어 `currency`와 일치하지 않을 수 있습니다.
+
+  <!-- CONDITIONAL CONTENT pgName=(name) => ['smartro'].includes(name) END -->
+  <!-- CONDITIONAL CONTENT pgName=(name) => ['kpn'].includes(name) START -->
+
+  한국결제네트웍스는 `KRW`와 `USD`를 지원합니다.
+
+  <!-- CONDITIONAL CONTENT pgName=(name) => ['kpn'].includes(name) END -->
+  <!-- CONDITIONAL CONTENT pgName=(name) => ['ksnet'].includes(name) START -->
+
+  KSNET은 `KRW`와 `USD`를 지원합니다.
+
+  <!-- CONDITIONAL CONTENT pgName=(name) => ['ksnet'].includes(name) END -->
+  <!-- CONDITIONAL CONTENT pgName=(name) => ['kcp'].includes(name) START -->
+
+  NHN KCP는 `KRW`와 `USD`를 지원합니다. `USD`는 별도 계약이 필요합니다.
+
+  <!-- CONDITIONAL CONTENT pgName=(name) => ['kcp'].includes(name) END -->
+  <!-- CONDITIONAL CONTENT pgName=(name) => ['inicis'].includes(name) START -->
+
+  KG이니시스 카드 결제는 `KRW`와 `USD`를 지원합니다. 그 외 결제수단은 `KRW`만 지원합니다.
+
+  <!-- CONDITIONAL CONTENT pgName=(name) => ['inicis'].includes(name) END -->
+  <!-- CONDITIONAL CONTENT pgName=(name) => ['inicis_jp'].includes(name) START -->
+
+  KG이니시스 일본결제는 `JPY`만 지원합니다.
+
+  <!-- CONDITIONAL CONTENT pgName=(name) => ['inicis_jp'].includes(name) END -->
+  <!-- CONDITIONAL CONTENT pgName=(name) => ['kicc'].includes(name) START -->
+
+  KICC 국내 결제는 `KRW`만 지원합니다. 해외 결제는 `KRW`와 `USD`를 지원합니다.
+
+  <!-- CONDITIONAL CONTENT pgName=(name) => ['kicc'].includes(name) END -->
+  <!-- CONDITIONAL CONTENT pgName=(name) => ['payletter'].includes(name) START -->
+
+  페이레터 국내 결제는 `KRW`만 지원합니다.
+
+  <!-- CONDITIONAL CONTENT pgName=(name) => ['payletter'].includes(name) END -->
+  <!-- CONDITIONAL CONTENT pgName=(name) => ['galaxia'].includes(name) START -->
+
+  갤럭시아머니트리는 `KRW`만 지원합니다.
+
+  <!-- CONDITIONAL CONTENT pgName=(name) => ['galaxia'].includes(name) END -->
+  <!-- CONDITIONAL CONTENT pgName=(name) => ['kakao'].includes(name) START -->
+
+  카카오페이는 `KRW`만 지원합니다.
+
+  <!-- CONDITIONAL CONTENT pgName=(name) => ['kakao'].includes(name) END -->
+  <!-- CONDITIONAL CONTENT pgName=(name) => ['naver'].includes(name) START -->
+
+  네이버페이는 `KRW`만 지원합니다.
+
+  <!-- CONDITIONAL CONTENT pgName=(name) => ['naver'].includes(name) END -->
+  <!-- CONDITIONAL CONTENT pgName=(name) => ['tosspay'].includes(name) START -->
+
+  토스페이는 `KRW`만 지원합니다.
+
+  <!-- CONDITIONAL CONTENT pgName=(name) => ['tosspay'].includes(name) END -->
+  <!-- CONDITIONAL CONTENT pgName=(name) => ['hecto_global'].includes(name) START -->
+
+  헥토파이낸셜 해외결제에서는 발급받은 상점 아이디에 설정된 통화를 입력합니다.
+
+  <!-- CONDITIONAL CONTENT pgName=(name) => ['hecto_global'].includes(name) END -->
+  <!-- CONDITIONAL CONTENT pgName=(name) => ['triple_a'].includes(name) START -->
+
+  Triple-A에서 사용 가능한 통화 목록은 [Triple-A 공식 문서](https://developers.triple-a.io/docs/triplea-api-doc/8974dfffa9418-presentment-currencies-for-crypto-payments)에서 확인할 수 있습니다.
+
+  <!-- CONDITIONAL CONTENT pgName=(name) => ['triple_a'].includes(name) END -->
 
 - payMethod: string
 
   **결제수단 구분코드**
 
+  PG사별 지원되는 결제수단이 모두 상이합니다.
+
+  [각 PG사별 결제 연동 가이드](https://developers.portone.io/opi/ko/integration/pg/v2/readme?v=v2)를 참고하세요
+  <!-- CONDITIONAL CONTENT pgName=(name) => ['toss'].includes(name) START -->
+
+  토스페이먼츠에서 지원하는 결제수단은 아래와 같습니다. 휴대폰 소액결제, 간편결제, 상품권 결제는 별도 계약이 필요합니다.
+
+  - 카드: `CARD`
+  - 실시간 계좌이체: `TRANSFER`
+  - 가상계좌: `VIRTUAL_ACCOUNT`
+  - 휴대폰 소액결제: `MOBILE`
+  - 상품권: `GIFT_CERTIFICATE`
+  - 간편결제: `EASY_PAY`
+
+  <!-- CONDITIONAL CONTENT pgName=(name) => ['toss'].includes(name) END -->
+  <!-- CONDITIONAL CONTENT pgName=(name) => ['nice', 'inicis', 'kcp', 'welcome', 'galaxia', 'payletter'].includes(name) START -->
+
+  지원하는 결제수단은 아래와 같습니다.
+
+  - 카드: `CARD`
+  - 실시간 계좌이체: `TRANSFER`
+  - 가상계좌: `VIRTUAL_ACCOUNT`
+  - 휴대폰 소액결제: `MOBILE`
+  - 상품권: `GIFT_CERTIFICATE`
+  - 간편결제: `EASY_PAY`
+
+  <!-- CONDITIONAL CONTENT pgName=(name) => ['nice', 'inicis', 'kcp', 'welcome', 'galaxia', 'payletter'].includes(name) END -->
+  <!-- CONDITIONAL CONTENT pgName=(name) => ['smartro', 'kpn', 'ksnet'].includes(name) START -->
+
+  지원하는 결제수단은 아래와 같습니다.
+
+  - 카드: `CARD`
+  - 실시간 계좌이체: `TRANSFER`
+  - 가상계좌: `VIRTUAL_ACCOUNT`
+  - 휴대폰 소액결제: `MOBILE`
+  - 간편결제: `EASY_PAY`
+
+  <!-- CONDITIONAL CONTENT pgName=(name) => ['smartro', 'kpn', 'ksnet'].includes(name) END -->
+  <!-- CONDITIONAL CONTENT pgName=(name) => ['kicc'].includes(name) START -->
+
+  KICC 국내 결제에서 지원하는 결제수단은 아래와 같습니다.
+
+  - 카드: `CARD`
+  - 실시간 계좌이체: `TRANSFER`
+  - 가상계좌: `VIRTUAL_ACCOUNT`
+  - 휴대폰 소액결제: `MOBILE`
+  - 간편결제: `EASY_PAY`
+
+  <!-- CONDITIONAL CONTENT pgName=(name) => ['kicc'].includes(name) END -->
+  <!-- CONDITIONAL CONTENT pgName=(name) => ['inicis_jp'].includes(name) START -->
+
+  KG이니시스 일본결제에서 지원하는 결제수단은 아래와 같습니다.
+
+  - 카드: `CARD`
+  - 편의점 결제: `CONVENIENCE_STORE`
+  - 간편결제: `EASY_PAY`
+
+  <!-- CONDITIONAL CONTENT pgName=(name) => ['inicis_jp'].includes(name) END -->
+  <!-- CONDITIONAL CONTENT pgName=(name) => ['hecto_global'].includes(name) START -->
+
+  헥토파이낸셜 해외결제에서 지원하는 결제수단은 아래와 같습니다.
+
+  - 카드: `CARD`
+  - 간편결제: `EASY_PAY`
+
+  <!-- CONDITIONAL CONTENT pgName=(name) => ['hecto_global'].includes(name) END -->
+  <!-- CONDITIONAL CONTENT pgName=(name) => ['kakao', 'naver', 'tosspay'].includes(name) START -->
+
+  간편결제(`EASY_PAY`)만 지원합니다.
+
+  <!-- CONDITIONAL CONTENT pgName=(name) => ['kakao', 'naver', 'tosspay'].includes(name) END -->
+  <!-- CONDITIONAL CONTENT pgName=(name) => ['eximbay'].includes(name) START -->
+
+  엑심베이에서는 결제수단과 관계없이 `CARD`를 입력합니다. 결제창에는 MID에 설정된 결제수단이 표시되며, 특정 결제수단만 표시하려면 `bypass.eximbay_v2`를 사용합니다.
+
+  <!-- CONDITIONAL CONTENT pgName=(name) => ['eximbay'].includes(name) END -->
+
 - virtualAccount?: object
 
-  가상계좌 결제 사용 시 필요한 파라미터입니다.
+  **가상계좌 결제 설정**
+
+  `payMethod`가 `VIRTUAL_ACCOUNT`일 때 사용합니다.
 
   - accountExpiry: object
 
@@ -218,11 +526,14 @@ PortOne.requestPayment({
 
     - validHours?: number
 
-      **가상계좌 입금 유효 시간**
+      **유효 시간**
 
+      입금 기한을 시간 단위로 지정합니다. 예를 들어 `3`을 전달하면 지금으로부터 3시간 후가 입금 기한으로 지정됩니다.
     - dueDate?: string
 
-      **가상계좌 입금 유효 시각**
+      **만료 시각**
+
+      RFC 3339 date-time 형식(예: `2025-01-01T23:59:59+09:00`)으로 입력하며, 시간대를 반드시 포함해야 합니다. 미래 시각만 허용됩니다.
 
 - easyPay?: object
 
@@ -232,31 +543,386 @@ PortOne.requestPayment({
 
   - easyPayProvider?: string
 
-    **간편결제 수단**
+    **간편결제 UI 직접 호출**
+
+    PG 제휴 간편결제의 UI를 직접 호출하기 위해, 간편결제 서비스를 지정합니다.
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['toss'].includes(name) START -->
+
+    토스페이먼츠에서 지원하는 간편결제는 아래와 같습니다.
+
+    - `PAYCO` (페이코)
+    - `SAMSUNGPAY` (삼성페이)
+    - `APPLEPAY` (애플페이)
+    - `SSGPAY` (SSG페이)
+    - `KAKAOPAY` (카카오페이)
+    - `NAVERPAY` (네이버페이)
+    - `LPAY` (L페이)
+    - `TOSSPAY` (토스페이)
+    - `PAYPAL` (페이팔)
+
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['toss'].includes(name) END -->
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['nice'].includes(name) START -->
+
+    나이스페이먼츠에서 지원하는 간편결제는 아래와 같습니다.
+
+    - `PAYCO` (페이코)
+    - `SKPAY` (11페이)
+    - `SAMSUNGPAY` (삼성페이)
+    - `SSGPAY` (SSG페이)
+    - `APPLEPAY` (애플페이)
+    - `KAKAOPAY` (카카오페이)
+    - `NAVERPAY` (네이버페이)
+    - `LPAY` (L페이)
+    - `TOSSPAY` (토스페이)
+
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['nice'].includes(name) END -->
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['smartro'].includes(name) START -->
+
+    스마트로에서 지원하는 간편결제는 아래와 같습니다. 네이버페이는 카드 결제만 가능하며, 네이버페이 포인트 및 머니 결제는 결제수단을 `CARD`로 설정해 주세요.
+
+    - `PAYCO` (페이코)
+    - `KAKAOPAY` (카카오페이)
+    - `NAVERPAY` (네이버페이)
+    - `SKPAY` (11페이)
+    - `LPAY` (L페이)
+    - `PINPAY` (핀페이)
+    - `SAMSUNGPAY` (삼성페이)
+    - `TOSSPAY` (토스페이)
+    - `LINEPAY` (라인페이)
+    - `TMONEY` (티머니)
+
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['smartro'].includes(name) END -->
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['kpn'].includes(name) START -->
+
+    한국결제네트웍스에서 간편결제 수단을 직접 지정하려면 별도 계약이 필요합니다. 지원하는 간편결제는 아래와 같습니다.
+
+    - `KAKAOPAY` (카카오페이)
+    - `SAMSUNGPAY` (삼성페이)
+    - `TOSSPAY` (토스페이)
+    - `PAYCO` (페이코)
+
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['kpn'].includes(name) END -->
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['inicis'].includes(name) START -->
+
+    KG이니시스에서 간편결제 수단을 지정하려면 별도 계약이 필요합니다. 지원하는 간편결제는 아래와 같습니다.
+
+    - `KAKAOPAY` (카카오페이)
+    - `NAVERPAY` (네이버페이)
+    - `SAMSUNGPAY` (삼성페이)
+    - `SSGPAY` (SSG페이)
+    - `APPLEPAY` (애플페이)
+    - `LPAY` (L페이)
+    - `TOSSPAY` (토스페이)
+    - `PAYCO` (페이코)
+
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['inicis'].includes(name) END -->
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['kcp'].includes(name) START -->
+
+    NHN KCP에서 지원하는 간편결제는 아래와 같습니다.
+
+    - `NAVERPAY` (네이버페이)
+    - `PAYCO` (페이코)
+    - `KAKAOPAY` (카카오페이)
+    - `SAMSUNGPAY` (삼성페이)
+    - `APPLEPAY` (애플페이)
+    - `LPAY` (L페이)
+    - `SSGPAY` (SSG페이)
+    - `TOSSPAY` (토스페이)
+
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['kcp'].includes(name) END -->
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['ksnet'].includes(name) START -->
+
+    KSNET에서 지원하는 간편결제는 아래와 같습니다. 카카오페이를 사용하려면 앱 또는 웹 하단에 대표자명, 주소, 전화번호와 같은 상점 정보를 입력해야 합니다.
+
+    - `KAKAOPAY` (카카오페이)
+    - `LPAY` (L페이)
+    - `NAVERPAY` (네이버페이)
+    - `PAYCO` (페이코)
+
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['ksnet'].includes(name) END -->
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['galaxia'].includes(name) START -->
+
+    갤럭시아머니트리에서 지원하는 간편결제는 아래와 같습니다.
+
+    - `KAKAOPAY` (카카오페이)
+    - `NAVERPAY` (네이버페이)
+    - `TOSSPAY` (토스페이)
+    - `SAMSUNGPAY` (삼성페이)
+    - `APPLEPAY` (애플페이)
+    - `PAYCO` (페이코)
+
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['galaxia'].includes(name) END -->
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['kicc'].includes(name) START -->
+
+    KICC 국내 결제에서는 간편결제 시 필수이며, 지정한 간편결제사의 결제창을 엽니다. 지원하는 간편결제는 아래와 같습니다.
+
+    - `KAKAOPAY` (카카오페이)
+    - `NAVERPAY` (네이버페이)
+    - `TOSSPAY` (토스페이)
+    - `SAMSUNGPAY` (삼성페이)
+    - `APPLEPAY` (애플페이)
+    - `PAYCO` (페이코)
+
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['kicc'].includes(name) END -->
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['payletter'].includes(name) START -->
+
+    페이레터에서는 간편결제 시 필수이며, 지정한 간편결제사의 결제창을 엽니다. 지원하는 간편결제는 아래와 같습니다.
+
+    - `KAKAOPAY` (카카오페이)
+    - `NAVERPAY` (네이버페이)
+    - `TOSSPAY` (토스페이)
+    - `PAYCO` (페이코)
+    - `SAMSUNGPAY` (삼성페이)
+
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['payletter'].includes(name) END -->
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['hecto_global'].includes(name) START -->
+
+    헥토파이낸셜 해외결제에서 지원하는 간편결제는 아래와 같습니다.
+
+    - `AUPAY` (auPAY)
+    - `PAYPAY` (PayPay)
+    - `RAKUTENPAY` (라쿠텐페이)
+    - `MERPAY` (Merpay)
+    - `APPLEPAY` (애플페이)
+    - `GOOGLE_PAY` (구글페이)
+
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['hecto_global'].includes(name) END -->
 
 - productType: string
 
   **상품 유형**
 
-  스마트 라우팅을 이용한 휴대폰 소액결제 사용 시 필수 입력해야 합니다.
+  휴대폰 소액결제 시 필수입니다. 상점에 설정된 상품 유형과 입력한 상품 유형이 다르면 결제가 실패합니다.
+  <!-- CONDITIONAL CONTENT pgName=(name) => ['ksnet'].includes(name) START -->
+
+  KSNET 상점 아이디에 디지털 상품 유형으로 설정된 경우 항상 `PRODUCT_TYPE_DIGITAL`로 입력해야 합니다.
+
+  <!-- CONDITIONAL CONTENT pgName=(name) => ['ksnet'].includes(name) END -->
 
 - customer: object
 
   **구매자 정보**
 
+  <!-- CONDITIONAL CONTENT pgName=(name) => ['eximbay'].includes(name) START -->
+
+  엑심베이에서는 구매자 이름과 이메일 주소가 필수입니다.
+
+  <!-- CONDITIONAL CONTENT pgName=(name) => ['eximbay'].includes(name) END -->
+
+  <!-- CONDITIONAL CONTENT pgName=(name) => ['paymentwall'].includes(name) START -->
+
+  페이먼트월에서는 구매자 ID와 이메일 주소가 필수입니다.
+
+  <!-- CONDITIONAL CONTENT pgName=(name) => ['paymentwall'].includes(name) END -->
+
+  <!-- CONDITIONAL CONTENT pgName=(name) => ['hecto_global'].includes(name) START -->
+
+  헥토파이낸셜 해외결제에서는 구매자 ID가 필수입니다.
+
+  <!-- CONDITIONAL CONTENT pgName=(name) => ['hecto_global'].includes(name) END -->
+
+  <!-- CONDITIONAL CONTENT pgName=(name) => ['naver'].includes(name) START -->
+
+  네이버페이 계약 당시 고위험 업종으로 별도 안내를 받은 경우 구매자 이름, 출생년도, 출생월, 출생일이 필수입니다.
+
+  <!-- CONDITIONAL CONTENT pgName=(name) => ['naver'].includes(name) END -->
+
   - fullName: string
 
     **구매자 전체 이름**
 
-    `fullName` 파라미터 대신 `firstName`과 `lastName` 파라미터를 사용해도 됩니다.
+    `fullName`이 사용되는 PG에서 `fullName`이 없고 `firstName`과 `lastName`이 있는 경우 `{firstName} {lastName}`이 대신 사용됩니다.
+    `fullName`과 `firstName`, `lastName`을 모두 입력하면 `fullName`을 사용합니다.
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['toss'].includes(name) START -->
 
+    토스페이먼츠에 전달됩니다. 최대 100자입니다. 값이 있으면 구매자 대상 이메일에 포함됩니다.
+
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['toss'].includes(name) END -->
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['nice'].includes(name) START -->
+
+    NICE페이먼츠에 전달됩니다. 최대 30바이트입니다. 알리페이 결제의 경우 필수입니다.
+
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['nice'].includes(name) END -->
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['inicis', 'welcome'].includes(name) START -->
+
+    KG이니시스, 웰컴페이먼츠에서는 `fullName` 또는 `firstName`과 `lastName`이 필수입니다. 최대 30바이트입니다.
+
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['inicis', 'welcome'].includes(name) END -->
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['kcp'].includes(name) START -->
+
+    NHN KCP에 전달됩니다. 최대 30자입니다. 모바일에서 카드사 UI를 직접 호출할 경우 필수입니다.
+
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['kcp'].includes(name) END -->
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['smartro'].includes(name) START -->
+
+    스마트로에서는 최대 30자입니다.
+
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['smartro'].includes(name) END -->
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['ksnet'].includes(name) START -->
+
+    KSNET에서는 필수입니다. 최대 50바이트입니다.
+
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['ksnet'].includes(name) END -->
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['kpn'].includes(name) START -->
+
+    한국결제네트웍스에 전달됩니다. `fullName` 또는 `firstName`과 `lastName`이 필수입니다. 최대 100자입니다.
+
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['kpn'].includes(name) END -->
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['hyphen'].includes(name) START -->
+
+    하이픈에서는 필수입니다. `fullName`이 없으면 `{lastName} {firstName}`을 사용합니다.
+
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['hyphen'].includes(name) END -->
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['mobilians'].includes(name) START -->
+
+    모빌리언스에서는 필수입니다. 최대 40자
+
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['mobilians'].includes(name) END -->
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['triple_a'].includes(name) START -->
+
+    Triple-A에 전달됩니다.
+
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['triple_a'].includes(name) END -->
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['inicis_jp'].includes(name) START -->
+
+    KG이니시스 일본결제에서는 `fullName` 또는 `firstName`과 `lastName`이 필수입니다. `fullName`이 없으면 `{lastName}{firstName}`을 사용합니다.
+
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['inicis_jp'].includes(name) END -->
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['kicc'].includes(name) START -->
+
+    KICC에는 20바이트까지만 전달됩니다.
+
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['kicc'].includes(name) END -->
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['payletter'].includes(name) START -->
+
+    페이레터에서는 최대 20자입니다.
+
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['payletter'].includes(name) END -->
   - phoneNumber: string
 
-    **구매자 연락처**
+    **구매자 휴대전화 번호**
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['toss'].includes(name) START -->
 
+    토스페이먼츠에 전달됩니다. 퀵계좌이체, 가상계좌에서 기본값으로 사용되고, UI에서 변경 가능합니다.
+
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['toss'].includes(name) END -->
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['nice'].includes(name) START -->
+
+    NICE페이먼츠에 전달됩니다.
+
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['nice'].includes(name) END -->
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['inicis', 'welcome'].includes(name) START -->
+
+    KG이니시스, 웰컴페이먼츠에서는 PC 결제, PC 빌링키 발급, 빌링키 발급 및 결제에서 필수입니다. 모바일 결제와 모바일 빌링키 발급에서는 선택입니다.
+
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['inicis', 'welcome'].includes(name) END -->
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['kcp'].includes(name) START -->
+
+    NHN KCP에 전달됩니다.
+
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['kcp'].includes(name) END -->
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['smartro'].includes(name) START -->
+
+    스마트로에서는 결제창 호출 시 필수입니다.
+
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['smartro'].includes(name) END -->
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['mobilians'].includes(name) START -->
+
+    모빌리언스 계좌이체 뱅크페이 다이렉트 호출결제에서 필수입니다.
+
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['mobilians'].includes(name) END -->
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['triple_a'].includes(name) START -->
+
+    Triple-A에 전달됩니다. `+6591234567`과 같이 `+(국가코드)`로 시작하는 [E.164](https://www.itu.int/rec/T-REC-E.164/) 형식의 전화번호를 입력합니다.
+
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['triple_a'].includes(name) END -->
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['galaxia'].includes(name) START -->
+
+    갤럭시아머니트리 계좌이체 결제에서는 필수입니다.
+
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['galaxia'].includes(name) END -->
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['kicc'].includes(name) START -->
+
+    KICC에서는 하이픈(`-`) 없이 11자 이내로 입력해야 합니다.
+
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['kicc'].includes(name) END -->
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['ksnet'].includes(name) START -->
+
+    KSNET 모바일 결제에서 BC카드, 수협카드, 전북카드, 광주카드, 카카오뱅크카드를 다이렉트 호출하는 경우 필수입니다.
+
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['ksnet'].includes(name) END -->
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['eximbay'].includes(name) START -->
+
+    엑심베이 일본 편의점 결제에서는 필수입니다.
+
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['eximbay'].includes(name) END -->
   - email: string
 
     **구매자 이메일 주소**
+
+    올바른 형식의 이메일 주소여야 합니다.
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['toss'].includes(name) START -->
+
+    토스페이먼츠에서는 기본값으로 사용되고 UI에서 변경 가능합니다. 최대 100자입니다.
+
+    이메일 주소가 있는 경우 결제 상태가 바뀌면 해당 주소로 이메일이 발송됩니다.
+
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['toss'].includes(name) END -->
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['nice'].includes(name) START -->
+
+    NICE페이먼츠에 전달됩니다.
+
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['nice'].includes(name) END -->
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['inicis', 'welcome'].includes(name) START -->
+
+    KG이니시스, 웰컴페이먼츠에서는 PC 결제, PC 빌링키 발급, 빌링키 발급 및 결제에서 필수입니다. 모바일 결제와 모바일 빌링키 발급에서는 선택입니다.
+
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['inicis', 'welcome'].includes(name) END -->
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['inicis'].includes(name) START -->
+
+    KG이니시스에서는 특수문자 `@`, `.`만 사용할 수 있습니다.
+
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['inicis'].includes(name) END -->
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['kcp'].includes(name) START -->
+
+    NHN KCP에 전달됩니다. PC에서 카드사 UI를 직접 호출할 경우 필수입니다.
+
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['kcp'].includes(name) END -->
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['smartro'].includes(name) START -->
+
+    스마트로에 전달됩니다. 최대 60자입니다.
+
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['smartro'].includes(name) END -->
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['mobilians'].includes(name) START -->
+
+    모빌리언스 계좌이체 뱅크페이 다이렉트 호출결제에서 필수입니다.
+
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['mobilians'].includes(name) END -->
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['triple_a'].includes(name) START -->
+
+    Triple-A에 전달됩니다.
+
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['triple_a'].includes(name) END -->
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['eximbay'].includes(name) START -->
+
+    엑심베이에서는 필수입니다. 결제 완료 메일이 발송됩니다.
+
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['eximbay'].includes(name) END -->
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['hecto_global'].includes(name) START -->
+
+    헥토파이낸셜 해외결제에서는 UTF-8 기준 최대 60바이트입니다.
+
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['hecto_global'].includes(name) END -->
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['kicc'].includes(name) START -->
+
+    KICC에서는 50자 이내로 입력해야 합니다.
+
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['kicc'].includes(name) END -->
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['paymentwall'].includes(name) START -->
+
+    페이먼트월에서는 필수입니다.
+
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['paymentwall'].includes(name) END -->
 
 기타 파라미터는 \[결제요청 파라미터]\(/sdk/ko/v2-sdk/payment-request 문서를 참고하시길 바립니다.
 
@@ -708,7 +1374,7 @@ if (!paymentResponse.ok)
 
 ```ts
 const issueResponse = await fetch(
-  `https://api.iamport.kr/subscribe/customers/${customer_uid}`,
+  `https://api.iamport.kr/subscribe/customers/${encodeURIComponent(customer_uid)}`,
   {
     method: "POST",
     headers: {

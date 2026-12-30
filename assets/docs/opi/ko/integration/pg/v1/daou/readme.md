@@ -3,6 +3,7 @@ title: 키움페이 (다우데이타/페이조아)
 description: 키움페이 연동 방법을 안내합니다.
 targetVersions:
   - v1
+targetPg: daou
 ---
 
 ## 1. 키움페이 채널 설정하기
@@ -100,7 +101,7 @@ IMP.request_pay(
 
 - name: string
 
-  **주문명**
+  주문명
 
 - amount: number
 
@@ -110,23 +111,23 @@ IMP.request_pay(
 
 - buyer_name?: string
 
-  **구매자 이름**
+  구매자 이름
 
 - buyer_email?: string
 
-  **구매자 이메일**
+  구매자 이메일 주소
 
 - buyer_tel?: string
 
-  **구매자 연락처**
+  구매자 연락처
 
 - buyer_addr?: string
 
-  **구매자 주소**
+  구매자 주소
 
 - buyer_postcode?: string
 
-  **구매자 우편번호**
+  구매자 우편번호
 
 - digital: boolean
 
@@ -136,11 +137,11 @@ IMP.request_pay(
 
 - tax_free?: number
 
-  **면세금액**
+  면세 금액
 
 - vbank_due?: string
 
-  **가상계좌 입금마감일시**
+  가상계좌 입금기한
 
 - m_redirect_url?: string
 
@@ -148,7 +149,7 @@ IMP.request_pay(
 
 - notice_url?: string | string\[]
 
-  **웹훅 수신 URL**
+  웹훅 URL
 
 - custom_data?: object
 
@@ -346,7 +347,11 @@ curl -H "Content-Type: application/json" \
 
 - card?: object
 
+  카드 결제 세부 옵션
+
   - direct?: object
+
+    카드사 다이렉트 호출시, 카드 옵션 정보
 
     - code?: string
 

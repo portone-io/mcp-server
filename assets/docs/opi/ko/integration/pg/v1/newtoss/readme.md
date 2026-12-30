@@ -3,6 +3,7 @@ title: 토스페이먼츠(신모듈)
 description: 토스페이먼츠 (신모듈 / 2022-07-27 버전) 연동 방법을 확인합니다.
 targetVersions:
   - v1
+targetPg: toss
 versionVariants:
   v2: /opi/ko/integration/pg/v2/tosspayments
 ---
@@ -138,7 +139,7 @@ IMP.request_pay(
 
 - name: string
 
-  **주문명**
+  주문명
 
 - amount: number
 
@@ -156,23 +157,23 @@ IMP.request_pay(
 
 - buyer_tel?: string
 
-  **구매자 연락처**
+  구매자 연락처
 
 - buyer_addr?: string
 
-  **구매자 주소**
+  구매자 주소
 
 - buyer_postcode?: string
 
-  **구매자 우편번호**
+  구매자 우편번호
 
 - escrow?: boolean
 
-  **에스크로 결제 여부**
+  에스크로 결제 여부
 
 - tax_free?: number
 
-  **면세금액**
+  면세 금액
 
 - currency?: string
 
@@ -190,11 +191,11 @@ IMP.request_pay(
 
 - notice_url?: string | string\[]
 
-  **웹훅 수신 URL**
+  웹훅 URL
 
 - confirm_url?: string
 
-  **Confirm process URL**
+  Confirm URL
 
 - custom_data?: object
 
@@ -215,6 +216,8 @@ IMP.request_pay(
 <summary>**기타 파라미터 설명**</summary>
 
 - bypass?: object
+
+  결제창 호출시, PG사로 bypass 하는 값
 
   - isCulturalExpense?: boolean
 
@@ -346,23 +349,23 @@ IMP.request_pay(
 
 - buyer_name?: string
 
-  **구매자 이름**
+  구매자 이름
 
 - buyer_email?: string
 
-  **구매자 이메일**
+  구매자 이메일 주소
 
 - buyer_tel?: string
 
-  **구매자 연락처**
+  구매자 연락처
 
 - buyer_addr?: string
 
-  **구매자 주소**
+  구매자 주소
 
 - buyer_postcode?: string
 
-  **구매자 우편번호**
+  구매자 우편번호
 
 - m_redirect_url?: string
 
@@ -374,7 +377,7 @@ IMP.request_pay(
 
 - notice_url?: string | string\[]
 
-  **웹훅 수신 URL**
+  웹훅 URL
 
 - custom_data?: object
 
@@ -516,7 +519,11 @@ curl -H "Content-Type: application/json" \
 
 - card?: object
 
+  카드 결제 세부 옵션
+
   - direct?: object
+
+    카드사 다이렉트 호출시, 카드 옵션 정보
 
     - code?: string
 

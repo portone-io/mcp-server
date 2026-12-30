@@ -3,6 +3,7 @@ title: 페이먼트월
 description: 페이먼트월 결제 연동 방법을 안내합니다.
 targetVersions:
   - v2
+targetPg: paymentwall
 ---
 
 ## 채널 설정하기
@@ -55,108 +56,124 @@ function requestPayment() {
 
   **상점 아이디**
 
-  포트원 계정에 생성된 상점을 식별하는 고유한 값으로 관리자 콘솔에서 확인할 수 있습니다.
+  포트원 계정에 생성된 상점을 식별하는 고유한 값으로 [관리자 콘솔 > 연동 정보](https://admin.portone.io/integration-v2/manage/channel) 우측 상단에서 확인할 수 있습니다.
 
 - paymentId: string
 
-  **고객사 주문 고유 번호**
+  **결제 ID**
 
-  고객사에서 채번하는 주문 고유 번호로 매번 고유하게 채번되어야 합니다.
+  고객사에서 결제마다 고유한 ID를 정합니다.
+
+  이미 결제 완료된 `paymentId`로 결제를 요청하는 경우 실패합니다.
 
 - orderName: string
 
   **주문명**
 
-  주문명으로 고객사에서 자유롭게 입력합니다.
-
 - channelKey: string
 
   **채널 키**
 
-  포트원 콘솔 내 \[연동 관리] > \[연동 정보] > \[채널 관리] 화면에서 채널 추가 시 생성되는 값입니다. 결제 호출 시 채널을 지정할 때 사용됩니다.
+  포트원에 등록된 결제 채널 중 하나를 지정합니다.
+
+  [관리자 콘솔 > 연동 정보](https://admin.portone.io/integration-v2/manage/channel)에서 채널 연동 후 채널 키를 확인할 수 있습니다.
+
+  채널 키와 채널 그룹 ID 중 하나를 지정해야 합니다.
 
 - totalAmount: number
 
   **결제 금액**
 
-  결제 금액(실제 결제 금액 X 10^ 해당 currency의 scale factor, 예: $1.50 -> 150)
+  결제 금액을 정수로 나타냅니다.
+
+  해외 통화의 경우 통화의 최소 단위(minor unit)를 기준으로 합니다. 예를 들어, USD의 최소 단위는 센트(0.01 USD)이므로, 6 USD의 경우 100배하여 600으로 입력합니다.
+
+  최소 단위는 [ISO 4217](https://www.iso.org/iso-4217-currency-codes.html)에 표준화된 것을 기준으로 합니다.
+  - KRW: 1배
+  - USD: 100배
+  - JPY: 1배
 
 - currency: string
 
-  **결제 통화 코드**
+  **결제 통화**
 
-  - ISO 4217 통화 코드
-  - [ISO 4217](https://en.wikipedia.org/wiki/ISO_4217)
+  원화 결제 시 `KRW`입니다.
 
 - locale?: Locale
 
-  **결제창 언어**
+  **UI 언어**
 
-  - `KO_KR`: 한국어
-  - `EN_US`: 영어
-  - `JA_JP`: 일본어
-  - `ZH_CN`: 중국어 (중국 본토)
-  - `ZH_TW`: 중국어 (대만)
-  - `TH_TH`: 타이어
-  - `RU_RU`: 러시아어
-  - `VI_VN`: 베트남어
-  - `FR_FR`: 프랑스어
-  - `NL_NL`: 네덜란드어
-  - `ES_ES`: 에스파냐어
-  - `PT_PT`: 포르투갈어
-  - `DE_DE`: 독일어
-  - `IT_IT`: 이탈리아어
-  - `PL_PL`: 폴란드어
-  - `TR_TR`: 터키어
-  - `SV_SE`: 스웨덴어
-  - `FI_FI`: 핀란드어
-  - `UK_UA`: 우크라이나어
-  - `EL_GR`: 그리스어
-  - `TL_PH`: 타갈로그어
-  - `HI_IN`: 힌디어
-  - `HR_HR`: 크로아티아어
-  - `LT_LT`: 리투아니아어
-  - `SL_SI`: 슬로베니아어
-  - `SR_RS`: 세르비아어
-  - `BG_BG`: 불가리아어
-  - `PT_BR`: 포르투갈어 (브라질)
+  KG이니시스, NHN KCP, KICC, 스마트로, KSNET, 웰컴페이먼츠 (PC), 한국결제네트웍스, 엑심베이, Triple-A, 페이먼트월에서 설정 가능하며, PG마다 지원하는 언어 목록은 차이가 있습니다.
+
+  페이먼트월에서 지원하는 언어는 아래와 같습니다.
+  - 한국어: `KO_KR`
+  - 영어: `EN_US`
+  - 일본어: `JA_JP`
+  - 중국어(중국 본토): `ZH_CN`
+  - 중국어(대만): `ZH_TW`
+  - 태국어: `TH_TH`
+  - 러시아어: `RU_RU`
+  - 베트남어: `VI_VN`
+  - 프랑스어: `FR_FR`
+  - 네덜란드어: `NL_NL`
+  - 스페인어: `ES_ES`
+  - 포르투갈어: `PT_PT`
+  - 독일어: `DE_DE`
+  - 이탈리아어: `IT_IT`
+  - 폴란드어: `PL_PL`
+  - 튀르키예어: `TR_TR`
+  - 스웨덴어: `SV_SE`
+  - 핀란드어: `FI_FI`
+  - 우크라이나어: `UK_UA`
+  - 그리스어: `EL_GR`
+  - 타갈로그어: `TL_PH`
+  - 힌디어: `HI_IN`
+  - 크로아티아어: `HR_HR`
+  - 리투아니아어: `LT_LT`
+  - 슬로베니아어: `SL_SI`
+  - 세르비아어: `SR_RS`
+  - 불가리아어: `BG_BG`
+  - 포르투갈어(브라질): `PT_BR`
 
 - customer: object
 
-  **고객 정보**
+  **구매자 정보**
 
-  페이먼트월의 경우 구매자 고유 ID와 이메일은 필수 입력 항목입니다.
+  페이먼트월에서는 구매자 ID와 이메일 주소가 필수입니다.
 
   - customerId: string
 
-    **구매자 고유 ID**
+    **구매자 ID**
 
-    고객사가 구매자를 특정하기 위해 채번한 고유 번호입니다.
+    고객사에서 구매자를 식별하기 위해 정한 고유한 ID입니다.
 
+    페이먼트월에서는 필수입니다.
   - email: string
 
-    **구매자 이메일**
+    **구매자 이메일 주소**
+
+    올바른 형식의 이메일 주소여야 합니다.
+
+    페이먼트월에서는 필수입니다.
 
 - bypass?: oneof object
 
-  **PG사 결제창 호출 시 PG사로 그대로 bypass할 파라미터들의 모음**
+  **PG사 결제창 호출 시 PG사로 그대로 bypass할 값들의 모음**
 
   - paymentwall?: object
 
-    **페이먼트월 특수 파라미터**
+    **Paymentwall bypass 파라미터**
 
     - widget?: string
 
       **위젯 코드**
 
       `pw_1`과 `t3_1`만 입력 가능하며, 미설정시 기본(`pw_1`) 결제창이 활성화됩니다.
-
     - ps?: string
 
       **결제수단 단독 노출**
 
       페이먼트월 결제수단 코드는 포트원 코드와 상이하므로, [PAYMENTWALL Docs](https://docs.paymentwall.com/reference/payment-system-shortcodes)에서 `Payment System short code`를 확인 후 입력해야 합니다.
-
     - country_code?: string
 
       **국가 코드**

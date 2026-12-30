@@ -3,6 +3,7 @@ title: KSNET
 description: KSNET 결제창 연동 가이드입니다.
 targetVersions:
   - v1
+targetPg: ksnet
 versionVariants:
   v2: /opi/ko/integration/pg/v2/ksnet
 ---
@@ -162,7 +163,7 @@ IMP.request_pay(
 
 - buyer_email?: string
 
-  **구매자 이메일**
+  구매자 이메일 주소
 
 - buyer_tel?: string
 
@@ -170,11 +171,11 @@ IMP.request_pay(
 
 - buyer_addr?: string
 
-  **구매자 주소**
+  구매자 주소
 
 - buyer_postcode?: string
 
-  **구매자 우편번호**
+  구매자 우편번호
 
 - currency: string
 
@@ -223,7 +224,7 @@ IMP.request_pay(
 
     - code?: string
 
-      **카드사 코드**
+      카드사 코드
 
 - storeDetails?: object
 

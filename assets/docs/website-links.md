@@ -4,7 +4,7 @@ description: PortOne 개발자센터 웹사이트 내 존재하는 문서들의 
 targetVersions:
   - v1
   - v2
-date: 2026-11-18
+date: 2026-12-30
 author: PortOne
 ---
 
@@ -19,6 +19,7 @@ author: PortOne
 
 ### V1 스키마 파일
 
+- [V1 브라우저 SDK 스키마](https://developers.portone.io/schema/browser-sdk-v1.yml)
 - [V1 OpenAPI YAML](https://developers.portone.io/schema/v1.openapi.yml)
 - [V1 OpenAPI JSON](https://developers.portone.io/schema/v1.openapi.json)
 
@@ -28,7 +29,7 @@ author: PortOne
 - [API 하위호환성 지원](https://developers.portone.io/api/backward-compatibility): 포트원이 보장하는 V1, V2 API 하위호환성에 대한 내용입니다.
 - [상점 계정 관리](https://developers.portone.io/opi/ko/console/guide/account): 포트원 콘솔에서 하위 상점을 생성하여 상점별로 결제 거래 건을 분리하여 관리할 수 있으며, 해당 상점을 관리할 수 있는 계정을 별도로 생성하여 권한을 나눌 수 있습니다. 이에 대해 안내합니다.
 - [빌링결제 내역 조회](https://developers.portone.io/opi/ko/console/guide/billing-payments): 포트원을 통해 발생한 빌링키 결제 내역을 상태별로 조회하고 결제 예약일 변경, 예약 해지, 결제 재시도, 결제 재예약 기능을 이용하여 빌링 결제 건을 관리할 수 있으며, 결제 실패 건에 대한 일괄 재시도를 자동화해주는 리커버리 기능에 대해 안내합니다.
-- [연동 정보](https://developers.portone.io/opi/ko/console/guide/channel-manage): 포트원 결제 모듈을 사용하기 위한 연동 설정을 관리할 수 있습니다. 결제대행사 채널 관리, 식별코드 및 API Keys, 결제알림(웹훅) 관리, 추가 설정 관리 방법에 대해 안내합니다.
+- [연동 정보](https://developers.portone.io/opi/ko/console/guide/channel-manage): 포트원 결제 모듈을 사용하기 위한 연동 설정을 관리할 수 있습니다. 결제대행사 채널 관리, 식별코드 및 API Keys, 결제알림(웹훅) 관리, 화이트리스트 관리, 본인인증 개인정보 보관기간 설정 방법에 대해 안내합니다.
 - [홈](https://developers.portone.io/opi/ko/console/guide/home): 포트원 콘솔 홈화면에서는 결제 현황 대시보드, 공지사항, FAQ, 포트원 새소식, 포트원 서비스 가이드 링크를 제공하고 있으며, 이에 대해 안내합니다.
 - [연동 관리](https://developers.portone.io/opi/ko/console/guide/integration): 포트원 결제 모듈을 사용하기 위한 연동 설정을 관리할 수 있습니다. 결제대행사 채널 관리, 식별코드 및 API Keys, 결제알림(웹훅) 관리, 추가 설정 관리 방법에 대해 안내합니다. 
 - [결제](https://developers.portone.io/opi/ko/console/guide/pay): 포트원을 관리자콘솔을 통해 발생한 거래를 조회 및 관리하는 방법을 안내합니다.
@@ -51,6 +52,7 @@ author: PortOne
 - [직접 문의하기](https://developers.portone.io/opi/ko/support/contact): 기술지원 문의를 위한 연락처 정보입니다.
 - [용어 사전](https://developers.portone.io/opi/ko/support/pg-terms): 온라인 결제 시스템에서 자주 사용되는 용어들을 설명합니다.
 - [TLS 지원 범위](https://developers.portone.io/opi/ko/support/tls-support): 포트원 v1 API의 TLS 지원 범위 및 설정 가이드를 확인할 수 있습니다.
+- [문제 해결](https://developers.portone.io/opi/ko/support/troubleshooting): 결제 및 본인인증 연동 중 발생하는 문제를 확인하고 해결하는 방법을 안내합니다.
 
 ## V2 문서
 
@@ -141,7 +143,7 @@ author: PortOne
 
 ### V1 문서 통합 가이드
 
-- [내 식별코드, API Keys](https://developers.portone.io/opi/ko/console/guide/api-keys)
+- [내 식별코드, API Keys](https://developers.portone.io/opi/ko/console/guide/api-keys): 포트원 V1 고객사 식별코드와 REST API 인증 정보를 확인하는 방법을 안내합니다.
 - [결제 연동 하기](https://developers.portone.io/opi/ko/console/guide/connect)
 - [결제 내역](https://developers.portone.io/opi/ko/console/guide/list): 결제가 이루어진 거래내역을 조회할 수 있는 메뉴입니다.
 - [복수 PG설정 및 사용하기](https://developers.portone.io/opi/ko/console/pg): 복수 PG를 사용하는 경우 설정방법을 확인할 수 있습니다.
@@ -359,3 +361,6 @@ author: PortOne
 - [Solid로 간결하게 고성능 웹앱 만들기](https://developers.portone.io/blog/posts/2024-04/solid): 포트원에서 사용하는 프론트엔드 웹 프레임워크 중 하나인 Solid에 대해 소개하고, 포트원 내에서의 활용 사례를 다룹니다.
 - [포트원 V2 이야기 - Event Sourcing으로 결제 시스템 만들기 (기본편)](https://developers.portone.io/blog/posts/2024-07/v2-event-sourcing-basic): 포트원 V2 시스템의 근간을 이루고 있는 기술 중 하나인 Event Sourcing에 대해 소개합니다.
 - [포트원 AI 챗봇이 반복되는 기술 문의를 획기적으로 단축한 비결](https://developers.portone.io/blog/posts/2025-12/portone-chatbot): 잘 만든 AI 서비스 하나로 1000개의 기술 문의를 대신한 이야기
+- [무중단 DB 업그레이드 - 1. 설계](https://developers.portone.io/blog/posts/2026-12/zero-downtime-db-upgrade-1): DB Proxy 로 이전 DB 사용을 draining 하고 새 DB 로 Switchover 하는 무중단 DB 업그레이드 설계를 소개합니다.
+- [무중단 DB 업그레이드 - 2. MySQL](https://developers.portone.io/blog/posts/2026-12/zero-downtime-db-upgrade-2): ProxySQL 을 사용해 MySQL 5.5 를 8.0 으로 무중단 업그레이드한 과정을 소개합니다.
+- [무중단 DB 업그레이드 - 3. PostgreSQL](https://developers.portone.io/blog/posts/2026-12/zero-downtime-db-upgrade-3): Aurora logical replication 과 PgBouncer 를 사용해 PostgreSQL 을 무중단 업그레이드한 과정을 소개합니다.

@@ -3,6 +3,9 @@ title: 이지페이(KICC) 해외결제
 description: 이지페이(KICC) 해외결제 연동 방법을 안내합니다.
 targetVersions:
   - v2
+targetPg: kicc
+versionVariants:
+  v1: /opi/ko/integration/pg/v1/kicc-v2
 ---
 
 ## 채널 설정하기
@@ -54,85 +57,110 @@ function requestPayment() {
 
 - storeId: string
 
-  **스토어 아이디**
+  **상점 아이디**
 
-  포트원 계정에 생성된 상점을 식별하는 고유한 값으로 관리자 콘솔에서 확인할 수 있습니다.
+  포트원 계정에 생성된 상점을 식별하는 고유한 값으로 [관리자 콘솔 > 연동 정보](https://admin.portone.io/integration-v2/manage/channel) 우측 상단에서 확인할 수 있습니다.
 
 - paymentId: string
 
-  **고객사 주문 고유 번호**
+  **결제 ID**
 
-  - 고객사가 채번하는 주문 고유 번호입니다.
-  - 이미 승인 완료 된 `paymentId`로 결제를 시도하는 경우 에러가 발생합니다.
+  고객사에서 결제마다 고유한 ID를 정합니다.
+
+  이미 결제 완료된 `paymentId`로 결제를 요청하는 경우 실패합니다.
+
+  KICC에서는 40자 이하의 영문 대소문자, 숫자, 특수문자 `-`, `_`를 사용할 수 있습니다.
 
 - orderName: string
 
   **주문명**
 
-  주문명으로 고객사에서 자유롭게 입력합니다.
-
-  KICC와 위챗페이에서는 영문만 사용하는 것을 권장합니다.
+  KICC에는 50바이트까지만 전달됩니다. 해외 결제의 위챗페이, 알리페이 플러스에서는 영문만 사용하는 것을 권장합니다.
 
 - channelKey: string
 
   **채널 키**
 
-  콘솔에서 채널 연동 시 생성된 채널 키입니다.
+  포트원에 등록된 결제 채널 중 하나를 지정합니다.
+
+  [관리자 콘솔 > 연동 정보](https://admin.portone.io/integration-v2/manage/channel)에서 채널 연동 후 채널 키를 확인할 수 있습니다.
+
+  채널 키와 채널 그룹 ID 중 하나를 지정해야 합니다.
 
 - totalAmount: number
 
   **결제 금액**
 
-  결제 금액(실제 결제 금액 X 10^ 해당 currency의 scale factor, 예: $1.50 -> 150)
+  결제 금액을 정수로 나타냅니다.
+
+  해외 통화의 경우 통화의 최소 단위(minor unit)를 기준으로 합니다. 예를 들어, USD의 최소 단위는 센트(0.01 USD)이므로, 6 USD의 경우 100배하여 600으로 입력합니다.
+
+  최소 단위는 [ISO 4217](https://www.iso.org/iso-4217-currency-codes.html)에 표준화된 것을 기준으로 합니다.
+  - KRW: 1배
+  - USD: 100배
+  - JPY: 1배
 
 - currency: string
 
-  **결제 통화 코드**
+  **결제 통화**
 
-  [ISO 4217](https://en.wikipedia.org/wiki/ISO_4217) 통화 코드
+  원화 결제 시 `KRW`입니다.
 
-  - `KRW`: 한국 원
-  - `USD`: 미국 달러
+  KICC 국내 결제는 `KRW`만 지원합니다. 해외 결제는 `KRW`와 `USD`를 지원합니다.
 
 - locale?: Locale
 
-  **결제창 언어**
+  **UI 언어**
 
-  - `ZH_CN`: 중국어 (중국 본토) (기본값)
-  - `KO_KR`: 한국어
-  - `EN_US`: 영어
-  - `ZH_TW`: 중국어 (대만)
+  KG이니시스, NHN KCP, KICC, 스마트로, KSNET, 웰컴페이먼츠 (PC), 한국결제네트웍스, 엑심베이, Triple-A, 페이먼트월에서 설정 가능하며, PG마다 지원하는 언어 목록은 차이가 있습니다.
+
+  KICC 국내 결제에서 지원하는 언어는 아래와 같습니다. 지원하지 않는 값을 입력하면 기본 언어로 결제창이 열립니다. 카드사, 간편결제사 또는 통신사의 결제창을 바로 호출하면 적용되지 않습니다.
+  - 한국어: `KO_KR`
+  - 영어: `EN_US`
+  - 일본어: `JA_JP`
+  - 중국어(중국 본토): `ZH_CN`
+  - 중국어(대만): `ZH_TW`
+
+  KICC 해외 결제에서 지원하는 언어는 아래와 같습니다. 기본값은 `ZH_CN`입니다.
+  - 중국어(중국 본토): `ZH_CN`
+  - 한국어: `KO_KR`
+  - 영어: `EN_US`
+  - 중국어(대만): `ZH_TW`
 
 - customer?: object
 
-  **고객 정보**
+  **구매자 정보**
 
   - fullName?: string
 
     **구매자 전체 이름**
 
-    `fullName`과 `firstName` / `lastName`이 모두 입력된 경우 `fullName`으로 기록됩니다.
+    `fullName`이 사용되는 PG에서 `fullName`이 없고 `firstName`과 `lastName`이 있는 경우 `{firstName} {lastName}`이 대신 사용됩니다.
+    `fullName`과 `firstName`, `lastName`을 모두 입력하면 `fullName`을 사용합니다.
 
+    KICC에는 20바이트까지만 전달됩니다.
   - firstName?: string
 
-    **구매자 이름**
+    **구매자 성이 아닌 이름**
 
-    `firstName`을 입력하는 경우 `lastName`도 필수로 입력해야 합니다. `fullName`이 없고,
-    `firstName`과 `lastName`이 존재하는 경우 `{firstName} {lastName}`으로 저장됩니다.
-
+    `fullName` 없이 `firstName`을 입력하는 경우 `lastName`도 함께 입력해야 합니다.
   - lastName?: string
 
     **구매자 성**
 
-    `lastName`을 입력하는 경우 `firstName`도 필수로 입력해야 합니다.
-
+    `fullName` 없이 `lastName`을 입력하는 경우 `firstName`도 함께 입력해야 합니다.
   - phoneNumber?: string
 
-    **구매자 연락처**
+    **구매자 휴대전화 번호**
 
+    KICC에서는 하이픈(`-`) 없이 11자 이내로 입력해야 합니다.
   - email?: string
 
     **구매자 이메일 주소**
+
+    올바른 형식의 이메일 주소여야 합니다.
+
+    KICC에서는 50자 이내로 입력해야 합니다.
 
 </div>
 
@@ -165,24 +193,25 @@ function requestPayment() {
 
 - storeId: string
 
-  **스토어 아이디**
+  **상점 아이디**
 
-  포트원 계정에 생성된 상점을 식별하는 고유한 값으로 관리자 콘솔에서 확인할 수 있습니다.
+  포트원 계정에 생성된 상점을 식별하는 고유한 값으로 [관리자 콘솔 > 연동 정보](https://admin.portone.io/integration-v2/manage/channel) 우측 상단에서 확인할 수 있습니다.
 
 - paymentId: string
 
-  **고객사 주문 고유 번호**
+  **결제 ID**
 
-  - 고객사가 채번하는 주문 고유 번호입니다.
-  - 이미 승인 완료 된 `paymentId`로 결제를 시도하는 경우 에러가 발생합니다.
+  고객사에서 결제마다 고유한 ID를 정합니다.
+
+  이미 결제 완료된 `paymentId`로 결제를 요청하는 경우 실패합니다.
+
+  KICC에서는 40자 이하의 영문 대소문자, 숫자, 특수문자 `-`, `_`를 사용할 수 있습니다.
 
 - orderName: string
 
   **주문명**
 
-  주문명으로 고객사에서 자유롭게 입력합니다.
-
-  KICC와 알리페이 플러스에서는 영문만 사용하는 것을 권장합니다.
+  KICC에는 50바이트까지만 전달됩니다. 해외 결제의 위챗페이, 알리페이 플러스에서는 영문만 사용하는 것을 권장합니다.
 
 - orderDescription: string
 
@@ -196,73 +225,92 @@ function requestPayment() {
 
   **채널 키**
 
-  콘솔에서 채널 연동 시 생성된 채널 키입니다.
+  포트원에 등록된 결제 채널 중 하나를 지정합니다.
+
+  [관리자 콘솔 > 연동 정보](https://admin.portone.io/integration-v2/manage/channel)에서 채널 연동 후 채널 키를 확인할 수 있습니다.
+
+  채널 키와 채널 그룹 ID 중 하나를 지정해야 합니다.
 
 - totalAmount: number
 
   **결제 금액**
 
-  결제 금액(실제 결제 금액 X 10^ 해당 currency의 scale factor, 예: $1.50 -> 150)
+  결제 금액을 정수로 나타냅니다.
+
+  해외 통화의 경우 통화의 최소 단위(minor unit)를 기준으로 합니다. 예를 들어, USD의 최소 단위는 센트(0.01 USD)이므로, 6 USD의 경우 100배하여 600으로 입력합니다.
+
+  최소 단위는 [ISO 4217](https://www.iso.org/iso-4217-currency-codes.html)에 표준화된 것을 기준으로 합니다.
+  - KRW: 1배
+  - USD: 100배
+  - JPY: 1배
 
 - currency: string
 
-  **결제 통화 코드**
+  **결제 통화**
 
-  [ISO 4217](https://en.wikipedia.org/wiki/ISO_4217) 통화 코드
+  원화 결제 시 `KRW`입니다.
 
-  - `KRW`: 한국 원
-  - `USD`: 미국 달러
+  KICC 국내 결제는 `KRW`만 지원합니다. 해외 결제는 `KRW`와 `USD`를 지원합니다.
 
 - alipayPlus: object
 
-  **알리페이 플러스 정보**
+  **알리페이 플러스 결제 설정**
+
+  `payMethod`가 `ALIPAY_PLUS`일 때 사용합니다.
 
   - easyPayProvider?: string
 
-    **알리페이 플러스를 통해 이용할 간편결제**
+    **간편결제 UI 직접 호출**
 
-    미입력 시 이용 가능한 간편결제 수단이 모두 노출되는 알리페이 플러스 통합 월렛 화면이 표기됩니다.
+    알리페이 플러스에서 제공하는 간편결제의 UI를 직접 호출하기 위해, 간편결제 서비스를 지정합니다.
 
-    - `ALIPAY`: Alipay (알리페이)
-    - `TRUE_MONEY`: TrueMoney (트루머니)
-    - `ALIPAY_HK`: AlipayHK (알리페이 홍콩)
-    - `TOUCH_N_GO`: Touch 'n Go (터치앤고)
-    - `G_CASH`: GCash (지캐시)
-    - `DANA`: DANA (다나)
-    - `RABBIT_LINE_PAY`: Rabbit LINE Pay (래빗 라인페이)
-    - `BPI`: BPI - Bank of the Philippine Islands (필리핀 제도 은행)
-    - `BOOST`: Boost (부스트)
-    - `BILL_EASE`: BillEase (빌이즈)
-    - `TINABA`: Tinaba (티나바)
-    - `MPAY`: MPay (엠페이)
-    - `KREDIVO`: Kredivo (크레디보)
+    지정하지 않을 경우 이용 가능한 모든 간편결제 수단이 노출되는 통합 결제 페이지로 연결됩니다.
+
+    지원하는 간편결제는 아래와 같습니다.
+    - `ALIPAY` (Alipay)
+    - `TRUE_MONEY` (TrueMoney)
+    - `ALIPAY_HK` (AlipayHK)
+    - `TOUCH_N_GO` (Touch 'n Go)
+    - `GCASH` (GCash)
+    - `DANA` (DANA)
+    - `RABBIT_LINE_PAY` (Rabbit LINE Pay)
+    - `BPI` (BPI)
+    - `BOOST` (Boost)
+    - `BILL_EASE` (BillEase)
+    - `TINABA` (Tinaba)
+    - `MPAY` (MPay)
+    - `KREDIVO` (Kredivo)
 
 - customer?: object
 
-  **고객 정보**
+  **구매자 정보**
 
   - fullName?: string
 
     **구매자 전체 이름**
 
-    `fullName`과 `firstName` / `lastName`이 모두 입력된 경우 `fullName`으로 기록됩니다.
+    `fullName`이 사용되는 PG에서 `fullName`이 없고 `firstName`과 `lastName`이 있는 경우 `{firstName} {lastName}`이 대신 사용됩니다.
+    `fullName`과 `firstName`, `lastName`을 모두 입력하면 `fullName`을 사용합니다.
+
+    KICC에는 20바이트까지만 전달됩니다.
 
   - firstName?: string
 
-    **구매자 이름**
+    **구매자 성이 아닌 이름**
 
-    `firstName`을 입력하는 경우 `lastName`도 필수로 입력해야 합니다. `fullName`이 없고,
-    `firstName`과 `lastName`이 존재하는 경우 `{firstName} {lastName}`으로 저장됩니다.
+    `fullName` 없이 `firstName`을 입력하는 경우 `lastName`도 함께 입력해야 합니다.
 
   - lastName?: string
 
     **구매자 성**
 
-    `lastName`을 입력하는 경우 `firstName`도 필수로 입력해야 합니다.
+    `fullName` 없이 `lastName`을 입력하는 경우 `firstName`도 함께 입력해야 합니다.
 
   - phoneNumber?: string
 
-    **구매자 연락처**
+    **구매자 휴대전화 번호**
+
+    KICC에서는 하이픈(`-`) 없이 11자 이내로 입력해야 합니다.
 
   - email?: string
 
@@ -300,44 +348,56 @@ function requestPayment() {
 
 - storeId: string
 
-  **스토어 아이디**
+  **상점 아이디**
 
-  포트원 계정에 생성된 상점을 식별하는 고유한 값으로 관리자 콘솔에서 확인할 수 있습니다.
+  포트원 계정에 생성된 상점을 식별하는 고유한 값으로 [관리자 콘솔 > 연동 정보](https://admin.portone.io/integration-v2/manage/channel) 우측 상단에서 확인할 수 있습니다.
 
 - paymentId: string
 
-  **고객사 주문 고유 번호**
+  **결제 ID**
 
-  - 고객사가 채번하는 주문 고유 번호입니다.
-  - 40Byte 이내로 입력해야 합니다.
-  - 이미 승인 완료 된 `paymentId`로 결제를 시도하는 경우 에러가 발생합니다.
+  고객사에서 결제마다 고유한 ID를 정합니다.
+
+  이미 결제 완료된 `paymentId`로 결제를 요청하는 경우 실패합니다.
+
+  KICC에서는 40자 이하의 영문 대소문자, 숫자, 특수문자 `-`, `_`를 사용할 수 있습니다.
 
 - orderName: string
 
   **주문명**
 
-  주문명으로 고객사에서 50Byte 이내로 자유롭게 입력합니다.
+  KICC에는 50바이트까지만 전달됩니다. 해외 결제의 위챗페이, 알리페이 플러스에서는 영문만 사용하는 것을 권장합니다.
 
 - channelKey: string
 
   **채널 키**
 
-  콘솔에서 채널 연동 시 생성된 채널 키입니다.
+  포트원에 등록된 결제 채널 중 하나를 지정합니다.
+
+  [관리자 콘솔 > 연동 정보](https://admin.portone.io/integration-v2/manage/channel)에서 채널 연동 후 채널 키를 확인할 수 있습니다.
+
+  채널 키와 채널 그룹 ID 중 하나를 지정해야 합니다.
 
 - totalAmount: number
 
   **결제 금액**
 
-  결제 금액(실제 결제 금액 X 10^ 해당 currency의 scale factor, 예: $1.50 -> 150)
+  결제 금액을 정수로 나타냅니다.
+
+  해외 통화의 경우 통화의 최소 단위(minor unit)를 기준으로 합니다. 예를 들어, USD의 최소 단위는 센트(0.01 USD)이므로, 6 USD의 경우 100배하여 600으로 입력합니다.
+
+  최소 단위는 [ISO 4217](https://www.iso.org/iso-4217-currency-codes.html)에 표준화된 것을 기준으로 합니다.
+  - KRW: 1배
+  - USD: 100배
+  - JPY: 1배
 
 - currency: string
 
-  **결제 통화 코드**
+  **결제 통화**
 
-  [ISO 4217](https://en.wikipedia.org/wiki/ISO_4217) 통화 코드
+  원화 결제 시 `KRW`입니다.
 
-  - `KRW`: 한국 원
-  - `USD`: 미국 달러
+  KICC 국내 결제는 `KRW`만 지원합니다. 해외 결제는 `KRW`와 `USD`를 지원합니다.
 
 - payMethod: string
 
@@ -347,7 +407,9 @@ function requestPayment() {
 
 - easyPay: object
 
-  **간편결제 정보**
+  **간편결제 설정**
+
+  `payMethod`가 `EASY_PAY`일 때 사용합니다.
 
   - easyPayProvider: string
 
@@ -357,40 +419,38 @@ function requestPayment() {
 
 - customer?: object
 
-  **고객 정보**
+  **구매자 정보**
 
   - fullName?: string
 
     **구매자 전체 이름**
 
-    20Byte 이내로 입력해야 합니다.
+    `fullName`이 사용되는 PG에서 `fullName`이 없고 `firstName`과 `lastName`이 있는 경우 `{firstName} {lastName}`이 대신 사용됩니다.
+    `fullName`과 `firstName`, `lastName`을 모두 입력하면 `fullName`을 사용합니다.
 
-    `fullName`과 `firstName` / `lastName`이 모두 입력된 경우 `fullName`으로 기록됩니다.
-
+    KICC에는 20바이트까지만 전달됩니다.
   - firstName?: string
 
-    **구매자 이름**
+    **구매자 성이 아닌 이름**
 
-    `firstName`을 입력하는 경우 `lastName`도 필수로 입력해야 합니다. `fullName`이 없고,
-    `firstName`과 `lastName`이 존재하는 경우 `{firstName} {lastName}`으로 저장됩니다.
-
+    `fullName` 없이 `firstName`을 입력하는 경우 `lastName`도 함께 입력해야 합니다.
   - lastName?: string
 
     **구매자 성**
 
-    `lastName`을 입력하는 경우 `firstName`도 필수로 입력해야 합니다.
-
+    `fullName` 없이 `lastName`을 입력하는 경우 `firstName`도 함께 입력해야 합니다.
   - phoneNumber?: string
 
-    **구매자 연락처**
+    **구매자 휴대전화 번호**
 
-    하이픈(`-`)을 제외한 11Byte 이내로 입력해야 합니다.
-
+    KICC에서는 하이픈(`-`) 없이 11자 이내로 입력해야 합니다.
   - email?: string
 
     **구매자 이메일 주소**
 
-    50Byte 이내로 입력해야 합니다.
+    올바른 형식의 이메일 주소여야 합니다.
+
+    KICC에서는 50자 이내로 입력해야 합니다.
 
 </div>
 

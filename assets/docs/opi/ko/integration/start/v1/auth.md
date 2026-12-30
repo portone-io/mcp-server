@@ -392,7 +392,7 @@ app.post("/payment/complete", async (req, res) => {
 
     // 2. 포트원 결제내역 단건조회 API 호출
     const paymentResponse = await fetch(
-      `https://api.iamport.kr/payments/${imp_uid}`,
+      `https://api.iamport.kr/payments/${encodeURIComponent(imp_uid)}`,
       { headers: { Authorization: access_token } },
     );
     if (!paymentResponse.ok)
@@ -442,7 +442,7 @@ app.post("/payment/complete", async (req, res) => {
 
     // 1. 포트원 결제내역 단건조회 API 호출
     const paymentResponse = await fetch(
-      `https://api.portone.io/payments/${paymentId}`,
+      `https://api.portone.io/payments/${encodeURIComponent(paymentId)}`,
       { headers: { Authorization: `PortOne ${PORTONE_API_SECRET}` } },
     );
     if (!paymentResponse.ok)

@@ -3,6 +3,9 @@ title: 이지페이(KICC) 해외결제
 description: 이지페이(KICC) 해외결제 결제 연동 방법을 안내합니다.
 targetVersions:
   - v1
+targetPg: kicc
+versionVariants:
+  v2: /opi/ko/integration/pg/v2/kicc-v2-global
 ---
 
 ## 채널 설정하기
@@ -281,7 +284,7 @@ IMP.request_pay(
 
 - name: string
 
-  **주문명**
+  주문명
 
 - buyer_name: string
 

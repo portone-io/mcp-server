@@ -3,6 +3,7 @@ title: 엑심베이
 description: 엑심베이 결제 연동 방법을 안내합니다.
 targetVersions:
   - v2
+targetPg: eximbay
 ---
 
 ## 채널 설정하기
@@ -61,136 +62,158 @@ function requestPayment() {
 
 - storeId: string
 
-  **스토어 아이디**
+  **상점 아이디**
 
-  포트원 계정에 생성된 상점을 식별하는 고유한 값으로 관리자 콘솔에서 확인할 수 있습니다.
+  포트원 계정에 생성된 상점을 식별하는 고유한 값으로 [관리자 콘솔 > 연동 정보](https://admin.portone.io/integration-v2/manage/channel) 우측 상단에서 확인할 수 있습니다.
 
 - paymentId: string
 
-  **고객사 주문 고유 번호**
+  **결제 ID**
 
-  - 고객사가 채번하는 주문 고유 번호입니다.
-  - 이미 승인 완료 된 `paymentId`로 결제나 가상계좌 발급을 시도하는 경우 에러가 발생합니다.
+  고객사에서 결제마다 고유한 ID를 정합니다.
+
+  이미 결제 완료된 `paymentId`로 결제를 요청하는 경우 실패합니다.
 
 - orderName: string
 
   **주문명**
 
-  주문명으로 고객사에서 자유롭게 입력합니다.
-
 - channelKey: string
 
   **채널 키**
 
-  콘솔에서 채널 연동 시 생성된 채널 키입니다.
+  포트원에 등록된 결제 채널 중 하나를 지정합니다.
+
+  [관리자 콘솔 > 연동 정보](https://admin.portone.io/integration-v2/manage/channel)에서 채널 연동 후 채널 키를 확인할 수 있습니다.
+
+  채널 키와 채널 그룹 ID 중 하나를 지정해야 합니다.
 
 - totalAmount: number
 
   **결제 금액**
 
-  결제 금액(실제 결제 금액 X 10^ 해당 currency의 scale factor, 예: $1.50 -> 150)
+  결제 금액을 정수로 나타냅니다.
+
+  해외 통화의 경우 통화의 최소 단위(minor unit)를 기준으로 합니다. 예를 들어, USD의 최소 단위는 센트(0.01 USD)이므로, 6 USD의 경우 100배하여 600으로 입력합니다.
+
+  최소 단위는 [ISO 4217](https://www.iso.org/iso-4217-currency-codes.html)에 표준화된 것을 기준으로 합니다.
+  - KRW: 1배
+  - USD: 100배
+  - JPY: 1배
 
 - currency: string
 
-  **결제 통화 코드**
+  **결제 통화**
 
-  - ISO 4217 통화 코드
-  - [ISO 4217](https://en.wikipedia.org/wiki/ISO_4217)
+  원화 결제 시 `KRW`입니다.
 
 - locale?: Locale
 
-  **결제창 언어**
+  **UI 언어**
 
-  - `KO_KR`: 한국어
-  - `EN_US`: 영어
-  - `JA_JP`: 일본어
-  - `ZH_CN`: 중국어 (중국 본토)
-  - `ZH_TW`: 중국어 (대만)
-  - `TH_TH`: 타이어
-  - `VI_VN`: 베트남어
+  KG이니시스, NHN KCP, KICC, 스마트로, KSNET, 웰컴페이먼츠 (PC), 한국결제네트웍스, 엑심베이, Triple-A, 페이먼트월에서 설정 가능하며, PG마다 지원하는 언어 목록은 차이가 있습니다.
+
+  엑심베이에서 지원하는 언어는 아래와 같습니다.
+  - 한국어: `KO_KR`
+  - 영어: `EN_US`
+  - 일본어: `JA_JP`
+  - 중국어(중국 본토): `ZH_CN`
+  - 중국어(대만): `ZH_TW`
+  - 태국어: `TH_TH`
+  - 베트남어: `VI_VN`
 
 - customer?: object
 
-  **고객 정보**
+  **구매자 정보**
 
-  엑심베이의 경우 구매자 성명과 이메일은 필수 입력 항목입니다.
+  엑심베이에서는 구매자 이름과 이메일 주소가 필수입니다.
 
   - customerId?: string
 
-    **구매자 고유 ID**
+    **구매자 ID**
 
+    고객사에서 구매자를 식별하기 위해 정한 고유한 ID입니다.
   - fullName?: string
 
     **구매자 전체 이름**
 
-    `fullName`과 `firstName` / `lastName`이 모두 입력된 경우 `fullName`으로 기록됩니다.
-
+    `fullName`이 사용되는 PG에서 `fullName`이 없고 `firstName`과 `lastName`이 있는 경우 `{firstName} {lastName}`이 대신 사용됩니다.
+    `fullName`과 `firstName`, `lastName`을 모두 입력하면 `fullName`을 사용합니다.
   - firstName?: string
 
-    **구매자 이름**
+    **구매자 성이 아닌 이름**
 
-    `firstName`을 입력하는 경우 `lastName`도 필수로 입력해야 합니다. `fullName`이 없고,
-    `firstName`과 `lastName`이 존재하는 경우 `{firstName} {lastName}`으로 저장됩니다.
-
+    `fullName` 없이 `firstName`을 입력하는 경우 `lastName`도 함께 입력해야 합니다.
   - lastName?: string
 
     **구매자 성**
 
-    `lastName`을 입력하는 경우 `firstName`도 필수로 입력해야 합니다.
-
+    `fullName` 없이 `lastName`을 입력하는 경우 `firstName`도 함께 입력해야 합니다.
   - phoneNumber?: string
 
-    **구매자 연락처**
+    **구매자 휴대전화 번호**
 
+    엑심베이 일본 편의점 결제에서는 필수입니다.
   - email?: string
 
     **구매자 이메일 주소**
 
-    결제 완료 메일이 발송됩니다.
+    올바른 형식의 이메일 주소여야 합니다.
+
+    엑심베이에서는 필수입니다. 결제 완료 메일이 발송됩니다.
 
 - products?: object\[]
 
   **구매 상품 정보**
 
-  - 해외카드 결제를 제외하고 필수 입력입니다.
-  - 해외카드의 경우에도 위험 거래 관리가 필요한 경우 요구될 수 있습니다.
+  해외카드 결제를 제외하고 필수 입력입니다. 해외카드의 경우에도 위험 거래 관리가 필요한 경우 요구될 수 있습니다.
 
-  * id: string
+  - id: string
 
     **상품 ID**
 
-  * name: string
+    상품 정보의 각 항목을 고유하게 식별하는 값입니다.
+  - name: string
 
     **상품명**
-
-  * amount: number
+  - amount: number
 
     **상품 단위 가격**
 
-    결제 금액과 동일하게 scale factor가 적용된 값을 입력합니다.
+    상품의 단위당 가격을 정수로 나타냅니다.
 
-  * quantity: number
+    해외 통화의 경우 통화의 최소 단위(minor unit)를 기준으로 합니다. 예를 들어, USD의 최소 단위는 센트(0.01 USD)이므로, 6 USD의 경우 100배하여 600으로 입력합니다.
+
+    최소 단위는 [ISO 4217](https://www.iso.org/iso-4217-currency-codes.html)에 표준화된 것을 기준으로 합니다.
+    - KRW: 1배
+    - USD: 100배
+    - JPY: 1배
+  - quantity: number
 
     **상품 수량**
-
-  * link: string
+  - link: string
 
     **상품 판매 URL**
 
+    엑심베이에서 products 파라미터를 사용하는 경우 필수로 입력해야 합니다.
+
 - bypass?: oneof object
+
+  **PG사 결제창 호출 시 PG사로 그대로 bypass할 값들의 모음**
 
   - eximbay_v2?: object
 
-    **엑심베이 특수 파라미터**
+    **엑심베이 V2 bypass 파라미터**
 
     - payment?: object
+
+      결제 정보
 
       - payment_method?: string
 
         **결제수단 단독 노출**
 
         엑심베이의 결제수단 코드는 포트원 코드와 상이하므로, [EXIMBAY Docs](https://developer.eximbay.com/eximbay/api_sdk/code-organization.html#paymentCode)에서 확인 후 입력해야 합니다.
-
       - multi_payment_method?: string\[]
 
         **결제수단 노출 목록**
@@ -199,82 +222,71 @@ function requestPayment() {
 
     - merchant?: object
 
+      상점 정보
+
       - shop?: string
 
-        **상점명**
-
+        상점명
       - partner_code?: string
 
-        **파트너 코드**
+        파트너 코드
 
     - tax?: object
+
+      세금 정보
 
       - receipt_status?: string
 
         **현금영수증 발급 여부**
-
         - `Y`: 발급
         - `N`: 미발급
 
-        네이버페이 결제 시 필수 입력이며, 계좌이체 사용 시에는 반드시 `Y`로 입력해야 합니다.
+        네이버페이 결제 시 필수이며, 계좌이체 사용 시에는 반드시 `Y`로 입력해야 합니다.
 
     - surcharge?: object\[]
 
-      **최대 3개의 추가 비용 목록**
+      최대 3개의 추가 비용 목록
 
       - name?: string
 
-        **항목명**
-
+        항목명
       - quantity?: string
 
-        **수량**
-
+        수량
       - unit_price?: string
 
-        **단가 (음수 가능)**
+        단가 (음수 가능)
 
     - ship_to?: object
 
       **배송지 정보**
 
-      <div class="hint" data-style="warning">
-
       PayPal 실물 상품 결제, 혹은 디지털/실물 상품 혼합 결제 시 필수입니다.
-
-      </div>
 
       - city?: string
 
-        **배송지 도시**
-
+        배송지 도시
       - country?: string
 
-        **배송지 국가 (ISO 3166 두 자리 국가 코드)**
-
+        배송지 국가 (ISO 3166 두 자리 국가 코드)
       - first_name?: string
 
-        **수신인의 성을 제외한 이름**
-
+        수신인의 성을 제외한 이름
       - last_name?: string
 
-        **수신인의 성**
-
+        수신인의 성
       - phone_number?: string
 
-        **수신인 전화번호**
-
+        수신인 전화번호
       - postal_code?: string
 
-        **배송지 우편번호**
-
+        배송지 우편번호
       - state?: string
 
-        **배송지가 미국 혹은 캐나다인 경우, 배송지 주 정보**
-
+        배송지가 미국 혹은 캐나다인 경우, 배송지 주 정보
       - street1?: string
 
-        **배송지 상세 주소**
+        배송지 상세 주소
 
     - bill_to?: object
 
@@ -284,39 +296,32 @@ function requestPayment() {
 
       - city?: string
 
-        **청구지 도시**
-
+        청구지 도시
       - country?: string
 
-        **청구지 국가 (ISO 3166 두 자리 국가 코드)**
-
+        청구지 국가 (ISO 3166 두 자리 국가 코드)
       - first_name?: string
 
-        **청구 카드 명의자의 성을 제외한 이름**
-
+        청구 카드 명의자의 성을 제외한 이름
       - last_name?: string
 
-        **청구 카드 명의자의 성**
-
+        청구 카드 명의자의 성
       - phone_number?: string
 
-        **청구 카드 명의자의 전화번호**
-
+        청구 카드 명의자의 전화번호
       - postal_code?: string
 
-        **청구지 우편번호**
-
+        청구지 우편번호
       - state?: string
 
-        **청구지가 미국 혹은 캐나다인 경우, 청구지 주 정보**
-
+        청구지가 미국 혹은 캐나다인 경우, 청구지 주 정보
       - street1?: string
 
-        **청구지 상세 주소**
+        청구지 상세 주소
 
     - paypal?: object
 
-      **페이팔 정보**
+      페이팔 정보
 
       - ispp?: object
 
@@ -327,32 +332,26 @@ function requestPayment() {
 
         - sender_account_id?: string
 
-          **고객사의 구매자 고유 ID**
-
+          고객사의 구매자 고유 ID
         - sender_first_name?: string
 
-          **구매자 이름**
-
+          구매자 이름
         - sender_last_name?: string
 
-          **구매자 성**
-
+          구매자 성
         - sender_email?: string
 
-          **구매자 이메일**
-
+          구매자 이메일
         - sender_phone?: string
 
           **구매자 전화번호**
 
           [E.123 international format](https://www.itu.int/rec/t-rec-e.123/en) 형식입니다.
-
         - sender_country_code?: string
 
           **구매자 국가 코드**
 
           [ISO 3166-1 alpha-2](https://en.wikipedia.org/wiki/ISO_3166-1_alpha-2) 코드입니다.
-
         - sender_create_date?: string
 
           **구매자 계정 생성 일자**
@@ -361,20 +360,23 @@ function requestPayment() {
 
     - settings?: object
 
+      설정 정보
+
       - call_from_app?: string
 
-        **모바일 앱 내에서 결제를 연동할 경우 설정**
+        **인앱 웹뷰 여부**
 
+        모바일 앱 내에서 결제를 연동할 때 설정합니다.
         - `Y`: 모바일 앱 환경인 경우
         - `N`: 모바일 앱 환경이 아닌 경우
-
       - issuer_country?: string
 
-        **해외 결제 가맹점에서 국내 결제를 사용할 경우 `KR`**
+        **발급 국가**
 
+        해외 결제 가맹점에서 국내 결제를 사용할 경우 `KR`을 입력합니다.
       - virtualaccount_expiry_date?: string
 
-        **입금 만료 일자 (yyyyMMddHH)**
+        입금 만료 일자 (yyyyMMddHH)
 
 ## SDK 빌링키 발급 및 결제 요청하기
 
@@ -413,136 +415,156 @@ function issueBillingKeyAndPay() {
 
 - storeId: string
 
-  **스토어 아이디**
+  **상점 아이디**
 
-  포트원 계정에 생성된 상점을 식별하는 고유한 값으로 관리자 콘솔에서 확인할 수 있습니다.
+  포트원 계정에 생성된 상점을 식별하는 고유한 값으로 [관리자 콘솔 > 연동 정보](https://admin.portone.io/integration-v2/manage/channel) 우측 상단에서 확인할 수 있습니다.
 
 - paymentId: string
 
-  **고객사 주문 고유 번호**
+  **결제 ID**
 
-  - 고객사가 채번하는 주문 고유 번호입니다.
-  - 이미 승인 완료 된 `paymentId`로 결제나 가상계좌 발급을 시도하는 경우 에러가 발생합니다.
+  고객사에서 결제마다 고유한 ID를 정합니다.
+
+  이미 결제 완료된 `paymentId`로 결제를 요청하는 경우 실패합니다.
 
 - orderName: string
 
   **주문명**
 
-  주문명으로 고객사에서 자유롭게 입력합니다.
-
 - channelKey: string
 
   **채널 키**
 
-  콘솔에서 채널 연동 시 생성된 채널 키입니다.
+  포트원에 등록된 결제 채널 중 하나를 지정합니다.
+
+  [관리자 콘솔 > 연동 정보](https://admin.portone.io/integration-v2/manage/channel)에서 채널 연동 후 채널 키를 확인할 수 있습니다.
+
+  채널 키와 채널 그룹 ID 중 하나를 지정해야 합니다.
 
 - totalAmount: number
 
   **결제 금액**
 
-  결제 금액(실제 결제 금액 X 10^ 해당 currency의 scale factor, 예: $1.50 -> 150)
+  결제 금액을 정수로 나타냅니다.
+
+  해외 통화의 경우 통화의 최소 단위(minor unit)를 기준으로 합니다. 예를 들어, USD의 최소 단위는 센트(0.01 USD)이므로, 6 USD의 경우 100배하여 600으로 입력합니다.
+
+  최소 단위는 [ISO 4217](https://www.iso.org/iso-4217-currency-codes.html)에 표준화된 것을 기준으로 합니다.
+  - KRW: 1배
+  - USD: 100배
+  - JPY: 1배
 
 - currency: string
 
-  **결제 통화 코드**
+  **결제 통화**
 
-  - ISO 4217 통화 코드
-  - [ISO 4217](https://en.wikipedia.org/wiki/ISO_4217)
+  원화 결제 시 `KRW`입니다.
 
 - locale?: Locale
 
-  **결제창 언어**
+  **UI 언어**
 
-  - `KO_KR`: 한국어
-  - `EN_US`: 영어
-  - `JA_JP`: 일본어
-  - `ZH_CN`: 중국어 (중국 본토)
-  - `ZH_TW`: 중국어 (대만)
-  - `TH_TH`: 타이어
-  - `VI_VN`: 베트남어
+  KG이니시스, NHN KCP, KICC, 스마트로, KSNET, 웰컴페이먼츠 (PC), 한국결제네트웍스, 엑심베이, Triple-A, 페이먼트월에서 설정 가능하며, PG마다 지원하는 언어 목록은 차이가 있습니다.
+
+  엑심베이에서 지원하는 언어는 아래와 같습니다.
+  - 한국어: `KO_KR`
+  - 영어: `EN_US`
+  - 일본어: `JA_JP`
+  - 중국어(중국 본토): `ZH_CN`
+  - 중국어(대만): `ZH_TW`
+  - 태국어: `TH_TH`
+  - 베트남어: `VI_VN`
 
 - customer?: object
 
-  **고객 정보**
+  **구매자 정보**
 
-  엑심베이의 경우 구매자 성명과 이메일은 필수 입력 항목입니다.
+  엑심베이에서는 구매자 이름과 이메일 주소가 필수입니다.
 
   - customerId?: string
 
-    **구매자 고유 ID**
+    **구매자 ID**
 
+    고객사에서 구매자를 식별하기 위해 정한 고유한 ID입니다.
   - fullName?: string
 
     **구매자 전체 이름**
 
-    `fullName`과 `firstName` / `lastName`이 모두 입력된 경우 `fullName`으로 기록됩니다.
-
+    `fullName`이 사용되는 PG에서 `fullName`이 없고 `firstName`과 `lastName`이 있는 경우 `{firstName} {lastName}`이 대신 사용됩니다.
+    `fullName`과 `firstName`, `lastName`을 모두 입력하면 `fullName`을 사용합니다.
   - firstName?: string
 
-    **구매자 이름**
+    **구매자 성이 아닌 이름**
 
-    `firstName`을 입력하는 경우 `lastName`도 필수로 입력해야 합니다. `fullName`이 없고,
-    `firstName`과 `lastName`이 존재하는 경우 `{firstName} {lastName}`으로 저장됩니다.
-
+    `fullName` 없이 `firstName`을 입력하는 경우 `lastName`도 함께 입력해야 합니다.
   - lastName?: string
 
     **구매자 성**
 
-    `lastName`을 입력하는 경우 `firstName`도 필수로 입력해야 합니다.
-
+    `fullName` 없이 `lastName`을 입력하는 경우 `firstName`도 함께 입력해야 합니다.
   - phoneNumber?: string
 
-    **구매자 연락처**
+    **구매자 휴대전화 번호**
 
+    엑심베이 일본 편의점 결제에서는 필수입니다.
   - email?: string
 
     **구매자 이메일 주소**
 
-    결제 완료 메일이 발송됩니다.
+    올바른 형식의 이메일 주소여야 합니다.
+
+    엑심베이에서는 필수입니다. 결제 완료 메일이 발송됩니다.
 
 - products?: object\[]
 
   **구매 상품 정보**
 
-  - 해외카드 결제를 제외하고 필수 입력입니다.
-  - 해외카드의 경우에도 위험 거래 관리가 필요한 경우 요구될 수 있습니다.
+  해외카드 결제를 제외하고 필수 입력입니다. 해외카드의 경우에도 위험 거래 관리가 필요한 경우 요구될 수 있습니다.
 
-  * id: string
+  - id: string
 
     **상품 ID**
 
-  * name: string
+    상품 정보의 각 항목을 고유하게 식별하는 값입니다.
+  - name: string
 
     **상품명**
-
-  * amount: number
+  - amount: number
 
     **상품 단위 가격**
 
-    결제 금액과 동일하게 scale factor가 적용된 값을 입력합니다.
+    상품의 단위당 가격을 정수로 나타냅니다.
 
-  * quantity: number
+    해외 통화의 경우 통화의 최소 단위(minor unit)를 기준으로 합니다. 예를 들어, USD의 최소 단위는 센트(0.01 USD)이므로, 6 USD의 경우 100배하여 600으로 입력합니다.
+
+    최소 단위는 [ISO 4217](https://www.iso.org/iso-4217-currency-codes.html)에 표준화된 것을 기준으로 합니다.
+    - KRW: 1배
+    - USD: 100배
+    - JPY: 1배
+  - quantity: number
 
     **상품 수량**
-
-  * link: string
+  - link: string
 
     **상품 판매 URL**
+
+    엑심베이에서 products 파라미터를 사용하는 경우 필수로 입력해야 합니다.
 
 - bypass?: oneof object
 
   - eximbay_v2?: object
 
-    **엑심베이 특수 파라미터**
+    **엑심베이 bypass 파라미터**
 
     - payment?: object
+
+      결제 정보
 
       - payment_method?: string
 
         **결제수단 단독 노출**
 
         엑심베이의 결제수단 코드는 포트원 코드와 상이하므로, [EXIMBAY Docs](https://developer.eximbay.com/eximbay/api_sdk/code-organization.html#paymentCode)에서 확인 후 입력해야 합니다.
-
       - multi_payment_method?: string\[]
 
         **결제수단 노출 목록**
@@ -562,11 +584,9 @@ function issueBillingKeyAndPay() {
       - name?: string
 
         **항목명**
-
       - quantity?: string
 
         **수량**
-
       - unit_price?: string
 
         **단가 (음수 가능)**
@@ -683,7 +703,7 @@ function requestSubscriptionRegistration() {
 
 ```ts
 const response = await axios({
-  url: `https://api.portone.io/payments/${paymentId}/billing-key`,
+  url: `https://api.portone.io/payments/${encodeURIComponent(paymentId)}/billing-key`,
   method: "post",
   headers: { Authorization: `PortOne ${PORTONE_API_SECRET}` },
   data: {
@@ -915,7 +935,7 @@ const response = await axios({
 
 ```ts
 const response = await axios({
-  url: `https://api.portone.io/payments/${paymentId}/schedule`,
+  url: `https://api.portone.io/payments/${encodeURIComponent(paymentId)}/schedule`,
   method: "post",
   headers: { Authorization: `PortOne ${PORTONE_API_SECRET}` },
   data: {

@@ -26,9 +26,9 @@ datetime: 2024-01-25T15:00:00.000Z
 CI와 DI는 모두 개인의 주민등록번호를 암호화한 값이나, 활용 범위에 차이가 있습니다.
 
 - **CI (연계 정보, Connecting Information) , 88 바이트**
-  - 사이트 및 인증 기관마다 달라지지 않는 개인 고유번호입니다. 포트원 V1에서는 unique\_key로 부릅니다.
+  - 사이트 및 인증 기관마다 달라지지 않는 개인 고유번호입니다. 포트원 V1에서는 unique_key로 부릅니다.
 - **DI (중복 가입 확인 정보, Duplicated joining verification Information), 66 바이트**
-  - 사이트마다 달라지는 개인 고유번호입니다. 포트원 V1에서는 unique\_in\_site 로 부릅니다.
+  - 사이트마다 달라지는 개인 고유번호입니다. 포트원 V1에서는 unique_in_site 로 부릅니다.
 
 ### **포트원에서 CI, DI 확인하는 방법**
 
@@ -36,8 +36,8 @@ CI와 DI는 모두 개인의 주민등록번호를 암호화한 값이나, 활�
 
 <Indent level="1">
 
-- unique\_key (string, optional) : CI
-- unique\_in\_site (string,optional) : DI
+- unique_key (string, optional) : CI
+- unique_in_site (string,optional) : DI
 
 </Indent>
 

@@ -3,6 +3,7 @@ title: 갤럭시아머니트리
 description: 갤럭시아머니트리 연동 방법을 안내합니다.
 targetVersions:
   - v1
+targetPg: galaxia
 ---
 
 ## 1. 갤럭시아머니트리 채널 설정하기
@@ -149,19 +150,19 @@ IMP.request_pay(
 
 - buyer_tel?: string
 
-  **구매자 연락처**
+  구매자 연락처
 
 - buyer_email?: string
 
-  **구매자 이메일 주소**
+  구매자 이메일 주소
 
 - buyer_addr?: string
 
-  **구매자 주소**
+  구매자 주소
 
 - buyer_postcode?: string
 
-  **구매자 우편번호**
+  구매자 우편번호
 
 - m_redirect_url?: string
 
@@ -369,15 +370,15 @@ IMP.request_pay(
 
 - buyer_name?: string
 
-  **구매자 이름**
+  구매자 이름
 
 - buyer_tel?: string
 
-  **구매자 연락처**
+  구매자 연락처
 
 - buyer_email?: string
 
-  **구매자 이메일 주소**
+  구매자 이메일 주소
 
 - m_redirect_url?: string
 
@@ -490,15 +491,15 @@ IMP.request_pay(
 
 - buyer_name?: string
 
-  **구매자 이름**
+  구매자 이름
 
 - buyer_tel?: string
 
-  **구매자 연락처**
+  구매자 연락처
 
 - buyer_email?: string
 
-  **구매자 이메일 주소**
+  구매자 이메일 주소
 
 - m_redirect_url?: string
 

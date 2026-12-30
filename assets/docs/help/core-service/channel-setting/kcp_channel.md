@@ -286,14 +286,11 @@ datetime: 2025-03-03T15:00:00.000Z
 
 
 
-<Callout content="
-1. SDK 방식 본인인증: 가맹점 인증키(본인인증 인증키)만 필요하며, PG-API 인증서, PG-API 개인 키, 개인 키 비밀번호는 발급 및 입력하지 않으셔도 됩니다.
+<Callout content="1. SDK 방식 본인인증: 가맹점 인증키(본인인증 인증키)만 필요하며, PG-API 인증서, PG-API 개인 키, 개인 키 비밀번호는 발급 및 입력하지 않으셔도 됩니다.
 
 - SDK 방식으로 본인인증을 이용하려면 KCP 관리자 페이지에서 신규 연동방식(V2) 설정이 필요합니다.
 KCP 관리자 페이지(partner.kcp.co.kr) > [부가서비스] > [휴대폰본인확인] > [연동방식 설정]에서 신규 연동방식(V2) 사용여부를 ‘사용’으로 설정해 주세요. 
-설정하지 않을 경우 requestIdentityVerification 응답으로 pgCode가 CS24, pgMessage가 ‘정보 조회가 올바르지 않습니다.’로 반환될 수 있습니다.
-
-2. API 방식 본인인증: 결제 연동과 동일하게 PG-API 인증서, PG-API 개인 키, 개인 키 비밀번호를 발급하여 입력해야 합니다." title="체크사항" icon="💡" />
+설정하지 않을 경우 requestIdentityVerification 응답으로 pgCode가 CS24, pgMessage가 ‘정보 조회가 올바르지 않습니다.’로 반환될 수 있습니다." title="체크사항" icon="💡" />
 
 #### **설정경로**
 
@@ -309,8 +306,8 @@ KCP 관리자 페이지(partner.kcp.co.kr) > [부가서비스] > [휴대폰본�
 - 신규 연동방식(V2) 설정 경로 : [KCP 상점 관리자페이지↗](https://partner.kcp.co.kr/) > 부가서비스 > 휴대폰본인확인 > 연동방식 설정
   - KCP 상점관리자페이지↗에서 신규 연동방식(V2) 사용여부를 ‘사용’으로 설정해 주세요.
   - 신규 연동방식(V2)으로 설정하지 않을 경우 requestIdentityVerification 응답으로 pgCode가 CS24, pgMessage가 <Highlight text=" ‘정보 조회가 올바르지 않습니다.’" />로 반환될 수 있습니다.
-- 인증서 발급 경로 : [KCP 상점 관리자페이지↗](https://partner.kcp.co.kr/) > 접속 > 기술관리센터 > 인증센터 > KCP PG API 발급 버튼 클릭
-- 인증키 설정 경로 : [KCP 상점관리자페이지↗](https://partner.kcp.co.kr "KCP 상점관리자페이지↗")> 기술관리센터 > 인증센터 > 가맹점 인증키관리
+  - 인증키 발급 경로 : [KCP 상점관리자페이지↗](https://partner.kcp.co.kr "KCP 상점관리자페이지↗")> 기술관리센터 > 인증센터 > 가맹점 인증키관리
+- 본인인증 인증키 : KCP 상점관리자페이지에서 발급 받은 **인증키** 입력
   -  [KCP 상점관리자페이지↗](https://partner.kcp.co.kr "KCP 상점관리자페이지↗") 에서 직접 암복호화키 및 가맹점 인증키 발급이 필수이며, 미발급 시 서비스 이용이 불가합니다.
 - KCP 관리자 페이지 설정 경로 이미지 참고
 
@@ -325,7 +322,7 @@ KCP 관리자 페이지(partner.kcp.co.kr) > [부가서비스] > [휴대폰본�
     - 서비스 신청 시 기재하신 URL 주소는 기본으로 등록됩니다. 테스트하는 URL이 따로 있으신 경우 해당 URL을 함께 등록해 주세요.
     - 모바일 버전 도메인 혹은 www 포함 유무에 따라 필요시 도메인 추가해주세요. \
       (ex. '[kcp.co.kr](http://kcp.co.kr/)' 등록시, '[m.kcp.co.kr](http://m.kcp.co.kr/)' 혹은 '[www.kcp.co.kr](http://www.kcp.co.kr/)'은 별개의 도메인이므로 필요시 URL 추가 등록)
-    - 인증창 호출 시 업체 측에서 전달하는 Ret\_URL(본인확인 인증 결과 리턴 페이지 설정)이 해당 메뉴에 등록되어 있지 않으면 서비스 이용이 불가합니다.
+    - 인증창 호출 시 업체 측에서 전달하는 Ret_URL(본인확인 인증 결과 리턴 페이지 설정)이 해당 메뉴에 등록되어 있지 않으면 서비스 이용이 불가합니다.
 
 - 인증결과를 받을 URL을 설정 방법
   - 인증결과 경로 등록 URL : [checkout-service.prod.iamport.co](http://checkout-service.prod.iamport.co/)

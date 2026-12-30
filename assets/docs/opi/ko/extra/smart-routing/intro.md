@@ -109,7 +109,7 @@ API 빌링키 발급 요청 시 스마트 라우팅 그룹 아이디를 지정�
 
 (관련 이미지 첨부)
 
-스마트 라우팅을 사용하기 위해서는 포트원 관리자콘솔 내 \[연동 관리] - \[스마트 라우팅]에서 그룹 설정이 필요합니다.
+스마트 라우팅을 사용하기 위해서는 포트원 관리자 콘솔의 \[결제 연동] → [스마트라우팅](https://admin.portone.io/integration-v2/smart-routing)에서 그룹 설정이 필요합니다.
 자세한 내용은 [스마트 라우팅 그룹 설정 가이드](https://developers.portone.io/opi/ko/extra/smart-routing/console-guide)에서 확인할 수 있습니다.
 
 그룹 설정 후 결제 요청 시 `channelGroupId` 파라미터를 지정하여 호출해야 합니다.

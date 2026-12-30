@@ -74,7 +74,7 @@ datetime: 2025-02-13T06:02:32.259Z
 정산 내역 다건 조회 응답값이 수정되었습니다.
 
 - items: [PlatformPartnerSettlement\[\]](https://developers.portone.io/api/rest-v2/type-def#PlatformPartnerSettlement) 정산 내역에 필드가 추가되었습니다.
-  - status: [PlatformPartnerSettlementStatus](https://developers.portone.io/api/rest-v2/type-def#PlatformPartnerSettlementStatus) 정산 상태에 PAYOUT\_SCHEDULED (지급 예약) 상태가 추가되었습니다.
+  - status: [PlatformPartnerSettlementStatus](https://developers.portone.io/api/rest-v2/type-def#PlatformPartnerSettlementStatus) 정산 상태에 PAYOUT_SCHEDULED (지급 예약) 상태가 추가되었습니다.
 - counts: [PlatformPartnerSettlementStatusStats](https://developers.portone.io/api/rest-v2/type-def#PlatformPartnerSettlementStatusStats) 정산 상태별 통계에 payoutScheduled 상태인 정산 내역 건 수가 추가되었습니다.
   - payoutScheduled: integer 지급 예약된 정산 내역 건 수
 

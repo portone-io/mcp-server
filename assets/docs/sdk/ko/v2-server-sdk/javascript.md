@@ -15,7 +15,7 @@ JavaScript 서버 환경에서 포트원 V2 결제 시스템에 연동하기 위
 
 Web Crypto API와 Fetch API를 사용합니다.
 
-- Node.js의 경우 v22 이상이 필요합니다.
+- Node.js의 경우 v20 이상이 필요합니다.
 - 기타 위 표준 API를 지원하는 모든 자바스크립트 런타임에서 사용할 수 있습니다.
 
 ## 설치
@@ -51,6 +51,9 @@ const portoneClient = PortOneClient({ secret: PORTONE_API_SECRET });
 // 상위 Client를 생성한 경우 하위 Client에 접근 가능합니다.
 portoneClient.payment.getPayment(/* ... */);
 ```
+
+`storeId`가 선택인 API는 호출할 때 지정한 `storeId`를 우선 사용합니다.
+이를 생략하면 쿼리와 요청 본문 모두 Client에 설정한 `storeId`를 사용합니다.
 
 Client의 각 함수는 함수마다 고유한 타입의 Error을 발생시킬 수 있습니다. Error의
 data 필드는 서버로부터 받은 오류 응답값을 나타내며, data.type 필드를 통해 오류의

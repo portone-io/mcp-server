@@ -30,6 +30,7 @@
 
 ### V1 스키마 파일
 
+- [V1 브라우저 SDK 스키마](https://developers.portone.io/schema/browser-sdk-v1.yml)
 - [V1 OpenAPI YAML](https://developers.portone.io/schema/v1.openapi.yml)
 - [V1 OpenAPI JSON](https://developers.portone.io/schema/v1.openapi.json)
 
@@ -52,7 +53,7 @@
 
 ### V1 통합 가이드
 
-- [내 식별코드, API Keys](https://developers.portone.io/opi/ko/console/guide/api-keys)
+- [내 식별코드, API Keys](https://developers.portone.io/opi/ko/console/guide/api-keys): 포트원 V1 고객사 식별코드와 REST API 인증 정보를 확인하는 방법을 안내합니다.
 - [결제 연동 하기](https://developers.portone.io/opi/ko/console/guide/connect)
 - [결제 내역](https://developers.portone.io/opi/ko/console/guide/list): 결제가 이루어진 거래내역을 조회할 수 있는 메뉴입니다.
 - [복수 PG설정 및 사용하기](https://developers.portone.io/opi/ko/console/pg): 복수 PG를 사용하는 경우 설정방법을 확인할 수 있습니다.
@@ -163,7 +164,7 @@
 - [면세금액 결제방법](https://developers.portone.io/opi/ko/support/tax): 결제 요청 시 상황에 맞게 면세 금액를 설정할 수 있는 방법을 설명합니다.
 - [상점 계정 관리](https://developers.portone.io/opi/ko/console/guide/account): 포트원 콘솔에서 하위 상점을 생성하여 상점별로 결제 거래 건을 분리하여 관리할 수 있으며, 해당 상점을 관리할 수 있는 계정을 별도로 생성하여 권한을 나눌 수 있습니다. 이에 대해 안내합니다.
 - [빌링결제 내역 조회](https://developers.portone.io/opi/ko/console/guide/billing-payments): 포트원을 통해 발생한 빌링키 결제 내역을 상태별로 조회하고 결제 예약일 변경, 예약 해지, 결제 재시도, 결제 재예약 기능을 이용하여 빌링 결제 건을 관리할 수 있으며, 결제 실패 건에 대한 일괄 재시도를 자동화해주는 리커버리 기능에 대해 안내합니다.
-- [연동 정보](https://developers.portone.io/opi/ko/console/guide/channel-manage): 포트원 결제 모듈을 사용하기 위한 연동 설정을 관리할 수 있습니다. 결제대행사 채널 관리, 식별코드 및 API Keys, 결제알림(웹훅) 관리, 추가 설정 관리 방법에 대해 안내합니다.
+- [연동 정보](https://developers.portone.io/opi/ko/console/guide/channel-manage): 포트원 결제 모듈을 사용하기 위한 연동 설정을 관리할 수 있습니다. 결제대행사 채널 관리, 식별코드 및 API Keys, 결제알림(웹훅) 관리, 화이트리스트 관리, 본인인증 개인정보 보관기간 설정 방법에 대해 안내합니다.
 - [홈](https://developers.portone.io/opi/ko/console/guide/home): 포트원 콘솔 홈화면에서는 결제 현황 대시보드, 공지사항, FAQ, 포트원 새소식, 포트원 서비스 가이드 링크를 제공하고 있으며, 이에 대해 안내합니다.
 - [연동 관리](https://developers.portone.io/opi/ko/console/guide/integration): 포트원 결제 모듈을 사용하기 위한 연동 설정을 관리할 수 있습니다. 결제대행사 채널 관리, 식별코드 및 API Keys, 결제알림(웹훅) 관리, 추가 설정 관리 방법에 대해 안내합니다. 
 - [결제](https://developers.portone.io/opi/ko/console/guide/pay): 포트원을 관리자콘솔을 통해 발생한 거래를 조회 및 관리하는 방법을 안내합니다.
@@ -186,6 +187,7 @@
 - [직접 문의하기](https://developers.portone.io/opi/ko/support/contact): 기술지원 문의를 위한 연락처 정보입니다.
 - [용어 사전](https://developers.portone.io/opi/ko/support/pg-terms): 온라인 결제 시스템에서 자주 사용되는 용어들을 설명합니다.
 - [TLS 지원 범위](https://developers.portone.io/opi/ko/support/tls-support): 포트원 v1 API의 TLS 지원 범위 및 설정 가이드를 확인할 수 있습니다.
+- [문제 해결](https://developers.portone.io/opi/ko/support/troubleshooting): 결제 및 본인인증 연동 중 발생하는 문제를 확인하고 해결하는 방법을 안내합니다.
 
 ### 파트너정산
 
@@ -295,44 +297,41 @@
 - [Solid로 간결하게 고성능 웹앱 만들기](https://developers.portone.io/blog/posts/2024-04/solid): 포트원에서 사용하는 프론트엔드 웹 프레임워크 중 하나인 Solid에 대해 소개하고, 포트원 내에서의 활용 사례를 다룹니다.
 - [포트원 V2 이야기 - Event Sourcing으로 결제 시스템 만들기 (기본편)](https://developers.portone.io/blog/posts/2024-07/v2-event-sourcing-basic): 포트원 V2 시스템의 근간을 이루고 있는 기술 중 하나인 Event Sourcing에 대해 소개합니다.
 - [포트원 AI 챗봇이 반복되는 기술 문의를 획기적으로 단축한 비결](https://developers.portone.io/blog/posts/2025-12/portone-chatbot): 잘 만든 AI 서비스 하나로 1000개의 기술 문의를 대신한 이야기
+- [무중단 DB 업그레이드 - 1. 설계](https://developers.portone.io/blog/posts/2026-12/zero-downtime-db-upgrade-1): DB Proxy 로 이전 DB 사용을 draining 하고 새 DB 로 Switchover 하는 무중단 DB 업그레이드 설계를 소개합니다.
+- [무중단 DB 업그레이드 - 2. MySQL](https://developers.portone.io/blog/posts/2026-12/zero-downtime-db-upgrade-2): ProxySQL 을 사용해 MySQL 5.5 를 8.0 으로 무중단 업그레이드한 과정을 소개합니다.
+- [무중단 DB 업그레이드 - 3. PostgreSQL](https://developers.portone.io/blog/posts/2026-12/zero-downtime-db-upgrade-3): Aurora logical replication 과 PgBouncer 를 사용해 PostgreSQL 을 무중단 업그레이드한 과정을 소개합니다.
 
 
 # https://developers.portone.io/opi/ko/console/guide/api-keys
 
 ---
 title: 내 식별코드, API Keys
-description: ''
+description: 포트원 V1 고객사 식별코드와 REST API 인증 정보를 확인하는 방법을 안내합니다.
 targetVersions:
   - v1
 ---
 
-## 내 식별코드 , API Keys
-
 ## 위치
 
-![](</gitbook-assets/ko/Untitled (8).png>)
-
-`상점 계정 관리` 페이지 우측 상단에 `내 식별코드 , API Keys` 를 누르시면 고객사의 식별 코드 및 api 정보를 확인 및 수정하실 수 있습니다.
+관리자 콘솔에서 **결제 연동** → **연동 정보** → [식별코드 ・ API Keys](https://admin.portone.io/integration-v2/manage/api-keys)로 이동한 다음 **V1 API**를 선택하세요. 고객사 식별코드와 REST API 인증 정보를 확인할 수 있습니다.
 
 ## 고객사 식별 코드
 
-![](</gitbook-assets/ko/Untitled (9).png>)
-
 포트원에서 제공하는 모듈을 사용할 때 고객사를 구분하기 위해, 관리자 페이지 가입과 동시에 자동 발급되는 고유한 문자입니다.
 
-[고객사 식별코드란 무엇인가요?](https://portone.gitbook.io/docs/ready/3.)
+[V1 결제 연동 준비하기](https://developers.portone.io/opi/ko/integration/ready/readme?v=v1)
 
 ## Rest API Key , API Secret Key
 
-[REST API 키 와 secret은 어떻게 사용하나요?](https://portone.gitbook.io/docs/ready/3.)
+[V1 REST API 레퍼런스](https://developers.portone.io/api/rest-v1/auth?v=v1)
 
 `재발급` 버튼을 통해 api secret key 를 다시 발급받으실 수 있습니다. 해당 기능을 사용하시면 기존 secret 이 무효처리 되므로 확인 후 실행해 주세요.
 
 ## 티어코드
 
-하위상점 설정시 티어코드를 임의로 발급해 주신뒤 `imp.init` 대신 `IMP.agency('고객사 식별코드', '티어코드')` 에서 호출해줍니다.\
-\
-[티어코드란 무엇인가요?](https://portone.gitbook.io/docs/tip/agency-and-tier)
+하위 상점에 티어코드를 설정한 경우 V1 SDK에서 `IMP.init` 대신 `IMP.agency('고객사 식별코드', '티어코드')`를 호출합니다.
+
+하위 상점을 추가하는 방법은 [상점 계정 관리](https://developers.portone.io/opi/ko/console/guide/account?v=v1)를 참고하세요.
 
 
 # https://developers.portone.io/opi/ko/console/guide/connect
@@ -344,13 +343,15 @@ targetVersions:
   - v1
 ---
 
+현재 콘솔에서 채널을 추가하거나 웹훅을 설정하려면 [연동 정보 가이드](https://developers.portone.io/opi/ko/console/guide/channel-manage?v=v1)를 참고하세요.
+
 ## 결제 연동 체계
 
 - 결제 채널이란: 결제의 객체를 칭하는 명칭으로써 결제 대행사가 발급해준 credential 단위로 이루어
   집니다. 해당 결제 채널을 고객사가 직접 사용하시거나 고객사의 하위상점에게 할당해 주실 수 있습니다.
 
 - 실연동 : 전자 결제 신청하기를 통해서 선택 및 계약하신 결제대행사의 credential을 입력하시면 해당
-  결제 채널을 생성하여 sdk `imp.request_pay()` 에 해당 정보를 넣고 실 결제를 진행하실 수 있습니다.
+  결제 채널을 생성하여 SDK `IMP.request_pay()` 에 해당 정보를 넣고 실 결제를 진행하실 수 있습니다.
 
 - 테스트 연동: 네이버 페이, 토스, 페이팔을 제외한 모든 결제대행사의 테스트 credential을 사용하실 수
   있습니다. 네이버 페이, 토스, 페이팔은 직접 결제대행사로부터 발급 받으시길 바랍니다.
@@ -362,41 +363,25 @@ targetVersions:
 
 웹훅은 가상계좌, 정기결제를 이용하시는 경우 필수 설정사항이지만,그 외에도 안정적인 결제서비스 구축을 위해 강력히 권장드리는 기능입니다. 설정 방법은 다음과 같습니다.
 
-[이미지 링크](<https://developers.portone.io/gitbook-assets/ko/Screen Shot 2022-11-18 at 2.56.49 PM.png>)
-
-
-
 - 웹훅(Notification)발송 공통 URL : 웹훅통지를 받으실 고객사 서버의 url을 기재해주세요.
 - 호출테스트 : 기입하신 url로 수신받으실 수 있는지 호출 테스트를 해보실 수 있습니다.
 
 ## 테스트 연동 관리
 
-[이미지 링크](<https://developers.portone.io/gitbook-assets/ko/Screen Shot 2022-11-18 at 3.06.39 PM.png>)
-
-
-
 - 테스트 연동 관리에서 고객사가 결제 테스트를 하실 수 있는 각 결제대행사 별 테스트 상점아이디 와 그
   외 credential 정보를 제공합니다.
 
-- 특정 결제대행사의 결제를 테스트하기 위해서는 `imp.request_pay(pg = '테스트 PG.테스트 상점아이디')`
-  방식으로 호출하시면 됩니다.
+- 특정 결제대행사의 결제를 테스트하기 위해서는 `IMP.request_pay({ pg: '테스트 PG.테스트 상점아이디' })`
+  방식으로 호출할 수 있습니다. 신규 연동에는 해당 채널의 채널 키를 사용하세요.
 
 - 페이팔, 네이버페이 와 같은 결제대행사는 직접 해당 결제대행사로 부터 테스트 상점아이디를 발급받으신
   뒤 해당 결제대행사의 테스트 카드에 `정보 수정` 을 누른뒤 입력 및 등록 하신후 사용하실 수 있습니다.
 
 ## 실 연동 관리
 
-[이미지 링크](<https://developers.portone.io/gitbook-assets/ko/Screen Shot 2022-11-18 at 3.07.49 PM.png>)
-
-
-
-[이미지 링크](<https://developers.portone.io/gitbook-assets/ko/Screen Shot 2022-11-18 at 3.08.11 PM.png>)
-
-
-
 - 실 연동 채널 카드는 전자 결제 신청하기를 통해 신청하신 결제대행사 결제 형태에 따라 각각 생성할 수
   있습니다. 즉 결제대행사로부터 발급 받으신 상점아이디 및 그 외 credential을 입력하실 수 있는 카드를
-  모듈에 맞게 생성 하실 수 있습니다. 생성된 카드에 `정보 수정` 을 누른뒤 정보를 입력 및 저 하신뒤
+  모듈에 맞게 생성 하실 수 있습니다. 생성된 카드에 `정보 수정` 을 누른뒤 정보를 입력하고 저장한 뒤
   해당 결제채널 정보로 실결제를 진행하실 수 있습니다.
 
 - 동일한 pg 사더라도 결제 수단이나 결제 유형에 따라 상이한 모듈을 생성하실 수 있습니다. 이는 각 채널
@@ -410,8 +395,6 @@ targetVersions:
 
 ## 추가 설정 관리
 
-![](</gitbook-assets/ko/image (171).png>)
-
 - 추가 설정 관리 화면에서는 `화이트리스트 설정` 과 `내 식별코드, API Keys` 를 확인하실 수 있습니다.
 
 - 화이트 리스트 : 포트원 관리자의 IP보안설정에 입력하는 값은 IP가 아닌 CIDR 블록방식 으로 입력하셔야
@@ -419,8 +402,6 @@ targetVersions:
   싶으시다면 `1.1.1.1/32`로 작성 하셔야 하고 만약 `1.1.1.1` \~ `1.1.1.255`까지의
   IP대역을 모두 허용하고 싶으시다면 `1.1.1.0/24` 형태로 작성하시면 됩니다. 보다
   자세한 표기법은 [RFC4632](https://tools.ietf.org/html/rfc4632) 를 참고부탁드립니다.
-
-![](</gitbook-assets/ko/image (338).png>)
 
 
 # https://developers.portone.io/opi/ko/console/guide/list
@@ -435,6 +416,8 @@ targetVersions:
 ## 결제내역 체계
 
 결제내역 화면에서는 결제가 이루어진 내역을 확인할 수 있는 화면입니다.
+
+(이미지 첨부: \[통합 조회] - \[통합 결제] 화면 예시)
 
 - 결제가 시도된 날짜의 범위를 필터할 수 있는 캘린더 필터
 - 결제내역의 특정 데이터를 지정하여 혹은 미지정시 전체 데이터를 통합검색을 할수 있는 통합검색
@@ -452,8 +435,6 @@ targetVersions:
 
 ## 캘린더 필터
 
-![](</gitbook-assets/ko/Screen Shot 2022-06-20 at 5.23.19 PM.png>)
-
 - 결제 요청시각 기준으로 검색하고 싶은 결제 내역의 시작 날짜 및 시각과 끝 날짜 및 시각과 끝을 지정 합니다.
   - 결제 요청이란 고객사의 고객이 결제를 시도한 시점입니다.
   - 따라서 결제 환불 및 완료 시간 기준으로는 해당 날짜 기간안 이후로 벗어 날 수 있습니다.
@@ -465,8 +446,6 @@ targetVersions:
 - 캘린더 UI를 통해서가 아니라 직접 기간을 입력하셔서 사용하실 수 있습니다.
 
 ## 통합 검색
-
-![](</gitbook-assets/ko/Screen Shot 2022-06-20 at 5.36.36 PM.png>)
 
 - 결제내역의 특정값을 지정하시거나 모든 결제관련 값에 대해서 직접 입력하신 값을 검색하는 기능입니다.
 
@@ -499,8 +478,6 @@ targetVersions:
 
 ## 필터
 
-![](</gitbook-assets/ko/Screen Shot 2022-06-20 at 6.27.42 PM.png>)
-
 - 결제상태, 결제수단, 결제대행사, 결제 유형, 결제 모드 를 필터하신뒤 결제 내역을 검색 하실수 있습니다.
   - 결제상태: 전체, 결제예정, 결제완료, 전체취소, 부분취소, 결제실패
   - 결제수단: 사용하시는 결제 수단 값
@@ -510,14 +487,10 @@ targetVersions:
 
 ## 상태별 결제 통계
 
-![](</gitbook-assets/ko/Screen Shot 2022-06-20 at 6.37.46 PM.png>)
-
 - 전체, 결제완료, 결제예정, 결제실패, 결제취소 로 이루어져있습니다. 검색된 전체 내역을 상태마다 분류하여 통계를 보여줍니다.
   - 결제 실패는 부분 취소와 전액 취소가 포함된 상태값입니다.
 
 ## 결제내역 리스트
-
-![](</gitbook-assets/ko/image (277).png>)
 
 - 결제내역 리스트뷰는 캘린더 필터, 통합검색, 필터검색에 따라 검색된 결제 내역들을 보여줍니다.
 
@@ -539,7 +512,7 @@ targetVersions:
 
 ## 결제내역 상세정보
 
-![](</gitbook-assets/ko/Screen Shot 2022-06-20 at 7.06.01 PM.png>)
+(이미지 첨부: 결제내역 상세 화면 예시)
 
 - 결제내역 상세정보는 고객정보 섹션과 결제정보 섹션으로 나눠집니다.
 
@@ -586,10 +559,6 @@ targetVersions:
 
 ## 결제 취소
 
-![](</gitbook-assets/ko/Screen Shot 2022-06-20 at 8.28.25 PM.png>)
-
-![](</gitbook-assets/ko/Screen Shot 2022-06-20 at 8.28.37 PM (1).png>)
-
 - 결제내역 상세 내에 결제 취소를 하실 수 있습니다. 해당 페이지는 결제 완료 및 부분취소 인 결제건에 대해서는 바로들어가실 수 있습니다.
 
 - 기본 세팅은 전액 환불로 되있으며 부분환불을 원하시는 경우는 환불 금액을 수정해주시거나 부분환불 클릭후 수정해주신뒤 하단의 결제취소 버튼을 누르면 됩니다.
@@ -607,7 +576,7 @@ targetVersions:
 
 ## 웹훅 재발송
 
-![](</gitbook-assets/ko/Screen Shot 2022-06-20 at 8.44.01 PM.png>)
+결제 상세에서 **웹훅재발송** 탭을 열고, 다시 보낼 웹훅의 재발송 버튼을 클릭하세요.
 
 
 # https://developers.portone.io/opi/ko/console/pg
@@ -623,12 +592,8 @@ targetVersions:
 
 ## PG 설정하기
 
-추가 설정이 필요한 PG설정정보를 아래와 같이 설정해 주세요.
-
-[포트원 관리자 콘솔](https://admin.portone.io/) > 결제 연동 > 테스트/실 연동 > 실 연동 또는 테스트
-연동 선택 > PG사 / PG 모듈 선택 > \[+추가] 클릭
-
-(관련 이미지 첨부)
+추가로 사용할 결제대행사가 있다면 [결제 채널 관리 가이드](https://developers.portone.io/opi/ko/console/guide/channel-manage?v=v1)를 따라 채널을 추가하세요.
+실제 결제용과 테스트용 중 필요한 연동 환경을 선택하세요.
 
 ## 특정 PG사의 결제창 열기 <a href="#pg" id="pg" />
 
@@ -763,9 +728,7 @@ versionVariants:
 
 기술지원 메일(<tech.support@portone.io>)로 **고객사 식별코드**를 기재하여 메일 발송
 
-(이미지 첨부: 포트원 콘솔 내 고객사 식별코드 확인 예시)
-
-포트원 콘솔 로그인 후 \[결제연동] → \[식별코드 ・ API Keys] → \[V1 API] 페이지에서 확인할 수 있습니다.
+포트원 콘솔 로그인 후 \[결제 연동] → \[연동 정보] → [식별코드 ・ API Keys](https://admin.portone.io/integration-v2/manage/api-keys) → \[V1 API] 페이지에서 확인할 수 있습니다.
 
 </div>
 
@@ -1042,7 +1005,7 @@ app.post("/certifications", async (request, response) => {
     // imp_uid로 인증 정보 조회
     const getCertifications = await axios({
       // imp_uid 전달
-      url: `https://api.iamport.kr/certifications/\${imp_uid}`,
+      url: `https://api.iamport.kr/certifications/${encodeURIComponent(imp_uid)}`,
       // GET method
       method: "get",
       // 인증 토큰 Authorization header에 추가
@@ -1096,6 +1059,12 @@ app.post("/certifications", async (request, response) => {
 
 - KG이니시스 통합인증서비스는 **DI 정보는 제공되지 않습니다**.
 - KG이니시스 통합인증서비스는 **카카오 인증의 경우, CI값 제공 가능하나 KG이니시스와 계약시 별도 서류 작성 절차가 필요합니다**.
+
+</div>
+
+<div class="hint" data-style="info">
+
+포트원에 저장된 개인정보를 일정 기간 후 자동으로 삭제하려면 [본인인증 개인정보 보관기간](https://developers.portone.io/opi/ko/console/guide/channel-manage?v=v1#본인인증-개인정보-보관기간)을 설정해 주세요.
 
 </div>
 
@@ -1382,7 +1351,7 @@ app.post("/certifications", async (request, response) => {
     // imp_uid로 인증 정보 조회
     const getCertifications = await axios({
       // imp_uid 전달
-      url: `https://api.iamport.kr/certifications/${imp_uid}`,
+      url: `https://api.iamport.kr/certifications/${encodeURIComponent(imp_uid)}`,
       // GET method
       method: "get",
       // 인증 토큰 Authorization header에 추가
@@ -1745,7 +1714,7 @@ app.post("/certifications", async (request, response) => {
     // imp_uid로 인증 정보 조회
     const getCertifications = await axios({
       // imp_uid 전달
-      url: `https://api.iamport.kr/certifications/${imp_uid}`,
+      url: `https://api.iamport.kr/certifications/${encodeURIComponent(imp_uid)}`,
       // GET method
       method: "get",
       // 인증 토큰 Authorization header에 추가
@@ -1823,6 +1792,12 @@ app.post("/certifications", async (request, response) => {
   }
 });
 ```
+
+<div class="hint" data-style="info">
+
+포트원에 저장된 개인정보를 일정 기간 후 자동으로 삭제하려면 [본인인증 개인정보 보관기간](https://developers.portone.io/opi/ko/console/guide/channel-manage?v=v1#본인인증-개인정보-보관기간)을 설정해 주세요.
+
+</div>
 
 
 # https://developers.portone.io/opi/ko/extra/identity-verification/v1/phone/readme
@@ -2776,9 +2751,12 @@ targetVersions:
 
 ## STEP2: 결제알림(Webhook) URL 입력하기
 
-[포트원 관리자 콘솔](http://admin.portone.io) 내 \[결제 연동] - \[연동 관리] - \[결제알림(Webhook) 관리]
-탭을 선택합니다. \[결제모듈 V1] 선택 후 설정 모드를 \[실연동]으로 선택한 후 Endpoint URL란에
-전 단계에서 복사한 값을 입력하고, 하단의 저장 버튼을 눌러 설정을 저장합니다.
+[포트원 관리자 콘솔](http://admin.portone.io) 내 \[결제 연동] - \[연동 정보] - \[결제알림(Webhook) 관리]
+탭을 선택합니다. \[V1 실연동] 선택 후 \[V1 실연동 웹훅 URL]란에
+전 단계에서 복사한 값을 입력하고, \[저장] 버튼을 눌러 설정을 저장합니다.
+
+입금통지 테스트를 진행하려면 \[V1 테스트]를 선택한 후 \[V1 테스트 웹훅 URL]란에도
+입금통지 URL을 입력해주세요.
 
 (관련 이미지 첨부)
 
@@ -2788,10 +2766,10 @@ targetVersions:
 
 ### 1. NHN KCP 선택하기
 
-포트원 콘솔 내 \[결제 연동] - \[연동 관리] - \[채널 관리] 탭을 선택합니다.
-\[+ 채널 추가]를 클릭한 후 연동 모드를 \[테스트]로 선택합니다. 결제대행사에서 NHN KCP를 선택한 후
-\[결제창 일반/수기결제 및 API 수기/정기결제]를 선택한 후 \[다음]을 클릭합니다.
-\[PG상점아이디 (사이트코드)]를 클릭하여 \*\*KCP 결제창 일반결제 (AO09C)\*\*를 클릭한 후 \[저장]을 클릭합니다.
+포트원 콘솔 내 \[결제 연동] - \[연동 정보] - \[채널 관리] 탭을 선택합니다.
+\[채널 추가]를 클릭한 후 환경을 \[테스트]로 선택합니다. 결제대행사에서 NHN KCP를 선택한 후
+V1 \[결제창 일반/수기결제, API 수기/정기결제]를 선택한 후 \[다음]을 클릭합니다.
+채널 이름을 입력한 후 \[PG상점아이디 (사이트코드)]를 클릭하여 AO09C를 클릭한 후 \[저장]을 클릭합니다.
 (해당 테스팅 기능은 KCP에서만 제공합니다.)
 
 (관련 이미지 첨부)
@@ -2808,13 +2786,13 @@ targetVersions:
 
 ### 3. 입금내역 통지하기
 
-[포트원 관리자 콘솔](http://admin.portone.io) 내 \[결제] - \[상세 내역 조회] 페이지에서 \[필터]를
-클릭한 후 \[결제모드]에서 \[테스트 결제]를 체크합니다.
+[포트원 관리자 콘솔](http://admin.portone.io) 내 \[통합 조회] - \[통합 결제] 페이지에서 \[필터]를
+클릭한 후 \[결제모드]에서 \[테스트 결제]를 체크하고 \[필터 적용]을 클릭합니다.
 
 (관련 이미지 첨부)
 
 테스트 결제 내역을 조회하여 가상계좌로 결제를 시도한 주문건을 확인합니다.
-결제 건을 클릭한 후 상세 모달에서 \[테스트 입금 웹훅통지] 버튼을 눌러 워드프레스에 입금내역 통지를 테스트 합니다.
+결제 건 맨 앞의 상세 버튼을 클릭한 후 \[결제내역 상세] 화면에서 \[테스트 입금 웹훅통지] 버튼을 눌러 워드프레스에 입금내역 통지를 테스트 합니다.
 
 (관련 이미지 첨부)
 
@@ -3356,6 +3334,7 @@ title: 블루월넛
 description: 블루월넛 결제 연동방법을 안내합니다.
 targetVersions:
   - v1
+targetPg: bluewalnut
 ---
 
 ## 1. 블루월넛 PG 설정하기
@@ -3437,7 +3416,7 @@ IMP.request_pay(
 
 - name: string
 
-  **주문명**
+  주문명
 
 - amount: number
 
@@ -3447,31 +3426,31 @@ IMP.request_pay(
 
 - buyer_name?: string
 
-  **구매자 이름**
+  구매자 이름
 
 - buyer_email?: string
 
-  **구매자 이메일**
+  구매자 이메일 주소
 
 - buyer_tel?: string
 
-  **구매자 연락처**
+  구매자 연락처
 
 - buyer_addr?: string
 
-  **구매자 주소**
+  구매자 주소
 
 - buyer_postcode?: string
 
-  **구매자 우편번호**
+  구매자 우편번호
 
 - notice_url?: string | string\[]
 
-  **웹훅 수신 URL**
+  웹훅 URL
 
 - confirm_url?: string
 
-  **Confirm process URL**
+  Confirm URL
 
 - custom_data?: object
 
@@ -3495,6 +3474,7 @@ title: 다날
 description: 다날 결제연동 방법을 안내합니다.
 targetVersions:
   - v1
+targetPg: danal
 ---
 
 ## 1. 다날 PG 설정하기
@@ -3579,15 +3559,15 @@ IMP.request_pay(
 
 - name: string
 
-  **주문명**
+  주문명
 
 - buyer_name?: string
 
-  **구매자 이름**
+  구매자 이름
 
 - buyer_email?: string
 
-  **구매자 이메일**
+  구매자 이메일 주소
 
 - buyer_tel: string
 
@@ -3597,11 +3577,11 @@ IMP.request_pay(
 
 - buyer_addr?: string
 
-  **구매자 주소**
+  구매자 주소
 
 - buyer_postcode?: string
 
-  **구매자 우편번호**
+  구매자 우편번호
 
 - amount: number
 
@@ -3621,7 +3601,7 @@ IMP.request_pay(
 
 - vbank_due?: string
 
-  **가상계좌 입금마감일시**
+  가상계좌 입금기한
 
 - company?: string
 
@@ -3647,11 +3627,11 @@ IMP.request_pay(
 
 - notice_url?: string | string\[]
 
-  **웹훅 수신 URL**
+  웹훅 URL
 
 - confirm_url?: string
 
-  **Confirm process URL**
+  Confirm URL
 
 - custom_data?: object
 
@@ -3659,13 +3639,15 @@ IMP.request_pay(
 
 - customer_id?: string
 
-  **구매자 고유 ID**
+  구매자 고유 ID
 
 - bypass?: object
 
   **다날 전용 파라미터** (휴대폰 결제 외)
 
   - danal?: object
+
+    **다날 일반결제 옵션**
 
     - COLOR?: string
 
@@ -3770,23 +3752,23 @@ IMP.request_pay(
 
 - buyer_name?: string
 
-  **구매자 이름**
+  구매자 이름
 
 - buyer_email?: string
 
-  **구매자 이메일**
+  구매자 이메일 주소
 
 - buyer_tel?: string
 
-  **구매자 연락처**
+  구매자 연락처
 
 - buyer_addr?: string
 
-  **구매자 주소**
+  구매자 주소
 
 - buyer_postcode?: string
 
-  **구매자 우편번호**
+  구매자 우편번호
 
 - period?: object
 
@@ -3814,7 +3796,7 @@ IMP.request_pay(
 
 - notice_url?: string | string\[]
 
-  **웹훅 수신 URL**
+  웹훅 URL
 
 - custom_data?: object
 
@@ -3822,7 +3804,7 @@ IMP.request_pay(
 
 - customer_id?: string
 
-  **구매자 고유 ID**
+  구매자 고유 ID
 
 ### 빌링키(customer_uid)로 결제 요청하기
 
@@ -3978,7 +3960,11 @@ curl -H "Content-Type: application/json" \
 
 - card?: object
 
+  카드 결제 세부 옵션
+
   - direct?: object
+
+    카드사 다이렉트 호출시, 카드 옵션 정보
 
     - code?: string
 
@@ -4043,6 +4029,7 @@ title: 키움페이 (다우데이타/페이조아)
 description: 키움페이 연동 방법을 안내합니다.
 targetVersions:
   - v1
+targetPg: daou
 ---
 
 ## 1. 키움페이 채널 설정하기
@@ -4140,7 +4127,7 @@ IMP.request_pay(
 
 - name: string
 
-  **주문명**
+  주문명
 
 - amount: number
 
@@ -4150,23 +4137,23 @@ IMP.request_pay(
 
 - buyer_name?: string
 
-  **구매자 이름**
+  구매자 이름
 
 - buyer_email?: string
 
-  **구매자 이메일**
+  구매자 이메일 주소
 
 - buyer_tel?: string
 
-  **구매자 연락처**
+  구매자 연락처
 
 - buyer_addr?: string
 
-  **구매자 주소**
+  구매자 주소
 
 - buyer_postcode?: string
 
-  **구매자 우편번호**
+  구매자 우편번호
 
 - digital: boolean
 
@@ -4176,11 +4163,11 @@ IMP.request_pay(
 
 - tax_free?: number
 
-  **면세금액**
+  면세 금액
 
 - vbank_due?: string
 
-  **가상계좌 입금마감일시**
+  가상계좌 입금기한
 
 - m_redirect_url?: string
 
@@ -4188,7 +4175,7 @@ IMP.request_pay(
 
 - notice_url?: string | string\[]
 
-  **웹훅 수신 URL**
+  웹훅 URL
 
 - custom_data?: object
 
@@ -4386,7 +4373,11 @@ curl -H "Content-Type: application/json" \
 
 - card?: object
 
+  카드 결제 세부 옵션
+
   - direct?: object
+
+    카드사 다이렉트 호출시, 카드 옵션 정보
 
     - code?: string
 
@@ -4762,6 +4753,7 @@ title: 엑심베이
 description: 엑심베이 결제 연동 방법을 안내합니다.
 targetVersions:
   - v1
+targetPg: eximbay
 ---
 
 ## 1. 엑심베이 채널 설정하기
@@ -4850,7 +4842,7 @@ IMP.request_pay(
 
 - name: string
 
-  **주문명**
+  주문명
 
 - buyer_name: string
 
@@ -4858,7 +4850,7 @@ IMP.request_pay(
 
 - buyer_email?: string
 
-  **구매자 이메일**
+  구매자 이메일 주소
 
 - buyer_tel: string
 
@@ -4907,7 +4899,7 @@ IMP.request_pay(
 
 - notice_url?: string | string\[]
 
-  **웹훅 수신 URL**
+  웹훅 URL
 
 - custom_data?: object
 
@@ -5097,6 +5089,7 @@ title: 갤럭시아머니트리
 description: 갤럭시아머니트리 연동 방법을 안내합니다.
 targetVersions:
   - v1
+targetPg: galaxia
 ---
 
 ## 1. 갤럭시아머니트리 채널 설정하기
@@ -5243,19 +5236,19 @@ IMP.request_pay(
 
 - buyer_tel?: string
 
-  **구매자 연락처**
+  구매자 연락처
 
 - buyer_email?: string
 
-  **구매자 이메일 주소**
+  구매자 이메일 주소
 
 - buyer_addr?: string
 
-  **구매자 주소**
+  구매자 주소
 
 - buyer_postcode?: string
 
-  **구매자 우편번호**
+  구매자 우편번호
 
 - m_redirect_url?: string
 
@@ -5463,15 +5456,15 @@ IMP.request_pay(
 
 - buyer_name?: string
 
-  **구매자 이름**
+  구매자 이름
 
 - buyer_tel?: string
 
-  **구매자 연락처**
+  구매자 연락처
 
 - buyer_email?: string
 
-  **구매자 이메일 주소**
+  구매자 이메일 주소
 
 - m_redirect_url?: string
 
@@ -5584,15 +5577,15 @@ IMP.request_pay(
 
 - buyer_name?: string
 
-  **구매자 이름**
+  구매자 이름
 
 - buyer_tel?: string
 
-  **구매자 연락처**
+  구매자 연락처
 
 - buyer_email?: string
 
-  **구매자 이메일 주소**
+  구매자 이메일 주소
 
 - m_redirect_url?: string
 
@@ -5647,6 +5640,7 @@ title: KG이니시스 일본결제
 description: KG이니시스 일본결제 연동 방법을 안내합니다.
 targetVersions:
   - v1
+targetPg: inicis_jp
 ---
 
 ## 채널 설정하기
@@ -5766,6 +5760,8 @@ IMP.request_pay(
 **주요 파라미터 설명**
 
 - channelKey: string
+
+  V2 요청시의 Channel Key에 대응, 결제 채널 식별을 위한 값
 
 **채널키**
 
@@ -5906,6 +5902,8 @@ IMP.request_pay(
 
 - display?: object
 
+  **결제창 표시 옵션**
+
   - card_quota?: number\[]
 
     **카드 할부 개월수 리스트**
@@ -5944,7 +5942,7 @@ IMP.request_pay(
 
 - notice_url?: string | string\[]
 
-  **웹훅 수신 URL**
+  웹훅 URL
 
 - custom_data?: object
 
@@ -5952,9 +5950,15 @@ IMP.request_pay(
 
 - bypass?: object
 
+  결제창 호출시, PG사로 bypass 하는 값
+
   - inicis_jp?: object
 
+    이니시스 일본 bypass 파라미터
+
     - paymentUI?: object
+
+      결제창 UI 설정
 
       - colorTheme?: string
 
@@ -6027,6 +6031,8 @@ IMP.request_pay(
 
 - channelKey: string
 
+  V2 요청시의 Channel Key에 대응, 결제 채널 식별을 위한 값
+
 **채널키**
 
 결제를 진행할 채널을 지정합니다.
@@ -6094,6 +6100,8 @@ IMP.request_pay(
 
 - display?: object
 
+  **결제창 표시 옵션**
+
   - card_quota?: number\[]
 
     **카드 할부 개월수 리스트**
@@ -6110,7 +6118,7 @@ IMP.request_pay(
 
 - notice_url?: string | string\[]
 
-  **웹훅 수신 URL**
+  웹훅 URL
 
 - custom_data?: object
 
@@ -6118,9 +6126,15 @@ IMP.request_pay(
 
 - bypass?: object
 
+  결제창 호출시, PG사로 bypass 하는 값
+
   - inicis_jp?: object
 
+    이니시스 일본 bypass 파라미터
+
     - paymentUI?: object
+
+      결제창 UI 설정
 
       - colorTheme?: string
 
@@ -6168,6 +6182,7 @@ title: KG이니시스
 description: KG이니시스 결제창 연동 가이드입니다.
 targetVersions:
   - v1
+targetPg: inicis
 versionVariants:
   v2: /opi/ko/integration/pg/v2/inicis-v2
 ---
@@ -6290,7 +6305,7 @@ IMP.request_pay(
 
 - name: string
 
-  **주문명**
+  주문명
 
 - amount: number
 
@@ -6300,11 +6315,11 @@ IMP.request_pay(
 
 - buyer_name?: string
 
-  **구매자 이름**
+  구매자 이름
 
 - buyer_email?: string
 
-  **구매자 이메일**
+  구매자 이메일 주소
 
 - buyer_tel: string
 
@@ -6314,19 +6329,19 @@ IMP.request_pay(
 
 - buyer_addr?: string
 
-  **구매자 주소**
+  구매자 주소
 
 - buyer_postcode?: string
 
-  **구매자 우편번호**
+  구매자 우편번호
 
 - escrow?: boolean
 
-  **에스크로 결제 여부**
+  에스크로 결제 여부
 
 - tax_free?: number
 
-  **면세금액**
+  면세 금액
 
 - vbank_due?: string
 
@@ -6350,7 +6365,7 @@ IMP.request_pay(
 
 - confirm_url?: string
 
-  **Confirm process URL**
+  Confirm URL
 
 - custom_data?: object
 
@@ -6360,7 +6375,7 @@ IMP.request_pay(
 
 - customer_id?: string
 
-  **구매자 고유 ID**
+  구매자 고유 ID
 
 - digital?: boolean
 
@@ -6523,15 +6538,15 @@ IMP.request_pay(
 
 - buyer_name?: string
 
-  **구매자 이름**
+  구매자 이름
 
 - buyer_email?: string
 
-  **구매자 이메일**
+  구매자 이메일 주소
 
 - buyer_tel?: string
 
-  **구매자 연락처**
+  구매자 연락처
 
 - m_redirect_url?: string
 
@@ -6543,7 +6558,7 @@ IMP.request_pay(
 
 - notice_url?: string | string\[]
 
-  **웹훅 수신 URL**
+  웹훅 URL
 
 - custom_data?: object
 
@@ -6551,7 +6566,7 @@ IMP.request_pay(
 
 - customer_id?: string
 
-  **구매자 고유 ID**
+  구매자 고유 ID
 
 - bypass?: object
 
@@ -6688,7 +6703,11 @@ curl -H "Content-Type: application/json" \
 
 - card?: object
 
+  카드 결제 세부 옵션
+
   - direct?: object
+
+    카드사 다이렉트 호출시, 카드 옵션 정보
 
     - code?: string
 
@@ -6701,6 +6720,39 @@ curl -H "Content-Type: application/json" \
       **할부 개월 수**
 
       일시불일 시 0 으로 설정됩니다.
+
+</div>
+
+<div class="tabs-content" data-title="카드통합포인트 결제창 바로 호출">
+
+```json
+{
+  "pay_method": "card",
+  "card": {
+    "useCardPointOnly": true
+  }
+}
+```
+
+**파라미터 설명**
+
+- card?: object
+
+  카드 결제 세부 옵션
+
+  - useCardPointOnly?: boolean
+
+    **카드 포인트 전용 결제창 호출 여부**
+
+    `true`로 설정하면 KG이니시스의 카드통합포인트 결제창을 바로 호출합니다.
+
+<div class="hint" data-style="info">
+
+- `pay_method`가 `card`인 경우에만 적용됩니다.
+- 카드통합포인트로 결제한 건은 카드 결제로 처리되며, 결제 조회 시 카드번호, 카드사, 승인번호 등 카드 상세 정보가 포함되지 않습니다.
+- KG이니시스의 카드통합포인트 서비스를 이용할 수 있는 상점에서만 사용할 수 있습니다.
+
+</div>
 
 </div>
 
@@ -6851,6 +6903,7 @@ title: 카카오페이
 description: 카카오페이 연동 방법을 안내합니다.
 targetVersions:
   - v1
+targetPg: kakao
 versionVariants:
   v2: /opi/ko/integration/pg/v2/kakaopay
 ---
@@ -6936,7 +6989,7 @@ IMP.request_pay(
 
 - name: string
 
-  **주문명**
+  주문명
 
 - amount: number
 
@@ -6946,27 +6999,27 @@ IMP.request_pay(
 
 - buyer_name?: string
 
-  **구매자 이름**
+  구매자 이름
 
 - buyer_email?: string
 
-  **구매자 이메일**
+  구매자 이메일 주소
 
 - buyer_tel?: string
 
-  **구매자 연락처**
+  구매자 연락처
 
 - buyer_addr?: string
 
-  **구매자 주소**
+  구매자 주소
 
 - buyer_postcode?: string
 
-  **구매자 우편번호**
+  구매자 우편번호
 
 - tax_free?: number
 
-  **면세금액**
+  면세 금액
 
 - m_redirect_url?: string
 
@@ -6980,11 +7033,11 @@ IMP.request_pay(
 
 - notice_url?: string | string\[]
 
-  **웹훅 수신 URL**
+  웹훅 URL
 
 - confirm_url?: string
 
-  **Confirm process URL**
+  Confirm URL
 
 - custom_data?: object
 
@@ -6992,7 +7045,7 @@ IMP.request_pay(
 
 - customer_id?: string
 
-  **구매자 고유 ID**
+  구매자 고유 ID
 
 - display?: object
 
@@ -7136,15 +7189,15 @@ IMP.request_pay(
 
 - buyer_name?: string
 
-  **구매자 이름**
+  구매자 이름
 
 - buyer_email?: string
 
-  **구매자 이메일**
+  구매자 이메일 주소
 
 - buyer_tel?: string
 
-  **구매자 연락처**
+  구매자 연락처
 
 - m_redirect_url?: string
 
@@ -7152,7 +7205,7 @@ IMP.request_pay(
 
 - notice_url?: string | string\[]
 
-  **웹훅 수신 URL**
+  웹훅 URL
 
 - custom_data?: object
 
@@ -7160,7 +7213,7 @@ IMP.request_pay(
 
 - customer_id?: string
 
-  **구매자 고유 ID**
+  구매자 고유 ID
 
 **빌링키(customer_uid)로 결제 요청하기**
 
@@ -7216,6 +7269,7 @@ title: KG파이낸셜 (신모듈)
 description: KG파이낸셜 (신모듈) 결제 연동 방법을 안내합니다.
 targetVersions:
   - v1
+targetPg: mobilians
 ---
 
 ## 1. KG파이낸셜 채널 설정하기
@@ -7335,7 +7389,7 @@ IMP.request_pay(
 
 - tax_free?: number
 
-  **면세금액**
+  면세 금액
 
 - vat_amount?: number
 
@@ -7727,7 +7781,7 @@ IMP.request_pay(
 
 - name: string
 
-  **주문명**
+  주문명
 
 - amount: number
 
@@ -7737,15 +7791,15 @@ IMP.request_pay(
 
 - buyer_name?: string
 
-  **구매자 이름**
+  구매자 이름
 
 - buyer_tel?: string
 
-  **구매자 연락처**
+  구매자 연락처
 
 - buyer_email?: string
 
-  **구매자 이메일**
+  구매자 이메일 주소
 
 - phone?: object
 
@@ -7932,15 +7986,15 @@ IMP.request_pay(
 
 - buyer_name?: string
 
-  **구매자 이름**
+  구매자 이름
 
 - buyer_tel?: string
 
-  **구매자 연락처**
+  구매자 연락처
 
 - buyer_email?: string
 
-  **구매자 이메일**
+  구매자 이메일 주소
 
 - bypass?: object
 
@@ -8105,6 +8159,9 @@ title: 이지페이(KICC) 해외결제
 description: 이지페이(KICC) 해외결제 결제 연동 방법을 안내합니다.
 targetVersions:
   - v1
+targetPg: kicc
+versionVariants:
+  v2: /opi/ko/integration/pg/v2/kicc-v2-global
 ---
 
 ## 채널 설정하기
@@ -8383,7 +8440,7 @@ IMP.request_pay(
 
 - name: string
 
-  **주문명**
+  주문명
 
 - buyer_name: string
 
@@ -8482,6 +8539,9 @@ title: 이지페이(KICC) (구모듈)
 description: 이지페이(KICC) (구모듈) 결제창 연동 방법을 안내합니다.
 targetVersions:
   - v1
+targetPg: kicc
+versionVariants:
+  v2: /opi/ko/integration/pg/v2/kicc-v2-domestic
 ---
 
 <div class="hint" data-style="warning">
@@ -8583,7 +8643,7 @@ IMP.request_pay(
 
 - name: string
 
-  **주문명**
+  주문명
 
 - amount: number
 
@@ -8593,11 +8653,11 @@ IMP.request_pay(
 
 - buyer_name?: string
 
-  **구매자 이름**
+  구매자 이름
 
 - buyer_email?: string
 
-  **구매자 이메일**
+  구매자 이메일 주소
 
 - buyer_tel: string
 
@@ -8605,11 +8665,11 @@ IMP.request_pay(
 
 - buyer_addr?: string
 
-  **구매자 주소**
+  구매자 주소
 
 - buyer_postcode?: string
 
-  **구매자 우편번호**
+  구매자 우편번호
 
 - escrow?: boolean
 
@@ -8619,7 +8679,7 @@ IMP.request_pay(
 
 - tax_free?: number
 
-  **면세금액**
+  면세 금액
 
 - digital?: boolean
 
@@ -8630,7 +8690,7 @@ IMP.request_pay(
 
 - vbank_due?: string
 
-  **가상계좌 입금마감일시**
+  가상계좌 입금기한
 
 - company?: string
 
@@ -8654,11 +8714,11 @@ IMP.request_pay(
 
 - notice_url?: string | string\[]
 
-  **웹훅 수신 URL**
+  웹훅 URL
 
 - confirm_url?: string
 
-  **Confirm process URL**
+  Confirm URL
 
 - custom_data?: object
 
@@ -8666,7 +8726,7 @@ IMP.request_pay(
 
 - customer_id?: string
 
-  **구매자 고유 ID**
+  구매자 고유 ID
 
 - bypass?: object
 
@@ -8766,15 +8826,15 @@ IMP.request_pay(
 
 - buyer_name?: string
 
-  **구매자 이름**
+  구매자 이름
 
 - buyer_email?: string
 
-  **구매자 이메일**
+  구매자 이메일 주소
 
 - buyer_tel?: string
 
-  **구매자 연락처**
+  구매자 연락처
 
 - m_redirect_url?: string
 
@@ -8782,7 +8842,7 @@ IMP.request_pay(
 
 - notice_url?: string | string\[]
 
-  **웹훅 수신 URL**
+  웹훅 URL
 
 - custom_data?: object
 
@@ -8927,6 +8987,7 @@ title: KSNET
 description: KSNET 결제창 연동 가이드입니다.
 targetVersions:
   - v1
+targetPg: ksnet
 versionVariants:
   v2: /opi/ko/integration/pg/v2/ksnet
 ---
@@ -9086,7 +9147,7 @@ IMP.request_pay(
 
 - buyer_email?: string
 
-  **구매자 이메일**
+  구매자 이메일 주소
 
 - buyer_tel?: string
 
@@ -9094,11 +9155,11 @@ IMP.request_pay(
 
 - buyer_addr?: string
 
-  **구매자 주소**
+  구매자 주소
 
 - buyer_postcode?: string
 
-  **구매자 우편번호**
+  구매자 우편번호
 
 - currency: string
 
@@ -9147,7 +9208,7 @@ IMP.request_pay(
 
     - code?: string
 
-      **카드사 코드**
+      카드사 코드
 
 - storeDetails?: object
 
@@ -9663,6 +9724,7 @@ title: 네이버페이(결제형)
 description: 네이버페이 결제형 연동 방법을 안내합니다.
 targetVersions:
   - v1
+targetPg: naver
 versionVariants:
   v2: /opi/ko/integration/pg/v2/naverpay
 ---
@@ -9782,35 +9844,35 @@ IMP.request_pay(
 
 - buyer_name?: string
 
-  **구매자 이름**
+  구매자 이름
 
 - buyer_email?: string
 
-  **구매자 이메일**
+  구매자 이메일 주소
 
 - buyer_tel?: string
 
-  **구매자 연락처**
+  구매자 연락처
 
 - buyer_addr?: string
 
-  **구매자 주소**
+  구매자 주소
 
 - buyer_postcode?: string
 
-  **구매자 우편번호**
+  구매자 우편번호
 
 - tax_free?: number
 
-  **면세금액**
+  면세 금액
 
 - notice_url?: string | string\[]
 
-  **웹훅 수신 URL**
+  웹훅 URL
 
 - confirm_url?: string
 
-  **Confirm process URL**
+  Confirm URL
 
 - custom_data?: object
 
@@ -9818,7 +9880,7 @@ IMP.request_pay(
 
 - customer_id?: string
 
-  **구매자 고유 ID**
+  구매자 고유 ID
 
 - naverUseCfm?: string
 
@@ -9999,19 +10061,19 @@ IMP.request_pay(
 
 - buyer_name?: string
 
-  **구매자 이름**
+  구매자 이름
 
 - buyer_email?: string
 
-  **구매자 이메일**
+  구매자 이메일 주소
 
 - buyer_tel?: string
 
-  **구매자 연락처**
+  구매자 연락처
 
 - notice_url?: string | string\[]
 
-  **웹훅 수신 URL**
+  웹훅 URL
 
 - custom_data?: object
 
@@ -10274,6 +10336,7 @@ title: 토스페이먼츠(신모듈)
 description: 토스페이먼츠 (신모듈 / 2022-07-27 버전) 연동 방법을 확인합니다.
 targetVersions:
   - v1
+targetPg: toss
 versionVariants:
   v2: /opi/ko/integration/pg/v2/tosspayments
 ---
@@ -10409,7 +10472,7 @@ IMP.request_pay(
 
 - name: string
 
-  **주문명**
+  주문명
 
 - amount: number
 
@@ -10427,23 +10490,23 @@ IMP.request_pay(
 
 - buyer_tel?: string
 
-  **구매자 연락처**
+  구매자 연락처
 
 - buyer_addr?: string
 
-  **구매자 주소**
+  구매자 주소
 
 - buyer_postcode?: string
 
-  **구매자 우편번호**
+  구매자 우편번호
 
 - escrow?: boolean
 
-  **에스크로 결제 여부**
+  에스크로 결제 여부
 
 - tax_free?: number
 
-  **면세금액**
+  면세 금액
 
 - currency?: string
 
@@ -10461,11 +10524,11 @@ IMP.request_pay(
 
 - notice_url?: string | string\[]
 
-  **웹훅 수신 URL**
+  웹훅 URL
 
 - confirm_url?: string
 
-  **Confirm process URL**
+  Confirm URL
 
 - custom_data?: object
 
@@ -10486,6 +10549,8 @@ IMP.request_pay(
 <summary>**기타 파라미터 설명**</summary>
 
 - bypass?: object
+
+  결제창 호출시, PG사로 bypass 하는 값
 
   - isCulturalExpense?: boolean
 
@@ -10617,23 +10682,23 @@ IMP.request_pay(
 
 - buyer_name?: string
 
-  **구매자 이름**
+  구매자 이름
 
 - buyer_email?: string
 
-  **구매자 이메일**
+  구매자 이메일 주소
 
 - buyer_tel?: string
 
-  **구매자 연락처**
+  구매자 연락처
 
 - buyer_addr?: string
 
-  **구매자 주소**
+  구매자 주소
 
 - buyer_postcode?: string
 
-  **구매자 우편번호**
+  구매자 우편번호
 
 - m_redirect_url?: string
 
@@ -10645,7 +10710,7 @@ IMP.request_pay(
 
 - notice_url?: string | string\[]
 
-  **웹훅 수신 URL**
+  웹훅 URL
 
 - custom_data?: object
 
@@ -10787,7 +10852,11 @@ curl -H "Content-Type: application/json" \
 
 - card?: object
 
+  카드 결제 세부 옵션
+
   - direct?: object
+
+    카드사 다이렉트 호출시, 카드 옵션 정보
 
     - code?: string
 
@@ -11259,6 +11328,7 @@ title: KCP 퀵페이 (자체 간편결제)
 description: NHN KCP 퀵페이 결제 연동 방법을 안내합니다.
 targetVersions:
   - v1
+targetPg: kcp
 ---
 
 ## 퀵페이 (자체 간편 결제)
@@ -12093,6 +12163,7 @@ title: NHN KCP
 description: NHN KCP 결제 연동 방법을 안내합니다.
 targetVersions:
   - v1
+targetPg: kcp
 ---
 
 (관련 이미지 첨부)
@@ -12257,7 +12328,7 @@ IMP.request_pay(
 
 - name: string
 
-  **주문명**
+  주문명
 
 - amount: integer
 
@@ -12265,31 +12336,31 @@ IMP.request_pay(
 
 - buyer_name?: string
 
-  **구매자 이름**
+  구매자 이름
 
 - buyer_email?: string
 
-  **구매자 이메일**
+  구매자 이메일 주소
 
 - buyer_tel?: string
 
-  **구매자 연락처**
+  구매자 연락처
 
 - buyer_addr?: string
 
-  **구매자 주소**
+  구매자 주소
 
 - buyer_postcode?: string
 
-  **구매자 우편번호**
+  구매자 우편번호
 
 - escrow?: boolean
 
-  **에스크로 결제 여부**
+  에스크로 결제 여부
 
 - tax_free?: number
 
-  **면세금액**
+  면세 금액
 
 - vbank_due?: string
 
@@ -12315,7 +12386,7 @@ IMP.request_pay(
 
 - confirm_url?: string
 
-  **Confirm process URL**
+  Confirm URL
 
 - custom_data?: object
 
@@ -13510,6 +13581,7 @@ title: 나이스정보통신 (신모듈)
 description: 나이스정보통신 연동 방법을 안내합니다.
 targetVersions:
   - v1
+targetPg: nice
 versionVariants:
   v2: /opi/ko/integration/pg/v2/nice-v2
 ---
@@ -13693,11 +13765,11 @@ IMP.request_pay(
 
 - buyer_name?: string
 
-  **구매자 이름**
+  구매자 이름
 
 - buyer_email?: string
 
-  **구매자 이메일**
+  구매자 이메일 주소
 
 - buyer_tel: string
 
@@ -13705,19 +13777,19 @@ IMP.request_pay(
 
 - buyer_addr?: string
 
-  **구매자 주소**
+  구매자 주소
 
 - buyer_postcode?: string
 
-  **구매자 우편번호**
+  구매자 우편번호
 
 - tax_free?: number
 
-  **면세금액**
+  면세 금액
 
 - vat_amount?: number
 
-  **부가세**
+  부가세
 
 - vbank_due: string
 
@@ -13766,7 +13838,7 @@ IMP.request_pay(
 
 - confirm_url?: string
 
-  **Confirm process URL**
+  Confirm URL
 
 - custom_data?: object
 
@@ -13793,6 +13865,8 @@ IMP.request_pay(
   **나이스정보통신(신모듈) 전용 파라미터**
 
   - nice_v2?: object
+
+    (신)나이스페이먼츠 bypass 파라미터
 
     - LogoImage?: string
 
@@ -13984,11 +14058,11 @@ JS SDK를 가장 최신 버전으로 업그레이드 후 `channelKey` 파라미�
 
 - buyer_name?: string
 
-  **구매자 이름**
+  구매자 이름
 
 - buyer_email?: string
 
-  **구매자 이메일**
+  구매자 이메일 주소
 
 - buyer_tel: string
 
@@ -13996,11 +14070,11 @@ JS SDK를 가장 최신 버전으로 업그레이드 후 `channelKey` 파라미�
 
 - buyer_addr?: string
 
-  **구매자 주소**
+  구매자 주소
 
 - buyer_postcode?: string
 
-  **구매자 우편번호**
+  구매자 우편번호
 
 - customer_uid: string
 
@@ -14022,7 +14096,7 @@ JS SDK를 가장 최신 버전으로 업그레이드 후 `channelKey` 파라미�
 
 - notice_url?: string | string\[]
 
-  **웹훅 수신 URL**
+  웹훅 URL
 
 - custom_data?: object
 
@@ -14055,6 +14129,7 @@ title: 나이스정보통신 (구모듈)
 description: 나이스정보통신 (구모듈) 결제창 연동 가이드를 안내합니다.
 targetVersions:
   - v1
+targetPg: nice
 ---
 
 <div class="hint" data-style="warning">
@@ -14152,7 +14227,7 @@ IMP.request_pay(
 
 - name: string
 
-  **주문명**
+  주문명
 
 - amount: number
 
@@ -14162,31 +14237,31 @@ IMP.request_pay(
 
 - buyer_name?: string
 
-  **구매자 이름**
+  구매자 이름
 
 - buyer_email?: string
 
-  **구매자 이메일**
+  구매자 이메일 주소
 
 - buyer_tel?: string
 
-  **구매자 연락처**
+  구매자 연락처
 
 - buyer_addr?: string
 
-  **구매자 주소**
+  구매자 주소
 
 - buyer_postcode?: string
 
-  **구매자 우편번호**
+  구매자 우편번호
 
 - tax_free?: number
 
-  **면세금액**
+  면세 금액
 
 - vat_amount?: number
 
-  **부가세**
+  부가세
 
 - vbank_due?: string
 
@@ -14212,7 +14287,7 @@ IMP.request_pay(
 
 - confirm_url?: string
 
-  **Confirm process URL**
+  Confirm URL
 
 - custom_data?: object
 
@@ -14226,7 +14301,7 @@ IMP.request_pay(
 
 - escrow?: boolean
 
-  **에스크로 설정여부**
+  에스크로 결제 여부
 
 - digital?: boolean
 
@@ -14497,6 +14572,7 @@ title: 페이코
 description: 페이코 결제 연동방법을 안내합니다.
 targetVersions:
   - v1
+targetPg: payco
 ---
 
 ## 1. 페이코 채널 설정하기
@@ -14584,7 +14660,7 @@ IMP.request_pay(
 
 - name: string
 
-  **주문명**
+  주문명
 
 - amount: number
 
@@ -14594,11 +14670,11 @@ IMP.request_pay(
 
 - buyer_name?: string
 
-  **구매자 이름**
+  구매자 이름
 
 - buyer_email?: string
 
-  **구매자 이메일**
+  구매자 이메일 주소
 
 - buyer_tel: string
 
@@ -14608,23 +14684,23 @@ IMP.request_pay(
 
 - buyer_addr?: string
 
-  **구매자 주소**
+  구매자 주소
 
 - buyer_postcode?: string
 
-  **구매자 우편번호**
+  구매자 우편번호
 
 - tax_free?: number
 
-  **면세금액**
+  면세 금액
 
 - vbank_due?: string
 
-  **가상계좌 입금마감일시**
+  가상계좌 입금기한
 
 - language?: string
 
-  **결제창 언어**
+  결제창 언어
 
 - m_redirect_url?: string
 
@@ -14636,11 +14712,11 @@ IMP.request_pay(
 
 - notice_url?: string | string\[]
 
-  **웹훅 수신 URL**
+  웹훅 URL
 
 - confirm_url?: string
 
-  **Confirm process URL**
+  Confirm URL
 
 - custom_data?: object
 
@@ -14648,7 +14724,7 @@ IMP.request_pay(
 
 - customer_id?: string
 
-  **구매자 고유 ID**
+  구매자 고유 ID
 
 </div>
 
@@ -14740,19 +14816,19 @@ IMP.request_pay(
 
 - buyer_name?: string
 
-  **구매자 이름**
+  구매자 이름
 
 - buyer_email?: string
 
-  **구매자 이메일**
+  구매자 이메일 주소
 
 - buyer_tel?: string
 
-  **구매자 연락처**
+  구매자 연락처
 
 - notice_url?: string | string\[]
 
-  **웹훅 수신 URL**
+  웹훅 URL
 
 - custom_data?: object
 
@@ -14786,6 +14862,7 @@ title: 페이레터 해외결제
 description: 페이레터 해외결제 연동 방법을 안내합니다.
 targetVersions:
   - v1
+targetPg: payletter_global
 ---
 
 ## 채널 설정하기
@@ -14833,7 +14910,7 @@ targetVersions:
 
 - name: string
 
-  **주문명**
+  주문명
 
 - amount: number
 
@@ -14851,11 +14928,11 @@ targetVersions:
 
 - buyer_name?: string
 
-  **구매자 이름**
+  구매자 이름
 
 - buyer_tel?: string
 
-  **구매자 연락처**
+  구매자 연락처
 
 - m_redirect_url?: string
 
@@ -14863,13 +14940,15 @@ targetVersions:
 
 - notice_url?: string | string\[]
 
-  **웹훅 수신 URL**
+  웹훅 URL
 
 - custom_data?: object
 
   **가맹점 커스텀 데이터**
 
 - bypass?: object
+
+  결제창 호출시, PG사로 bypass 하는 값
 
   - payletter_global?: object
 
@@ -14925,7 +15004,7 @@ targetVersions:
 
 - name: string
 
-  **주문명**
+  주문명
 
 - amount: number
 
@@ -14947,11 +15026,11 @@ targetVersions:
 
 - buyer_name?: string
 
-  **구매자 이름**
+  구매자 이름
 
 - buyer_tel?: string
 
-  **구매자 연락처**
+  구매자 연락처
 
 - m_redirect_url?: string
 
@@ -14959,13 +15038,15 @@ targetVersions:
 
 - notice_url?: string | string\[]
 
-  **웹훅 수신 URL**
+  웹훅 URL
 
 - custom_data?: object
 
   **가맹점 커스텀 데이터**
 
 - bypass?: object
+
+  빌링키 발급 및 결제 창 호출시, PG사로 bypass 하는 값
 
   - payletter_global?: object
 
@@ -15024,6 +15105,7 @@ title: 페이레터
 description: 페이레터 국내결제 연동 방법을 안내합니다.
 targetVersions:
   - v1
+targetPg: payletter
 ---
 
 ## 채널 설정하기
@@ -15219,7 +15301,7 @@ IMP.request_pay(
 
 - tax_free?: number
 
-  **면세 금액**
+  면세 금액
 
 - vat_amount?: number
 
@@ -15253,7 +15335,7 @@ IMP.request_pay(
 
 - notice_url?: string | string\[]
 
-  **웹훅 수신 URL**
+  웹훅 URL
 
 - app_scheme?: string
 
@@ -15455,6 +15537,7 @@ title: 페이먼트월
 description: 페이먼트월 결제창 연동가이드를 확인 합니다.
 targetVersions:
   - v1
+targetPg: paymentwall
 ---
 
 ## 1. 페이먼트월 채널 설정하기
@@ -15594,19 +15677,19 @@ IMP.request_pay(
 
 - buyer_tel?: string
 
-  **구매자 연락처**
+  구매자 연락처
 
 - buyer_addr?: string
 
-  **구매자 주소**
+  구매자 주소
 
 - buyer_postcode?: string
 
-  **구매자 우편번호**
+  구매자 우편번호
 
 - language?: string
 
-  **결제창 언어**
+  결제창 언어
 
 - m_redirect_url?: string
 
@@ -15614,7 +15697,7 @@ IMP.request_pay(
 
 - notice_url?: string | string\[]
 
-  **웹훅 수신 URL**
+  웹훅 URL
 
 - custom_data?: object
 
@@ -15786,6 +15869,7 @@ title: 페이팔(Express Checkout)
 description: 페이팔(Express Checkout) 결제연동 방법을 안내합니다.
 targetVersions:
   - v1
+targetPg: paypal
 ---
 
 <div class="hint" data-style="danger">
@@ -15875,7 +15959,7 @@ IMP.request_pay(
 
 - name: string
 
-  **주문명**
+  주문명
 
 - amount: number
 
@@ -15885,23 +15969,23 @@ IMP.request_pay(
 
 - buyer_name?: string
 
-  **구매자 이름**
+  구매자 이름
 
 - buyer_email?: string
 
-  **구매자 이메일**
+  구매자 이메일 주소
 
 - buyer_tel?: string
 
-  **구매자 연락처**
+  구매자 연락처
 
 - buyer_addr?: string
 
-  **구매자 주소**
+  구매자 주소
 
 - buyer_postcode?: string
 
-  **구매자 우편번호**
+  구매자 우편번호
 
 - currency: string
 
@@ -15917,11 +16001,11 @@ IMP.request_pay(
 
 - notice_url?: string | string\[]
 
-  **웹훅 수신 URL**
+  웹훅 URL
 
 - confirm_url?: string
 
-  **Confirm process URL**
+  Confirm URL
 
 - custom_data?: object
 
@@ -16066,6 +16150,7 @@ title: 페이팔(Reference Transaction) 정기결제
 description: 페이팔(Reference Transaction) 빌링키 발급 및 정기결제 연동 방법을 안내합니다.
 targetVersions:
   - v1
+targetPg: paypal
 versionVariants:
   v2: /opi/ko/integration/pg/v2/paypal-v2
 ---
@@ -16318,7 +16403,8 @@ attribute가 `paypal-rt`인 elemente도 2개 이상인 경우, “동일한 data
 결제 취소 API를 통해 취소 요청을 한 경우 API 응답의 status와 cancel_history 값을 기준으로 취소 승인 여부를 판단해야 합니다.
 status가 cancelled 이고 cancel_history에 취소 요청 내역이 있는 경우 취소가 승인된 것이고 그렇지 않은 경우 취소 승인대기 상태입니다.
 
-콘솔을 통한 취소 요청이 승인대기인 경우 결제내역에서 결제상태는 결제취소로 변경되지 않고 진행중인 취소요청 내역이 있음이 표시되며 결제내역 상세 화면에서 취소요청내역이 조회됩니다.
+콘솔을 통한 취소 요청이 승인대기인 경우 결제내역 목록에는 별도 표시 없이 기존 결제상태가 유지되며,
+\[통합 결제]의 \[최종 결제상태] 보기에서 \[결제내역 상세] - \[취소요청내역] 탭을 통해 취소 요청을 확인할 수 있습니다.
 취소 요청이 승인대기 상태인 경우 최종적으로 승인되거나 승인되지 않을 수 있기 때문에 고객사는 최종 취소 처리 결과를 전달받기 위해 고객사 통보 웹훅 기능을 연동해야 합니다.
 
 <details>
@@ -16938,6 +17024,7 @@ title: 내통장결제
 description: 헥토파이낸셜에서 제공하는 오픈뱅킹 기반 계좌간편결제 연동 방법을 안내합니다.
 targetVersions:
   - v1
+targetPg: settle
 ---
 
 ## 1. 내통장결제 채널 설정하기
@@ -16975,7 +17062,7 @@ IMP.request_pay(
       settle: {
         addDeductionYn: "N", // 추가공제구분 (대중교통:Y, 도서,공연비:C, 추가공제없음:N)
         criPsblYn: "N", // 현금영수증 발행가능 여부 ( Y or N or ""빈문자열은 Y로인식)
-        custCi: "<회원 연계정보(Connecting Information)>", // 고객사가 보유한 회원 CI를 설정하면 내통장 결제에 등록한 CI와 비교하여 동일인인지 자동검증되며 일치하지 않은 경우 결제가 중단됩니다.
+        custCi: "<회원 연계정보(Connecting Information)>", // (필수) 고객사가 보유한 회원 CI를 설정하면 내통장 결제에 등록한 CI와 비교하여 동일인인지 자동검증되며 일치하지 않은 경우 결제가 중단됩니다.
       },
     },
   },
@@ -17026,11 +17113,11 @@ IMP.request_pay(
 
 - buyer_name?: string
 
-  **구매자 이름**
+  구매자 이름
 
 - buyer_email?: string
 
-  **구매자 이메일**
+  구매자 이메일 주소
 
 - buyer_tel: string
 
@@ -17040,11 +17127,11 @@ IMP.request_pay(
 
 - buyer_addr?: string
 
-  **구매자 주소**
+  구매자 주소
 
 - buyer_postcode?: string
 
-  **구매자 우편번호**
+  구매자 우편번호
 
 - amount: integer
 
@@ -17052,11 +17139,11 @@ IMP.request_pay(
 
 - tax_free?: number
 
-  **면세금액**
+  면세 금액
 
 - vat_amount?: number
 
-  **부가세**
+  부가세
 
 - m_redirect_url?: string
 
@@ -17064,25 +17151,27 @@ IMP.request_pay(
 
 - notice_url?: string | string\[]
 
-  **웹훅 수신 URL**
+  웹훅 URL
 
 - confirm_url?: string
 
-  **Confirm process URL**
+  Confirm URL
 
 - custom_data?: object
 
   **가맹점 커스텀 데이터**
 
-- bypass?: object
+- bypass: object
 
   **PG사 결제창 호출 시 PG사로 그대로 bypass할 값들의 모음**
 
-  - settle?: object
+  - settle: object
 
-    - custCi?: string
+    - custCi: string
 
       **주문자 CI**
+
+      (**2024.06월부터 필수파라미터**로 변경되어 결제 요청시 필수로 입력해야합니다.)
 
       고객사가 보유한 회원 CI를 설정하면 내통장 결제에 등록한 CI와 비교하여 동일인인지 자동검증되며 일치하지 않은 경우 결제가 중단됩니다.
 
@@ -17160,7 +17249,7 @@ IMP.request_pay(
       settle: {
         addDeductionYn: "N", // 추가공제구분 (대중교통:Y, 도서,공연비:C, 추가공제없음:N)
         criPsblYn: "N", // 현금영수증 발행가능 여부 ( Y or N or ""빈문자열은 Y로인식)
-        custCi: "<회원 연계정보(Connecting Information)>", // 고객사가 보유한 회원 CI를 설정하면 내통장 결제에 등록한 CI와 비교하여 동일인인지 자동검증되며 일치하지 않은 경우 결제가 중단됩니다.
+        custCi: "<회원 연계정보(Connecting Information)>", // (필수) 고객사가 보유한 회원 CI를 설정하면 내통장 결제에 등록한 CI와 비교하여 동일인인지 자동검증되며 일치하지 않은 경우 결제가 중단됩니다.
       },
     },
   },
@@ -17229,15 +17318,15 @@ IMP.request_pay(
 
 - buyer_name?: string
 
-  **구매자 이름**
+  구매자 이름
 
 - buyer_email?: string
 
-  **구매자 이메일**
+  구매자 이메일 주소
 
 - buyer_tel?: string
 
-  **구매자 연락처**
+  구매자 연락처
 
 - m_redirect_url?: string
 
@@ -17245,21 +17334,23 @@ IMP.request_pay(
 
 - notice_url?: string | string\[]
 
-  **웹훅 수신 URL**
+  웹훅 URL
 
 - custom_data?: object
 
   **가맹점 커스텀 데이터**
 
-- bypass?: object
+- bypass: object
 
   **PG사 결제창 호출 시 PG사로 그대로 bypass할 값들의 모음**
 
-  - settle?: object
+  - settle: object
 
-    - custCi?: string
+    - custCi: string
 
       **주문자 CI**
+
+      (**2024.06월부터 필수파라미터**로 변경되어 결제 요청시 필수로 입력해야합니다.)
 
       고객사가 보유한 회원 CI를 설정하면 내통장 결제에 등록한 CI와 비교하여 동일인인지 자동검증되며 일치하지 않은 경우 결제가 중단됩니다.
 
@@ -17328,6 +17419,7 @@ title: 헥토파이낸셜
 description: 헥토파이낸셜 결제 연동 방법을 안내합니다.
 targetVersions:
   - v1
+targetPg: settle
 ---
 
 ## 1. 헥토파이낸셜 채널 설정하기
@@ -17437,19 +17529,19 @@ IMP.request_pay(
 
 - buyer_name?: string
 
-  **구매자 이름**
+  구매자 이름
 
 - buyer_email?: string
 
-  **구매자 이메일**
+  구매자 이메일 주소
 
 - buyer_addr?: string
 
-  **구매자 주소**
+  구매자 주소
 
 - buyer_postcode?: string
 
-  **구매자 우편번호**
+  구매자 우편번호
 
 - company_en?: string
 
@@ -17473,7 +17565,7 @@ IMP.request_pay(
 
 - notice_url?: string | string\[]
 
-  **웹훅 수신 URL**
+  웹훅 URL
 
 - custom_data?: object
 
@@ -18239,6 +18331,7 @@ title: 스마트로(신모듈)
 description: 스마트로 연동 방법을 안내합니다.
 targetVersions:
   - v1
+targetPg: smartro
 versionVariants:
   v2: /opi/ko/integration/pg/v2/smartro-v2
 ---
@@ -18365,11 +18458,11 @@ IMP.request_pay(
 
 - buyer_name?: string
 
-  **구매자 이름**
+  구매자 이름
 
 - buyer_email?: string
 
-  **구매자 이메일**
+  구매자 이메일 주소
 
 - buyer_tel: string
 
@@ -18379,15 +18472,15 @@ IMP.request_pay(
 
 - buyer_addr?: string
 
-  **구매자 주소**
+  구매자 주소
 
 - buyer_postcode?: string
 
-  **구매자 우편번호**
+  구매자 우편번호
 
 - tax_free?: number
 
-  **면세금액**
+  면세 금액
 
 - vbank_due: string
 
@@ -18429,17 +18522,19 @@ IMP.request_pay(
 
 - notice_url?: string | string\[]
 
-  **웹훅 수신 URL**
+  웹훅 URL
 
 - confirm_url?: string
 
-  **Confirm process URL**
+  Confirm URL
 
 - custom_data?: object
 
   **가맹점 커스텀 데이터**
 
 - bypass?: object
+
+  결제창 호출시, PG사로 bypass 하는 값
 
   - cashReceiptType?: string
 
@@ -18590,15 +18685,15 @@ IMP.request_pay(
 
 - buyer_name?: string
 
-  **구매자 이름**
+  구매자 이름
 
 - buyer_email?: string
 
-  **구매자 이메일**
+  구매자 이메일 주소
 
 - buyer_tel?: string
 
-  **구매자 연락처**
+  구매자 연락처
 
 - m_redirect_url: string
 
@@ -18610,7 +18705,7 @@ IMP.request_pay(
 
 - notice_url?: string | string\[]
 
-  **웹훅 수신 URL**
+  웹훅 URL
 
 - custom_data?: object
 
@@ -18662,6 +18757,7 @@ title: 스마트로(구모듈)
 description: 스마트로 연동 방법을 안내합니다.
 targetVersions:
   - v1
+targetPg: smartro
 ---
 
 <div class="hint" data-style="warning">
@@ -18754,7 +18850,7 @@ IMP.request_pay(
 
 - name: string
 
-  **주문명**
+  주문명
 
 - amount: number
 
@@ -18764,27 +18860,27 @@ IMP.request_pay(
 
 - buyer_name?: string
 
-  **구매자 이름**
+  구매자 이름
 
 - buyer_email?: string
 
-  **구매자 이메일**
+  구매자 이메일 주소
 
 - buyer_tel?: string
 
-  **구매자 연락처**
+  구매자 연락처
 
 - buyer_addr?: string
 
-  **구매자 주소**
+  구매자 주소
 
 - buyer_postcode?: string
 
-  **구매자 우편번호**
+  구매자 우편번호
 
 - escrow?: boolean
 
-  **에스크로 설정여부**
+  에스크로 결제 여부
 
 - digital?: boolean
 
@@ -18802,7 +18898,7 @@ IMP.request_pay(
 
 - vbank_due?: string
 
-  **가상계좌 입금마감일시**
+  가상계좌 입금기한
 
 - period?: object
 
@@ -18826,11 +18922,11 @@ IMP.request_pay(
 
 - notice_url?: string | string\[]
 
-  **웹훅 수신 URL**
+  웹훅 URL
 
 - confirm_url?: string
 
-  **Confirm process URL**
+  Confirm URL
 
 - custom_data?: object
 
@@ -18848,6 +18944,7 @@ title: 스마일페이
 description: 스마일페이 결제 연동방법을 안내합니다.
 targetVersions:
   - v1
+targetPg: smilepay
 ---
 
 ## 1. 스마일페이 채널 설정하기
@@ -18927,7 +19024,7 @@ IMP.request_pay(
 
 - name: string
 
-  **주문명**
+  주문명
 
 - amount: number
 
@@ -18937,11 +19034,11 @@ IMP.request_pay(
 
 - buyer_name?: string
 
-  **구매자 이름**
+  구매자 이름
 
 - buyer_email?: string
 
-  **구매자 이메일**
+  구매자 이메일 주소
 
 - buyer_tel: string
 
@@ -18951,15 +19048,15 @@ IMP.request_pay(
 
 - buyer_addr?: string
 
-  **구매자 주소**
+  구매자 주소
 
 - buyer_postcode?: string
 
-  **구매자 우편번호**
+  구매자 우편번호
 
 - tax_free?: number
 
-  **면세금액**
+  면세 금액
 
 - m_redirect_url?: string
 
@@ -18973,11 +19070,11 @@ IMP.request_pay(
 
 - notice_url?: string | string\[]
 
-  **웹훅 수신 URL**
+  웹훅 URL
 
 - confirm_url?: string
 
-  **Confirm process URL**
+  Confirm URL
 
 - custom_data?: object
 
@@ -18995,6 +19092,7 @@ title: 페이팔(Smart Payment Buttons) 일반결제
 description: 페이팔(Smart Payment Buttons) 일반결제 연동 방법을 안내합니다.
 targetVersions:
   - v1
+targetPg: paypal
 versionVariants:
   v2: /opi/ko/integration/pg/v2/paypal-v2
 ---
@@ -19235,7 +19333,7 @@ attribute가 `paypal-spb`인 elemente도 2개 이상인 경우, “동일한 dat
 
 - buyer_email?: string
 
-  **구매자 이메일 주소**
+  구매자 이메일 주소
 
 - notice_url?: string | string\[]
 
@@ -19298,8 +19396,8 @@ attribute가 `paypal-spb`인 elemente도 2개 이상인 경우, “동일한 dat
 결제 취소 API를 통해 취소 요청을 한 경우 API 응답의 status와 cancel_history 값을 기준으로 취소 승인 여부를 판단해야 합니다.
 status가 cancelled 이고 cancel_history에 취소 요청 내역이 있는 경우 취소가 승인된 것이고 그렇지 않은 경우 취소 승인대기 상태입니다.
 
-콘솔을 통한 취소 요청이 승인대기인 경우 결제내역에서 결제상태는 결제취소로 변경되지 않고
-진행중인 취소요청 내역이 있음이 표시되며 결제내역 상세 화면에서 취소요청내역이 조회됩니다.
+콘솔을 통한 취소 요청이 승인대기인 경우 결제내역 목록에는 별도 표시 없이 기존 결제상태가 유지되며,
+\[통합 결제]의 \[최종 결제상태] 보기에서 \[결제내역 상세] - \[취소요청내역] 탭을 통해 취소 요청을 확인할 수 있습니다.
 취소 요청이 승인대기 상태인 경우 최종적으로 승인되거나 승인되지 않을 수 있기 때문에
 고객사는 최종 취소 처리 결과를 전달받기 위해 고객사 통보 웹훅 기능을 연동해야 합니다.
 
@@ -19742,6 +19840,7 @@ title: 연동 유의사항
 description: (신)페이팔 일반결제(SPB) 이용시 특이사항을 확인할수 있습니다.
 targetVersions:
   - v1
+targetPg: paypal
 ---
 
 <details>
@@ -20079,6 +20178,8 @@ IMP.loadUI 함수를 호출해 페이팔 결제 버튼을 렌더링하면 구매
   (관련 이미지 첨부)
 
 - bypass?: object
+
+  결제창 호출시, PG사로 bypass 하는 값
 
   - paypal_v2?: object
 
@@ -20475,6 +20576,7 @@ title: 브랜드페이 정기결제
 description: 토스페이먼츠 브랜드페이의 카드·계좌로 빌링키를 발급하고 정기결제를 연동하는 방법을 안내합니다.
 targetVersions:
   - v1
+targetPg: toss_brandpay
 ---
 
 토스페이먼츠 브랜드페이에 등록된 카드 또는 계좌로 빌링키를 발급하고, 고객사의 서버에서 원하는 시점에 결제를 요청할 수 있습니다.
@@ -20889,6 +20991,7 @@ title: 토스페이먼츠 브랜드페이
 description: 토스페이먼츠 브랜드페이 연동 방법을 안내합니다.
 targetVersions:
   - v1
+targetPg: toss_brandpay
 ---
 
 브랜드페이의 카드·계좌를 이용한 정기결제는 [브랜드페이 정기결제](https://developers.portone.io/opi/ko/integration/pg/v1/toss-brandpay/billing) 문서를 참고하세요.
@@ -21010,7 +21113,7 @@ IMP.request_pay(
 
 - name: string
 
-  **주문명**
+  주문명
 
 - amount: number
 
@@ -21020,7 +21123,7 @@ IMP.request_pay(
 
 - buyer_name?: string
 
-  **구매자 이름**
+  구매자 이름
 
 - buyer_email?: string
 
@@ -21028,27 +21131,27 @@ IMP.request_pay(
 
 - buyer_tel?: string
 
-  **구매자 연락처**
+  구매자 연락처
 
 - buyer_addr?: string
 
-  **구매자 주소**
+  구매자 주소
 
 - buyer_postcode?: string
 
-  **구매자 우편번호**
+  구매자 우편번호
 
 - tax_free?: number
 
-  **면세금액**
+  면세 금액
 
 - notice_url?: string | string\[]
 
-  **웹훅 수신 URL**
+  웹훅 URL
 
 - confirm_url?: string
 
-  **Confirm process URL**
+  Confirm URL
 
 - custom_data?: object
 
@@ -21062,6 +21165,8 @@ IMP.request_pay(
   UUID 등 유추가 불가능한 무작위 값을 사용하시길 권장드립니다.
 
 - bypass?: object
+
+  결제창 호출시, PG사로 bypass 하는 값
 
   - isCulturalExpense?: boolean
 
@@ -21121,44 +21226,56 @@ IMP.request_pay(
 
 - bypass?: object
 
+  결제창 호출시, PG사로 bypass 하는 값
+
   - toss_brandpay?: object
+
+    토스 브랜드페이 bypass 파라미터
 
     - brandpayOptions?: object
 
-      - buttonStyle?: string
+      loadBrandpay 호출시 전달하는 세번째 파라미터
 
-        **버튼스타일 구분코드**
+      - ui?: object
 
-        - 버튼 스타일입니다. 값을 넣지 않으면 기본값인 `default`로 설정됩니다.
-        - `default`로 설정하면 모서리가 둥글고 주변에 여백을 가진 버튼을 사용할 수 있고, `full`로 설정하면 하단 영역이 전부 채워지는 형태의 버튼을 사용할 수 있습니다.
+        - buttonStyle?: string
 
-      - highlightColor?: string
+          **버튼스타일 구분코드**
 
-        **UI 메인 색상**
+          - 버튼 스타일입니다. 값을 넣지 않으면 기본값인 `default`로 설정됩니다.
+          - `default`로 설정하면 모서리가 둥글고 주변에 여백을 가진 버튼을 사용할 수 있고, `full`로 설정하면 하단 영역이 전부 채워지는 형태의 버튼을 사용할 수 있습니다.
 
-        - UI의 메인 색상입니다.
-        - 값을 넣지 않으면 기본 색상인 `#3182f6`로 설정됩니다.
-        - [웹에서 사용할 수 있는 색상 코드 형식](http://developer.mozilla.org/ko/docs/Web/CSS/color_value)을 모두 사용할 수 있습니다.
+        - highlightColor?: string
 
-      - navigationBar.visible?: boolean
+          **UI 메인 색상**
 
-        **내비게이션 바 사용 여부**
+          - UI의 메인 색상입니다.
+          - 값을 넣지 않으면 기본 색상인 `#3182f6`로 설정됩니다.
+          - [웹에서 사용할 수 있는 색상 코드 형식](http://developer.mozilla.org/ko/docs/Web/CSS/color_value)을 모두 사용할 수 있습니다.
 
-        - 화면 뒤로 가기 기능을 제공하는 내비게이션 바 사용 여부입니다.
-        - 값을 넣지 않으면 기본값인 `true`로 설정됩니다.
-        - 내비게이션 바를 사용하지 않으려면 `false`로 설정해야 합니다.
+        - navigationBar?: object
 
-      - navigationBar.paddingTop?: number
+          - visible?: boolean
 
-        **내비게이션 바 상단 여백**
+            **내비게이션 바 사용 여부**
 
-        - 내비게이션 바 위쪽에 설정할 여백 값입니다. 값의 단위는 `px`입니다.
+            - 화면 뒤로 가기 기능을 제공하는 내비게이션 바 사용 여부입니다.
+            - 값을 넣지 않으면 기본값인 `true`로 설정됩니다.
+            - 내비게이션 바를 사용하지 않으려면 `false`로 설정해야 합니다.
 
-      - labels.oneTouchPay?: string
+          - paddingTop?: number
 
-        **원터치결제 대체 텍스트**
+            **내비게이션 바 상단 여백**
 
-        - UI에 표시되는 `원터치결제`를 대신해 사용할 텍스트입니다. 값을 넣지 않으면 `원터치결제`로 표시됩니다.
+            - 내비게이션 바 위쪽에 설정할 여백 값입니다. 값의 단위는 `px`입니다.
+
+        - labels?: object
+
+          - oneTouchPay?: string
+
+            **원터치결제 대체 텍스트**
+
+            - UI에 표시되는 `원터치결제`를 대신해 사용할 텍스트입니다. 값을 넣지 않으면 `원터치결제`로 표시됩니다.
 
 </div>
 
@@ -21250,6 +21367,8 @@ IMP.request_pay(
 
 - bypass?: object
 
+  결제창 호출시, PG사로 bypass 하는 값
+
   - cashReceiptType?: string
 
     **현금영수증 발급 타입**
@@ -21265,6 +21384,8 @@ IMP.request_pay(
     - 현금영수증 종류에 따라 휴대폰번호, 사업자등록번호, 현금영수증 카드번호를 입력할 수 있습니다.
 
   - toss_brandpay?: object
+
+    토스 브랜드페이 bypass 파라미터
 
     - discountCode?: string
 
@@ -21571,6 +21692,7 @@ title: 토스페이먼츠(구모듈)
 description: 토스페이먼츠 연동 방법을 확인합니다.
 targetVersions:
   - v1
+targetPg: toss
 ---
 
 <div class="hint" data-style="warning">
@@ -21674,7 +21796,7 @@ IMP.request_pay(
 
 - name: string
 
-  **주문명**
+  주문명
 
 - amount: number
 
@@ -21684,31 +21806,31 @@ IMP.request_pay(
 
 - buyer_name?: string
 
-  **구매자 이름**
+  구매자 이름
 
 - buyer_email?: string
 
-  **구매자 이메일**
+  구매자 이메일 주소
 
 - buyer_tel?: string
 
-  **구매자 연락처**
+  구매자 연락처
 
 - buyer_addr?: string
 
-  **구매자 주소**
+  구매자 주소
 
 - buyer_postcode?: string
 
-  **구매자 우편번호**
+  구매자 우편번호
 
 - escrow?: boolean
 
-  **에스크로 설정여부**
+  에스크로 결제 여부
 
 - tax_free?: number
 
-  **면세금액**
+  면세 금액
 
 - vbank_due?: string
 
@@ -21739,11 +21861,11 @@ IMP.request_pay(
 
 - notice_url?: string | string\[]
 
-  **웹훅 수신 URL**
+  웹훅 URL
 
 - confirm_url?: string
 
-  **Confirm process URL**
+  Confirm URL
 
 - custom_data?: object
 
@@ -21869,6 +21991,7 @@ title: 토스페이(tosspay_v2)
 description: 토스페이 연동 방법을 안내합니다.
 targetVersions:
   - v1
+targetPg: tosspay
 versionVariants:
   v2: /opi/ko/integration/pg/v2/tosspay-v2
 ---
@@ -21989,7 +22112,7 @@ IMP.request_pay(
 
 - name: string
 
-  **주문명**
+  주문명
 
 - amount: number
 
@@ -21999,15 +22122,15 @@ IMP.request_pay(
 
 - buyer_name?: string
 
-  **구매자 이름**
+  구매자 이름
 
 - buyer_email?: string
 
-  **구매자 이메일**
+  구매자 이메일 주소
 
 - buyer_tel?: string
 
-  **구매자 연락처**
+  구매자 연락처
 
 - m_redirect_url?: string
 
@@ -22019,11 +22142,11 @@ IMP.request_pay(
 
 - notice_url?: string | string\[]
 
-  **웹훅 수신 URL**
+  웹훅 URL
 
 - confirm_url?: string
 
-  **Confirm process URL**
+  Confirm URL
 
 - custom_data?: object
 
@@ -22034,6 +22157,8 @@ IMP.request_pay(
   **할부 사용 가능 여부**
 
 - bypass?: object
+
+  결제창 호출시, PG사로 bypass 하는 값
 
   - tosspay_v2?: object
 
@@ -22161,6 +22286,8 @@ IMP.request_pay(
 
   - tosspay_v2?: object
 
+    **토스페이 bypass 파라미터**
+
     - encryptedUserCi?: string
 
       **암호화된 사용자 CI**
@@ -22240,6 +22367,7 @@ title: 토스페이(tosspay)
 description: 토스페이 연동 방법을 안내합니다.
 targetVersions:
   - v1
+targetPg: tosspay
 ---
 
 <div class="hint" data-style="info">
@@ -22338,27 +22466,27 @@ IMP.request_pay(
 
 - buyer_name?: string
 
-  **구매자 이름**
+  구매자 이름
 
 - buyer_email?: string
 
-  **구매자 이메일**
+  구매자 이메일 주소
 
 - buyer_tel?: string
 
-  **구매자 연락처**
+  구매자 연락처
 
 - buyer_addr?: string
 
-  **구매자 주소**
+  구매자 주소
 
 - buyer_postcode?: string
 
-  **구매자 우편번호**
+  구매자 우편번호
 
 - tax_free?: number
 
-  **면세금액**
+  면세 금액
 
 - m_redirect_url?: string
 
@@ -22366,11 +22494,11 @@ IMP.request_pay(
 
 - notice_url?: string | string\[]
 
-  **웹훅 수신 URL**
+  웹훅 URL
 
 - confirm_url?: string
 
-  **Confirm process URL**
+  Confirm URL
 
 - custom_data?: object
 
@@ -23148,6 +23276,7 @@ title: 웰컴페이먼츠
 description: 웰컴페이먼츠 연동 방법을 안내합니다.
 targetVersions:
   - v1
+targetPg: welcome
 ---
 
 ## 1. 웰컴페이먼츠 채널 설정하기
@@ -23262,7 +23391,7 @@ IMP.request_pay(
 
 - tax_free?: number
 
-  **면세 금액**
+  면세 금액
 
 - vat_amount?: number
 
@@ -23286,15 +23415,15 @@ IMP.request_pay(
 
 - buyer_email?: string
 
-  **구매자 이메일 주소**
+  구매자 이메일 주소
 
 - buyer_addr?: string
 
-  **구매자 주소**
+  구매자 주소
 
 - buyer_postcode?: string
 
-  **구매자 우편번호**
+  구매자 우편번호
 
 - m_redirect_url?: string
 
@@ -23414,7 +23543,37 @@ IMP.request_pay(
 
 - bypass?: object
 
+  결제창 호출시, PG사로 bypass 하는 값
+
   - welcome?: object
+
+    **웰컴페이먼츠 bypass 파라미터**
+
+    웰컴페이먼츠는 PC 결제 모듈과 모바일 결제 모듈이 분리되어 있기 때문에 bypass 파라미터 또한 PC용과 모바일용이 분리되어 있습니다.
+
+    예시:
+
+    ```json
+    {
+      "bypass": {
+        "welcome": {
+          "logo_url": "https://portone.io/assets/portone.87061e94.avif",
+          "logo_2nd": "https://admin.portone.io/assets/img/auth/lock.png",
+          "acceptmethod": [
+            "SKIN(#C1272C)",
+            "below1000",
+            "ocb"
+          ],
+          "P_CARD_OPTION": "selcode=14",
+          "P_MNAME": "포트원",
+          "P_RESERVED": [
+            "below1000=Y",
+            "noeasypay=Y"
+          ]
+        }
+      }
+    }
+    ```
 
     - logo_url?: string
 
@@ -23424,7 +23583,7 @@ IMP.request_pay(
 
       결제창에 노출 될 서브 로고 URL(크기: 64x13)로 **PC 전용** 파라미터입니다.
 
-    - P_CARD_OPTION?: object
+    - P_CARD_OPTION?: string
 
       **모바일 카드/간편결제 전용** 파라미터입니다.
 
@@ -23441,9 +23600,10 @@ IMP.request_pay(
          예2) selcode=14:onlycard=visa3d
 
          - 안심결제: visa3d
-         - ISP: isp
-         - 간편결제: easypay 중 선택 적 표시
-         - bypass.P_ONLY_EASYPAYCODE?: string
+         - ISP 결제: `isp`
+         - 간편결제: easypay
+
+    - P_ONLY_EASYPAYCODE?: string
 
       카드 결제창 내 렌더링 될 간편 결제 리스트를 의미하며 **모바일 전용** 파라미터입니다.
 
@@ -23642,7 +23802,7 @@ IMP.request_pay(
 
 - buyer_email?: string
 
-  **구매자 이메일 주소**
+  구매자 이메일 주소
 
 - m_redirect_url?: string
 
@@ -23692,17 +23852,19 @@ IMP.request_pay(
     - 1m: 매월 정기결제
     - 1y: 매년 정기결제
 
-  - bypass?: object
+- bypass?: object
 
-    - welcome?: object
+  - welcome?: object
 
-      - logo_url?: string
+    **웰컴페이먼츠 bypass 파라미터**
 
-        결제창에 노출 될 메인 로고 URL(크기: 89x19)로 **PC 전용** 파라미터입니다.
+    - logo_url?: string
 
-      - logo_2nd?: string
+      결제창에 노출 될 메인 로고 URL(크기: 89x19)로 **PC 전용** 파라미터입니다.
 
-        결제창에 노출 될 서브 로고 URL(크기: 64x13)로 **PC 전용** 파라미터입니다.
+    - logo_2nd?: string
+
+      결제창에 노출 될 서브 로고 URL(크기: 64x13)로 **PC 전용** 파라미터입니다.
 
 </details>
 
@@ -23778,6 +23940,8 @@ IMP.request_pay(
 
   웰컴페이먼츠의 경우, 빌링키 발급 동시에 결제 수단은 `phone`만 허용되며 **반드시 `phone`을 필수로 입력해주셔야** 합니다.
 
+- customer_uid: string
+
   **빌링키 발급 수단 고유 ID**
 
   고객사가 구매자의 빌링키 발급 수단을 특정하기 위해 채번한 고유 번호로 빌링키 발급시 필수 입력입니다.
@@ -23802,7 +23966,7 @@ IMP.request_pay(
 
 - buyer_email?: string
 
-  **구매자 이메일 주소**
+  구매자 이메일 주소
 
 - m_redirect_url?: string
 
@@ -23810,7 +23974,7 @@ IMP.request_pay(
 
   주의: 웰컴페이먼츠의 경우 **모바일 환경에서 필수 입력**입니다.
 
-- notice_url?: string 또는 **string\[]**
+- notice_url?: string | string\[]
 
   **트랜잭션 종료 후 웹훅이 발송 될 고객사 서버 URL**
 
@@ -23870,7 +24034,11 @@ IMP.request_pay(
 
 - bypass?: object
 
+  빌링키 발급 및 결제 창 호출시, PG사로 bypass 하는 값
+
   - welcome?: object
+
+    **웰컴페이먼츠 bypass 파라미터**
 
     - acceptmethod?: string\[]
 
@@ -24351,7 +24519,7 @@ app.post("/payment/complete", async (req, res) => {
 
     // 2. 포트원 결제내역 단건조회 API 호출
     const paymentResponse = await fetch(
-      `https://api.iamport.kr/payments/${imp_uid}`,
+      `https://api.iamport.kr/payments/${encodeURIComponent(imp_uid)}`,
       { headers: { Authorization: access_token } },
     );
     if (!paymentResponse.ok)
@@ -24401,7 +24569,7 @@ app.post("/payment/complete", async (req, res) => {
 
     // 1. 포트원 결제내역 단건조회 API 호출
     const paymentResponse = await fetch(
-      `https://api.portone.io/payments/${paymentId}`,
+      `https://api.portone.io/payments/${encodeURIComponent(paymentId)}`,
       { headers: { Authorization: `PortOne ${PORTONE_API_SECRET}` } },
     );
     if (!paymentResponse.ok)
@@ -24556,7 +24724,7 @@ const onetimeResponse = await fetch(
 // customer_uid, card_number, expiry, birth, pwd_2digit 등 정보를 전달받습니다.
 // 포트원 빌링키 발급 API 호출
 const issueResponse = await fetch(
-  `https://api.iamport.kr/subscribe/customers/${customer_uid}`,
+  `https://api.iamport.kr/subscribe/customers/${encodeURIComponent(customer_uid)}`,
   {
     method: "POST",
     headers: {
@@ -24782,7 +24950,7 @@ app.post("/iamport-callback/schedule", async (req, res) => {
     const { access_token } = getToken.data; // 인증 토큰
     // imp_uid로 포트원 서버에서 결제 정보 조회
     const getPaymentData = await axios({
-      url: `https://api.iamport.kr/payments/${imp_uid}`, // imp_uid 전달
+      url: `https://api.iamport.kr/payments/${encodeURIComponent(imp_uid)}`, // imp_uid 전달
       method: "get", // GET method
       headers: { Authorization: access_token },
     });
@@ -24947,15 +25115,11 @@ URL은 관리자 콘솔에서 두 가지 형태로 지원하고 있습니다.
 
 웹훅을 통해 결제 정보를 통보받을 URL을 설정하는 과정은 다음과 같습니다.
 
-(관련 이미지 첨부)
+- 포트원 관리자 콘솔 내 \[결제 연동] → \[연동 정보] → [결제알림(Webhook) 관리](https://admin.portone.io/integration-v2/manage/webhook) 탭을 선택합니다.
 
-- 포트원 관리자 콘솔 내 \[결제 연동] → \[연동 관리] → **\[결제알림(Webhook) 관리]** 탭을 선택합니다.
+- 탭 상단에서 **\[V1 실연동]** 또는 **\[V1 테스트]** 를 선택합니다. (연동 환경에 따라 웹훅 URL을 각각 다르게 설정할 수 있습니다.)
 
-- \[웹훅 버전] 항목에서 **\[결제모듈 V1]** 을 선택합니다.
-
-- \[설정 모드] 항목에서 \[실연동] 또는 \[테스트]를 선택합니다. (연동 환경에 따라 웹훅 URL을 각각 다르게 설정할 수 있습니다.)
-
-- **Endpoint URL**에 웹훅 데이터를 수신할 URL을 입력합니다.
+- **웹훅 URL**에 웹훅 데이터를 수신할 URL을 입력합니다.
 
 - **Content Type**을 설정합니다. `Content Type`은 `application/json`
   또는 `application/x-www-form-urlencoded` 중 하나로 설정할 수 있습니다.
@@ -24965,7 +25129,7 @@ URL은 관리자 콘솔에서 두 가지 형태로 지원하고 있습니다.
 <div class="hint" data-style="info">
 
 `호출 테스트` 버튼을 클릭하면 저장된 URL로 테스트 웹훅이 발송됩니다. 이를 통해 올바른 URL과 Content-Type을 지정했는지 테스트할 수 있습니다.
-콘솔 내 화면에서 Endpoint URL 변경 후 저장하지 않은 채 호출테스트를 시도하시면 이전에 저장된 주소로 발송되오니 주의하시길 바랍니다.
+콘솔 내 화면에서 웹훅 URL 변경 후 저장하지 않은 채 호출테스트를 시도하시면 이전에 저장된 주소로 발송되오니 주의하시길 바랍니다.
 
 </div>
 
@@ -26166,17 +26330,30 @@ versionVariants:
 
 ## 결제요청 파라미터 정의
 
-- channelKey: string
+`IMP.request_pay`의 일반 결제 요청을 기준으로 설명합니다. 이름 뒤에 `?`가 붙은 항목은 선택 사항입니다.
+PG사나 결제수단에 따라 일부 선택 항목이 필수일 수 있습니다.
+
+- 일반 결제와 빌링키 발급을 동반한 결제에는 `name`과 `amount`가 필요합니다.
+- 빌링키만 발급할 때는 `name`과 `amount`를 생략할 수 있습니다.
+- 빌링키를 발급하는 두 경우 모두 `customer_uid`가 필요합니다.
+
+* channelKey?: string
 
   **채널키**
 
-  결제를 진행할 채널을 지정합니다.
+  결제를 진행할 채널을 지정합니다. 신규 연동에서는 채널을 직접 지정할 때 `channelKey`를 사용하세요.
 
   포트원 콘솔 내 \[결제 연동] - \[연동 정보] - \[채널 관리] 에서 확인 가능합니다.
 
   최신 JavaScript SDK 버전부터 사용 가능합니다.
 
-- pg(deprecated)?: string
+* channelGroupId?: string
+
+  **채널 그룹 ID**
+
+  스마트 라우팅을 사용할 때 지정합니다. `channelKey`나 `pg`를 함께 지정하면 `channelGroupId`가 우선합니다.
+
+* pg(deprecated)?: string
 
   **PG사 구분코드**
 
@@ -26239,7 +26416,7 @@ versionVariants:
 
   </div>
 
-- pay_method?: string
+* pay_method?: string
 
   **결제수단 구분코드**
 
@@ -26284,7 +26461,7 @@ versionVariants:
 
   </details>
 
-- escrow?: boolean
+* escrow?: boolean
 
   **에스크로 결제창 활성화 여부**
 
@@ -26296,7 +26473,7 @@ versionVariants:
 
   </div>
 
-- products?: object\[]
+* products?: object\[]
 
   **상품 정보**
 
@@ -26304,29 +26481,25 @@ versionVariants:
 
   **1개의 주문 건에 여러 상품이 결제될 때 상품에 따라 배송이 다르게 이루어지는 경우, 1개의 주문에 여러 배송 정보를 넣기 위해 사용됩니다.**
 
-  상품을 나타내는 아래의 객체들을 갖는 **배열**을 전달해주세요.
+  상품 객체를 담은 **배열**을 전달하세요. 각 상품에는 `id`, `name`, `unitPrice`, `quantity`가 필요합니다.
 
-  - id?: string
+  - id: string
 
     상품 고유 ID
-
-  - name?: string
+  - name: string
 
     상품명
-
   - code?: string
 
     상품 코드
-
-  - unitPrice?: number
+  - unitPrice: number
 
     상품 단위 가격
-
-  - quantity?: number
+  - quantity: number
 
     수량
 
-- merchant_uid?: string
+* merchant_uid?: string
 
   **고객사 주문번호**
 
@@ -26334,33 +26507,33 @@ versionVariants:
   - **40자** 이내로 작성해주세요
   - 결제 승인완료 처리된 주문번호를 동일하게 재설정할 경우 **사전거절** 처리됩니다.
 
-- name?: string
+* name: string
 
   **주문명**
 
   - 40자 이내로 작성해주세요
 
-- amount?: number
+* amount: string | number
 
   **결제금액**
 
-  - 문자열이 아닌 숫자 타입으로 지정해야 하는 점에 유의하세요.
+  숫자(예: `1000`, `14.2`) 또는 문자열(예: `"14.20"`)로 전달할 수 있습니다.
+  소수점 허용 범위는 통화와 PG사에 따라 다릅니다.
 
-- custom_data?: object
+* custom_data?: json
 
   **사용자 정의 데이터**
 
-  - 결제 응답시 **echo** 로 받아보실 수 있는 필드 입니다.
-  - JSON notation(string)으로 저장됩니다.
-  - 주문 건에 대해 부가정보를 저장할 공간이 필요할 때 사용합니다
+  주문에 필요한 부가 정보를 JSON 객체로 전달합니다. 이 데이터는 JSON 문자열로 저장됩니다.
+  결제 콜백에서는 JSON 값으로 받을 수 있으며, PG사와 결제 결과에 따라 생략되거나 `null`일 수 있습니다.
 
-- tax_free?: number
+* tax_free?: number
 
   **면세금액**
 
   - 결제금액 중 면세금액에 해당하는 금액을 입력합니다.
 
-- vat_amount?: number
+* vat_amount?: number
 
   **부가세**
 
@@ -26375,7 +26548,7 @@ versionVariants:
 
   </details>
 
-- currency?: string
+* currency?: string
 
   **결제통화 구분코드**
 
@@ -26404,7 +26577,7 @@ versionVariants:
 
   </details>
 
-- language?: string
+* language?: string
 
   **결제창 언어 설정** (지원되지 않는 일부 PG사 존재)
 
@@ -26418,44 +26591,46 @@ versionVariants:
 
   </details>
 
-- buyer_name?: string
+* buyer_name?: string
 
   **주문자명**
 
-- buyer_tel?: string
+* buyer_tel?: string
 
   **주문자 연락처**
 
   - 일부 PG사에서 해당 필드 누락시 오류 발생
 
-- buyer_email?: string
+* buyer_email?: string
 
   **주문자 이메일**
 
   - 일부 PG사에서 해당 필드 누락시 오류 발생(페이먼트월)
 
-- buyer_addr?: string
+* buyer_addr?: string
 
   **주문자 주소**
 
-- buyer_postcode?: string
+* buyer_postcode?: string
 
   **주문자 우편번호**
 
-- confirm_url?: string
+* confirm_url?: string
 
   [**confirm_process**](https://developers.portone.io/opi/ko/extra/confirm-process/readme-v1) **에 사용할 고객사 endpoint URL**
 
   - 사용 시 기술지원 메일로 별도 요청이 필요합니다. (<tech.support@portone.io>)
 
-- notice_url?: string
+* notice_url?: string | string\[]
 
   **웹훅(Webhook) 수신 URL**
+
+  URL 하나 또는 여러 URL을 담은 배열을 전달할 수 있습니다.
 
   - 포트원 관리자 콘솔에 설정한 웹훅 URL 대신 사용할 웹훅 URL 을 결제 시마다 설정할 수 있습니다.
   - 해당 값 설정 시 관리자 콘솔에 설정한 URL 에는 웹훅 발송이 되지 않는 점에 유의해주세요.
 
-- customer_uid?: string
+* customer_uid?: string
 
   **고객사 정의 빌링키**
 
@@ -26503,7 +26678,7 @@ versionVariants:
 
   **사업자등록번호**
 
-  - 다날 가상계좌 결제수단 사용 시 필수 항목입니다.
+  다날(`danal_tpay`)에서 가상계좌(`vbank`)로 결제할 때는 사업자등록번호 10자리를 문자열로 전달해야 합니다.
 
 - useFreeInterestFromMall?: boolean
 
@@ -26526,6 +26701,8 @@ versionVariants:
 **파라미터 설명**
 
 - display?: object
+
+  **결제창 표시 옵션**
 
   - card_quota: number\[]
 
@@ -26567,7 +26744,11 @@ const param = {
 
 - card?: object
 
+  카드 결제 세부 옵션
+
   - direct?: object
+
+    카드사 다이렉트 호출시, 카드 옵션 정보
 
     - code?: string
 
@@ -26607,7 +26788,11 @@ const param = {
 
 - card?: object
 
+  카드 결제 세부 옵션
+
   - detail?: object\[]
+
+    카드사 렌더링 옵션 정보
 
     - card_code?: string
 
@@ -26637,13 +26822,21 @@ const param = {
 
 - card?: object
 
+  카드 결제 세부 옵션
+
   - detail?: object\[]
+
+    카드사 렌더링 옵션 정보
 
     - card_code?: string
 
       **카드사 금융결제원 표준 코드**
 
       [카드사 코드](https://developers.portone.io/opi/ko/support/code-info/card-code) 참조
+
+    - max_month?: number
+
+      **상점이 무이자 할부 비용을 부담하는 최대 개월 수**
 
     - enabled?: boolean
 
@@ -26666,6 +26859,37 @@ const param = {
 
 </details>
 
+### 카드 포인트 전용 결제창 바로 호출하기
+
+```json
+{
+  "pay_method": "card",
+  "card": {
+    "useCardPointOnly": true
+  }
+}
+```
+
+**파라미터 설명**
+
+- card?: object
+
+  카드 결제 세부 옵션
+
+  - useCardPointOnly?: boolean
+
+    **카드 포인트 전용 결제창 호출 여부**
+
+    `true`로 설정하면 카드 포인트 전용 결제창을 바로 호출합니다. `pay_method`가 `card`인 경우에만 적용됩니다.
+
+<details>
+
+<summary>지원되는 PG사</summary>
+
+- KG이니시스
+
+</details>
+
 
 # https://developers.portone.io/sdk/ko/v1-sdk/javascript-sdk/payrt
 
@@ -26682,7 +26906,8 @@ versionVariants:
 
 <div class="hint" data-style="info">
 
-PG사 또는 결제수단에 따라서 반환되는 속성들이 상이합니다.
+`IMP.request_pay` 콜백에서 받는 필드는 PG사, 결제수단, 거래 유형과 처리 결과에 따라 다릅니다.
+`?`가 붙은 필드는 생략될 수 있습니다.
 
 </div>
 
@@ -26699,7 +26924,7 @@ PG사 또는 결제수단에 따라서 반환되는 속성들이 상이합니다
 
 </div>
 
-- success: boolean
+- success?: boolean
 
   **결제 성공여부**
 
@@ -26711,29 +26936,41 @@ PG사 또는 결제수단에 따라서 반환되는 속성들이 상이합니다
 
   </div>
 
-- error_code: string
+- imp_success?: boolean
+
+  **결제 성공 여부**
+
+  일부 PG사나 결제수단에서 `success` 대신 반환합니다.
+
+- error_code?: string
 
   **결제 실패코드**
 
   결제가 실패하는 경우 PG사 원천코드가 내려갑니다.
 
-- error_msg: string
+- error_msg?: string
 
   **결제 실패메세지**
 
   결제가 실패하는 경우 PG사 원천메세지가 내려갑니다.
 
-- imp_uid: string
+- imp_uid?: string | null
 
   **포트원 고유 결제번호**
 
   success가 false이고 사전 validation에 실패한 경우, imp_uid는 null일 수 있음
 
-- merchant_uid: string
+- merchant_uid?: string
 
   **주문번호**
 
-- pay_method: string
+- customer_uid?: string | null
+
+  **고객사가 지정한 빌링키**
+
+  빌링키 발급 결과에 포함될 수 있습니다.
+
+- pay_method?: string
 
   **결제수단 구분코드**
 
@@ -26774,11 +27011,17 @@ PG사 또는 결제수단에 따라서 반환되는 속성들이 상이합니다
 
   </details>
 
-- paid_amount: **number**
+- paid_amount?: number
 
   **결제금액**
 
-- status: string
+  통화에 따라 소수점이 포함될 수 있습니다.
+
+- currency?: string
+
+  **결제 통화**
+
+- status?: string
 
   **결제상태**
 
@@ -26786,11 +27029,11 @@ PG사 또는 결제수단에 따라서 반환되는 속성들이 상이합니다
   - `paid`(결제완료)
   - `failed`(신용카드 한도 초과, 체크카드 잔액 부족, 브라우저 창 종료 또는 취소 버튼 클릭 등 결제실패 상태)
 
-- name: string
+- name?: string
 
   **주문명**
 
-- pg_provider: string
+- pg_provider?: string
 
   **PG사 구분코드**
 
@@ -26835,16 +27078,18 @@ PG사 또는 결제수단에 따라서 반환되는 속성들이 상이합니다
 
   **간편결제 구분코드**
 
-  결제창에서 간편결제 호출시 결제 승인된 PG사 구분코드
+  PG사 결제창에서 선택한 간편결제사를 나타내는 코드입니다.
 
-  - [x] 일부 PG사 또는 간편결제로 결제가 발생되지 않은 경우 해당 파라미터는 생략됩니다.
+  `IMP.request_pay` 콜백에서는 이 값의 반환이 보장되지 않습니다.
+  간편결제사 정보가 필요하면 서버에서 [결제내역 단건조회 API](https://developers.portone.io/api/rest-v1/payment?v=v1#get%20%2Fpayments%2F%7Bimp_uid%7D)의
+  `emb_pg_provider`를 확인하세요. PG사나 결제수단에 따라 조회 결과에도 값이 없을 수 있습니다.
 
   <details>
 
   <summary>상세코드 확인하기</summary>
 
   - naverpay
-  - kakopay
+  - kakaopay
   - payco
   - samsungpay
   - ssgpay
@@ -26857,39 +27102,45 @@ PG사 또는 결제수단에 따라서 반환되는 속성들이 상이합니다
 
   </details>
 
-- pg_tid: string
+- pg_tid?: string
 
   **PG사 거래번호**
 
   PG사에서 거래당 고유하게 부여하는 거래번호입니다.
 
-- buyer_name: string
+- buyer_name?: string
 
   **주문자명**
 
-- buyer_email: string
+- buyer_email?: string
 
   **주문자 Email**
 
-- buyer_tel: string
+- buyer_tel?: string
 
   **주문자 연락처**
 
-- buyer_addr: string
+- buyer_addr?: string
 
   **주문자 주소**
 
-- buyer_postcode: string
+- buyer_postcode?: string
 
   **주문자 우편번호**
 
-- custom_data: string
+- custom_data?: JsonValue
 
-  **고객사 임의 지정 데이터**
+  **고객사가 지정한 부가 정보**
 
-- paid_at: string
+  `JsonValue`는 객체, 배열, 문자열, 숫자, 불리언 또는 `null`입니다.
+  예를 들어 요청에 `{ "orderId": 7 }`을 전달하면 콜백에서 객체로 받을 수 있습니다.
+  PG사와 결제 결과에 따라 이 필드가 생략되거나 값이 `null`일 수 있습니다.
 
-  **결제승인시각 (UNIX timestamp)**
+- paid_at?: number
+
+  **결제 승인 시각**
+
+  초 단위의 Unix 타임스탬프입니다. 승인 시각이 없으면 `0`이 반환될 수 있습니다.
 
   <div class="hint" data-style="info">
 
@@ -27110,16 +27361,10 @@ description: >-
 
 ## 관리자 계정 관리
 
-_파란색 부분은 사용 가능한 버튼 표기입니다_
-
-(이미지 첨부: 관리자 계정 시점)
-
-(이미지 첨부: 그 외 계정 시점)
+관리자 콘솔의 **설정** → [관리자 계정 관리](https://admin.portone.io/merchant?tab=accounts)에서 고객사 계정을 관리합니다. 조회 권한만 있는 계정에는 **관리자 계정**으로 표시됩니다.
 
 - 관리자 계정은 해당 화면에서 고객사에 소속된 계정들을 신규 생성, 발급, 역할 및 정보 수정, 삭제 하실 수 있습니다.
 - 나머지 계정은 해당 화면을 통해 고객사에 소속된 계정들을 조회하실 수 있습니다.
-
-![](</gitbook-assets/ko/image (175).png>) ![](</gitbook-assets/ko/image (126).png>)
 
 ## 고객사, 하위 상점 체계
 
@@ -27133,15 +27378,13 @@ _파란색 부분은 사용 가능한 버튼 표기입니다_
 
 ## 하위 상점 관리
 
-### 고객사 관리자 계정 시점
+관리자 콘솔의 **설정** → [하위 상점 관리](https://admin.portone.io/merchant?tab=stores)에서 하위 상점을 선택합니다. 조회 권한만 있는 계정에는 **하위 상점**으로 표시됩니다.
 
-(이미지 첨부: 고객사 관리자 계정 계정 시점)
+### 고객사 관리자 계정 시점
 
 - 고객사 관리자 계정은 하위상점을 추가, 수정 할 수 있으며 해당 하위상점의 소속된 계정을 생성, 수정, 삭제 하실 수 있으십니다.
 
 #### 하위상점 추가 및 수정
-
-![](</gitbook-assets/ko/image (237).png>) ![](</gitbook-assets/ko/image (200).png>)
 
 - 상점 명 입력, 사용할 결제채널 선택, 서비스 url 입력, 담당자 정보 입력, 티어코드 입력 후 하위상점을 추가하실 수 있습니다
   - 사용할 결제 채널은 전자결제 신청하기를 통해서 발급되고 연동에서 관리중인 고객사의 결제채널을 할당 해 줄 수 있습니다.
@@ -27150,34 +27393,16 @@ _파란색 부분은 사용 가능한 버튼 표기입니다_
 
 #### 하위계정 추가
 
-![](</gitbook-assets/ko/image (267).png>) ![](</gitbook-assets/ko/image (173).png>)
-
 - 계정 아이디, 역할 (Manager, Read Only), 메모를 입력하신 뒤 하위계정을 생성 하실 수 있습니다.
-
-### 그 외 계정 시점
-
-(이미지 첨부: 관리자 계정 외 고객사 계정 시점)
-
-(이미지 첨부: 하위 상점 매니저 계정 시점)
-
-(이미지 첨부: 매니저 계정 외 하위 상점 계정 시점)
 
 ## 하위상점별 웹훅 설정 <a href="#agency-webhook" id="agency-webhook" />
 
-하위상점 수정에서 결제알림 동일 설정 옵션을 해제하면 하위상점별 웹훅 설정을 할 수 있습니다.
+하위 상점의 웹훅 설정에서 대표 상점과 동일하게 설정하는 옵션을 해제하면 하위상점별 웹훅 설정을 할 수 있습니다.
 
-1. 상점/계정 관리에서 하위상점 관리 > 별도로 웹훅을 설정할 하위상점 선택
-2. 하위상점 수정에서 `결제알림은 대표 상점과 동일하게 설정할게요` 체크박스 해제
-3. 결제 연동에서 별도로 웹훅을 설정할 하위상점으로 변경
-4. 결제알림(Webhook) 관리 탭에서 설정
-
-(관련 이미지 첨부)
-
-하단의 결제알림 동일설정 체크박스를 해제해주세요
-
-(관련 이미지 첨부)
-
-웹훅 연동을 원하시는 하위상점을 선택한 뒤 결제알림 관리 탭에서 웹훅을 수정해주세요.
+1. **결제 연동** → [연동 정보](https://admin.portone.io/integration-v2)에서 화면 상단의 상점 선택 메뉴로 별도로 웹훅을 설정할 하위 상점을 선택합니다.
+2. [결제알림(Webhook) 관리](https://admin.portone.io/integration-v2/manage/webhook) 탭에서 설정할 버전과 환경(예: **V2 실연동**)을 선택합니다.
+3. `웹훅 설정을 대표 상점과 동일하게 설정할게요.` 체크박스를 해제합니다.
+4. 웹훅 URL을 입력하고 `저장`을 클릭합니다.
 
 
 # https://developers.portone.io/opi/ko/console/guide/billing-payments
@@ -27192,6 +27417,8 @@ targetVersions:
   - v2
 ---
 
+관리자 콘솔에서 **통합 조회** > [빌링 결제](https://admin.portone.io/payments/schedule)를 열고, 빌링 결제 내역이나 캘린더를 확인하세요.
+
 <div class="hint" data-style="info">
 
 빌링결제 상세 내역 조회 및 캘린더의 경우 상점별로 데이터가 표시됩니다.
@@ -27201,7 +27428,7 @@ targetVersions:
 
 ## 상세 내역 조회
 
-(이미지 첨부: \[결제] - \[빌링결제 내역 조회] 예시 화면)
+(이미지 첨부: \[통합 조회] - \[빌링 결제] 화면 예시)
 
 <!-- VERSION-SPECIFIC: V1 ONLY CONTENT START -->
 
@@ -27283,8 +27510,6 @@ targetVersions:
 
 ### 리커버리
 
-(이미지 첨부: \[결제] - \[빌링결제 내역 조회] - \[리커버리] 화면 예시)
-
 전날 실패한 모든 빌링결제를 매일 설정한 시간에 자동으로 재시도합니다.
 예를 들어 리커버리 시간을 16시로 설정한 경우 매일 16시에 전날 00시\~23시59분까지 발생한 결제 실패 건에 대해
 일괄 재시도를 시도합니다. 이 때, 결제 실패된 경우 다음 날 리커버리 항목에 포함되며, 결제 성공 상태가 될 때까지
@@ -27343,17 +27568,7 @@ targetVersions:
 해당 모달에서 결제 건의 상세정보, 예약해지 및 변경, 예약 결제 히스토리를 확인할 수 있습니다.
 
 - 상세정보 카테고리에서는 고객정보, 예약정보 등을 확인할 수 있습니다.
-
 - 예약 해지 변경 카테고리에서는 예약 해지 또는 예약일 변경을 할 수 있습니다.
-
-  <details>
-
-  <summary>예약 상태 건 클릭 시 상세 조회 화면 예시</summary>
-
-  (관련 이미지 첨부)
-
-  </details>
-
 - 예약 결제 히스토리 카테고리에서는 해당 거래 건의 상태 변경 히스토리를 확인할 수 있습니다.
 
 </li>
@@ -27425,17 +27640,7 @@ targetVersions:
 해당 모달에서 결제 건의 상세정보, 재시도 재예약, 예약 결제 히스토리를 확인할 수 있습니다.
 
 - 상세정보 카테고리에서는 고객정보, 예약정보 등을 확인할 수 있습니다.
-
 - 재시도 재예약 카테고리에서는 해당 건을 즉시 재시도하거나 결제를 재예약할 수 있습니다.
-
-  <details>
-
-  <summary>실패 상태 건 클릭 시 상세 조회 화면 예시</summary>
-
-  (관련 이미지 첨부)
-
-  </details>
-
 - 예약 결제 히스토리 카테고리에서는 해당 거래 건의 상태 변경 히스토리를 확인할 수 있습니다.
 
 </li>
@@ -27465,17 +27670,7 @@ targetVersions:
 해당 모달에서 결제 건의 상세정보, 재예약, 예약 결제 히스토리를 확인할 수 있습니다.
 
 - 상세정보 카테고리에서는 고객정보, 예약정보 등을 확인할 수 있습니다.
-
 - 재예약 카테고리에서는 해당 건을 다시 재예약할 수 있습니다.
-
-  <details>
-
-  <summary>해지 상태 건 클릭 시 상세 조회 화면 예시</summary>
-
-  (관련 이미지 첨부)
-
-  </details>
-
 - 예약 결제 히스토리 카테고리에서는 해당 거래 건의 상태 변경 히스토리를 확인할 수 있습니다.
 
 </li>
@@ -27483,8 +27678,6 @@ targetVersions:
 </ul>
 
 ## 빌링결제 캘린더
-
-(이미지 첨부: \[결제] - \[빌링결제 캘린더] 예시 화면)
 
 빌링결제 캘린더에서는 빌링결제 건에 대한 월간/일간 데이터를 확인할 수 있습니다.
 
@@ -27509,7 +27702,7 @@ targetVersions:
 title: 연동 정보
 description: >-
   포트원 결제 모듈을 사용하기 위한 연동 설정을 관리할 수 있습니다. 결제대행사 채널 관리, 식별코드 및 API Keys, 결제알림(웹훅)
-  관리, 추가 설정 관리 방법에 대해 안내합니다.
+  관리, 화이트리스트 관리, 본인인증 개인정보 보관기간 설정 방법에 대해 안내합니다.
 targetVersions:
   - v1
   - v2
@@ -27522,23 +27715,28 @@ targetVersions:
 
 ### 연동 방법
 
+관리자 콘솔의 \[결제 연동] → \[연동 정보] → [채널 관리](https://admin.portone.io/integration-v2/manage/channel)에서 \[채널 추가]를 클릭하세요.
+
+<div class="hint" data-style="info">
+
+채널은 대표 상점에서만 추가할 수 있습니다.
+하위 상점에서 사용할 채널은 \[설정] → [하위 상점 관리](https://admin.portone.io/merchant?tab=stores)에서 하위 상점을 추가하거나 수정할 때 할당하세요.
+
+</div>
+
 <div class="tabs-container">
 
 <div class="tabs-content" data-title="테스트 연동">
 
 #### 테스트 환경 채널 연동 방법
 
-(관련 이미지 첨부)
+1. `환경`을 `테스트`로 선택해 주세요.
 
-1. 연동 모드를 `테스트`로 변경해 주세요.
 2. 사용할 `결제대행사`를 선택해 주세요.
 
-(관련 이미지 첨부)
+3. 연동할 결제방식 및 결제수단에 따라 `결제 모듈`을 선택해 주세요.
 
-5. 연동할 결제방식 및 결제수단에 따라 `결제 모듈`을 선택해 주세요.
-6. `다음` 버튼을 클릭해 주세요.
-
-(관련 이미지 첨부)
+4. `다음` 버튼을 클릭해 주세요.
 
 5. `채널 이름`은 원하시는 이름으로 입력해 주세요. 채널 이름은 채널 목록에 표시되므로 사용자가 구분할 수 있는 값으로 입력하여 사용해 주세요. ex) KCP 정기결제용
    (공용 테스트 채널이 제공되는 결제대행사의 경우 MID 선택 시 자동으로 표시됩니다.)
@@ -27551,9 +27749,9 @@ targetVersions:
 
 9. `과세구분`을 선택해 주세요. 과세 혹은 면세 설정 시 \[결제사 정산] 메뉴에서 부가세 신고 참고 자료용 데이터에 적용됩니다.
 
-10. `저장`버튼을 눌러 채널을 추가를 완료합니다.
+10. `저장` 버튼을 눌러 채널 추가를 완료합니다.
 
-<div class="hint" data-Style="info">
+<div class="hint" data-style="info">
 
 채널 등록 시 결제대행사별 저장하는 파라미터가 다릅니다. 파라미터 정보 확인은 하단의 \[결제대행사 선택하여 연동하기]를 확인해주세요.
 
@@ -27565,25 +27763,17 @@ targetVersions:
 
 #### 운영 환경 채널 연동 방법
 
-(관련 이미지 첨부)
-
-1. 연동 모드를 `실연동`으로 변경해 주세요.
+1. `환경`을 `실연동`으로 선택해 주세요.
 2. 사용할 `결제대행사`를 선택해 주세요.
-
-(관련 이미지 첨부)
-
 3. 연동할 결제방식 및 결제수단에 따라 `결제 모듈`을 선택해 주세요.
 4. `다음` 버튼을 클릭해 주세요.
-
-(관련 이미지 첨부)
-
 5. `채널 이름`은 원하시는 이름으로 입력해 주세요. 채널 이름은 채널 목록에 표시되므로 사용자가 구분할 수 있는 값으로 입력하여 사용해 주세요. ex) KCP 정기결제용
 6. `채널 속성`을 선택해 주세요. 기본적으로 `결제`가 선택됩니다. 본인인증 용도로 채널을 연동하시는 경우 `본인인증`을 선택해 주세요.
 7. 결제대행사와 계약 후 발급 받은 `상점 아이디`와 추가 정보를 입력해 주세요.
 8. `과세구분`을 선택해 주세요. 과세 혹은 면세 설정 시 \[결제사 정산]메뉴에서 부가세 신고 참고 자료용 데이터에 적용됩니다.
-9. `저장`버튼을 눌러 채널을 추가를 완료합니다.
+9. `저장` 버튼을 눌러 채널 추가를 완료합니다.
 
-<div class="hint" data-Style="info">
+<div class="hint" data-style="info">
 
 채널 등록 시 결제대행사별 저장하는 파라미터가 다릅니다. 파라미터 정보 확인은 하단의 \[결제대행사 선택하여 연동하기]를 확인해주세요.
 
@@ -27623,9 +27813,7 @@ targetVersions:
 
 <!-- VERSION-SPECIFIC: V1 ONLY CONTENT START -->
 
-- 관리자 콘솔 화면에서 \[결제 연동] → \[연동 관리] → \[식별코드·API Keys] 메뉴에서 \[V1 API]를 선택하여 고객사 식별코드, REST API Key, REST API Secret을 확인할 수 있습니다.
-
-(관련 이미지 첨부)
+- 관리자 콘솔 화면에서 \[결제 연동] → \[연동 정보] → [식별코드 ・ API Keys](https://admin.portone.io/integration-v2/manage/api-keys) 메뉴에서 \[V1 API]를 선택하여 고객사 식별코드, REST API Key, REST API Secret을 확인할 수 있습니다.
 
 ### 고객사 식별코드
 
@@ -27640,7 +27828,7 @@ targetVersions:
 
 <div class="hint" data-style="danger">
 
-REST API Key, REST API Secret **결제 거래 건을 컨트롤할 수 있는 민감 정보**로 외부로 유출되지 않도록 주의가 필요합니다.
+REST API Key와 REST API Secret은 **결제 거래 건을 제어할 수 있는 민감 정보**이므로 외부로 유출되지 않도록 주의가 필요합니다.
 
 </div>
 
@@ -27652,9 +27840,7 @@ REST API Key, REST API Secret **결제 거래 건을 컨트롤할 수 있는 민
 
 포트원 V2 결제 모듈 연동 시 필요한 상점 아이디(Store ID)를 복사할 수 있습니다.
 
-(관련 이미지 첨부)
-
-- 관리자 콘솔 화면에서 \[결제 연동] → \[연동 관리] 화면에서 상점 아이디를 복사할 수 있습니다.
+- 관리자 콘솔 화면에서 \[결제 연동] → \[연동 정보] → [식별코드 ・ API Keys](https://admin.portone.io/integration-v2/manage/api-keys) 메뉴에서 \[V2 API]를 선택하면 `Store ID` 항목에서 상점 아이디를 복사할 수 있습니다.
 
 <div class="hint" data-style="info">
 
@@ -27672,12 +27858,9 @@ REST API Key, REST API Secret **결제 거래 건을 컨트롤할 수 있는 민
 V2 API를 연동하기 위해서는 V2 API Secret을 별도로 발급한 후 사용이 가능합니다.
 V2 API Secret 은 **Owner, Admin** 계정에서만 발급 및 삭제가 가능합니다.
 
-(관련 이미지 첨부)
-
-- 관리자 콘솔 화면에서 \[결제연동] → \[연동 관리] → \[식별코드·API Keys] 메뉴에서 \[V2 API]를 선택합니다.
-- `새로운 API Secret 발급`을 클릭합니다.
-- Secret 목록에 표시될 `Secret 이름`을 입력하고 `만료 기한`을 선택한 후 `생성`을 클릭합니다.
-- 생성된 Secret을 복사합니다. `API Secret을 확인했습니다`를 누른 후엔 Secret 값을 확인할 수 없으니 주의해 주세요.
+- 관리자 콘솔 화면에서 \[결제 연동] → \[연동 정보] → [식별코드 ・ API Keys](https://admin.portone.io/integration-v2/manage/api-keys) 메뉴에서 \[V2 API]를 선택합니다.
+- Secret 목록에 표시될 `V2 Secret 이름`을 입력하고 `만료 기한`을 선택한 후 `발급`을 클릭합니다.
+- 화면에 표시된 Secret을 복사합니다. `확인`을 누르거나 페이지를 벗어난 후에는 Secret 값을 다시 확인할 수 없으니 주의해 주세요.
 
 <div class="hint" data-style="danger">
 
@@ -27734,15 +27917,11 @@ URL은 관리자 콘솔에서 두 가지 형태로 지원하고 있습니다.
 
 웹훅을 통해 결제 정보를 통보받을 URL을 설정하는 과정은 다음과 같습니다.
 
-(관련 이미지 첨부)
+- 포트원 관리자 콘솔 내 \[결제 연동] → \[연동 정보] → [결제알림(Webhook) 관리](https://admin.portone.io/integration-v2/manage/webhook) 탭을 선택합니다.
 
-- 포트원 관리자 콘솔 내 \[결제 연동] → \[연동 관리] → **\[결제알림(Webhook) 관리]** 탭을 선택합니다.
+- 탭 상단에서 **\[V1 실연동]** 또는 **\[V1 테스트]** 를 선택합니다. (연동 환경에 따라 웹훅 URL을 각각 다르게 설정할 수 있습니다.)
 
-- \[웹훅 버전] 항목에서 **\[결제모듈 V1]** 을 선택합니다.
-
-- \[설정 모드] 항목에서 \[실연동] 또는 \[테스트]를 선택합니다. (연동 환경에 따라 웹훅 URL을 각각 다르게 설정할 수 있습니다.)
-
-- **Endpoint URL**에 웹훅 데이터를 수신할 URL을 입력합니다.
+- **웹훅 URL**에 웹훅 데이터를 수신할 URL을 입력합니다.
 
 - **Content Type**을 설정합니다. `Content Type`은 `application/json`
   또는 `application/x-www-form-urlencoded` 중 하나로 설정할 수 있습니다.
@@ -27752,7 +27931,7 @@ URL은 관리자 콘솔에서 두 가지 형태로 지원하고 있습니다.
 <div class="hint" data-style="info">
 
 `호출 테스트` 버튼을 클릭하면 저장된 URL로 테스트 웹훅이 발송됩니다. 이를 통해 올바른 URL과 Content-Type을 지정했는지 테스트할 수 있습니다.
-콘솔 내 화면에서 Endpoint URL 변경 후 저장하지 않은 채 호출테스트를 시도하시면 이전에 저장된 주소로 발송되오니 주의하시길 바랍니다.
+콘솔 내 화면에서 웹훅 URL 변경 후 저장하지 않은 채 호출테스트를 시도하시면 이전에 저장된 주소로 발송되오니 주의하시길 바랍니다.
 
 </div>
 
@@ -27760,15 +27939,11 @@ URL은 관리자 콘솔에서 두 가지 형태로 지원하고 있습니다.
 
 <!-- VERSION-SPECIFIC: V2 ONLY CONTENT START -->
 
-(관련 이미지 첨부)
+- 포트원 관리자 콘솔 내 \[결제 연동] → \[연동 정보] → [결제알림(Webhook) 관리](https://admin.portone.io/integration-v2/manage/webhook) 탭을 선택합니다.
 
-- 포트원 관리자 콘솔 내 \[결제 연동] → \[연동 관리] → **\[결제알림(Webhook) 관리]** 탭을 선택합니다.
+- 탭 상단에서 **\[V2 실연동]** 또는 **\[V2 테스트]** 를 선택합니다. (연동 환경에 따라 웹훅 URL을 각각 다르게 설정할 수 있습니다.)
 
-- \[웹훅 버전] 항목에서 **\[결제모듈 V2]** 를 선택합니다.
-
-- \[설정 모드] 항목에서 \[실연동] 또는 \[테스트]를 선택합니다. (연동 환경에 따라 웹훅 URL을 각각 다르게 설정할 수 있습니다.)
-
-- **Endpoint URL**에 웹훅 데이터를 수신할 URL을 입력합니다.
+- **웹훅 URL**에 웹훅 데이터를 수신할 URL을 입력합니다.
 
 - **Content Type**을 설정합니다. `Content Type`은 `application/json` 또는
   `application/x-www-form-urlencoded` 중 하나로 설정할 수 있습니다.
@@ -27778,21 +27953,20 @@ URL은 관리자 콘솔에서 두 가지 형태로 지원하고 있습니다.
 <div class="hint" data-style="info">
 
 `호출 테스트` 버튼을 클릭하면 저장된 URL로 테스트 웹훅이 발송됩니다. 이를 통해 올바른 URL과 Content-Type을 지정했는지 테스트할 수 있습니다.
-콘솔 내 화면에서 Endpoint URL 변경 후 저장하지 않은 채 호출테스트를 시도하시면 이전에 저장된 주소로 발송되오니 주의하시길 바랍니다.
+콘솔 내 화면에서 웹훅 URL 변경 후 저장하지 않은 채 호출테스트를 시도하시면 이전에 저장된 주소로 발송되오니 주의하시길 바랍니다.
 
 </div>
 
 <!-- VERSION-SPECIFIC: V2 ONLY CONTENT END -->
 
-## 추가 설정 관리
+## 화이트리스트
 
 <!-- VERSION-SPECIFIC: V1 ONLY CONTENT START -->
 
 ### 화이트리스트(whitelist) 관리
 
-(관련 이미지 첨부)
-
-- 결제 요청 시 허용할 IP대역대를 관리할 수 있습니다.
+- 관리자 콘솔의 \[결제 연동] → \[연동 정보] → [보안 설정](https://admin.portone.io/integration/manage?tab=security) 탭에서 결제 요청 시 허용할 IP 대역을 관리할 수 있습니다.
+  `화이트리스트 사용`을 켜고 허용할 규칙(IP/CIDR)을 추가하세요.
 
 - 포트원 관리자의 IP보안설정에 입력하는 값은 IP가 아닌 CIDR 블록방식 으로 입력하셔야 합니다.
   예를 들어 입력 하시고자 하는 IP가 `1.1.1.1` 이라고 가정 했을때 해당 IP 하나만 허용하고 싶으시다면
@@ -27809,6 +27983,36 @@ URL은 관리자 콘솔에서 두 가지 형태로 지원하고 있습니다.
 
 <!-- VERSION-SPECIFIC: V2 ONLY CONTENT END -->
 
+## 본인인증 개인정보 보관기간
+
+관리자 콘솔의 \[결제 연동] → \[연동 정보] → [보안 설정](https://admin.portone.io/integration/manage?tab=security) 탭에서 포트원에 저장된 본인인증 개인정보의 보관기간을 설정할 수 있습니다.
+
+- 인증 완료 후 보관기간이 지난 건의 개인정보는 순차적으로 자동 삭제됩니다.
+- `1일`, `7일`, `30일`, `90일`, `180일`, `365일` 중에서 선택할 수 있습니다. 기본값은 `미설정`이며, 이 경우 자동으로 삭제되지 않습니다.
+- 상점별로 설정하며, V1과 V2 본인인증 건에 함께 적용됩니다.
+
+<div class="hint" data-style="danger">
+
+보관기간은 **설정 전에 인증한 건에도 적용**되며, 삭제된 개인정보는 복구할 수 없습니다.
+
+</div>
+
+<!-- VERSION-SPECIFIC: V1 ONLY CONTENT START -->
+
+삭제된 건을 [조회](https://developers.portone.io/api/rest-v1/certification?v=v1#get%20%2Fcertifications%2F%7Bimp_uid%7D)하면 `name`, `phone`, `unique_key`, `unique_in_site`는 `[MASKED]`로, `birthday`는 빈 값으로 표시됩니다.
+
+특정 건을 바로 삭제하려면 [본인인증 정보삭제 API](https://developers.portone.io/api/rest-v1/certification?v=v1#delete%20%2Fcertifications%2F%7Bimp_uid%7D)를 이용해 주세요.
+
+<!-- VERSION-SPECIFIC: V1 ONLY CONTENT END -->
+
+<!-- VERSION-SPECIFIC: V2 ONLY CONTENT START -->
+
+삭제된 건을 [조회](https://developers.portone.io/api/rest-v2/identityVerification?v=v2#get%20%2Fidentity-verifications%2F%7BidentityVerificationId%7D)하면 `name`, `phoneNumber`, `ci`, `di`는 `[MASKED]`로 표시되고, `birthDate`, `gender`, `operator`, `isForeigner`는 응답에 포함되지 않습니다.
+
+특정 건을 바로 삭제하려면 [본인인증 삭제 API](https://developers.portone.io/api/rest-v2/identityVerification?v=v2#delete%20%2Fidentity-verifications%2F%7BidentityVerificationId%7D)를 이용해 주세요.
+
+<!-- VERSION-SPECIFIC: V2 ONLY CONTENT END -->
+
 
 # https://developers.portone.io/opi/ko/console/guide/home
 
@@ -27819,12 +28023,12 @@ description: >-
   안내합니다.
 ---
 
-(이미지 첨부: 관리자콘솔-홈 화면 예시)
+(이미지 첨부: 관리자 콘솔 홈 화면 예시 (테스트 데이터 활성화))
 
 ## 대시보드
 
 1주/1개월/6개월/사용자 선택 기간에 따른 일간 결제 데이터를 확인할 수 있습니다.
-아직 실 결제가 일어나지 않은 경우 오른쪽 상단에 \[테스트 데이터]를 활성화하여 대시보드 그래프 예시 등을
+아직 실 결제가 일어나지 않은 경우 \[테스트 데이터]를 활성화하여 대시보드 그래프 예시 등을
 확인할 수 있습니다.
 
 - 거래액 : 결제승인이 발생한 모든 금액이 표시됩니다. 현재 결제 상태가 승인(`PAID`)
@@ -27903,7 +28107,9 @@ targetVersions:
   - v2
 ---
 
-(관련 이미지 첨부)
+관리자 콘솔에서 **통합 조회** > [통합 결제](https://admin.portone.io/payments)를 열면 결제 내역을 확인할 수 있습니다.
+
+(이미지 첨부: \[통합 조회] - \[통합 결제] 화면 예시)
 
 ## 기준 시각
 
@@ -28224,17 +28430,12 @@ targetVersions:
 
 ## 프로모션 생성하기
 
-프로모션 결제를 사용하기 위해서는 포트원 관리자콘솔 내 \[프로모션]에서 프로모션 설정이 필요합니다.
+프로모션 결제를 사용하기 위해서는 관리자 콘솔의 **부가서비스** > [프로모션](https://admin.portone.io/promotions)에서 프로모션 설정이 필요합니다.
 프로모션은 상점별로 생성하여 사용할 수 있으며, 하위상점을 사용하시는 고객사의 경우 프로모션을 각각 생성하여 사용하시길 권장드립니다.
 
-1. 포트원 콘솔 내에서 \[프로모션]을 클릭하세요.
-2. \[+ 프로모션 추가]를 클릭하세요.
-
-(이미지 첨부: 콘솔 내 프로모션 화면 예시 1)
-
+1. 관리자 콘솔에서 **부가서비스** > [프로모션](https://admin.portone.io/promotions)을 여세요.
+2. \[프로모션 추가]를 클릭하세요.
 3. **프로모션 추가** 화면에서 다음 정보를 입력하세요.
-
-(이미지 첨부: 콘솔 내 프로모션 화면 예시 2)
 
 - \[프로모션 이름] : 생성된 프로모션을 고객사에서 구분할 수 있는 이름을 입력하시길 권장드립니다.
 
@@ -28260,12 +28461,7 @@ targetVersions:
 
 1. 생성된 프로모션 우측에 \[...]을 클릭하세요.
 2. \[수정]을 클릭하세요.
-
-(이미지 첨부: 콘솔 내 프로모션 화면 예시 3)
-
 3. **프로모션 수정** 화면에서 원하는 정보를 수정하세요.
-
-(이미지 첨부: 콘솔 내 프로모션 화면 예시 4)
 
 - **예정** 상태인 경우, 프로모션 아이디를 제외한 모든 정보를 수정할 수 있습니다.
 - **일시중지**, **진행중**, **예산소진** 상태인 경우 프로모션 이름 및 프로모션 일정만 수정할 수 있습니다.
@@ -28370,34 +28566,28 @@ title: 전자결제 신청
 description: 결제대행사 및 결제수단을 선택하고 전자결제를 신청하는 과정을 안내합니다.
 ---
 
-포트원 관리자콘솔에서 [로그인](https://admin.portone.io/auth/signin)을 한 뒤 좌측 하단에 있는
-**\[전자결제 신청]** 버튼을 클릭하면 고객사가 사용하고자 하는 모든 결제 수단과 이를 지원하는 결제대행사를
+포트원 관리자콘솔에서 [로그인](https://admin.portone.io/auth/signin)을 한 뒤 사이드바 하단의
+**\[전자결제 신청]** 카드에서 [신청하기](https://admin.portone.io/onboarding) 버튼을 클릭하면 고객사가 사용하고자 하는 모든 결제 수단과 이를 지원하는 결제대행사를
 신청할 수 있는 페이지로 이동합니다.
-
-(관련 이미지 첨부)
 
 ## 시작하기
 
-(관련 이미지 첨부)
-
-- \[개인정보 제 3자 제공], \[개인정보 수집 및 이용] 약관을 확인하시고 동의하는 경우 체크합니다.
+- \[개인정보 제 3자 제공], \[개인정보 수집 및 이용], \[정산정보 수집 및 이용] 약관을 확인하시고 동의하는 경우 체크합니다.
 
 - `개발 연동 테스트` 를 누르면 `결제 연동` 페이지로 이동합니다.
   `결제 연동` 페이지에서 테스트 채널을 추가하여 전자결제 신청 전에 결제 테스트를 해볼 수 있습니다.
 
-- `시작하기`를 누르면 `비즈니스 인증` 페이지로 이동합니다.
+- `동의하고 신청하기`를 누르면 `비즈니스 인증` 페이지로 이동합니다.
   `비즈니스 인증` 페이지에서 사업자 정보를 추가한 후 전자결제 신청을 진행할 수 있습니다.
 
 - 우측 상단 `서비스 둘러보기`를 클릭하면 해당 페이지에서 벗어나 포트원 관리자콘솔을 둘러볼 수 있습니다.
 
-- 우측 상단 `이미 가입된 결제대행사가 있어요`를 클릭하면 포트원 고객센터로 연결됩니다.
+- 우측 상단 `이미 가입한 결제대행사가 있어요`를 클릭하면 포트원 고객센터로 연결됩니다.
   문의사항이 있으신 경우 메세지를 남겨주시면 결제 대행사 추가 가입 절차에 대해 안내 드리겠습니다.
 
 ## 비즈니스 인증
 
 ### 사업자 정보 등록
-
-(관련 이미지 첨부)
 
 - 전자결제신청(결제대행사 계약)을 진행할 사업자 등록증 사본을 첨부해 주세요.
 
@@ -28415,14 +28605,10 @@ description: 결제대행사 및 결제수단을 선택하고 전자결제를 �
 
 ### 담당자 정보 등록
 
-(관련 이미지 첨부)
-
 - 전자결제 신청 완료 후 결제대행사 및 포트원의 안내를 받을 담당자 정보를 등록해 주세요.
 - 사업자 등록증상의 대표자 정보와 담당자 정보가 일치하는 경우 `대표자 1 정보 불러오기` 를 선택해 주세요.
 
 ### 서비스 정보 등록
-
-(관련 이미지 첨부)
 
 - 상세 판매 품목 : 판매하시는 서비스 유형(업종)을 선택해 주세요. (중복 선택 가능)
 
@@ -28437,23 +28623,18 @@ description: 결제대행사 및 결제수단을 선택하고 전자결제를 �
 
 ### 최종 확인
 
-(관련 이미지 첨부)
-
 - 등록된 정보를 최종적으로 확인합니다.
 
 - 정보 수정이 필요하시면 `정보 수정하기` 버튼을 클릭해 주세요.
 
 - 비즈니스 인증 `제출하기` 클릭 시, `전자결제 신청하기` 페이지로 이동합니다.
 
-- 주의 : 제출 이후 이미 등록한 비즈니스 정보에 대해서 수정이 필요한 경우 `상점·계정관리`의 사업자
-  정보에서 `정보 수정 요청`을 클릭하여 [포트원 고객센터](https://x06k7.channel.io/lounge)를 통해
+- 주의 : 제출 이후 이미 등록한 비즈니스 정보에 대해서 수정이 필요한 경우 **설정** → [사업자 정보](https://admin.portone.io/merchant?tab=information)에서 `정보 수정 요청`을 클릭하여 [포트원 고객센터](https://x06k7.channel.io/lounge)를 통해
   수정이 가능합니다.
 
 ## 전자결제 신청
 
 ### 포트원 추천 패키지
-
-(관련 이미지 첨부)
 
 - 이용하실 결제수단 및 결제형태를 선택해 주세요.
 
@@ -28461,8 +28642,6 @@ description: 결제대행사 및 결제수단을 선택하고 전자결제를 �
   결제대행사 선택이 어려우신 경우 추천패키지로 쉽고 간편하게 신청이 가능합니다.
 
 ### 결제대행사 직접 선택하기
-
-(관련 이미지 첨부)
 
 - 우측 상단 `전자결제 직접 선택하기` 버튼을 클릭하시면 원하시는 결제대행사(PG사)를 직접 선택하여
   신청하실 수 있습니다.
@@ -28487,20 +28666,14 @@ description: 결제대행사 및 결제수단을 선택하고 전자결제를 �
 
 ### 추가 정보 입력
 
-(관련 이미지 첨부)
-
 - 특정 결제대행사의 경우, 계약에 필요한 상세 정보 입력이 필요합니다. 내용을 확인하고 꼼꼼히 상세 정보를 입력해주세요.
 
 ### 최종 확인
-
-(관련 이미지 첨부)
 
 - 선택하신 결제대행사와 결제수단을 확인해주세요.
 - 추가 신청이 필요한 경우 `이전으로 가기` 버튼을 클릭해 주세요.
 
 ## 신청 내역 확인
-
-(관련 이미지 첨부)
 
 - 신청한 결제대행사와 결제수단을 확인할 수 있습니다.
 
@@ -28574,122 +28747,121 @@ description: >-
 
 ## 상세 기능 설명
 
-### 1. 거래내역
-
-- 일 총거래건수와 거래금액, 총 거래 이상 건수, 거래이상금액을 확인 가능합니다.
-
-### 2. 정산내역
+### 1. 정산 일자별 조회
 
 - 일 정산금과 수수료를 확인 가능할 수 있습니다.
 
-### 3. 거래건별조회
+### 2. 정산 건별 조회
 
 - 고객사 주문번호, PG 거래번호, 포트원 거래번호를 하나의 엑셀에서 볼 수 있습니다.
 - 결제수단별 상세내역을 확인할 수 있습니다.
 - 공급가액, 면세가액, 부가세, PG 정산 수수료, PG 정산 수수료 부가세
 
+### 3. 포트원 데이터 대사
+
+- 조회 기간 내 총 거래 건수와 거래 금액을 통화별로 확인하고, 대사상태별로 거래 내역을 조회할 수 있습니다.
+
 ## 메뉴별 기능 설명
 
-### 1. 거래 정산내역
+### 1. PG 정산 내역
 
-거래일 기준 고객사 거래데이터, 혹은 정산일 기준 정산데이터를 확인할 수 있습니다.
+정산일 기준 정산데이터를 확인할 수 있습니다.
 
-- **정산내역**에서는 정산일 기준으로 데이터가 조회됩니다.
+- **정산 일자별 조회**에서는 정산일 기준으로 데이터가 조회됩니다.
 
-- **거래내역**에서는 거래일 기준으로 데이터가 조회되고 이는 PG사와 동일한 기준입니다.
+- **정산 건별 조회**에서는 거래일 또는 정산일 기준으로 데이터가 조회됩니다.
 
-- 조회 기간으로 기본 조회 후, 조회기간 내 상점아이디와 PG 고객 식별아이디, 그리고 대사상태값으로
+- 조회 기간으로 기본 조회 후, 조회기간 내 상점아이디와 PG MID로
   필터링 가능합니다.
-  - 아무 것도 선택하지 않았을 경우 이번달 1일부터 어제까지의 기간이 선택됩니다.
+  - 아무 것도 선택하지 않았을 경우 이번달 1일부터 말일까지의 기간이 선택됩니다.
 
-#### 1.1 거래 내역
+#### 1.1 정산 일자별 조회
 
 (관련 이미지 첨부)
 
-**(1) 요약대시보드**
+**(1) 조회 기간**
+
+- 조회 기간을 선택할 수 있습니다.
+
+**(2) 요약대시보드**
 
 - 설정한 조건으로 조회한 거래 결과의 요약을 확인할 수 있습니다.
 
-- 총 거래건수와 거래금액 : 설정한 조건으로 조회한 총 거래 건수와 거래 금액을 확인할 수 있습니다.
+- 거래금액, 정산 완료 금액, 정산 예정 금액, PG 수수료, PG 수수료 부가세를 확인할 수 있습니다.
+  - 통화를 선택하여 통화별로 확인하실 수 있습니다.
 
-- 총 거래 이상건수와 총 거래 이상 금액 : 설정한 조건으로 조회한 총 거래 이상 건수와 거래 이상 금액을 확인할 수 있습니다.
-  - 통화를 선택하여 통화별로 확인하실 수 있으며 통화가 다른 경우 KRW 로 환산하지 않습니다.
-  - 거래 이상 금액 : PG사 결제 금액과 고객사가 포트원에 연동한 주문금액을 비교했을 때 불일치하거나, PG사와 고객사 정보 어느 한 쪽이 없어서 비교할 수 없는 경우의 금액의 합계
+**(3) 필터**
 
-**(2) 필터**
+- 표 머리글에서 PG MID와 상점아이디로 필터링할 수 있습니다. (복수 선택 가능)
 
-- 대사상태, PG 고객식별아이디와 상점아이디로 필터링할 수 있습니다. (복수 선택 가능)
-- 필터 초기화 선택 시 조회기간과 필터가 모두 초기화됩니다.
-
-**(3) 표 설정**
+**(4) 표 설정**
 
 - 표시되는 항목을 선택하여 항목을 **커스터마이징** 할 수 있습니다.
 
 (관련 이미지 첨부)
 
-- 초기 설정값은 모두 선택사항으로 설정 화면에서 제외할 수 있습니다.
 - 초기화를 통해 초기 설정값으로 되돌아갈 수 있습니다.
 
-**(4) 엑셀 다운로드**
+**(5) 상세 버튼**
 
-- 조회 조건에 해당하는 **전체 데이터를 엑셀로 다운로드**할 수 있습니다.
+- 해당 정산일의 정산 건별 조회로 이동할 수 있습니다.
 
-**(5) 테이블 조회**
+**(6) 테이블 조회**
 
-- 일별 합계 (해당 날짜에 대한 상점아이디, PG 고객 식별아이디의 전체 합계)
-  - 합계 내 PG 고객 식별 아이디로 상세 조회 가능
+- 일별 합계 (해당 날짜에 대한 상점아이디, PG MID의 전체 합계)
+  - 오른쪽 위에서 표/캘린더 보기 전환 가능
 
 - 개별 항목
-  - 거래내역 - 거래일, 대사상태(대사일치, 불일치, 불능, 수집이전거래건), 상점아이디,
-    PG 고객 식별아이디&결제대행사, 거래건수, 거래금액, 취소건수, 취소금액, 거래 이상 건수, 거래 이상 금액
+  - 정산 일자별 조회 - 정산일, 상점아이디, PG MID, 정산건 수, 정산 금액,
+    거래 금액, PG수수료, PG수수료 부가세
 
-- 조회일자가 같고, 통화가 다를 경우 다음 열에 표시됩니다.
-
-- 참고 사항
-  - 수집이전 거래건 : 오래된 거래건이 늦게 정산되어, PG사에서 수집 가능한 거래정보가 없는 경우에 해당합니다.
-    정산정보 외에 일부 거래정보가 누락되어 있을 수 있습니다.
-
-#### 1.2 정산 내역
+#### 1.2 정산 건별 조회
 
 (관련 이미지 첨부)
 
-**(1) 요약대시보드**
+**(1) 검색**
+
+- 설정한 조건에 해당하는 **조회 리스트**에서, 검색명과 정확히 일치하는 내역을 확인할 수 있습니다.
+  - 주문명 검색
+  - PG 거래 번호
+  - 고객사 거래 번호
+  - 포트원 거래 번호
+
+- 참고 사항 : 유사 검색 기능은 지원되지 않습니다.
+  ex) “포트원”을 검색하기 위해 “포트”를 검색하여도 “포트원”이 조회되지 않습니다.
+
+**(2) 요약대시보드**
 
 - 설정한 조건으로 조회한 거래 결과의 요약을 확인할 수 있습니다.
-- 총 정산과 정산금액 : 설정한 조건으로 조회한 총 정산 건수와 정산 금액을 확인할 수 있습니다.
 
-**(2) 필터**
+- 거래금액, 정산 완료 금액, 정산 예정 금액, PG 수수료, PG 수수료 부가세를 확인할 수 있습니다.
+  - 통화를 선택하여 통화별로 확인하실 수 있습니다.
 
-- PG 고객식별아이디와 상점아이디로 적용 가능 (복수 선택 가능)
-- 필터 초기화 선택 시 조회기간과 필터가 모두 초기화됩니다.
+**(3) 조회기준일**
 
-**(3) 표 설정**
+- 거래일/정산일 을 선택하고 조회 기간을 설정할 수 있습니다.
+
+**(4) 필터**
+
+- 거래구분(승인, 취소, 부분취소, 기타취소, 정산후보정), 상점아이디, PG MID, 거래유형, 통화로 적용 가능 (복수 선택 가능)
+- 기타 취소는 식별할 수 없는 취소건(unclassified cancel) 에 해당합니다.
+
+**(5) 표 설정**
 
 - 표시되는 항목을 선택하여 항목을 **커스터마이징** 할 수 있습니다.
 
 (관련 이미지 첨부)
 
-- 초기 설정값은 모두 선택사항으로 설정 화면에서 제외할 수 있습니다.
 - 초기화를 통해 초기 설정값으로 되돌아갈 수 있습니다.
 
-**(4) 엑셀 다운로드**  조회 조건에 해당하는 **전체 데이터를 엑셀로 다운로드**할 수 있습니다.
+**(6) 엑셀 다운로드**  선택한 조회 기준일과 기간에 해당하는 거래 및 정산 데이터를 **엑셀로 다운로드**할 수 있습니다.
 
-**(5) 테이블 조회**
+### 2. PG 거래 대사 > 포트원 데이터 대사
 
-- 일별 합계 (해당 날짜에 대한 상점아이디, PG 고객 식별아이디의 전체 합계)
-  - 선택하여 합계 내 PG 고객 식별 아이디로 상세 조회 가능
-  - 정산내역 - 정산일, 상점아이디, PG 고객식별아이디&결제대행사, 정산건수, 정산금액, 취소건수, 취소금액, 거래금액, PG 수수료, PG 수수료 부가세
+포트원에 저장된 결제 정보와 PG사 거래 데이터를 비교할 수 있습니다.
 
-- 조회일자가 같고, 통화가 다를 경우 다음 열에 표시됩니다.
-
-### 2. 거래 건별조회
-
-고객사 거래정산데이터 상세내역을 확인할 수 있습니다.
-
-- 조회 기간으로 기본 조회 후, 조회기간 내 상점아이디와 PG 고객 식별아이디, 대사상태, 거래상태(승인, 부분취소, 취소, 기타 취소)값으로 필터링 가능합니다.
-  - 아무 것도 선택하지 않았을 경우 이번달 1일부터 어제까지의 기간이 선택됩니다.
-
-- 기타 취소는 식별할 수 없는 취소건(unclassified cancel) 에 해당합니다.
+- 조회 기간으로 기본 조회 후, 조회기간 내 상점아이디와 PG MID, 대사상태, 거래구분, 거래유형, 통화값으로 필터링 가능합니다.
+  - 아무 것도 선택하지 않았을 경우 이번달 1일부터 말일까지의 기간이 선택됩니다.
 
 (관련 이미지 첨부)
 
@@ -28710,18 +28882,22 @@ description: >-
 
 - 총 거래금액 : 설정한 조건으로 조회한 총 거래 금액을 확인할 수 있습니다.
 
-- 총 거래 이상 금액 : 설정한 조건으로 조회한 총 거래 이상 금액을 확인할 수 있습니다.
+- 대사불일치와 대사불능 건수 및 금액 : 설정한 조건으로 조회한 대사불일치와 대사불능 건수 및 금액을 확인할 수 있습니다.
   - 거래이상금액 : PG사 결제 금액과 고객사가 포트원에 연동한 주문금액을 비교했을 때 불일치하거나,
     PG사와 고객사 정보 어느 한 쪽이 없어서 비교할 수 없는 경우의 금액의 합계
 
 **(3) 조회기준일**
 
-- 거래일/정산일 을 선택할 수 있습니다.
+- 거래일/정산일 을 선택하고 조회 기간을 설정할 수 있습니다.
 
 **(4) 필터**
 
-- 대사상태, 거래 구분, 거래 유형, PG 고객식별아이디와 상점아이디 적용 가능 (복수 선택 가능)
-- 필터 초기화 선택 시 조회기간과 필터가 모두 초기화됩니다.
+- 대사상태, 거래 구분, 거래 유형, PG MID와 상점아이디, 통화 적용 가능 (복수 선택 가능)
+
+- 대사상태 - 대사일치, 대사불일치, 대사불능, 수집전거래
+  - 수집전거래 : 정산 데이터는 확인되지만 이에 해당하는 거래 데이터가 확인되지 않는 경우입니다.
+    동일한 PG MID를 여러 채널이 사용하고 있거나 거래 데이터 수집이 누락되었을 수 있습니다.
+
 - 대사 상태 - “대사 불일치” 상태값의 종류
 
 |사유                |설명                                                                                                     |비고                                                                                                                                                         |
@@ -28737,23 +28913,20 @@ description: >-
 
 (관련 이미지 첨부)
 
-- 초기 설정값은 모두 선택사항으로 설정 화면에서 제외할 수 있습니다.
 - 초기화를 통해 초기 설정값으로 되돌아갈 수 있습니다.
 
 **(6) 엑셀 다운로드**
 
-- 조회 조건에 해당하는 **전체 데이터를 엑셀로 다운로드**할 수 있습니다.
+- 선택한 조회 기준일과 기간에 해당하는 거래 및 정산 데이터를 **엑셀로 다운로드**할 수 있습니다.
 
 **(7) 테이블 조회**
 
 - 조회조건 반영
-  - 거래정산내역에서 검색을 원하는 리스트를 선택하여 거래건별조회로 진입했을 경우 해당 조건으로 조회된 결과가 보여집니다.
-    - 조회기준일, 조회기간, 필터가 반영됩니다.
+  - 사이드바 메뉴에서 직접 선택하여 포트원 데이터 대사로 진입했을 경우 이번달 1일부터 말일까지의 모든 데이터가 조회됩니다.
 
-  - 사이드바 메뉴에서 직접 선택하여 거래건별조회로 진입했을 경우 이번달 1일부터 어제까지의 모든 데이터가 조회됩니다.
+- 거래 건별로 대사상태와 PG 및 포트원의 거래 금액을 비교할 수 있습니다.
 
-- 개별 항목
-  - 거래일, 대사상태(대사일치, 불일치, 불능, 수집이전거래건), 상점아이디, PG 고객 식별아이디&결제대행사, 고객사 결제번호(주문번호), PG 결제번호, 포트원 결제번호, 주문명, 거래유형, 거래금액, 공급가액, 면세가액, 부가세, PG수수료, PG수수료 부가세, 정산금액, 거래 이상 금액, 에스크로
+- 대사불일치인 경우 거래 금액(포트원) 옆에 PG 거래 금액과의 차액이 표시됩니다.
 
 **(8) 거래유형 상세정보**
 
@@ -28828,17 +29001,12 @@ targetVersions:
 
 ## 프로모션 생성하기
 
-프로모션 결제를 사용하기 위해서는 포트원 관리자콘솔 내 \[프로모션]에서 프로모션 설정이 필요합니다.
+프로모션 결제를 사용하기 위해서는 포트원 관리자콘솔의 \[부가서비스] → [프로모션](https://admin.portone.io/promotions)에서 프로모션 설정이 필요합니다.
 프로모션은 상점별로 생성하여 사용할 수 있으며, 하위상점을 사용하시는 고객사의 경우 프로모션을 각각 생성하여 사용하시길 권장드립니다.
 
-1. 포트원 콘솔 내에서 \[프로모션]을 클릭하세요.
-2. \[+ 프로모션 추가]를 클릭하세요.
-
-(이미지 첨부: 콘솔 내 프로모션 화면 예시 1)
-
+1. 포트원 콘솔에서 \[부가서비스] → [프로모션](https://admin.portone.io/promotions)으로 이동하세요.
+2. \[프로모션 추가]를 클릭하세요.
 3. **프로모션 추가** 화면에서 다음 정보를 입력하세요.
-
-(이미지 첨부: 콘솔 내 프로모션 화면 예시 2)
 
 - \[프로모션 이름] : 생성된 프로모션을 고객사에서 구분할 수 있는 이름을 입력하시길 권장드립니다.
 
@@ -28888,12 +29056,7 @@ targetVersions:
 
 1. 생성된 프로모션 우측에 \[...]을 클릭하세요.
 2. \[수정]을 클릭하세요.
-
-(이미지 첨부: 콘솔 내 프로모션 화면 예시 3)
-
 3. **프로모션 수정** 화면에서 원하는 정보를 수정하세요.
-
-(이미지 첨부: 콘솔 내 프로모션 화면 예시 4)
 
 - **예정** 상태인 경우, 프로모션 아이디를 제외한 모든 정보를 수정할 수 있습니다.
 - **일시중지**, **진행중**, **예산소진** 상태인 경우 프로모션 이름 및 프로모션 일정만 수정할 수 있습니다.
@@ -29061,7 +29224,7 @@ const getPaymentAmount = (discountScheme, amount) => {
 
 const orderAmount = getOrderAmount();
 const response = await fetch(
-  `https://api.portone.io/promotions/${promotionId}`,
+  `https://api.portone.io/promotions/${encodeURIComponent(promotionId)}`,
   {
     method: "GET",
     headers: {
@@ -29196,11 +29359,11 @@ PortOne.requestPayment({
 
     **카드 다이렉트 호출**
 
-  - code?: string
+    - code?: string
 
-    **카드사 코드**
+      **카드사 코드**
 
-    카드 다이렉트 호출 시 [카드사 코드](https://developers.portone.io/opi/ko/support/code-info/card-code) 문서를 참조하여 프로모션과 동일한 카드사로 지정해야 합니다.
+      카드 다이렉트 호출 시 [카드사 코드](https://developers.portone.io/opi/ko/support/code-info/card-code) 문서를 참조하여 프로모션과 동일한 카드사로 지정해야 합니다.
 
 <!-- VERSION-SPECIFIC: V1 ONLY CONTENT END -->
 
@@ -29208,16 +29371,15 @@ PortOne.requestPayment({
 
 - promotionId?: string
 
-  **프로모션 ID**
+  **프로모션 아이디**
 
-  관리자 콘솔의 \[프로모션] 메뉴에서 확인할 수 있습니다.
+  포트원의 프로모션 기능 이용시 지정합니다.
 
-  프로모션 ID 지정 및 카드 다이렉트 방식으로 결제창을 호출하면, 프로모션 내 설정된 할인 조건 및 금액에 따라
-  할인 금액이 적용되어 결제가 진행됩니다.
+  관리자 콘솔의 \[프로모션] 메뉴에서 확인할 수 있습니다. 프로모션 ID를 지정하고 카드 다이렉트 방식으로 결제창을 호출하면, 프로모션에 설정된 할인 조건과 금액에 따라 할인이 적용됩니다.
 
 - card?: object
 
-  **카드 정보**
+  **카드 결제 설정**
 
   - cardCompany?: string
 
@@ -30114,60 +30276,21 @@ targetVersions:
 
 ## 스마트 라우팅 그룹 생성하기
 
-스마트 라우팅을 사용하기 위해서는 포트원 관리자콘솔 내 \[연동 관리] - \[스마트 라우팅]에서 그룹 설정이 필요합니다.
-
-1. (관련 이미지 첨부)
-
-   포트원 콘솔 내에서 \[연동 관리] - \[스마트 라우팅]을 클릭하세요.
-
-2. \[스마트 라우팅 그룹 생성하기]를 클릭하세요.
-
-3. (관련 이미지 첨부)
-
-   연동할 환경을 선택하세요. \[실연동], \[테스트] 선택 시 해당 환경으로 등록된 채널만 표시됩니다.
-   스마트 라우팅 그룹 내에 동일한 환경의 채널끼리만 설정이 가능합니다.
-
-4. \[그룹 이름]은 필수로 입력해야 합니다. 그룹 이름은 별칭과 같이 사용되므로 그룹의 특징을
-   잘 나타내는 이름으로 작성하시길 권장드립니다.
-
-5. \[그룹 아이디]의 경우 그룹 생성 후 자동으로 채번되며, 결제 요청 시 사용됩니다.
-
-6. \[+채널 추가]를 클릭하세요.
-
-7. (관련 이미지 첨부)
-
-   그룹에 사용할 채널을 선택하세요. [지원 PG사 확인 바로가기](https://developers.portone.io/opi/ko/extra/smart-routing/intro?v=v2#사용-가능한-pg사-및-결제수단-)
-
-8. 채널은 최소 1개부터 최대 10개까지 설정이 가능합니다.
-
-9. 채널 추가 후 **비활성화** 하는 경우 해당 채널은 입력된 비율과 상관없이 라우팅 시 배제됩니다.
-
-10. 비율의 합은 100% 미만이거나 초과될 수 없습니다. 총 합이 100%여야만 합니다.
-
-11. 채널 설정을 완료하였으면 \[저장] 버튼을 클릭하여 그룹을 생성합니다.
+1. 관리자 콘솔에서 **결제 연동** → [스마트라우팅](https://admin.portone.io/integration-v2/smart-routing)을 열고 그룹을 만들 환경을 선택하세요. 같은 환경에 등록된 채널만 한 그룹에 추가할 수 있습니다.
+2. **그룹 추가**를 클릭한 후 그룹 이름을 입력하세요.
+3. **채널 추가**를 클릭하고 그룹에 포함할 채널을 선택하세요. 한 그룹에 채널을 1개 이상, 최대 10개까지 추가할 수 있습니다. [지원 PG사 확인 바로가기](https://developers.portone.io/opi/ko/extra/smart-routing/intro?v=v2)
+4. 각 채널의 활성 상태와 비율을 설정하세요. 비활성 채널은 설정한 비율과 관계없이 라우팅 대상에서 제외되며, 활성 채널의 비율 합계는 100%여야 합니다.
+5. **저장**을 클릭하세요. 생성된 그룹의 아이디는 자동으로 발급되며 결제 요청 시 사용합니다.
 
 ## 스마트 라우팅 그룹 수정하기
 
-1. (관련 이미지 첨부)
-
-   생성된 그룹은 위와 같이 표시됩니다.
-
-2. 그룹 설정을 변경하고 싶으신 경우 해당 그룹을 클릭하세요.
-
-3. (관련 이미지 첨부)
-
-   이미 생성된 그룹 내에서 결제대행사를 추가 혹은 삭제할 수 있습니다.
-
-4. 결제대행사별 비율을 변경할 수 있습니다.
-
-5. \[예약 시간 설정]을 체크한 후 시간을 설정하면 변경 시점을 예약할 수 있습니다. 예약 시간은 시간 단위로
-   선택 가능하며, 미래 시점으로만 예약할 수 있습니다.
-
-6. 즉시 적용을 원하시는 경우 \[예약 시간 설정]을 체크하지 않은 채 \[저장]을 클릭하세요.
+1. 스마트 라우팅 목록에서 수정할 그룹 카드를 클릭하세요.
+2. 현재 설정을 바꾸려면 채널을 추가 또는 삭제하거나 채널별 비율을 변경한 후 **저장**을 클릭하세요.
+3. 적용 시점을 예약하려면 **예약 적용**을 켜고, 미래 시각과 그때 적용할 채널 및 비율을 설정한 후 **저장**을 클릭하세요.
 
 ## 스마트 라우팅 그룹 삭제하기
 
-1. 수정 모드에서 \[그룹 삭제]를 클릭하세요.
+1. 그룹 카드를 열고 **삭제**를 클릭하세요.
 
 2. 삭제된 그룹은 복원되지 않으며, 결제 요청 파라미터 변경 없이 그룹을 삭제하는 경우 결제가
    원활하지 않을 수 있습니다. 삭제 시 신중히 진행하시길 권장드립니다.
@@ -30361,31 +30484,339 @@ PortOne.requestPayment({
 
 - storeId: string
 
-  **고객사 ID**
+  **상점 아이디**
+
+  포트원 계정에 생성된 상점을 식별하는 고유한 값으로 [관리자 콘솔 > 연동 정보](https://admin.portone.io/integration-v2/manage/channel) 우측 상단에서 확인할 수 있습니다.
 
 - paymentId: string
 
-  **고객사 주문 고유 번호**
+  **결제 ID**
+
+  고객사에서 결제마다 고유한 ID를 정합니다.
+
+  이미 결제 완료된 `paymentId`로 결제를 요청하는 경우 실패합니다.
+  <!-- CONDITIONAL CONTENT pgName=(name) => name === 'toss' START -->
+
+  토스페이먼츠에서는 6\~64자의 영문 대소문자, 숫자, 특수문자 `-`, `_`, `=`를 사용할 수 있습니다.
+
+  <!-- CONDITIONAL CONTENT pgName=(name) => name === 'toss' END -->
+  <!-- CONDITIONAL CONTENT pgName=(name) => name === 'kcp' START -->
+
+  KCP에서는 40자 이하의 영문 대소문자, 숫자를 사용할 수 있습니다.
+
+  <!-- CONDITIONAL CONTENT pgName=(name) => name === 'kcp' END -->
+  <!-- CONDITIONAL CONTENT pgName=(name) => name === 'smartro' START -->
+
+  스마트로에서는 40자 이하의 영문 대소문자, 숫자를 사용할 수 있습니다.
+
+  <!-- CONDITIONAL CONTENT pgName=(name) => name === 'smartro' END -->
+  <!-- CONDITIONAL CONTENT pgName=(name) => name === 'kpn' START -->
+
+  한국결제네트웍스에서는 32자 이하의 영문 대소문자, 숫자를 사용할 수 있습니다.
+
+  <!-- CONDITIONAL CONTENT pgName=(name) => name === 'kpn' END -->
+  <!-- CONDITIONAL CONTENT pgName=(name) => name === 'inicis' START -->
+
+  KG이니시스에서는 40자 이하의 ASCII 문자를 사용할 수 있습니다.
+
+  <!-- CONDITIONAL CONTENT pgName=(name) => name === 'inicis' END -->
+  <!-- CONDITIONAL CONTENT pgName=(name) => name === 'kicc' START -->
+
+  KICC에서는 40자 이하의 영문 대소문자, 숫자, 특수문자 `-`, `_`를 사용할 수 있습니다.
+
+  <!-- CONDITIONAL CONTENT pgName=(name) => name === 'kicc' END -->
+  <!-- CONDITIONAL CONTENT pgName=(name) => name === 'payletter' START -->
+
+  페이레터에서는 50자 이하의 영문 대소문자, 숫자를 사용할 수 있습니다.
+
+  <!-- CONDITIONAL CONTENT pgName=(name) => name === 'payletter' END -->
+  <!-- CONDITIONAL CONTENT pgName=(name) => name === 'galaxia' START -->
+
+  갤럭시아머니트리에서는 최대 64자까지 입력할 수 있습니다.
+
+  <!-- CONDITIONAL CONTENT pgName=(name) => name === 'galaxia' END -->
 
 - orderName: string
 
   **주문명**
+  <!-- CONDITIONAL CONTENT pgName=(name) => name === 'toss' START -->
+
+  토스페이먼츠에서는 최대 100자까지 입력할 수 있습니다.
+
+  <!-- CONDITIONAL CONTENT pgName=(name) => name === 'toss' END -->
+  <!-- CONDITIONAL CONTENT pgName=(name) => name === 'nice' START -->
+
+  나이스페이먼츠의 경우 최대 40바이트까지 입력할 수 있으며, 사용 가능한 특수문자는 아래와 같습니다.
+
+  - 사용 가능: `_`
+  - 사용 불가: `% & | $ - + = [ ]`
+  - 사용 가능하나 권장하지 않음: `( )`
+
+  <!-- CONDITIONAL CONTENT pgName=(name) => name === 'nice' END -->
+  <!-- CONDITIONAL CONTENT pgName=(name) => name === 'kcp' START -->
+
+  NHN KCP에서는 최대 100바이트까지 입력할 수 있습니다.
+
+  <!-- CONDITIONAL CONTENT pgName=(name) => name === 'kcp' END -->
+  <!-- CONDITIONAL CONTENT pgName=(name) => name === 'smartro' START -->
+
+  스마트로에서는 최대 40바이트까지 입력할 수 있습니다.
+
+  <!-- CONDITIONAL CONTENT pgName=(name) => name === 'smartro' END -->
+  <!-- CONDITIONAL CONTENT pgName=(name) => name === 'kpn' START -->
+
+  한국결제네트웍스에서는 최대 256바이트까지 입력할 수 있습니다.
+
+  <!-- CONDITIONAL CONTENT pgName=(name) => name === 'kpn' END -->
+  <!-- CONDITIONAL CONTENT pgName=(name) => name === 'inicis' START -->
+
+  KG이니시스에서는 최대 40바이트까지 입력할 수 있으며, 40바이트 초과시 37바이트에서 잘리고 "..."가 추가됩니다.
+
+  <!-- CONDITIONAL CONTENT pgName=(name) => name === 'inicis' END -->
+  <!-- CONDITIONAL CONTENT pgName=(name) => name === 'welcome' START -->
+
+  웰컴페이먼츠에서는 최대 40바이트까지 입력할 수 있으며, 40바이트 초과시 37바이트에서 잘리고 "..."가 추가됩니다.
+
+  <!-- CONDITIONAL CONTENT pgName=(name) => name === 'welcome' END -->
+  <!-- CONDITIONAL CONTENT pgName=(name) => name === 'ksnet' START -->
+
+  KSNET에서는 EUC-KR 기준 최대 50바이트까지 입력할 수 있습니다.
+
+  <!-- CONDITIONAL CONTENT pgName=(name) => name === 'ksnet' END -->
+  <!-- CONDITIONAL CONTENT pgName=(name) => name === 'naver' START -->
+
+  네이버페이에서는 최대 128자까지 입력할 수 있습니다.
+  `bypass.naverpay.productItems`의 개수에 따라 주문명 뒤에 `외 X개`가 붙으므로,
+  주문명을 `bypass.naverpay.productItems[0].name`과 똑같이 입력하는 것이 권장됩니다.
+
+  <!-- CONDITIONAL CONTENT pgName=(name) => name === 'naver' END -->
+  <!-- CONDITIONAL CONTENT pgName=(name) => name === 'kakao' START -->
+
+  카카오페이에서는 최대 100자까지 입력할 수 있습니다.
+
+  <!-- CONDITIONAL CONTENT pgName=(name) => name === 'kakao' END -->
+  <!-- CONDITIONAL CONTENT pgName=(name) => name === 'tosspay' START -->
+
+  토스페이에서는 최대 255자까지 입력할 수 있습니다. 공백으로만 설정할 수 없고, `\`와 `,`를 포함할 수 없습니다.
+
+  <!-- CONDITIONAL CONTENT pgName=(name) => name === 'tosspay' END -->
+  <!-- CONDITIONAL CONTENT pgName=(name) => name === 'hyphen' START -->
+
+  하이픈에서는 최대 1000바이트까지 입력할 수 있습니다.
+
+  <!-- CONDITIONAL CONTENT pgName=(name) => name === 'hyphen' END -->
+  <!-- CONDITIONAL CONTENT pgName=(name) => name === 'mobilians' START -->
+
+  모빌리언스에서 최대 255바이트까지 입력할 수 있습니다.
+  모빌리언스 상품권결제에서 최대 50bytes까지 입력할 수 있습니다.
+
+  <!-- CONDITIONAL CONTENT pgName=(name) => name === 'mobilians' END -->
+  <!-- CONDITIONAL CONTENT pgName=(name) => name === 'kicc' START -->
+
+  KICC에는 50바이트까지만 전달됩니다. 해외 결제의 위챗페이, 알리페이 플러스에서는 영문만 사용하는 것을 권장합니다.
+
+  <!-- CONDITIONAL CONTENT pgName=(name) => name === 'kicc' END -->
+  <!-- CONDITIONAL CONTENT pgName=(name) => name === 'payletter' START -->
+
+  페이레터에서는 최대 100자까지 입력할 수 있습니다. `<`, `>`와 제어 문자는 사용할 수 없습니다.
+
+  <!-- CONDITIONAL CONTENT pgName=(name) => name === 'payletter' END -->
+  <!-- CONDITIONAL CONTENT pgName=(name) => name === 'hecto_global' START -->
+
+  헥토파이낸셜 해외결제에서는 UTF-8 기준 최대 128바이트까지 입력할 수 있습니다.
+
+  <!-- CONDITIONAL CONTENT pgName=(name) => name === 'hecto_global' END -->
+  <!-- CONDITIONAL CONTENT pgName=(name) => name === 'triple_a' START -->
+
+  Triple-A로 전달되지 않으며 포트원 결제 내역 확인 시에만 사용됩니다.
+
+  <!-- CONDITIONAL CONTENT pgName=(name) => name === 'triple_a' END -->
 
 - totalAmount: number
 
   **결제 금액**
 
+  결제 금액을 정수로 나타냅니다.
+
+  해외 통화의 경우 통화의 최소 단위(minor unit)를 기준으로 합니다. 예를 들어, USD의 최소 단위는 센트(0.01 USD)이므로, 6 USD의 경우 100배하여 600으로 입력합니다.
+
+  최소 단위는 [ISO 4217](https://www.iso.org/iso-4217-currency-codes.html)에 표준화된 것을 기준으로 합니다.
+  - KRW: 1배
+  - USD: 100배
+  - JPY: 1배
+
 - currency: string
 
   **결제 통화**
+
+  원화 결제 시 `KRW`입니다.
+  <!-- CONDITIONAL CONTENT pgName=(name) => ['toss'].includes(name) START -->
+
+  토스페이먼츠는 `KRW`만 지원합니다. 페이팔 결제에서는 `USD`만 지원합니다.
+
+  <!-- CONDITIONAL CONTENT pgName=(name) => ['toss'].includes(name) END -->
+  <!-- CONDITIONAL CONTENT pgName=(name) => ['nice'].includes(name) START -->
+
+  나이스페이먼츠는 `KRW`와 `USD`를 지원합니다.
+
+  <!-- CONDITIONAL CONTENT pgName=(name) => ['nice'].includes(name) END -->
+  <!-- CONDITIONAL CONTENT pgName=(name) => ['smartro'].includes(name) START -->
+
+  스마트로는 `KRW`와 `USD`를 지원합니다. 상점 아이디의 설정에 따라 결제 통화가 고정되어 `currency`와 일치하지 않을 수 있습니다.
+
+  <!-- CONDITIONAL CONTENT pgName=(name) => ['smartro'].includes(name) END -->
+  <!-- CONDITIONAL CONTENT pgName=(name) => ['kpn'].includes(name) START -->
+
+  한국결제네트웍스는 `KRW`와 `USD`를 지원합니다.
+
+  <!-- CONDITIONAL CONTENT pgName=(name) => ['kpn'].includes(name) END -->
+  <!-- CONDITIONAL CONTENT pgName=(name) => ['ksnet'].includes(name) START -->
+
+  KSNET은 `KRW`와 `USD`를 지원합니다.
+
+  <!-- CONDITIONAL CONTENT pgName=(name) => ['ksnet'].includes(name) END -->
+  <!-- CONDITIONAL CONTENT pgName=(name) => ['kcp'].includes(name) START -->
+
+  NHN KCP는 `KRW`와 `USD`를 지원합니다. `USD`는 별도 계약이 필요합니다.
+
+  <!-- CONDITIONAL CONTENT pgName=(name) => ['kcp'].includes(name) END -->
+  <!-- CONDITIONAL CONTENT pgName=(name) => ['inicis'].includes(name) START -->
+
+  KG이니시스 카드 결제는 `KRW`와 `USD`를 지원합니다. 그 외 결제수단은 `KRW`만 지원합니다.
+
+  <!-- CONDITIONAL CONTENT pgName=(name) => ['inicis'].includes(name) END -->
+  <!-- CONDITIONAL CONTENT pgName=(name) => ['inicis_jp'].includes(name) START -->
+
+  KG이니시스 일본결제는 `JPY`만 지원합니다.
+
+  <!-- CONDITIONAL CONTENT pgName=(name) => ['inicis_jp'].includes(name) END -->
+  <!-- CONDITIONAL CONTENT pgName=(name) => ['kicc'].includes(name) START -->
+
+  KICC 국내 결제는 `KRW`만 지원합니다. 해외 결제는 `KRW`와 `USD`를 지원합니다.
+
+  <!-- CONDITIONAL CONTENT pgName=(name) => ['kicc'].includes(name) END -->
+  <!-- CONDITIONAL CONTENT pgName=(name) => ['payletter'].includes(name) START -->
+
+  페이레터 국내 결제는 `KRW`만 지원합니다.
+
+  <!-- CONDITIONAL CONTENT pgName=(name) => ['payletter'].includes(name) END -->
+  <!-- CONDITIONAL CONTENT pgName=(name) => ['galaxia'].includes(name) START -->
+
+  갤럭시아머니트리는 `KRW`만 지원합니다.
+
+  <!-- CONDITIONAL CONTENT pgName=(name) => ['galaxia'].includes(name) END -->
+  <!-- CONDITIONAL CONTENT pgName=(name) => ['kakao'].includes(name) START -->
+
+  카카오페이는 `KRW`만 지원합니다.
+
+  <!-- CONDITIONAL CONTENT pgName=(name) => ['kakao'].includes(name) END -->
+  <!-- CONDITIONAL CONTENT pgName=(name) => ['naver'].includes(name) START -->
+
+  네이버페이는 `KRW`만 지원합니다.
+
+  <!-- CONDITIONAL CONTENT pgName=(name) => ['naver'].includes(name) END -->
+  <!-- CONDITIONAL CONTENT pgName=(name) => ['tosspay'].includes(name) START -->
+
+  토스페이는 `KRW`만 지원합니다.
+
+  <!-- CONDITIONAL CONTENT pgName=(name) => ['tosspay'].includes(name) END -->
+  <!-- CONDITIONAL CONTENT pgName=(name) => ['hecto_global'].includes(name) START -->
+
+  헥토파이낸셜 해외결제에서는 발급받은 상점 아이디에 설정된 통화를 입력합니다.
+
+  <!-- CONDITIONAL CONTENT pgName=(name) => ['hecto_global'].includes(name) END -->
+  <!-- CONDITIONAL CONTENT pgName=(name) => ['triple_a'].includes(name) START -->
+
+  Triple-A에서 사용 가능한 통화 목록은 [Triple-A 공식 문서](https://developers.triple-a.io/docs/triplea-api-doc/8974dfffa9418-presentment-currencies-for-crypto-payments)에서 확인할 수 있습니다.
+
+  <!-- CONDITIONAL CONTENT pgName=(name) => ['triple_a'].includes(name) END -->
 
 - payMethod: string
 
   **결제수단 구분코드**
 
+  PG사별 지원되는 결제수단이 모두 상이합니다.
+
+  [각 PG사별 결제 연동 가이드](https://developers.portone.io/opi/ko/integration/pg/v2/readme?v=v2)를 참고하세요
+  <!-- CONDITIONAL CONTENT pgName=(name) => ['toss'].includes(name) START -->
+
+  토스페이먼츠에서 지원하는 결제수단은 아래와 같습니다. 휴대폰 소액결제, 간편결제, 상품권 결제는 별도 계약이 필요합니다.
+
+  - 카드: `CARD`
+  - 실시간 계좌이체: `TRANSFER`
+  - 가상계좌: `VIRTUAL_ACCOUNT`
+  - 휴대폰 소액결제: `MOBILE`
+  - 상품권: `GIFT_CERTIFICATE`
+  - 간편결제: `EASY_PAY`
+
+  <!-- CONDITIONAL CONTENT pgName=(name) => ['toss'].includes(name) END -->
+  <!-- CONDITIONAL CONTENT pgName=(name) => ['nice', 'inicis', 'kcp', 'welcome', 'galaxia', 'payletter'].includes(name) START -->
+
+  지원하는 결제수단은 아래와 같습니다.
+
+  - 카드: `CARD`
+  - 실시간 계좌이체: `TRANSFER`
+  - 가상계좌: `VIRTUAL_ACCOUNT`
+  - 휴대폰 소액결제: `MOBILE`
+  - 상품권: `GIFT_CERTIFICATE`
+  - 간편결제: `EASY_PAY`
+
+  <!-- CONDITIONAL CONTENT pgName=(name) => ['nice', 'inicis', 'kcp', 'welcome', 'galaxia', 'payletter'].includes(name) END -->
+  <!-- CONDITIONAL CONTENT pgName=(name) => ['smartro', 'kpn', 'ksnet'].includes(name) START -->
+
+  지원하는 결제수단은 아래와 같습니다.
+
+  - 카드: `CARD`
+  - 실시간 계좌이체: `TRANSFER`
+  - 가상계좌: `VIRTUAL_ACCOUNT`
+  - 휴대폰 소액결제: `MOBILE`
+  - 간편결제: `EASY_PAY`
+
+  <!-- CONDITIONAL CONTENT pgName=(name) => ['smartro', 'kpn', 'ksnet'].includes(name) END -->
+  <!-- CONDITIONAL CONTENT pgName=(name) => ['kicc'].includes(name) START -->
+
+  KICC 국내 결제에서 지원하는 결제수단은 아래와 같습니다.
+
+  - 카드: `CARD`
+  - 실시간 계좌이체: `TRANSFER`
+  - 가상계좌: `VIRTUAL_ACCOUNT`
+  - 휴대폰 소액결제: `MOBILE`
+  - 간편결제: `EASY_PAY`
+
+  <!-- CONDITIONAL CONTENT pgName=(name) => ['kicc'].includes(name) END -->
+  <!-- CONDITIONAL CONTENT pgName=(name) => ['inicis_jp'].includes(name) START -->
+
+  KG이니시스 일본결제에서 지원하는 결제수단은 아래와 같습니다.
+
+  - 카드: `CARD`
+  - 편의점 결제: `CONVENIENCE_STORE`
+  - 간편결제: `EASY_PAY`
+
+  <!-- CONDITIONAL CONTENT pgName=(name) => ['inicis_jp'].includes(name) END -->
+  <!-- CONDITIONAL CONTENT pgName=(name) => ['hecto_global'].includes(name) START -->
+
+  헥토파이낸셜 해외결제에서 지원하는 결제수단은 아래와 같습니다.
+
+  - 카드: `CARD`
+  - 간편결제: `EASY_PAY`
+
+  <!-- CONDITIONAL CONTENT pgName=(name) => ['hecto_global'].includes(name) END -->
+  <!-- CONDITIONAL CONTENT pgName=(name) => ['kakao', 'naver', 'tosspay'].includes(name) START -->
+
+  간편결제(`EASY_PAY`)만 지원합니다.
+
+  <!-- CONDITIONAL CONTENT pgName=(name) => ['kakao', 'naver', 'tosspay'].includes(name) END -->
+  <!-- CONDITIONAL CONTENT pgName=(name) => ['eximbay'].includes(name) START -->
+
+  엑심베이에서는 결제수단과 관계없이 `CARD`를 입력합니다. 결제창에는 MID에 설정된 결제수단이 표시되며, 특정 결제수단만 표시하려면 `bypass.eximbay_v2`를 사용합니다.
+
+  <!-- CONDITIONAL CONTENT pgName=(name) => ['eximbay'].includes(name) END -->
+
 - virtualAccount?: object
 
-  가상계좌 결제 사용 시 필요한 파라미터입니다.
+  **가상계좌 결제 설정**
+
+  `payMethod`가 `VIRTUAL_ACCOUNT`일 때 사용합니다.
 
   - accountExpiry: object
 
@@ -30395,11 +30826,14 @@ PortOne.requestPayment({
 
     - validHours?: number
 
-      **가상계좌 입금 유효 시간**
+      **유효 시간**
 
+      입금 기한을 시간 단위로 지정합니다. 예를 들어 `3`을 전달하면 지금으로부터 3시간 후가 입금 기한으로 지정됩니다.
     - dueDate?: string
 
-      **가상계좌 입금 유효 시각**
+      **만료 시각**
+
+      RFC 3339 date-time 형식(예: `2025-01-01T23:59:59+09:00`)으로 입력하며, 시간대를 반드시 포함해야 합니다. 미래 시각만 허용됩니다.
 
 - easyPay?: object
 
@@ -30409,31 +30843,386 @@ PortOne.requestPayment({
 
   - easyPayProvider?: string
 
-    **간편결제 수단**
+    **간편결제 UI 직접 호출**
+
+    PG 제휴 간편결제의 UI를 직접 호출하기 위해, 간편결제 서비스를 지정합니다.
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['toss'].includes(name) START -->
+
+    토스페이먼츠에서 지원하는 간편결제는 아래와 같습니다.
+
+    - `PAYCO` (페이코)
+    - `SAMSUNGPAY` (삼성페이)
+    - `APPLEPAY` (애플페이)
+    - `SSGPAY` (SSG페이)
+    - `KAKAOPAY` (카카오페이)
+    - `NAVERPAY` (네이버페이)
+    - `LPAY` (L페이)
+    - `TOSSPAY` (토스페이)
+    - `PAYPAL` (페이팔)
+
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['toss'].includes(name) END -->
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['nice'].includes(name) START -->
+
+    나이스페이먼츠에서 지원하는 간편결제는 아래와 같습니다.
+
+    - `PAYCO` (페이코)
+    - `SKPAY` (11페이)
+    - `SAMSUNGPAY` (삼성페이)
+    - `SSGPAY` (SSG페이)
+    - `APPLEPAY` (애플페이)
+    - `KAKAOPAY` (카카오페이)
+    - `NAVERPAY` (네이버페이)
+    - `LPAY` (L페이)
+    - `TOSSPAY` (토스페이)
+
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['nice'].includes(name) END -->
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['smartro'].includes(name) START -->
+
+    스마트로에서 지원하는 간편결제는 아래와 같습니다. 네이버페이는 카드 결제만 가능하며, 네이버페이 포인트 및 머니 결제는 결제수단을 `CARD`로 설정해 주세요.
+
+    - `PAYCO` (페이코)
+    - `KAKAOPAY` (카카오페이)
+    - `NAVERPAY` (네이버페이)
+    - `SKPAY` (11페이)
+    - `LPAY` (L페이)
+    - `PINPAY` (핀페이)
+    - `SAMSUNGPAY` (삼성페이)
+    - `TOSSPAY` (토스페이)
+    - `LINEPAY` (라인페이)
+    - `TMONEY` (티머니)
+
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['smartro'].includes(name) END -->
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['kpn'].includes(name) START -->
+
+    한국결제네트웍스에서 간편결제 수단을 직접 지정하려면 별도 계약이 필요합니다. 지원하는 간편결제는 아래와 같습니다.
+
+    - `KAKAOPAY` (카카오페이)
+    - `SAMSUNGPAY` (삼성페이)
+    - `TOSSPAY` (토스페이)
+    - `PAYCO` (페이코)
+
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['kpn'].includes(name) END -->
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['inicis'].includes(name) START -->
+
+    KG이니시스에서 간편결제 수단을 지정하려면 별도 계약이 필요합니다. 지원하는 간편결제는 아래와 같습니다.
+
+    - `KAKAOPAY` (카카오페이)
+    - `NAVERPAY` (네이버페이)
+    - `SAMSUNGPAY` (삼성페이)
+    - `SSGPAY` (SSG페이)
+    - `APPLEPAY` (애플페이)
+    - `LPAY` (L페이)
+    - `TOSSPAY` (토스페이)
+    - `PAYCO` (페이코)
+
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['inicis'].includes(name) END -->
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['kcp'].includes(name) START -->
+
+    NHN KCP에서 지원하는 간편결제는 아래와 같습니다.
+
+    - `NAVERPAY` (네이버페이)
+    - `PAYCO` (페이코)
+    - `KAKAOPAY` (카카오페이)
+    - `SAMSUNGPAY` (삼성페이)
+    - `APPLEPAY` (애플페이)
+    - `LPAY` (L페이)
+    - `SSGPAY` (SSG페이)
+    - `TOSSPAY` (토스페이)
+
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['kcp'].includes(name) END -->
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['ksnet'].includes(name) START -->
+
+    KSNET에서 지원하는 간편결제는 아래와 같습니다. 카카오페이를 사용하려면 앱 또는 웹 하단에 대표자명, 주소, 전화번호와 같은 상점 정보를 입력해야 합니다.
+
+    - `KAKAOPAY` (카카오페이)
+    - `LPAY` (L페이)
+    - `NAVERPAY` (네이버페이)
+    - `PAYCO` (페이코)
+
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['ksnet'].includes(name) END -->
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['galaxia'].includes(name) START -->
+
+    갤럭시아머니트리에서 지원하는 간편결제는 아래와 같습니다.
+
+    - `KAKAOPAY` (카카오페이)
+    - `NAVERPAY` (네이버페이)
+    - `TOSSPAY` (토스페이)
+    - `SAMSUNGPAY` (삼성페이)
+    - `APPLEPAY` (애플페이)
+    - `PAYCO` (페이코)
+
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['galaxia'].includes(name) END -->
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['kicc'].includes(name) START -->
+
+    KICC 국내 결제에서는 간편결제 시 필수이며, 지정한 간편결제사의 결제창을 엽니다. 지원하는 간편결제는 아래와 같습니다.
+
+    - `KAKAOPAY` (카카오페이)
+    - `NAVERPAY` (네이버페이)
+    - `TOSSPAY` (토스페이)
+    - `SAMSUNGPAY` (삼성페이)
+    - `APPLEPAY` (애플페이)
+    - `PAYCO` (페이코)
+
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['kicc'].includes(name) END -->
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['payletter'].includes(name) START -->
+
+    페이레터에서는 간편결제 시 필수이며, 지정한 간편결제사의 결제창을 엽니다. 지원하는 간편결제는 아래와 같습니다.
+
+    - `KAKAOPAY` (카카오페이)
+    - `NAVERPAY` (네이버페이)
+    - `TOSSPAY` (토스페이)
+    - `PAYCO` (페이코)
+    - `SAMSUNGPAY` (삼성페이)
+
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['payletter'].includes(name) END -->
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['hecto_global'].includes(name) START -->
+
+    헥토파이낸셜 해외결제에서 지원하는 간편결제는 아래와 같습니다.
+
+    - `AUPAY` (auPAY)
+    - `PAYPAY` (PayPay)
+    - `RAKUTENPAY` (라쿠텐페이)
+    - `MERPAY` (Merpay)
+    - `APPLEPAY` (애플페이)
+    - `GOOGLE_PAY` (구글페이)
+
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['hecto_global'].includes(name) END -->
 
 - productType: string
 
   **상품 유형**
 
-  스마트 라우팅을 이용한 휴대폰 소액결제 사용 시 필수 입력해야 합니다.
+  휴대폰 소액결제 시 필수입니다. 상점에 설정된 상품 유형과 입력한 상품 유형이 다르면 결제가 실패합니다.
+  <!-- CONDITIONAL CONTENT pgName=(name) => ['ksnet'].includes(name) START -->
+
+  KSNET 상점 아이디에 디지털 상품 유형으로 설정된 경우 항상 `PRODUCT_TYPE_DIGITAL`로 입력해야 합니다.
+
+  <!-- CONDITIONAL CONTENT pgName=(name) => ['ksnet'].includes(name) END -->
 
 - customer: object
 
   **구매자 정보**
 
+  <!-- CONDITIONAL CONTENT pgName=(name) => ['eximbay'].includes(name) START -->
+
+  엑심베이에서는 구매자 이름과 이메일 주소가 필수입니다.
+
+  <!-- CONDITIONAL CONTENT pgName=(name) => ['eximbay'].includes(name) END -->
+
+  <!-- CONDITIONAL CONTENT pgName=(name) => ['paymentwall'].includes(name) START -->
+
+  페이먼트월에서는 구매자 ID와 이메일 주소가 필수입니다.
+
+  <!-- CONDITIONAL CONTENT pgName=(name) => ['paymentwall'].includes(name) END -->
+
+  <!-- CONDITIONAL CONTENT pgName=(name) => ['hecto_global'].includes(name) START -->
+
+  헥토파이낸셜 해외결제에서는 구매자 ID가 필수입니다.
+
+  <!-- CONDITIONAL CONTENT pgName=(name) => ['hecto_global'].includes(name) END -->
+
+  <!-- CONDITIONAL CONTENT pgName=(name) => ['naver'].includes(name) START -->
+
+  네이버페이 계약 당시 고위험 업종으로 별도 안내를 받은 경우 구매자 이름, 출생년도, 출생월, 출생일이 필수입니다.
+
+  <!-- CONDITIONAL CONTENT pgName=(name) => ['naver'].includes(name) END -->
+
   - fullName: string
 
     **구매자 전체 이름**
 
-    `fullName` 파라미터 대신 `firstName`과 `lastName` 파라미터를 사용해도 됩니다.
+    `fullName`이 사용되는 PG에서 `fullName`이 없고 `firstName`과 `lastName`이 있는 경우 `{firstName} {lastName}`이 대신 사용됩니다.
+    `fullName`과 `firstName`, `lastName`을 모두 입력하면 `fullName`을 사용합니다.
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['toss'].includes(name) START -->
 
+    토스페이먼츠에 전달됩니다. 최대 100자입니다. 값이 있으면 구매자 대상 이메일에 포함됩니다.
+
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['toss'].includes(name) END -->
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['nice'].includes(name) START -->
+
+    NICE페이먼츠에 전달됩니다. 최대 30바이트입니다. 알리페이 결제의 경우 필수입니다.
+
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['nice'].includes(name) END -->
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['inicis', 'welcome'].includes(name) START -->
+
+    KG이니시스, 웰컴페이먼츠에서는 `fullName` 또는 `firstName`과 `lastName`이 필수입니다. 최대 30바이트입니다.
+
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['inicis', 'welcome'].includes(name) END -->
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['kcp'].includes(name) START -->
+
+    NHN KCP에 전달됩니다. 최대 30자입니다. 모바일에서 카드사 UI를 직접 호출할 경우 필수입니다.
+
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['kcp'].includes(name) END -->
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['smartro'].includes(name) START -->
+
+    스마트로에서는 최대 30자입니다.
+
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['smartro'].includes(name) END -->
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['ksnet'].includes(name) START -->
+
+    KSNET에서는 필수입니다. 최대 50바이트입니다.
+
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['ksnet'].includes(name) END -->
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['kpn'].includes(name) START -->
+
+    한국결제네트웍스에 전달됩니다. `fullName` 또는 `firstName`과 `lastName`이 필수입니다. 최대 100자입니다.
+
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['kpn'].includes(name) END -->
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['hyphen'].includes(name) START -->
+
+    하이픈에서는 필수입니다. `fullName`이 없으면 `{lastName} {firstName}`을 사용합니다.
+
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['hyphen'].includes(name) END -->
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['mobilians'].includes(name) START -->
+
+    모빌리언스에서는 필수입니다. 최대 40자
+
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['mobilians'].includes(name) END -->
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['triple_a'].includes(name) START -->
+
+    Triple-A에 전달됩니다.
+
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['triple_a'].includes(name) END -->
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['inicis_jp'].includes(name) START -->
+
+    KG이니시스 일본결제에서는 `fullName` 또는 `firstName`과 `lastName`이 필수입니다. `fullName`이 없으면 `{lastName}{firstName}`을 사용합니다.
+
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['inicis_jp'].includes(name) END -->
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['kicc'].includes(name) START -->
+
+    KICC에는 20바이트까지만 전달됩니다.
+
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['kicc'].includes(name) END -->
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['payletter'].includes(name) START -->
+
+    페이레터에서는 최대 20자입니다.
+
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['payletter'].includes(name) END -->
   - phoneNumber: string
 
-    **구매자 연락처**
+    **구매자 휴대전화 번호**
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['toss'].includes(name) START -->
 
+    토스페이먼츠에 전달됩니다. 퀵계좌이체, 가상계좌에서 기본값으로 사용되고, UI에서 변경 가능합니다.
+
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['toss'].includes(name) END -->
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['nice'].includes(name) START -->
+
+    NICE페이먼츠에 전달됩니다.
+
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['nice'].includes(name) END -->
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['inicis', 'welcome'].includes(name) START -->
+
+    KG이니시스, 웰컴페이먼츠에서는 PC 결제, PC 빌링키 발급, 빌링키 발급 및 결제에서 필수입니다. 모바일 결제와 모바일 빌링키 발급에서는 선택입니다.
+
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['inicis', 'welcome'].includes(name) END -->
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['kcp'].includes(name) START -->
+
+    NHN KCP에 전달됩니다.
+
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['kcp'].includes(name) END -->
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['smartro'].includes(name) START -->
+
+    스마트로에서는 결제창 호출 시 필수입니다.
+
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['smartro'].includes(name) END -->
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['mobilians'].includes(name) START -->
+
+    모빌리언스 계좌이체 뱅크페이 다이렉트 호출결제에서 필수입니다.
+
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['mobilians'].includes(name) END -->
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['triple_a'].includes(name) START -->
+
+    Triple-A에 전달됩니다. `+6591234567`과 같이 `+(국가코드)`로 시작하는 [E.164](https://www.itu.int/rec/T-REC-E.164/) 형식의 전화번호를 입력합니다.
+
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['triple_a'].includes(name) END -->
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['galaxia'].includes(name) START -->
+
+    갤럭시아머니트리 계좌이체 결제에서는 필수입니다.
+
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['galaxia'].includes(name) END -->
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['kicc'].includes(name) START -->
+
+    KICC에서는 하이픈(`-`) 없이 11자 이내로 입력해야 합니다.
+
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['kicc'].includes(name) END -->
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['ksnet'].includes(name) START -->
+
+    KSNET 모바일 결제에서 BC카드, 수협카드, 전북카드, 광주카드, 카카오뱅크카드를 다이렉트 호출하는 경우 필수입니다.
+
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['ksnet'].includes(name) END -->
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['eximbay'].includes(name) START -->
+
+    엑심베이 일본 편의점 결제에서는 필수입니다.
+
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['eximbay'].includes(name) END -->
   - email: string
 
     **구매자 이메일 주소**
+
+    올바른 형식의 이메일 주소여야 합니다.
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['toss'].includes(name) START -->
+
+    토스페이먼츠에서는 기본값으로 사용되고 UI에서 변경 가능합니다. 최대 100자입니다.
+
+    이메일 주소가 있는 경우 결제 상태가 바뀌면 해당 주소로 이메일이 발송됩니다.
+
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['toss'].includes(name) END -->
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['nice'].includes(name) START -->
+
+    NICE페이먼츠에 전달됩니다.
+
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['nice'].includes(name) END -->
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['inicis', 'welcome'].includes(name) START -->
+
+    KG이니시스, 웰컴페이먼츠에서는 PC 결제, PC 빌링키 발급, 빌링키 발급 및 결제에서 필수입니다. 모바일 결제와 모바일 빌링키 발급에서는 선택입니다.
+
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['inicis', 'welcome'].includes(name) END -->
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['inicis'].includes(name) START -->
+
+    KG이니시스에서는 특수문자 `@`, `.`만 사용할 수 있습니다.
+
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['inicis'].includes(name) END -->
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['kcp'].includes(name) START -->
+
+    NHN KCP에 전달됩니다. PC에서 카드사 UI를 직접 호출할 경우 필수입니다.
+
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['kcp'].includes(name) END -->
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['smartro'].includes(name) START -->
+
+    스마트로에 전달됩니다. 최대 60자입니다.
+
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['smartro'].includes(name) END -->
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['mobilians'].includes(name) START -->
+
+    모빌리언스 계좌이체 뱅크페이 다이렉트 호출결제에서 필수입니다.
+
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['mobilians'].includes(name) END -->
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['triple_a'].includes(name) START -->
+
+    Triple-A에 전달됩니다.
+
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['triple_a'].includes(name) END -->
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['eximbay'].includes(name) START -->
+
+    엑심베이에서는 필수입니다. 결제 완료 메일이 발송됩니다.
+
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['eximbay'].includes(name) END -->
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['hecto_global'].includes(name) START -->
+
+    헥토파이낸셜 해외결제에서는 UTF-8 기준 최대 60바이트입니다.
+
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['hecto_global'].includes(name) END -->
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['kicc'].includes(name) START -->
+
+    KICC에서는 50자 이내로 입력해야 합니다.
+
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['kicc'].includes(name) END -->
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['paymentwall'].includes(name) START -->
+
+    페이먼트월에서는 필수입니다.
+
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['paymentwall'].includes(name) END -->
 
 기타 파라미터는 \[결제요청 파라미터]\(/sdk/ko/v2-sdk/payment-request 문서를 참고하시길 바립니다.
 
@@ -30885,7 +31674,7 @@ if (!paymentResponse.ok)
 
 ```ts
 const issueResponse = await fetch(
-  `https://api.iamport.kr/subscribe/customers/${customer_uid}`,
+  `https://api.iamport.kr/subscribe/customers/${encodeURIComponent(customer_uid)}`,
   {
     method: "POST",
     headers: {
@@ -31614,7 +32403,7 @@ API 빌링키 발급 요청 시 스마트 라우팅 그룹 아이디를 지정�
 
 (관련 이미지 첨부)
 
-스마트 라우팅을 사용하기 위해서는 포트원 관리자콘솔 내 \[연동 관리] - \[스마트 라우팅]에서 그룹 설정이 필요합니다.
+스마트 라우팅을 사용하기 위해서는 포트원 관리자 콘솔의 \[결제 연동] → [스마트라우팅](https://admin.portone.io/integration-v2/smart-routing)에서 그룹 설정이 필요합니다.
 자세한 내용은 [스마트 라우팅 그룹 설정 가이드](https://developers.portone.io/opi/ko/extra/smart-routing/console-guide)에서 확인할 수 있습니다.
 
 그룹 설정 후 결제 요청 시 `channelGroupId` 파라미터를 지정하여 호출해야 합니다.
@@ -31669,30 +32458,29 @@ targetVersions:
   - v2
 ---
 
-## <span id="registration">1. 포트원 회원가입 하기</span>포트원 관리자 콘솔은 **별도 계약 없이 무료로** 회원가입이 가능합니다.* 포트원 콘솔 화면에서 \[가입하기]를 클릭해 주세요. [→ 포트원 콘솔 바로 가기](https://admin.portone.io)(이미지 첨부: 로그인 화면 예시)* 포트원에서 사용할 이메일 주소 및 비밀번호를 입력한 후 \[가입]을 눌러주세요.(이미지 첨부: 회원가입 화면 예시)* 가입 완료 후 입력하신 이메일로 인증 메일이 발송됩니다. 메일 인증 전까지 로그인이 불가능하오니 꼭 인증 후 로그인을 시도해 주세요.(이미지 첨부: 인증 메일 내용 예시)<div class="hint" data-style="info">메일을 받지 못하신 경우 스팸메일함을 확인해주세요.</div><br />## 2. 전자결제 신청하기비지니스 정보(사업자 정보) 등록 후 이용할 결제대행사 및 결제수단 신청합니다.* 로그인 후 \[홈]화면에서 왼쪽 상단에 \[전자결제 신청]을 클릭해 주세요.
-* 약관 동의 후 \[시작하기!]를 클릭해 주세요.(이미지 첨부: 약관동의 화면 예시)* \[비지니스 인증] 정보를 단계에 따라 입력합니다.
-* \[전자결제 신청] 정보를 단계에 따라 선택합니다.**아직 전자결제 신청 전이라면 상세 가이드를 참고하여 전자결제를 신청해보세요!** [→ 전자결제 신청 상세 가이드 바로가기](http://help.portone.io/category/procedure/pg-application)<div class="hint" data-style="info">
+## <span id="registration">1. 포트원 회원가입 하기</span>포트원 관리자 콘솔은 **별도 계약 없이 무료로** 회원가입이 가능합니다.* 포트원 콘솔 화면에서 \[가입하기]를 클릭해 주세요. [→ 포트원 콘솔 바로 가기](https://admin.portone.io)
+* 포트원에서 사용할 이메일 주소 및 비밀번호를 입력한 후 \[가입]을 눌러주세요.
+* 가입 완료 후 입력하신 이메일로 인증 메일이 발송됩니다. 메일 인증 전까지 로그인이 불가능하오니 꼭 인증 후 로그인을 시도해 주세요.<div class="hint" data-style="info">메일을 받지 못하신 경우 스팸메일함을 확인해주세요.</div><br />## 2. 전자결제 신청하기비지니스 정보(사업자 정보) 등록 후 이용할 결제대행사 및 결제수단 신청합니다.* 관리자 콘솔에 로그인한 뒤 사이드바 하단의 \[전자결제 신청] 카드에서 [신청하기](https://admin.portone.io/onboarding)를 클릭해 주세요.
+* 약관 동의 후 \[동의하고 신청하기]를 클릭해 주세요.
+* \[비지니스 인증] 정보를 단계에 따라 입력합니다.
+* \[전자결제 신청] 정보를 단계에 따라 선택합니다.**아직 전자결제 신청 전이라면 상세 가이드를 참고하여 전자결제를 신청해보세요!** [→ 전자결제 신청 상세 가이드 바로가기](https://help.portone.io/category/procedure/pg-application)<div class="hint" data-style="info">
 
 전자결제 신청 전 테스트를 하고싶으신 분은 아래 결제대행사 채널 설정하기를
 참고하신 후 테스트 환경으로 채널 추가하여 테스트를 진행하실 수 있습니다.
 
-</div>## <span id="channel-config">3. 결제대행사 채널 설정하기</span>결제 연동 시 사용할 결제대행사 채널을 추가합니다.* 관리자 콘솔 화면에서 \[결제 연동] → \[연동 관리] → \[채널 관리] 메뉴에서 연동하고자 하는 결제대행사 및 결제 모듈을 선택하여 채널을 추가합니다.### 3-1. 연동 방법<div class="tabs-container">
+</div>## <span id="channel-config">3. 결제대행사 채널 설정하기</span>결제 연동 시 사용할 결제대행사 채널을 추가합니다.* 관리자 콘솔 화면에서 \[결제 연동] → \[연동 정보] → [채널 관리](https://admin.portone.io/integration-v2/manage/channel)에서 \[채널 추가]를 클릭합니다.### 3-1. 연동 방법<div class="tabs-container">
 
 <div class="tabs-content" data-title="테스트 연동">
 
 #### 테스트 환경 채널 연동 방법
 
-(관련 이미지 첨부)
+1. `환경`을 `테스트`로 선택해 주세요.
 
-1. 연동 모드를 `테스트`로 변경해 주세요.
 2. 사용할 `결제대행사`를 선택해 주세요.
 
-(관련 이미지 첨부)
+3. 연동할 결제방식 및 결제수단에 따라 `결제 모듈`을 선택해 주세요.
 
-5. 연동할 결제방식 및 결제수단에 따라 `결제 모듈`을 선택해 주세요.
-6. `다음` 버튼을 클릭해 주세요.
-
-(관련 이미지 첨부)
+4. `다음` 버튼을 클릭해 주세요.
 
 5. `채널 이름`은 원하시는 이름으로 입력해 주세요. 채널 이름은 채널 목록에 표시되므로 사용자가 구분할 수 있는 값으로 입력하여 사용해 주세요. ex) KCP 정기결제용
    (공용 테스트 채널이 제공되는 결제대행사의 경우 MID 선택 시 자동으로 표시됩니다.)
@@ -31705,7 +32493,7 @@ targetVersions:
 
 9. `과세구분`을 선택해 주세요. 과세 혹은 면세 설정 시 \[결제사 정산] 메뉴에서 부가세 신고 참고 자료용 데이터에 적용됩니다.
 
-10. `저장`버튼을 눌러 채널을 추가를 완료합니다.
+10. `저장` 버튼을 눌러 채널 추가를 완료합니다.
 
 <div class="hint" data-style="info">
 
@@ -31719,23 +32507,15 @@ targetVersions:
 
 #### 운영 환경 채널 연동 방법
 
-(관련 이미지 첨부)
-
-1. 연동 모드를 `실연동`으로 변경해 주세요.
+1. `환경`을 `실연동`으로 선택해 주세요.
 2. 사용할 `결제대행사`를 선택해 주세요.
-
-(관련 이미지 첨부)
-
 3. 연동할 결제방식 및 결제수단에 따라 `결제 모듈`을 선택해 주세요.
 4. `다음` 버튼을 클릭해 주세요.
-
-(관련 이미지 첨부)
-
 5. `채널 이름`은 원하시는 이름으로 입력해 주세요. 채널 이름은 채널 목록에 표시되므로 사용자가 구분할 수 있는 값으로 입력하여 사용해 주세요. ex) KCP 정기결제용
 6. `채널 속성`을 선택해 주세요. 기본적으로 `결제`가 선택됩니다. 본인인증 용도로 채널을 연동하시는 경우 `본인인증`을 선택해 주세요.
 7. 결제대행사와 계약 후 발급 받은 `상점 아이디`와 추가 정보를 입력해 주세요.
 8. `과세구분`을 선택해 주세요. 과세 혹은 면세 설정 시 \[결제사 정산]메뉴에서 부가세 신고 참고 자료용 데이터에 적용됩니다.
-9. `저장`버튼을 눌러 채널을 추가를 완료합니다.
+9. `저장` 버튼을 눌러 채널 추가를 완료합니다.
 
 <div class="hint" data-style="info">
 
@@ -32568,7 +33348,11 @@ PG 거래대사 메뉴를 사용하시는 경우 \[대사 시크릿 키] 항목�
 &#x20;   \</Details.Content>
 \</VersionGate>
 \</Details>
-\*/## <span id="integration-identifiers">4. 포트원 연동정보 확인하기</span>포트원을 이용한 결제 연동 시 필요한 연동정보를 확인합니다.<!-- VERSION-SPECIFIC: V1 ONLY CONTENT START -->* 관리자 콘솔 화면에서 \[결제 연동] → \[연동 관리] → \[식별코드·API Keys] 메뉴에서 \[V1 API]를 선택하여 고객사 식별코드, REST API Key, REST API Secret을 확인할 수 있습니다." "(관련 이미지 첨부)<div class="hint" data-style="info">
+\*/## <span id="integration-identifiers">4. 포트원 연동정보 확인하기</span>포트원을 이용한 결제 연동 시 필요한 연동정보를 확인합니다.<!-- VERSION-SPECIFIC: V1 ONLY CONTENT START -->
+
+- 관리자 콘솔 화면에서 \[결제 연동] → \[연동 정보] → [식별코드 ・ API Keys](https://admin.portone.io/integration-v2/manage/api-keys) 메뉴에서 \[V1 API]를 선택하여 고객사 식별코드, REST API Key, REST API Secret을 확인할 수 있습니다.
+
+<div class="hint" data-style="info">
 
 **고객사 식별코드란?**
 
@@ -32576,18 +33360,24 @@ PG 거래대사 메뉴를 사용하시는 경우 \[대사 시크릿 키] 항목�
 - 결제창 연동 시 사용되며, 결제 호출 시 \[객체 초기화]에 사용됩니다.
 - **기술 문의** 시 해당 값을 공유해 주시면 빠르게 문제 해결을 도와드릴 수 있습니다.
 
-</div><div class="hint" data-style="info">
+</div>
+
+<div class="hint" data-style="info">
 
 **REST API Key, REST API Secret란?**
 
 - V1 API 호출 시 사용되는 Access Token을 발급할 때 사용되는 값입니다.
 - REST API Secret은 재발급이 가능하며, 재발급 즉시 기존의 Secret은 사용이 불가능합니다.
 
-</div><div class="hint" data-style="danger">
+</div>
+
+<div class="hint" data-style="danger">
 
 REST API Key, REST API Secret **결제 거래 건을 컨트롤할 수 있는 민감 정보**로 외부로 유출되지 않도록 주의가 필요합니다.
 
-</div><!-- VERSION-SPECIFIC: V1 ONLY CONTENT END --><!-- VERSION-SPECIFIC: V2 ONLY CONTENT START -->### 4-1. 상점 아이디(Store ID) 복사하기포트원을 이용한 결제 연동 시 필요한 상점 아이디(Store ID)를 복사할 수 있습니다." "(관련 이미지 첨부)* 관리자 콘솔 화면에서 \[결제 연동] → \[연동 관리] 화면에서 상점 아이디를 복사할 수 있습니다.
+</div>
+
+<!-- VERSION-SPECIFIC: V1 ONLY CONTENT END --><!-- VERSION-SPECIFIC: V2 ONLY CONTENT START -->### 4-1. 상점 아이디(Store ID) 복사하기포트원을 이용한 결제 연동 시 필요한 상점 아이디(Store ID)를 복사할 수 있습니다.* 관리자 콘솔 화면에서 \[결제 연동] → \[연동 정보] → [식별코드 ・ API Keys](https://admin.portone.io/integration-v2/manage/api-keys) 메뉴에서 \[V2 API]를 선택하면 `Store ID` 항목에서 상점 아이디를 복사할 수 있습니다.
 
   <div class="hint" data-style="info">
 
@@ -32599,10 +33389,9 @@ REST API Key, REST API Secret **결제 거래 건을 컨트롤할 수 있는 민
   - **기술 문의 시 해당 값을 공유**해 주시면 빠르게 문제 해결을 도와드릴 수 있습니다.
 
   </div>### 4-2. V2 API Secret 발급하기V2 API를 연동하기 위해서는 V2 API Secret을 별도로 발급한 후 사용이 가능합니다.
-V2 API Secret 은 **Owner, Admin** 계정에서만 발급 및 삭제가 가능합니다." "(관련 이미지 첨부)* 관리자 콘솔 화면에서 \[결제연동] → \[연동 관리] → \[식별코드·API Keys] 메뉴에서 \[V2 API]를 선택합니다.
-* `새로운 API Secret 발급`을 클릭합니다.
-* Secret 목록에 표시될 `Secret 이름`을 입력하고 `만료 기한`을 선택한 후 `생성`을 클릭합니다.
-* 생성된 Secret을 복사합니다. `API Secret을 확인했습니다`를 누른 후엔 Secret 값을 확인할 수 없으니 주의해 주세요." "<div class="hint" data-style="danger">
+V2 API Secret 은 **Owner, Admin** 계정에서만 발급 및 삭제가 가능합니다.* 관리자 콘솔 화면에서 \[결제 연동] → \[연동 정보] → [식별코드 ・ API Keys](https://admin.portone.io/integration-v2/manage/api-keys) 메뉴에서 \[V2 API]를 선택합니다.
+* Secret 목록에 표시될 `V2 Secret 이름`을 입력하고 `만료 기한`을 선택한 후 `발급`을 클릭합니다.
+* 화면에 표시된 Secret을 복사합니다. `확인`을 누르거나 페이지를 벗어난 후에는 Secret 값을 다시 확인할 수 없으니 주의해 주세요." "<div class="hint" data-style="danger">
 
 API Secret 발급 직후에만 값을 확인할 수 있습니다. 페이지를 벗어나면 API Secret
 확인이 불가하오니 복사한 후 임의의 장소에 저장하여 사용하세요. 만약, API
@@ -34004,6 +34793,35 @@ Java 6 가이드와 마찬가지 방법으로 서드파티 라이브러리를 �
 [^sha-1-collision]: Gaëtan Leurent; Thomas Peyrin (2020-01-05). ["SHA-1 is a Shambles - First Chosen-Prefix Collision on SHA-1 and Application to the PGP Web of Trust"](https://eprint.iacr.org/2020/014.pdf) (PDF).
 
 
+# https://developers.portone.io/opi/ko/support/troubleshooting
+
+---
+title: 문제 해결
+description: 결제 및 본인인증 연동 중 발생하는 문제를 확인하고 해결하는 방법을 안내합니다.
+targetVersions:
+  - v1
+  - v2
+---
+
+## 결제·인증 팝업이 열리지 않거나 결과가 돌아오지 않아요
+
+팝업이 아예 열리지 않으면 먼저 브라우저에서 해당 사이트의 팝업을 허용했는지 확인하세요.
+팝업을 허용했는데도 열리지 않거나, 인증을 마친 뒤 원래 결제창이 빈 화면에 멈추고 SDK 응답이 오지 않는다면 `Cross-Origin-Opener-Policy`(COOP) 응답 헤더를 확인하세요.
+
+이 헤더가 `same-origin`이면 브라우저가 다른 출처의 팝업과 팝업을 연 창 사이의 연결을 끊을 수 있습니다.
+이때 팝업이 열려 있어도 닫힌 것으로 감지되거나 인증 결과가 원래 창에 전달되지 않을 수 있습니다.
+
+### 확인 및 조치 방법
+
+1. 브라우저 개발자 도구의 네트워크(Network) 탭을 열고 결제나 본인인증을 호출하는 가맹점 페이지를 새로고침합니다. 해당 페이지의 문서 응답 헤더에서 `Cross-Origin-Opener-Policy`의 값을 확인합니다.
+2. 값이 `same-origin`이라면 결제·본인인증을 호출하는 페이지에 `Cross-Origin-Opener-Policy: same-origin-allow-popups`를 적용해 보세요.
+3. 문제가 발생한 브라우저에서 다시 시도합니다. 팝업이 열리고 SDK에 결과가 전달되는지 확인하세요.
+
+팝업을 여는 방식과 브라우저에 따라 `same-origin-allow-popups`를 적용해도 문제가 남을 수 있습니다.
+
+헤더 동작에 대한 자세한 내용은 [HTML 표준의 Cross-origin opener policies](https://html.spec.whatwg.org/multipage/browsers.html#cross-origin-opener-policies)를 참고해 주세요.
+
+
 # https://developers.portone.io/sdk/ko/readme
 
 ---
@@ -34927,7 +35745,7 @@ headers = {
 'Content-Type': 'application/json'
 }
 
-orderTransferResponse =requests.post('https://api.portone.io/platform/transfer/order', headers=headers, json=orderTransferData)
+orderTransferResponse =requests.post('https://api.portone.io/platform/transfers/order', headers=headers, json=orderTransferData)
 ```
 
 </div>
@@ -34949,7 +35767,7 @@ const orderTransferData = {
 };
 
 axios
-  .post("https://api.portone.io/platform/transfer/order", orderTransferData, {
+  .post("https://api.portone.io/platform/transfers/order", orderTransferData, {
     headers: {
       "Content-Type": "application/json",
       Authorization: `PortOne ${PORTONE_API_SECRET}`,
@@ -35070,7 +35888,7 @@ headers = {
 'Content-Type': 'application/json'
 }
 
-orderCancelTransferResponse =requests.post('https://api.portone.io/platform/transfer/order', headers=headers, json=orderCancelTransferData)
+orderCancelTransferResponse =requests.post('https://api.portone.io/platform/transfers/order', headers=headers, json=orderCancelTransferData)
 ```
 
 </div>
@@ -35099,7 +35917,7 @@ const orderCancelTransferData = {
 
 axios
   .post(
-    "https://api.portone.io/platform/transfer/order",
+    "https://api.portone.io/platform/transfers/order",
     orderCancelTransferData,
     {
       headers: {
@@ -35240,7 +36058,7 @@ headers = {
 'Content-Type': 'application/json'
 }
 
-orderTransferResponse =requests.post('https://api.portone.io/platform/transfer/order', headers=headers, json=orderTransferData)
+orderTransferResponse =requests.post('https://api.portone.io/platform/transfers/order', headers=headers, json=orderTransferData)
 ```
 
 </div>
@@ -35288,7 +36106,7 @@ const headers = {
 };
 
 axios
-  .post("https://api.portone.io/platform/transfer/order", orderTransferData, {
+  .post("https://api.portone.io/platform/transfers/order", orderTransferData, {
     headers: headers,
   })
   .then((response) => {
@@ -35451,7 +36269,7 @@ headers = {
 'Content-Type': 'application/json'
 }
 
-orderCancelTransferResponse =requests.post('https://api.portone.io/platform/transfer/order', headers=headers, json=orderCancelTransferData)
+orderCancelTransferResponse =requests.post('https://api.portone.io/platform/transfers/order', headers=headers, json=orderCancelTransferData)
 ```
 
 </div>
@@ -35486,7 +36304,7 @@ const orderCancelTransferData = {
 
 axios
   .post(
-    "https://api.portone.io/platform/transfer/order",
+    "https://api.portone.io/platform/transfers/order",
     orderCancelTransferData,
     {
       headers: {
@@ -35613,7 +36431,7 @@ headers = {
 'Content-Type': 'application/json'
 }
 
-orderTransferResponse_A =requests.post('https://api.portone.io/platform/transfer/order', headers=headers, json=orderTransferData_A)
+orderTransferResponse_A =requests.post('https://api.portone.io/platform/transfers/order', headers=headers, json=orderTransferData_A)
 
 orderTransferData_B ={
 "partnerId": "partner_B", # 파트너 B 파트너 아이디 등록 가정
@@ -35625,7 +36443,7 @@ orderTransferData_B ={
 "isForTest": False # 테스트 정산 여부
 }
 
-orderTransferResponse_B =requests.post('https://api.portone.io/platform/transfer/order', headers=headers, json=orderTransferData_B)
+orderTransferResponse_B =requests.post('https://api.portone.io/platform/transfers/order', headers=headers, json=orderTransferData_B)
 ```
 
 </div>
@@ -35665,7 +36483,7 @@ const headers = {
 async function sendOrderTransfer(data) {
   try {
     const response = await axios.post(
-      "https://api.portone.io/platform/transfer/order",
+      "https://api.portone.io/platform/transfers/order",
       data,
       {
         headers: headers,
@@ -36024,7 +36842,7 @@ headers = {
 'Content-Type': 'application/json'
 }
 
-orderTransfer_A =requests.post('https://api.portone.io/platform/transfer/order', headers=headers, json=orderTransfer_payload)
+orderTransfer_A =requests.post('https://api.portone.io/platform/transfers/order', headers=headers, json=orderTransfer_payload)
 ```
 
 </div>
@@ -36200,7 +37018,7 @@ headers = {
 'Content-Type': 'application/json'
 }
 
-orderTransfer_A =requests.post('https://api.portone.io/platform/transfer/order', headers=headers, json=orderTransfer_payload)
+orderTransfer_A =requests.post('https://api.portone.io/platform/transfers/order', headers=headers, json=orderTransfer_payload)
 ```
 
 </div>
@@ -36453,7 +37271,7 @@ headers = {
 'Content-Type': 'application/json'
 }
 
-orderTransferResponse =requests.post('https://api.portone.io/platform/transfer/order', headers=headers, json=orderTransfer_payload)
+orderTransferResponse =requests.post('https://api.portone.io/platform/transfers/order', headers=headers, json=orderTransfer_payload)
 ```
 
 </div>
@@ -36480,7 +37298,7 @@ const headers = {
 async function sendOrderTransfer(data) {
   try {
     const response = await axios.post(
-      "https://api.portone.io/platform/transfer/order",
+      "https://api.portone.io/platform/transfers/order",
       data,
       {
         headers: headers,
@@ -43381,3 +44199,358 @@ AI가 현재 수행 중인 작업을 실시간으로 보여주었습니다. (Per
 개발자가 더 이상 단순 반복 업무에 시달리지 않는 세상, 누구나 말 한마디로 결제를 연동하는 세상.
 
 포트원의 ‘AI를 활용한 결제 연동 경험 혁신’은 이제 막 본궤도에 올랐습니다.
+
+
+# https://developers.portone.io/blog/posts/2026-12/zero-downtime-db-upgrade-1
+
+---
+title: 무중단 DB 업그레이드 - 1. 설계
+description: DB Proxy 로 이전 DB 사용을 draining 하고 새 DB 로 Switchover 하는 무중단 DB 업그레이드 설계를 소개합니다.
+author: Rajin9601
+date: 2026-12-01T15:00:00.000Z
+tags:
+  - Infra
+  - Database
+  - MySQL
+  - PostgreSQL
+---
+
+/\* eslint-disable mdx/remark \*/AWS Managed DB 를 사용하다 보면, AWS 에서 DB 버전 업그레이드를 하라는 알림을 받게 됩니다. 업그레이드를 제때 하지 않으면 Extended Support 비용을 내야 하고, 그렇다고 업그레이드를 하려면 결국 다운타임이 생기기에 서비스 점검 시간을 걸게 됩니다. (Aurora 기준으로, LTS 버전이 아니라면 업그레이드를 거의 1년에 한 번씩 하게 됩니다.) 그렇기에 많은 회사에서는 새벽에 서비스 점검 시간을 가지면서 서비스 공지를 띄우고 작업을 합니다.[포트원](https://www.portone.io/)은 다른 회사에 결제 시스템을 제공하는 회사입니다. 그래서 DB 업그레이드를 위해 점검 시간을 걸면 포트원을 사용하는 모든 회사에 점검 시간이 생기기 때문에, 점검 시간을 걸겠다는 결정은 상당히 비싼 결정입니다. 따라서 저희는 무중단 업그레이드를 목표로 잡고 DB 업그레이드를 진행하였습니다.## AWS RDS Blue/Green Deployments현재 AWS 에서 제공하는 DB 업그레이드 방법 중 다운타임을 가장 최소화할 수 있는 것은 Blue/Green Deployments 입니다. 원리는 다음과 같습니다.1) 새로운 DB (Green DB)를 만들고, 이전 DB (Blue DB)로부터 replication 을 설정하여 이전 DB 의 변경사항을 따라잡도록 합니다.
+2) 새로운 DB 를 `read_only` 상태로 두고 여러 가지 테스트를 해봅니다.
+3) 문제가 없을 것 같으면 새로운 DB 로 Switchover 를 진행합니다.
+   1. 이전 DB 에 있는 연결들을 모두 끊습니다.
+   2. 새로운 DB 가 이전 DB 의 변경사항을 모두 따라잡을 때까지 기다립니다.
+   3. DB 연결에 사용되던 endpoint 의 DNS record 들을 변경하여 새로운 DB 를 가리키도록 만듭니다.(이미지 첨부: AWS RDS Blue-Green Deployments 의 Switchover 과정)이 방법을 쓰면 다운타임은 최소화되지만, 일반적인 서버 프로그램에서는 다운타임을 없애기가 쉽지 않습니다. 그 이유는 총 2가지입니다.첫 번째 이유는 이전 DB 에 있는 연결들을 모두 끊기 때문입니다. 서버에 DB 연결이 끊기더라도 자동으로 재시도하는 로직이 잘 짜여 있지 않은 이상, 진행 중인 요청 처리에 문제가 생깁니다. 하지만 재시도를 구현하려면 단순히 재시도만 하는 것이 아니라 여러 가지를 고려해야 합니다. DB 연결이 끊겼을 때 서버는 해당 transaction 의 commit 이 성공했는지 실패했는지를 구분할 수 없기 때문에, transaction 은 idempotent 해야 하고, transaction 중간의 서버 코드에 외부 side effect 가 없어야 하는 등의 원칙이 있어야만 재시도를 할 수 있습니다.두 번째 이유는 새로운 DB 로 연결을 바꾸는 것을 DNS record 변경을 통해서 한다는 점입니다. 서버에 있는 DNS cache 때문에, cache 가 만료되기를 기다려야 합니다. cache 를 중간에 직접 비우는 방식으로 보완할 수는 있겠지만, DNS 를 통해서 DB 를 교체한다면 무중단으로 하는 것은 쉽지 않을 것입니다.## 무중단 업그레이드 설계AWS RDS Blue/Green Deployments 에 있는 문제들을 해결해야만 무중단 DB 업그레이드가 가능해집니다. 두 번째 이유인 DNS record 문제는 NLB 같은 Proxy 를 하나 두면 해결됩니다. 하지만 첫 번째 문제인 "이전 DB 에 있는 연결을 모두 끊는다"를 해결하기 위해서는 "DB 연결에 대해 잘 알고 있는 DB Proxy"가 필요합니다. DB Proxy 가 transaction 같은 DB 연결에 대한 정보들을 알고 있어서 DB Proxy 뒷단에 연결되어 있는 DB 만 교체할 수 있다면, 클라이언트 입장에서는 DB 변경을 인지하지 못하는 무중단 업그레이드가 가능해집니다. 무중단 업그레이드의 단계는 다음과 같습니다.1) 새로운 DB (Green DB)를 만들고, 이전 DB (Blue DB)로부터 replication 을 설정하여 이전 DB 의 변경사항을 따라잡도록 합니다.
+2) 클라이언트(서버)들은 DB Proxy 를 바라보도록 하고, DB Proxy 는 이전 DB 로 연결시켜줍니다.
+3) 새로운 DB 를 `read_only` 상태로 두고 여러 가지 테스트를 해봅니다.
+4) 문제가 없을 것 같으면 새로운 DB 로 Switchover 를 진행합니다.
+   1. DB Proxy 에서 이전 DB 사용을 draining 합니다.
+      1. 진행 중인 transaction 이 있는 연결은 해당 transaction 이 끝날 때까지 기다립니다.
+      2. 클라이언트가 새로운 transaction 을 열려고 하면, DB Proxy 는 이를 뒷단 DB 에 전달하지 않고 붙잡아 둡니다.
+      3. 진행 중인 transaction 이 모두 끝날 때까지 기다려 draining 을 완료합니다.
+   2. 새로운 DB 가 이전 DB 의 변경사항을 모두 따라잡을 때까지 기다립니다.
+   3. DB Proxy 에서 새로운 DB 를 사용하도록 합니다. (Switchover)
+      1. DB Proxy 가 뒷단 DB 에 전달하지 않고 있던 query 를 이제야 새로운 DB 에 전달합니다.
+      2. 새로운 DB 의 응답을 클라이언트에 정상적으로 전달하기 때문에, 클라이언트 입장에서는 단순히 query 가 느려진 것처럼 느껴집니다.(이미지 첨부: DB Proxy 를 사용한 무중단 Switchover 과정)이렇게 업그레이드를 하면, draining 에 2초가 걸렸다고 했을 때 그 시점에 서버로 들어온 모든 요청의 latency 가 최대 2초 증가하긴 하지만, 서버의 응답은 정상적으로 나오기 때문에 다운타임은 생기지 않습니다. 이런 무중단 업그레이드를 하기 위해서는 서버에 대한 몇 가지 가정이 필요합니다.1) 서버에서는 DB 에 transaction 을 길게 잡고 있지 않아야 합니다.
+   - draining 할 때 기다리는 시간만큼 요청의 latency 가 길어지기 때문에, 이 시간이 장애 상황과 동일한 수준으로 길어지면 문제가 됩니다.
+2) DB 에 transaction 을 잡고 있으면서 새롭게 DB transaction 을 여는 코드가 Switchover 중에 동작하면 안 됩니다.
+   - 이런 코드는 새로운 transaction 이 열려야 이전 transaction 이 끝납니다. 그런데 Switchover 중의 DB Proxy 는 새로운 transaction 은 delay 시키고 기존 transaction 은 끝날 때까지 기다리기 때문에, 일종의 deadlock 이 발생하면서 draining 이 실패하게 됩니다.이 두 가지 가정을 만족하는 서버 프로그램은 상대적으로 많을 것입니다. 또한 항상 이 두 가정을 만족해야 하는 것이 아니라 Switchover 하는 순간의 요청들만 만족하면 되기 때문에, 두 가정을 만족하지 않는 요청 종류가 드물다면 확률을 믿고 Switchover 가 성공할 때까지 시도하는 방법도 있습니다.포트원의 경우 [MySQL](https://developers.portone.io/blog/posts/2026-12/zero-downtime-db-upgrade-2) 과 [PostgreSQL](https://developers.portone.io/blog/posts/2026-12/zero-downtime-db-upgrade-3) 을 모두 사용하고 있기 때문에, 무중단 업그레이드 과정을 두 DB 에 대해서 모두 설계하고 실행하였습니다. 다음 글들에서 각 DB 에서 어떻게 무중단 업그레이드를 구현했는지 설명하겠습니다.---**무중단 DB 업그레이드 시리즈**1) 무중단 DB 업그레이드 - 1. 설계 (현재 글)
+2) [무중단 DB 업그레이드 - 2. MySQL](https://developers.portone.io/blog/posts/2026-12/zero-downtime-db-upgrade-2)
+3) [무중단 DB 업그레이드 - 3. PostgreSQL](https://developers.portone.io/blog/posts/2026-12/zero-downtime-db-upgrade-3)
+
+
+# https://developers.portone.io/blog/posts/2026-12/zero-downtime-db-upgrade-2
+
+---
+title: 무중단 DB 업그레이드 - 2. MySQL
+description: ProxySQL 을 사용해 MySQL 5.5 를 8.0 으로 무중단 업그레이드한 과정을 소개합니다.
+author: Rajin9601
+date: 2026-12-01T15:00:01.000Z
+tags:
+  - Infra
+  - Database
+  - MySQL
+  - ProxySQL
+---
+
+/\* eslint-disable mdx/remark \*/## MySQL DB 업그레이드포트원의 MySQL DB 는 5.5 로 상당히 오래된 버전을 사용하고 있었기에 8.0 으로 업그레이드를 진행하였습니다. MySQL DB 업그레이드는 2025년 초에 진행하였습니다.### 새로운 DB 만들기이전 DB 와 연결되어 있는 새로운 버전의 DB 를 만드는 것은 AWS RDS 나 Aurora 를 사용한다면 비교적 쉽게 할 수 있습니다. 포트원의 경우 EC2 에 직접 운영하던 MySQL DB 가 있었기 때문에, xtrabackup 을 통해 새로운 DB 를 만들고 해당 DB 를 5.5 로부터 major 버전을 하나씩 올려가며 8.0 까지 업그레이드하였습니다. changelog 를 보며 breaking change 들을 파악하고, 문제가 없도록 DB column type 조작, system variable 변경, charset 변경 등을 진행하였습니다. (해당 과정은 다른 팀원이 담당해주셨기에 자세한 내용은 적지 않습니다.) 업그레이드된 DB 를 사용해도 서버에 문제가 없는지, 성능에는 문제가 없는지 등을 서버 개발자분들이 확인하며 필요한 서버 작업들을 해주셨습니다.### 번외: DB 사용하는 곳 트래킹하기해당 MySQL DB 는 인프라 최신화 이전부터 사용되던 DB 이고, 포트원에는 레거시 시스템이 존재했기 때문에 해당 DB 를 어디서 사용하고 있는지 불분명한 부분들이 있었습니다. 그래서 해당 DB 를 사용하는 서버들을 확실하게 트래킹해볼 필요가 있었습니다. `show processlist` 에는 현재 존재하는 연결만 보입니다. 만약 어느 서버에서 connection pool 없이 DB 가 필요할 때마다 연결을 맺고 끊는 형태로 DB 를 사용하고 있었다면 `show processlist` 로는 관측이 안 될 수 있다고 판단하였습니다. 그래서 `init_connect` 와 procedure 를 통해, 연결이 생길 때마다 MySQL table 에 흔적을 남기도록 하였습니다. 실제로 이 방법으로 레거시 서버들을 찾아냈습니다.<details>
+
+<summary>구체적인 MySQL query 문들</summary>
+
+```sql
+-- init_connect 는 super user 는 실행이 안되기 때문에, root 빼고는 다 revoke 하자
+-- super 권한을 없애주는 쿼리 뽑아내기. 뽑은걸 실행한다 
+SELECT CONCAT("Revoke super on *.* from'", user, "'@'", host, "';") AS query
+  FROM mysql.user
+ WHERE Super_priv != 'N';
+
+-- 연결이 생길때마다 트래킹해줄 테이블
+CREATE TABLE login_tracking (
+  user VARCHAR(16)
+, host VARCHAR(60)
+, ts TIMESTAMP
+, PRIMARY KEY (user)
+);
+
+-- login_tracking 테이블에 자신의 연결정보를 넣어주는 procedure
+DELIMITER //
+
+CREATE PROCEDURE login_trigger()
+SQL SECURITY DEFINER
+BEGIN
+  INSERT INTO login_tracking (user, host, ts)
+  VALUES (SUBSTR(USER(), 1, instr(USER(), '@')-1), substr(USER(), instr(USER(), '@')+1), NOW())
+  ON DUPLICATE KEY UPDATE host = substr(USER(), instr(USER(), '@')+1), ts = NOW();
+END;
+
+//
+DELIMITER ;
+
+-- procedure 실행 권한을 주는 쿼리 뽑아내는 방법. 뽑은걸 실행한다.
+SELECT CONCAT("GRANT EXECUTE ON PROCEDURE {db_name}.login_trigger TO '", user, "'@'", host, "';") AS query
+  FROM mysql.user
+ WHERE Super_priv = 'N';
+
+-- 각 user 로 로그인해서 문제없이 procedure 실행되는지 확인
+Call {db_name}.login_trigger();
+
+-- 잘 기록되었는지 확인해보기
+select * from {db_name}.login_tracking order by ts desc limit 100;
+
+-- init_connect 수정
+show global variables like "init%"; 
+SET GLOBAL init_connect="CALL {db_name}.login_trigger()"; 
+
+```
+
+</details>### ProxySQL[1편](https://developers.portone.io/blog/posts/2026-12/zero-downtime-db-upgrade-1)에서는 "DB 연결에 대해 잘 알고 있는 DB Proxy 가 필요하다" 정도로만 설명하였지만, DB Proxy 는 무중단 업그레이드의 핵심입니다. 연결을 draining 하는 기능, 그리고 클라이언트와 DB Proxy 사이의 연결은 유지하면서 DB Proxy 와 MySQL DB 사이의 연결은 교체하는 기능이 있어야 하고, 동시에 안정성을 신뢰할 수 있는 DB Proxy 여야 합니다. MySQL 에서는 ProxySQL 이 모든 조건을 충족하였기에 ProxySQL 을 사용하기로 결정하였습니다. 하지만 ProxySQL 을 사용하는 것만으로는 원했던 draining 이 되지 않았고, 여러 설정을 해줘야 했습니다. 그중 가장 중요한 설정 2가지를 설명하겠습니다.#### 1. Multiplexing무중단 업그레이드 설계를 보면, 클라이언트와 ProxySQL 사이의 연결(앞단 연결)이 정상적인 상태에서 ProxySQL 과 MySQL DB 사이의 연결(뒷단 연결)이 바뀌어야 합니다. 그래야 서버(클라이언트) 입장에서는 아무 일도 없는 것처럼 느끼는 상태에서 뒷단의 DB 가 바뀔 수 있습니다. 하나의 앞단 연결에서 transaction 단위로 ProxySQL 뒷단의 연결을 자유롭게 바꿀 수 있는 기능을 ProxySQL 에서는 Multiplexing 이라고 합니다.Multiplexing 이 되려면 앞단 연결에서 주고받는 query 중에 DB 연결 단위로 작동하는 개념을 사용하는 query 가 없어야 합니다. 예시로는 session variable, user variable 이 있습니다. 서버가 하나의 앞단 연결에서 다음과 같은 query 들을 보냈는데, Multiplexing 때문에 각 query 가 실제로는 뒷단 DB 로의 연결 A, B, C 에 각각 들어갔다면 ProxySQL 이 없었을 때와는 다른 결과가 나올 것입니다.```sql
+SELECT @order_id;  -- 연결 A. 아직 저장한 값이 없어서 NULL 이 반환됨
+
+SET @order_id = 123; -- 연결 B 에만 @order_id 가 저장됨.
+
+SELECT * FROM orders WHERE id = @order_id; -- ProxySQL 이 없었다면, 같은 연결에 저장된 123 을 사용해 id 가 123 인 주문이 나온다.
+                                           -- 하지만 연결 C 로 간다면 @order_id 가 NULL 이어서 아무 row 도 나오지 않는다.
+```(이미지 첨부: 같은 query 3개를, Multiplexing 설정만 바꿔서 비교하기)이러한 문제를 방지하기 위해서, ProxySQL 은 query 에 `@` 가 들어가기만 하면, 즉 user variable 을 사용하거나 session variable 을 SELECT 만 하더라도 해당 앞단 연결에 대해서는 Multiplexing 을 꺼버립니다.[^1] 그렇게 되면 해당 앞단 연결에는 하나의 뒷단 연결을 독점으로 배정해주게 됩니다. 이 외에도 Multiplexing 이 꺼지는 조건들이 있기에, 개발 환경에서 ProxySQL 의 앞단 연결들의 Multiplexing 이 꺼졌는지, 꺼졌다면 왜 꺼졌는지 알아내고 이를 해결해야 합니다. Multiplexing 정보를 보려면 ProxySQL 을 다음과 같이 설정하고 `stats_mysql_processlist` 를 보면 됩니다.```sql
+-- ProxySQL admin 에서 실행. 이 설정을 해야, processlist 에서 Multiplexing 관련 정보를 볼수 있다.
+UPDATE global_variables SET variable_value = 1 WHERE variable_name = 'mysql-show_processlist_extended';
+LOAD MYSQL VARIABLES TO RUNTIME;
+``````bash
+# extended_info 에 JSON 형태로 적혀있는 연결 정보를 연결마다 뽑아본다.
+mysql -u <admin user> -p'<admin password>' -h 127.0.0.1 -P6032 --batch --skip-column-names \
+  -e "SELECT user, extended_info FROM stats_mysql_processlist" |
+while read -r app info; do
+  echo "$info" | jq -c --arg app "$app" '{app: $app, MultiplexDisabled: .backends[0].conn.MultiplexDisabled, status: .backends[0].conn.status, auto_increment_delay_token: .backends[0].conn.auto_increment_delay_token}'
+done
+```포트원의 경우, Multiplexing 이 꺼지는 경우가 크게 2가지 있었습니다.첫 번째는 MySQL driver 의 query 였습니다. MySQL driver 가 연결을 맺을 때 해당 연결의 session variable 들을 읽어오면서 Multiplexing 이 꺼졌습니다. (예시: [mysql-connector-j](https://github.com/mysql/mysql-connector-j/blob/1c3f5c149e0bfe31c7fbeb24e2d260cd890972c4/src/main/core-impl/java/com/mysql/cj/NativeSession.java#L494-L503)) mysql-connector-j 에서는 session variable 들을 조회해서 그 값을 저장해놓고, 필요할 때 해당 값들을 메모리에서 읽어오고 있었습니다. 이 문제의 해결책은 "해당 값을 SELECT 만 했을 때는 Multiplexing 이 꺼지지 않도록 설정하는 것"입니다. 만약 누군가 값을 변경하면 Multiplexing 이 꺼지면서 해당 뒷단 연결은 변경한 앞단 연결에 독점 배정되고, 해당 앞단 연결이 사라지면 뒷단 연결도 사라집니다.[^2] 따라서 Multiplexing 이 가능한 뒷단 연결의 session variable 들은 모두 DB 의 연결 초기값일 것입니다. 즉, 독점 배정되지 않은 뒷단 연결들의 session variable 값은 모두 일치하기 때문에, SELECT 에 한해서는 Multiplexing 이 꺼지지 않아도 됩니다.(이미지 첨부: Multiplexing 되는 뒷단 연결들은 항상 연결 초기값을 가지고 있다)이런 경우를 처리하기 위해 ProxySQL 에는 `mysql_query_rules` 라는 기능이 있습니다. `mysql_query_rules` 를 통해 "특정 regex 에 해당하는 query 에 대해서는 Multiplexing 을 끄지 않는다"는 설정을 할 수 있고, [MySQL driver 같은 문제의 해결책으로 이를 사용하는 것을 ProxySQL 측에서 권장합니다.](https://github.com/sysown/proxysql/issues/1632#issuecomment-414032364)두 번째는 auto_increment_delay 입니다. 서버 애플리케이션 중에는 INSERT query 후에 `LAST_INSERT_ID()` 를 조회해서 해당 값을 사용하는 경우가 있습니다. 이 경우 때문에 ProxySQL 은 INSERT query 를 실행한 후, 후속 query 5개를 실행하기 전까지 Multiplexing 을 잠시 꺼놓는 기능이 기본으로 설정되어 있습니다. ([ProxySQL 문서](https://proxysql.com/documentation/global-variables/mysql-variables/#mysql-auto_increment_delay_multiplex)) 포트원의 경우엔 코드 분석과 ProxySQL 에 남아있는 query 데이터(`stats_mysql_query_digest`)를 통해서 `LAST_INSERT_ID()` 를 사용하지 않는 것을 확인하였고, `mysql-auto_increment_delay_multiplex` 설정을 0 으로 하여 이 기능을 끔으로써 해결하였습니다.만약 이 외에 Multiplexing 이 꺼지는 경우가 보인다면, 잘 분석해서 그 문제를 어떻게 회피할 수 있을지 고민해야 합니다. 하지만 특별한 경우가 아니라면 여기의 가이드로 해결되지 않을까 생각합니다.#### 2. MySQL 버전MySQL 연결 protocol 을 보면, DB 와 클라이언트 간의 handshake 단계에서 DB 가 자신의 버전을 알려주도록 되어 있습니다. ([MySQL Protocol - Initial Handshake Packet](https://dev.mysql.com/doc/dev/mysql-server/latest/page_protocol_connection_phase_packets_protocol_handshake_v10.html) 의 `server version`) 그러다 보니 ProxySQL 은 클라이언트와 연결을 맺을 때부터 MySQL 의 버전을 알려줘야 하기 때문에, 자신의 뒷단에 있는 DB 들의 버전을 가져와서 넘겨주는 식의 동작을 하기가 힘듭니다. 따라서 [ProxySQL 설정](https://proxysql.com/documentation/global-variables/mysql-variables/#mysql-server_version)으로 클라이언트에게 알려줄 버전을 지정하도록 되어 있습니다. 포트원은 5.5 를 8.0 으로 옮기는 업그레이드였고, 모든 프로그램이 그렇듯 DB 역시 backward compatibility 를 지키려고 하기 때문에 ProxySQL 에 설정하는 버전은 5.5 로 두는 것이 안전합니다.그렇다는 건 클라이언트는 5.5 라고 생각하며 query 를 보내는데, 이것이 뒷단의 8.0 DB 에 전달될 수 있다는 뜻이고, 그래서 8.0 에 생긴 breaking change 에 영향을 받을 수밖에 없습니다. 문제가 된 변경은 다음과 같습니다.* `query_cache_size`, `query_cache_type`: 사라짐
+* `tx_isolation`: `transaction_isolation` 으로 변경해당 문제들도 `mysql_query_rules` 기능을 통해서 해결할 수 있습니다. `match_pattern`, `replace_pattern` 을 통해 query 의 특정 부분을 변경하는 것을 지원합니다. 이 기능으로 문제가 된 query 들을 바꾸는 규칙을 Switchover 할 때 같이 생성하는 방식으로 해결할 수도 있지만, 포트원의 경우 문제가 되는 query 들이 driver 가 연결할 때만 나오는 문제였기 때문에, 좀 더 쉽게 `mysql_query_rules` 에서 해당 값들을 하드코딩하는 식으로 해결하였습니다. (뒤의 `mysql_query_rules` 참고)#### 결론: ProxySQL 설정결론적으로 `mysql_query_rules` 와 적당한 설정들로 문제들을 다 해결할 수 있었습니다. DB 를 어떻게 사용하느냐에 따라 모두 다르겠지만, 여기 설명한 경우가 일반적인 경우이지 않을까 생각합니다. 만약 다른 문제들이 있다면 각 문제를 나름의 방식대로 해결할 수 있을 것 같습니다. 회사마다 MySQL driver 에서 나오는 query 가 다를 수 있기 때문에 그대로 적용할 수는 없겠지만, 이해를 돕기 위해 최종적으로 사용한 `mysql_query_rules` 를 첨부합니다.<details>
+
+<summary>mysql_query_rules</summary>
+
+모든 rule 은 `active = 1` 입니다. `-` 는 NULL 입니다.
+
+|rule_id|flagIN|match_digest                                                                                                             |match_pattern                                                                   |replace_pattern                                   |flagOUT|multiplex|apply|comment                                                               |
+|-------|------|-------------------------------------------------------------------------------------------------------------------------|--------------------------------------------------------------------------------|--------------------------------------------------|-------|---------|-----|----------------------------------------------------------------------|
+|1      |0     |`^SELECT @@session.auto_increment_increment AS auto_increment_increment,@@character_set_client AS character_set_client.*`|`@@query_cache_size AS query_cache_size, @@query_cache_type AS query_cache_type`|`0 AS query_cache_size, 'OFF' AS query_cache_type`|10     |2        |0    |for multiplexing & mysql 8.0 backend                                  |
+|2      |0     |`^SELECT @@session.autocommit`                                                                                           |-                                                                               |-                                                 |-      |2        |1    |for multiplexing                                                      |
+|3      |0     |`^SELECT @@session.tx_isolation`                                                                                         |`@@session.tx_isolation`                                                        |`'REPEATABLE-READ' as '@@session.tx_isolation'`   |-      |2        |1    |for multiplexing & mysql 8.0 backend                                  |
+|4      |0     |`^SELECT @@tx_isolation AS i,@@innodb_lock_wait_timeout AS l,@@version_comment AS v`                                     |`@@tx_isolation`                                                                |`'REPEATABLE-READ'`                               |-      |2        |1    |for multiplexing & mysql 8.0 backend                                  |
+|5      |10    |`^SELECT @@session.auto_increment_increment AS auto_increment_increment,@@character_set_client AS character_set_client.*`|`@@tx_isolation`                                                                |`'REPEATABLE-READ'`                               |-      |2        |1    |for multiplexing & mysql 8.0 backends. this is chain rule from rule 1.|
+
+</details>### SwitchoverSwitchover 과정을 간략하게 설명하면 다음과 같습니다.1) 5초 타이머를 시작합니다. 만약 아래 과정이 5초를 넘기면, Switchover 를 취소하고 다시 이전 DB 를 사용하도록 합니다.
+   1. DB Proxy 에서 이전 DB 사용을 draining 합니다.
+   2. 새로운 DB 가 이전 DB 의 변경사항을 모두 따라잡을 때까지 기다립니다.
+2) DB Proxy 에서 새로운 DB 를 사용하도록 합니다.#### 이전 DB 사용 drainingdraining 은 ProxySQL 의 `OFFLINE_SOFT` 라는 상태를 사용하면 됩니다. ProxySQL 은 여러 DB 를 backend 로 등록할 수 있고, 등록된 DB 의 status 를 조절해서 해당 DB 를 사용할지 말지를 결정할 수 있습니다. `ONLINE` 은 해당 DB 를 뒷단 연결로 사용할 수 있는 상태이고, 사용하지 않는 상태는 `OFFLINE_HARD` 와 `OFFLINE_SOFT`, 두 가지가 있습니다.
+`OFFLINE_SOFT` 는 이미 해당 DB 를 사용하고 있는 연결은 계속 사용하도록 허용하되 새로운 연결은 받지 않는 상태이고, `OFFLINE_HARD` 는 이미 존재하는 연결도 강제로 끊습니다. `OFFLINE_SOFT` 를 사용하면 무중단 업그레이드에서 원하는 draining 을 할 수 있습니다.`OFFLINE_SOFT` 로 설정한 후 모든 연결이 draining 되었는지 확인하려면, 이전 DB 에 연결이 남아 있는지 확인하면 됩니다. 이는 ProxySQL 에서 확인할 수도 있고, 이전 DB 의 processlist 로 확인할 수도 있습니다. 실제 Switchover 스크립트에서는 둘 다 polling 하여 연결이 없는 것을 확인하였습니다.#### 변경사항을 모두 따라잡았는지 확인이전 DB 에 연결이 모두 사라지면, 더 이상 새로운 변경사항이 쌓이지 않습니다. 이제 남은 것은 이전 DB 의 변경사항들이 새로운 DB 에 모두 반영되었는지 확인하는 것입니다. 가장 확실한 방법은 binlog replication 정보를 보는 것입니다. 이전 DB 의 binlog position 과 새로운 DB 의 replication status 의 `Read_Master_Log_Pos`, `Exec_Master_Log_Pos`, 총 3개의 값이 모두 같은지를 polling 하면서 확인하였습니다. 만약 GTID 가 설정되어 있다면 GTID 로 확인하는 것이 확실하지만, 5.5 에는 GTID 가 없기 때문에 선택할 수 없었습니다.#### 실행 타임아웃Switchover 스크립트를 실행하는 중에는 새로운 DB query 들이 모두 delay 되기 때문에, 이 시간을 최소화하고 싶었습니다. 그렇다고 너무 짧게 잡으면 모든 과정을 끝내는 것이 불가능해지기 때문에 적당한 값으로 타협하는 것이 중요했습니다. 목표치는 3초, 최대 5초라고 생각했습니다. 5초를 넘어가면 일반적인 latency 를 훨씬 뛰어넘게 되면서 포트원을 사용하는 회사의 response timeout 에 걸릴까 봐 그 이상으로 높이고 싶진 않았습니다.
+Switchover 실행 전에, 3초가 실제로 가능한지 알아보기 위해 테스트를 하고 싶었습니다. 그래서 Switchover 스크립트에서 새로운 DB 를 사용하는 단계(아래 "결론: Switchover 과정" 의 3번 단계)를 없앤 상태로, 트래픽이 제일 적은 새벽 시간대에 여러 번 실행해보며 실험했습니다. 그 결과, 일반적으로 2초 이하로 걸리는 것을 볼 수 있어 안심하고 Switchover 를 진행할 수 있었습니다. 실제로 Switchover 를 했을 때에도 2초 이하로 걸려, 문제없이 무중단 DB 업그레이드를 완수할 수 있었습니다.#### 결론: Switchover 과정실제 Switchover 스크립트의 과정은 다음과 같습니다.1) 이전 DB 를 `OFFLINE_SOFT` 로 변경 ← draining 시작. 새로운 transaction 은 대기
+2) 타임아웃 안에서 아래 조건들이 모두 만족될 때까지 polling
+   - ProxySQL 에서 이전 DB 로의 뒷단 연결 수가 0 (`stats_mysql_connection_pool` 의 `ConnUsed + ConnFree`)
+   - 이전 DB 의 processlist 에 서버 애플리케이션의 연결이 없음
+   - 이전 DB 의 `show master status` 의 Position 과 새로운 DB 의 `show slave status` 의 `Read_Master_Log_Pos`, `Exec_Master_Log_Pos` 가 모두 같음
+3) 성공하면, 새로운 DB 를 `ONLINE` 으로 변경 ← 대기하던 transaction 들이 새로운 DB 로 전달됨
+4) 타임아웃이 지나거나 에러가 나면, 이전 DB 를 다시 `ONLINE` 으로 변경 ← 롤백ProxySQL 의 상태 변경은 ProxySQL admin 에서 다음과 같은 query 로 합니다.```sql
+UPDATE mysql_servers SET status = 'OFFLINE_SOFT' WHERE hostname = '<old db>';
+LOAD MYSQL SERVERS TO RUNTIME;
+SAVE MYSQL SERVERS TO DISK;
+```(이미지 첨부: ProxySQL 을 사용한 MySQL Switchover 과정 (숫자는 예시))## 추가적인 내용### MySQL 8.0 테스트서버 개발자와 QA 팀에서 MySQL 8.0 을 사용했을 때 문제가 없는지 확인해주시긴 했지만, 실제 운영 환경에서 들어오는 요청의 모든 유형을 테스트해본다는 건 사실 불가능에 가깝습니다. 또한 운영 환경의 요청 유형 조합과 빈도가 그대로 들어왔을 때의 DB 부하 등을 체크하기 위해서, 운영 환경에서 실행되고 있는 DB query 들로 테스트를 해보고 싶었습니다. 이를 위해서 ProxySQL 의 Mirroring 기능을 사용하였습니다.ProxySQL Mirroring 을 사용하면 사용 중인 DB 와 클라이언트에 영향 없이, 들어오는 모든 query 를 그대로 다른 DB 에 미러링할 수 있습니다. DB 의 정합성, transaction 같은 것들을 모두 지켜가며 미러링하는 것은 불가능하지만, 미러링의 목적이 부하 테스트이자 query 에 문제가 있는지 확인하는 용도이기 때문에 큰 문제는 없습니다. 그래서 총 2가지의 Mirroring 실험을 진행했습니다.1) replication 진행 중인 replica 로 SELECT query 만 미러링해보기
+2) replication 을 끊고 INSERT, UPDATE, DELETE 문 전부를 미러링해보기미러링을 한 후, ProxySQL 의 `stats_mysql_query_digest` 에서 response time 과 `sum_rows_affected` 를, `stats_mysql_errors` 에서 error 가 뜨는지 등을 확인하여 MySQL 8.0 에서 문제가 생기는 query 가 있는지 확인하였고, DB 의 CPU utilization 같은 지표들을 통해 문제가 없는지 파악했습니다.ProxySQL Mirroring 은 아니지만, 개발자분이 만들어주신 benchmark 를 통해 알게 된 문제가 있었습니다. benchmark 를 돌려보니 5.5 DB 에서는 문제없이 돌았는데, 같은 부하로 8.0 DB 에 돌렸을 땐 버티지 못했습니다. 이유는 query cache 기능이었습니다. MySQL 의 query cache 는 8.0 에서 완전히 사라진 기능으로, SELECT 문의 결과값을 caching 해놓고 똑같은 SELECT 문이 들어왔을 때 caching 된 값을 바로 반환해주는 기능입니다. (cache invalidation 은 table 단위로 일어나며, SELECT 문이 읽는 table 중 하나라도 변경이 생기면 invalidate 됩니다.) index 를 타지 않는 query 가 있었는데, 해당 table 이 변경이 많지 않은 table 이다 보니 query cache 의 수혜를 많이 받아 5.5 에서는 문제가 없었지만 8.0 에서는 문제가 생긴 것이었습니다. 해당 table 에 적당한 index 를 걸어줌으로써 해결하였습니다.### 롤백 플랜만약 8.0 으로 업그레이드를 했는데 이전에 발견하지 못한 큰 문제가 있다면, 롤백을 해야 할 수도 있다고 생각했습니다. 그때를 대비하려면 8.0 DB 로부터 replication 을 받는 5.5 DB 를 만들어 놓아야만 정합성 문제 없이 DB 롤백이 가능해집니다. 하지만 MySQL 의 binlog replication 은 원래 replica 가 source 보다 major 버전이 한 단계 위인 경우, 즉 한 단계 아래 버전으로부터 받아오는 것만 정식 지원합니다. 다시 말해, 업그레이드하는 방향으로 한 버전씩의 replication 만 정식 지원하고, 역방향이나 2단계 이상 뛰어넘는 replication 은 정식 지원하지 않습니다. 그렇기에 정방향인 5.5 -> 8.0 replication 도 정식 지원을 따르려면, 중간 단계의 DB 를 하나씩 더 만들어서 5.5 -> 5.6 -> 5.7 -> 8.0 으로 한 단계씩 진행하는 것이 정확하긴 합니다.
+5.5 -> 8.0 의 경우, replication 설정을 하고 정합성 체크를 여러 번 돌려서 문제가 없다는 것을 확인하여 진행할 수 있었지만, 8.0 -> 5.5 는 binlog replication 이 되지 않았습니다. 그래서 AWS DMS 를 사용해서 replication 을 진행시켰습니다. AWS DMS 는 약간의 delay 가 있기 때문에 replication lag 를 따라잡는 데 5초 이상 걸렸지만, 이 롤백을 사용할 정도의 큰 문제가 생긴 이상 5초 이상의 replication lag 는 감수하기로 결정했었습니다. 실제로 이 롤백 플랜이 사용되지는 않았습니다.(이미지 첨부: 8.0 의 변경사항을 다시 5.5 로 받아두는 Rollback Plan)## 총평MySQL 의 경우, 버전 간의 변경사항들이 많아 새 버전에 대한 테스트를 상당히 많이 진행해야 했습니다. 대신 DB Proxy 인 ProxySQL 이 지원하는 기능들도 많아 DB 업그레이드에 사용하기에 편했습니다. QA, 벤치마크 등 수많은 테스트와 모의 실험을 통해 문제가 될 만한 부분들을 지워 나갔고, 그 덕분에 실제 DB 업그레이드는 문제없이 진행되었습니다.[^1]: 예외로 `SELECT @@tx_isolation`, `SELECT @@version` 은 많은 애플리케이션이 연결마다 실행하는 query 이기 때문에, Multiplexing 이 꺼지지 않도록 하드코딩되어 있습니다. ([ProxySQL 문서](https://proxysql.com/documentation/multiplexing/))[^2]: 정확하게는 앞단 연결이 사라지면, 뒷단 연결은 닫히거나 COM_CHANGE_USER 로 연결 상태가 초기화된 후에야 pool 로 돌아갑니다.---**무중단 DB 업그레이드 시리즈**1) [무중단 DB 업그레이드 - 1. 설계](https://developers.portone.io/blog/posts/2026-12/zero-downtime-db-upgrade-1)
+2) 무중단 DB 업그레이드 - 2. MySQL (현재 글)
+3) [무중단 DB 업그레이드 - 3. PostgreSQL](https://developers.portone.io/blog/posts/2026-12/zero-downtime-db-upgrade-3)
+
+
+# https://developers.portone.io/blog/posts/2026-12/zero-downtime-db-upgrade-3
+
+---
+title: 무중단 DB 업그레이드 - 3. PostgreSQL
+description: >-
+  Aurora logical replication 과 PgBouncer 를 사용해 PostgreSQL 을 무중단 업그레이드한 과정을
+  소개합니다.
+author: Rajin9601
+date: 2026-12-01T15:00:02.000Z
+tags:
+  - Infra
+  - Database
+  - PostgreSQL
+  - Aurora
+  - PgBouncer
+---
+
+/\* eslint-disable mdx/remark \*/## PostgreSQL DB 업그레이드포트원의 PostgreSQL DB 들은 AWS Aurora 를 사용 중이었습니다. 다음 LTS 로 업그레이드하여 몇 년간은 다시 업그레이드를 할 필요가 없도록 할 생각으로, 대부분의 PostgreSQL DB 들을 업그레이드하였습니다.### 새로운 DB 만들기Aurora 이기 때문에 새로운 DB 를 만드는 것은 AWS 에서 잘 지원해주고 있습니다. Create Clone 을 하면 클릭 몇 번으로 현재 데이터를 가지고 있는 새로운 DB 를 만들 수 있습니다. 하지만 clone 된 DB 는 기존 DB 와 연결되어 있지 않은 상태로 만들어집니다. DB 업그레이드에 필요한 것은 이전 DB 로부터 replication 을 받고 있는 새로운 버전의 DB 이기에, 약간의 절차를 거쳐야 합니다.#### logical replication 조건 확인다른 버전 간의 replication 을 하기 위해서는 logical replication 을 사용해야 합니다. 하지만 Aurora 의 기본 설정은 logical replication 이 꺼져 있기 때문에 이것을 켜야 합니다. (이것을 켜기 위해서는 DB 재시작이 필요하기 때문에, 만약 꺼져 있다면 이것을 무중단으로 켜기 위해 또 복잡한 과정을 거쳐야 합니다.) 포트원은 이미 켜놓은 상태로 DB 를 만들기 때문에 문제는 없었습니다. `show rds.logical_replication;` 으로 확인할 수 있습니다.또 다른 조건으로는, UPDATE/DELETE 가 일어나는 모든 table 에 Primary Key(PK)가 있어야 합니다. 만약 PK 가 없는 table 이 있다면 PK 를 만들어주거나, `REPLICA IDENTITY FULL` 설정을 해줘야 합니다. 해당 설정은 모든 column 을 PK 처럼 취급하는 설정이므로 replication 데이터가 증가하고, replica DB 의 부하가 증가할 수 있는 부작용이 있긴 합니다.[^1]<details>
+
+<summary>PK 검사하는 방법</summary>
+
+```sql
+SELECT
+  'ALTER TABLE "' || schemaname || '"."' || tablename || '" REPLICA IDENTITY FULL;'
+FROM pg_tables t
+WHERE t.schemaname NOT IN ('pg_catalog', 'information_schema')
+  AND NOT EXISTS (
+    SELECT 1
+    FROM pg_index i
+    JOIN pg_constraint c ON i.indexrelid = c.conindid
+    WHERE i.indrelid = (quote_ident(t.schemaname) || '.' || quote_ident(t.tablename))::regclass
+    AND c.contype = 'p'
+  )
+  AND EXISTS (
+    SELECT 1
+    FROM pg_class c
+    WHERE c.oid = (quote_ident(t.schemaname) || '.' || quote_ident(t.tablename))::regclass
+    AND c.relreplident = 'd'
+  )
+ORDER BY schemaname, tablename;
+```
+
+</details>#### replication 을 받는 새로운 DB 만들기Aurora cluster 로부터 logical replication 을 받는 새로운 Aurora cluster 를 만드는 방법은 다음과 같습니다.1) 이전 DB 에 publication 과 replication slot 을 만들고, replication slot 의 LSN 을 기록해두기 (미리 만들어둬야 이 시점부터 WAL 이 보존됩니다.)
+
+   <details>
+
+   <summary>Query</summary>
+
+   ```sql
+   -- 이전 DB 에서 실행
+   CREATE PUBLICATION psql_upgrade_publication FOR ALL TABLES;
+   SELECT pg_create_logical_replication_slot('psql_upgrade_replication_slot', 'pgoutput');
+   ```
+
+   </details>
+
+2) AWS 를 통해 이전 DB 로부터 clone DB 만들기
+
+3) 새로운 DB 의 초기 LSN 확인하기
+
+   <details>
+
+   <summary>Query</summary>
+
+   ```sql
+   -- 새로운 DB 에서 실행
+   SELECT aurora_volume_logical_start_lsn();
+   ```
+
+   </details>
+
+4) 새로운 DB 에 존재하는 publication 과 replication slot 삭제하기
+
+   <details>
+
+   <summary>Query</summary>
+
+   ```sql
+   -- 새로운 DB 에서 실행. Clone 할 때 이전 DB 의 것이 같이 복사되었기 때문에 지운다.
+   SELECT pg_drop_replication_slot('psql_upgrade_replication_slot');
+   DROP PUBLICATION psql_upgrade_publication;
+   ```
+
+   </details>
+
+5) AWS 콘솔에서 새로운 DB 의 버전 업그레이드하기
+
+6) 새로운 DB 에 이전 DB 로부터 replication 을 받는 subscription 생성하기 (`enabled = false` 로 만들어야 합니다.)
+
+   <details>
+
+   <summary>Query</summary>
+
+   ```sql
+   -- 새로운 DB 에서 실행. password 가 log 에 남지 않도록 log 설정을 잠시 끈다.
+   BEGIN;
+   SET LOCAL log_statement = 'none';
+   SET LOCAL log_min_duration_statement = -1;
+
+   CREATE SUBSCRIPTION psql_upgrade_subscription
+   CONNECTION 'host=<hostname> dbname=<dbname> user=<user> password=''<password>'''
+   PUBLICATION psql_upgrade_publication
+   WITH (
+     copy_data = false,
+     create_slot = false,
+     enabled = false,
+     connect = true,
+     slot_name = 'psql_upgrade_replication_slot'
+   );
+
+   COMMIT;
+   ```
+
+   </details>
+
+7) replication 을 받기 시작할 LSN 을 3번 단계에서 확인한 초기 LSN 으로 설정하기
+
+   <details>
+
+   <summary>Query</summary>
+
+   ```sql
+   -- 새로운 DB 에서 실행
+   SELECT * FROM pg_replication_origin;
+
+   -- <roname>: 위 쿼리의 roname 값
+   -- <initial LSN>: 3번 단계에서 확인한 새로운 DB 의 초기 LSN
+   SELECT pg_replication_origin_advance('<roname>', '<initial LSN>');
+   ```
+
+   </details>
+
+8) subscription 활성화하기
+
+   <details>
+
+   <summary>Query</summary>
+
+   ```sql
+   -- 새로운 DB 에서 실행
+   ALTER SUBSCRIPTION psql_upgrade_subscription ENABLE;
+   ```
+
+   </details>(이미지 첨부: Aurora Clone 으로 logical replication 을 받는 새 DB 만들기)### PgBouncerPostgreSQL 용 DB Proxy 를 찾다 보니 완벽하게 적합한 Proxy 를 찾을 수는 없었습니다. ProxySQL 은 PostgreSQL 지원을 시작한 지 DB 업그레이드 시점 기준으로 너무 얼마 되지 않아 믿음직스럽지 않았고, PgBouncer 는 오래되었고 많은 사람들이 사용해서 신뢰도는 높았지만 무중단 업그레이드에 필요한 기능들이 매우 제한적으로만 존재했습니다. 안정성이 가장 중요했기에 PgBouncer 를 선택하였으나, 만약 뒤에서 설명할 PgBouncer 의 한계점들을 우회하지 못하였다면 다른 DB Proxy 를 고민했을 것 같습니다.#### Transaction pool mode무중단 업그레이드 설계를 보면, 클라이언트와 DB Proxy 사이의 연결(앞단 연결)이 정상적인 상태에서 DB Proxy 와 DB 사이의 연결(뒷단 연결)이 바뀌어야 합니다. 그래야 서버(클라이언트) 입장에서는 아무 일도 없는 것처럼 느끼는 상태에서 뒷단의 DB 가 바뀔 수 있습니다. 하나의 앞단 연결에서 transaction 단위로 DB Proxy 뒷단의 연결을 자유롭게 바꿀 수 있는 기능을 PgBouncer 에서는 transaction pool mode 라고 합니다.PgBouncer 는 transaction pool mode 를 사용하면 transaction 단위로 뒷단 연결이 달라질 수 있기 때문에 [여러 기능들이 제대로 작동하지 않는다고 경고](https://www.pgbouncer.org/features.html)합니다. ProxySQL 은 이런 기능들을 우회하거나, 이런 기능을 사용하는 순간 Multiplexing 을 꺼서 동작에 문제가 없도록 해줍니다. 하지만 PgBouncer 는 항상 Multiplexing 이 켜진 상태로 동작하기 때문에, 이런 기능을 사용하는 query 는 에러 없이 실행되더라도 결과가 서버 개발자의 의도와 다를 수 있습니다. 따라서 PgBouncer 의 transaction pool mode 를 사용할 때는 문제가 되는 query 가 존재하는지 확인하고, 존재한다면 PgBouncer 설정이 아니라 서버 애플리케이션을 고쳐서 우회해야 합니다.문제가 되는 기능 중 서버가 사용하고 있던 것은 다행히 SET 하나뿐이었습니다.1) JDBC driver 의 startup query 로 들어오는 `SET application_name = 'PostgreSQL JDBC Driver'`
+   - application_name 이 제대로 설정되지 않아도 문제가 없기 때문에 무시할 수 있었습니다.
+2) `SET TRANSACTION ISOLATION LEVEL REPEATABLE READ` 같은, transaction isolation 을 설정하는 SET
+   - transaction 내에서만 유효하고 transaction 이 끝나면 기본 isolation level 로 돌아가기 때문에 문제가 없습니다.그리고 혹시 몰라서 `server_reset_query_always = 1` 도 설정하였습니다. 이 설정을 켜면 transaction pool mode 에서도 transaction 이 끝날 때마다 뒷단 연결에 `server_reset_query`(기본값 `DISCARD ALL`)를 실행합니다. 그래서 어떤 클라이언트가 우리가 모르는 session 단위의 SET 을 하더라도, 그 값이 같은 뒷단 연결을 이어서 쓰는 다른 클라이언트에게 퍼지지 않습니다. ([PgBouncer 문서](https://www.pgbouncer.org/config.html#server_reset_query_always))다행히 서버에서 DB 를 사용하는 방식이 PgBouncer 의 transaction pool mode 와 충돌하지 않았기 때문에 PgBouncer 를 사용할 수 있었습니다.#### 그 외의 PgBouncer 관련 이슈들1) **인증서**
+
+   PgBouncer 를 EC2 에 띄웠는데, SSL 을 사용하려면 PgBouncer 가 SSL 연결을 받아줘야 합니다. 앞단에 NLB 같은 것을 두어 TLS 를 처리하고 싶을 수 있지만, PostgreSQL 의 SSL 연결은 일반적인 TLS 와 시작 방식이 다르기 때문에 그렇게 사용할 수 없습니다. PostgreSQL 은 연결 초기에 평문으로 `SSLRequest` 메시지를 주고받은 후에 TLS handshake 를 시작하기 때문에, 처음부터 TLS handshake 를 기대하는 NLB 같은 장비는 이를 처리하지 못합니다. 그래서 PgBouncer 에 인증서를 설정해야 하는데, trusted CA 로부터 인증서를 발급받는 것이 번거로웠기 때문에 root CA 를 직접 만들고, 클라이언트의 인증서 검증 설정도 이에 맞게 조정했습니다.
+
+2) **`tcp_keepidle`**
+
+   `tcp_keepidle` 관련 설정을 하지 않으면 OS 의 기본값을 사용하는데, 이 값이 Aurora 의 기본값보다 너무 길기 때문에 문제가 생길 수 있습니다. PostgreSQL 에 설정되어 있던 `tcp_keepidle` 설정을 참고해서 PgBouncer 에 설정해줘야 합니다.
+
+3) **`ignore_startup_parameters`**
+
+   클라이언트는 연결 시 PostgreSQL 에 startup parameter 를 전송하는데, PgBouncer 가 모르는 parameter 를 받으면 연결을 거부합니다. 개발 환경에서 PgBouncer 를 사용하면서 PgBouncer 로그를 보면 어떤 startup parameter 때문에 문제가 생기는지 알려주기 때문에, 개발 환경에서 테스트하면서 `ignore_startup_parameters` 에 추가해줘야 합니다.
+
+   ```text
+   # PgBouncer 로그에서 아래 메시지 확인
+   # "unsupported startup parameter: <파라미터명>"
+   ```#### 결론: pgbouncer.ini최종적으로 사용했던 PgBouncer 설정 파일 하나를 참고용으로 첨부합니다.<details>
+
+<summary>pgbouncer.ini</summary>
+
+```ini
+[databases]
+* = pool_mode=transaction host=<blue db host>
+
+[pgbouncer]
+...
+
+tcp_keepalive = 1
+tcp_keepidle = 300
+
+...
+
+max_prepared_statements = 100
+ignore_startup_parameters = extra_float_digits,options
+server_reset_query_always = 1
+```
+
+</details>### Switchover#### 이전 DB 사용 drainingPgBouncer 에서는 DB 사용을 draining 하는 것을 [`PAUSE`, `RESUME` 이라는 명령어로 지원](https://www.pgbouncer.org/usage.html#pause-db)해줍니다. `PAUSE <db>` 를 하면 진행 중인 transaction 이 모두 끝날 때까지 기다리고, 새로운 transaction 은 delay 시킵니다.#### 변경사항을 모두 따라잡았는지 확인이전 DB 에 연결이 모두 사라지면, 더 이상 새로운 변경사항이 쌓이지 않습니다. 이제 남은 것은 이전 DB 의 변경사항들이 새로운 DB 에 모두 반영되었는지 확인하는 것입니다. MySQL 의 경우엔 새로운 DB 의 `Exec_Master_Log_Pos` 를 보면 어디까지 실행되었는지를 확인할 수 있었습니다. PostgreSQL 에서도 비슷하게 확인할 수 있습니다. 새로운 DB 는 이전 DB 의 변경사항을 어디까지 반영했는지를 이전 DB 에 계속 알려주고, 이 값은 이전 DB 에서 replication slot 의 `confirmed_flush_lsn` 으로 볼 수 있습니다. 따라서 이전 DB 의 현재 WAL 위치(`pg_current_wal_lsn()`)와 `confirmed_flush_lsn` 의 차이가 0 이 되면, 새로운 DB 가 변경사항을 모두 따라잡았다고 판단할 수 있습니다. (새로운 DB 에서는 `pg_replication_origin_status` 의 `remote_lsn` 으로 어디까지 반영했는지 볼 수 있습니다.)여기에 더해 확실하게 하기 위해, DB 데이터로도 한 번 더 확인하였습니다. DB 에 `switchover_marker` 라는 table 을 만들고, 이전 DB 에 연결이 모두 사라진 후에 이전 DB 의 `switchover_marker` table 에 row 를 추가합니다. 그리고 해당 row 가 새로운 DB 에 추가되었는지를 확인하여 변경사항을 모두 따라잡았는지 확인하였습니다.#### Sequence 처리PostgreSQL 에서 logical replication 으로는 sequence 가 동기화되지 않습니다. 따라서 sequence 는 Switchover 과정에서 따로 처리해줘야 합니다. 단순하게 모든 sequence 값을 가져와서 새로운 DB 의 sequence 값들을 변경해주면 됩니다.#### 결론: Switchover 과정실제 Switchover 스크립트의 과정은 다음과 같습니다.1) 이전 DB 사용 draining
+   - PgBouncer 에서 `PAUSE <db>` ← 진행 중인 transaction 이 끝날 때까지 기다리고, 새로운 transaction 은 대기
+   - 이전 DB 의 `pg_stat_activity` 에 서버 애플리케이션의 연결이 없는지 확인
+2) 이전 DB 의 `switchover_marker` table 에 row 추가
+3) 타임아웃 안에서 아래 조건들이 모두 만족될 때까지 polling
+   - 이전 DB 의 replication slot 의 lag 가 0 (`pg_wal_lsn_diff(pg_current_wal_lsn(), confirmed_flush_lsn)`)
+   - 2번에서 추가한 marker row 가 새로운 DB 에 존재
+4) 새로운 DB 사용
+   - 이전 DB 의 sequence 값들을 새로운 DB 에 `setval` 로 반영
+   - PgBouncer 설정 교체 ← `pgbouncer.ini` symlink 를 `green.pgbouncer.ini` 로 바꾸고 `RELOAD`
+   - PgBouncer 에서 `RESUME <db>` ← 대기하던 transaction 들이 새로운 DB 로 전달됨
+5) 1\~3 단계가 타임아웃을 넘기거나 중간에 에러가 나면, PgBouncer 설정을 이전 DB 로 되돌리고 `RESUME <db>` ← 롤백(이미지 첨부: PgBouncer 를 사용한 PostgreSQL Switchover 과정 (숫자는 예시))## 마무리MySQL 과 PostgreSQL DB 의 무중단 업그레이드를 실행하기 전에 상세한 runbook 을 만들어 놓았고, 실제 실행할 때에는 runbook 을 그대로 따라가며 실행하여 문제없이 모두 무중단 업그레이드를 완료하였습니다. 회사마다 DB 를 사용하는 방식이 모두 다르기 때문에, 이 글의 내용 외에도 고민해야 할 내용이 있을 것입니다. (예: data pipeline) 그래도 도움이 되었으면 좋겠습니다. 긴 글 읽어주셔서 감사합니다.[^1]: `REPLICA IDENTITY FULL` 인 table 에 UPDATE/DELETE 가 일어나면, replica DB 는 바뀔 row 를 찾아야 합니다. PostgreSQL 15 이하에서는 이때 index 를 사용하지 못하고 table 전체를 sequential scan 하기 때문에, table 이 크다면 replica DB 의 부하와 replication lag 가 크게 늘어날 수 있습니다. PostgreSQL 16 부터는 replica DB 에 있는 B-tree index 를 사용하여 row 를 찾을 수 있습니다.---**무중단 DB 업그레이드 시리즈**1) [무중단 DB 업그레이드 - 1. 설계](https://developers.portone.io/blog/posts/2026-12/zero-downtime-db-upgrade-1)
+2) [무중단 DB 업그레이드 - 2. MySQL](https://developers.portone.io/blog/posts/2026-12/zero-downtime-db-upgrade-2)
+3) 무중단 DB 업그레이드 - 3. PostgreSQL (현재 글)

@@ -3,6 +3,7 @@ title: 다날
 description: 다날 결제연동 방법을 안내합니다.
 targetVersions:
   - v1
+targetPg: danal
 ---
 
 ## 1. 다날 PG 설정하기
@@ -87,15 +88,15 @@ IMP.request_pay(
 
 - name: string
 
-  **주문명**
+  주문명
 
 - buyer_name?: string
 
-  **구매자 이름**
+  구매자 이름
 
 - buyer_email?: string
 
-  **구매자 이메일**
+  구매자 이메일 주소
 
 - buyer_tel: string
 
@@ -105,11 +106,11 @@ IMP.request_pay(
 
 - buyer_addr?: string
 
-  **구매자 주소**
+  구매자 주소
 
 - buyer_postcode?: string
 
-  **구매자 우편번호**
+  구매자 우편번호
 
 - amount: number
 
@@ -129,7 +130,7 @@ IMP.request_pay(
 
 - vbank_due?: string
 
-  **가상계좌 입금마감일시**
+  가상계좌 입금기한
 
 - company?: string
 
@@ -155,11 +156,11 @@ IMP.request_pay(
 
 - notice_url?: string | string\[]
 
-  **웹훅 수신 URL**
+  웹훅 URL
 
 - confirm_url?: string
 
-  **Confirm process URL**
+  Confirm URL
 
 - custom_data?: object
 
@@ -167,13 +168,15 @@ IMP.request_pay(
 
 - customer_id?: string
 
-  **구매자 고유 ID**
+  구매자 고유 ID
 
 - bypass?: object
 
   **다날 전용 파라미터** (휴대폰 결제 외)
 
   - danal?: object
+
+    **다날 일반결제 옵션**
 
     - COLOR?: string
 
@@ -278,23 +281,23 @@ IMP.request_pay(
 
 - buyer_name?: string
 
-  **구매자 이름**
+  구매자 이름
 
 - buyer_email?: string
 
-  **구매자 이메일**
+  구매자 이메일 주소
 
 - buyer_tel?: string
 
-  **구매자 연락처**
+  구매자 연락처
 
 - buyer_addr?: string
 
-  **구매자 주소**
+  구매자 주소
 
 - buyer_postcode?: string
 
-  **구매자 우편번호**
+  구매자 우편번호
 
 - period?: object
 
@@ -322,7 +325,7 @@ IMP.request_pay(
 
 - notice_url?: string | string\[]
 
-  **웹훅 수신 URL**
+  웹훅 URL
 
 - custom_data?: object
 
@@ -330,7 +333,7 @@ IMP.request_pay(
 
 - customer_id?: string
 
-  **구매자 고유 ID**
+  구매자 고유 ID
 
 ### 빌링키(customer_uid)로 결제 요청하기
 
@@ -486,7 +489,11 @@ curl -H "Content-Type: application/json" \
 
 - card?: object
 
+  카드 결제 세부 옵션
+
   - direct?: object
+
+    카드사 다이렉트 호출시, 카드 옵션 정보
 
     - code?: string
 

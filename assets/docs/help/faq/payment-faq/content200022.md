@@ -21,12 +21,12 @@ datetime: 2024-07-10T08:44:51.247Z
 #### 1. 결제창 내 간편결제 서비스 이용 (<Highlight text="결제창 안에서 선택!" />)
 
 - pg : tosspayments
-- pay\_method : 'card'
+- pay_method : 'card'
 
 #### 2. 직접 간편결제 모듈 호출하는 방식 이용 (<Highlight text="간편결제창 바로 호출!" />)
 
 - pg : tosspayments
-- pay\_method
+- pay_method
   \- kakaopay (카카오페이)
   \- tosspay (토스페이)
   \- naverpay (네이버페이)
@@ -35,7 +35,7 @@ datetime: 2024-07-10T08:44:51.247Z
   \- ssgpay (SSG페이)
   \- lgpay (LG페이)
   \- samsungpay (삼성페이) \
-  (삼성페이는 카드수수료의 0.3%가 추가적으로 부과 됩니다\_삼성페이 정책)
+  (삼성페이는 카드수수료의 0.3%가 추가적으로 부과 됩니다_삼성페이 정책)
 
 <Tag text="결제 서비스 V2" />
 
@@ -52,7 +52,7 @@ datetime: 2024-07-10T08:44:51.247Z
 #### 2. 직접 간편결제 모듈 호출하는 방식 이용 (<Highlight text="간편결제창 바로 호출!" />)
 
 - channelKey : 포트원 콘솔 > 결제연동 > 설정한 토스페이먼츠 “<Highlight text="채널 키 (Channel Key)" />”에서 조회 가능
-- payMethod : "EASY\_PAY”
+- payMethod : "EASY_PAY”
 - "easyPay" : 파라미터 값 "easyPayProvider": "간편결제 코드"
 
 <Indent level="1">

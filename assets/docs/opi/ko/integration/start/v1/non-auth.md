@@ -117,7 +117,7 @@ const onetimeResponse = await fetch(
 // customer_uid, card_number, expiry, birth, pwd_2digit 등 정보를 전달받습니다.
 // 포트원 빌링키 발급 API 호출
 const issueResponse = await fetch(
-  `https://api.iamport.kr/subscribe/customers/${customer_uid}`,
+  `https://api.iamport.kr/subscribe/customers/${encodeURIComponent(customer_uid)}`,
   {
     method: "POST",
     headers: {
@@ -343,7 +343,7 @@ app.post("/iamport-callback/schedule", async (req, res) => {
     const { access_token } = getToken.data; // 인증 토큰
     // imp_uid로 포트원 서버에서 결제 정보 조회
     const getPaymentData = await axios({
-      url: `https://api.iamport.kr/payments/${imp_uid}`, // imp_uid 전달
+      url: `https://api.iamport.kr/payments/${encodeURIComponent(imp_uid)}`, // imp_uid 전달
       method: "get", // GET method
       headers: { Authorization: access_token },
     });

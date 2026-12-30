@@ -22,12 +22,12 @@ datetime: 2024-04-18T10:00:41.772Z
 API : [`GET /payments/\{imp_uid\}`](https://developers.portone.io/api/rest-v1/payment#get%20%2Fpayments%2F%7Bimp_uid%7D)
 
 - 가상계좌 응답 파라메터
-  - vbank\_code (string) : 가상계좌 은행 표준코드 (금융결제원기준)
-  - vbank\_name (string): 입금받을 가상계좌 은행명
-  - vbank\_num (string) : 입금받을 가상계좌 계좌번호
-  - vbank\_holder (string) : 입금받을 가상계좌 예금주
-  - vbank\_date (integer) : 입금받을 가상계좌 마감기한 UNIX timestamp
-  - vbank\_issued\_at (integer) : 가상계좌 생성 시각 UNIX timestamp
+  - vbank_code (string) : 가상계좌 은행 표준코드 (금융결제원기준)
+  - vbank_name (string): 입금받을 가상계좌 은행명
+  - vbank_num (string) : 입금받을 가상계좌 계좌번호
+  - vbank_holder (string) : 입금받을 가상계좌 예금주
+  - vbank_date (integer) : 입금받을 가상계좌 마감기한 UNIX timestamp
+  - vbank_issued_at (integer) : 가상계좌 생성 시각 UNIX timestamp
 
 #### 2. 포트원 관리자콘솔에서 확인하기
 

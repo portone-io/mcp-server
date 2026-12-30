@@ -3,6 +3,7 @@ title: 토스페이(tosspay_v2)
 description: 토스페이 연동 방법을 안내합니다.
 targetVersions:
   - v1
+targetPg: tosspay
 versionVariants:
   v2: /opi/ko/integration/pg/v2/tosspay-v2
 ---
@@ -123,7 +124,7 @@ IMP.request_pay(
 
 - name: string
 
-  **주문명**
+  주문명
 
 - amount: number
 
@@ -133,15 +134,15 @@ IMP.request_pay(
 
 - buyer_name?: string
 
-  **구매자 이름**
+  구매자 이름
 
 - buyer_email?: string
 
-  **구매자 이메일**
+  구매자 이메일 주소
 
 - buyer_tel?: string
 
-  **구매자 연락처**
+  구매자 연락처
 
 - m_redirect_url?: string
 
@@ -153,11 +154,11 @@ IMP.request_pay(
 
 - notice_url?: string | string\[]
 
-  **웹훅 수신 URL**
+  웹훅 URL
 
 - confirm_url?: string
 
-  **Confirm process URL**
+  Confirm URL
 
 - custom_data?: object
 
@@ -168,6 +169,8 @@ IMP.request_pay(
   **할부 사용 가능 여부**
 
 - bypass?: object
+
+  결제창 호출시, PG사로 bypass 하는 값
 
   - tosspay_v2?: object
 
@@ -294,6 +297,8 @@ IMP.request_pay(
 - bypass?: object
 
   - tosspay_v2?: object
+
+    **토스페이 bypass 파라미터**
 
     - encryptedUserCi?: string
 

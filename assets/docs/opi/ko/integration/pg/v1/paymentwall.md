@@ -3,6 +3,7 @@ title: 페이먼트월
 description: 페이먼트월 결제창 연동가이드를 확인 합니다.
 targetVersions:
   - v1
+targetPg: paymentwall
 ---
 
 ## 1. 페이먼트월 채널 설정하기
@@ -142,19 +143,19 @@ IMP.request_pay(
 
 - buyer_tel?: string
 
-  **구매자 연락처**
+  구매자 연락처
 
 - buyer_addr?: string
 
-  **구매자 주소**
+  구매자 주소
 
 - buyer_postcode?: string
 
-  **구매자 우편번호**
+  구매자 우편번호
 
 - language?: string
 
-  **결제창 언어**
+  결제창 언어
 
 - m_redirect_url?: string
 
@@ -162,7 +163,7 @@ IMP.request_pay(
 
 - notice_url?: string | string\[]
 
-  **웹훅 수신 URL**
+  웹훅 URL
 
 - custom_data?: object
 

@@ -3,6 +3,9 @@ title: 이지페이(KICC) 국내결제
 description: 이지페이(KICC) 국내결제 연동 방법을 안내합니다.
 targetVersions:
   - v2
+targetPg: kicc
+versionVariants:
+  v1: /opi/ko/integration/pg/v1/kicc
 ---
 
 ## 채널 설정하기
@@ -55,46 +58,65 @@ function requestPayment() {
 
   **상점 아이디**
 
-  포트원 계정에 생성된 상점을 식별하는 고유 값입니다. 관리자 콘솔에서 확인할 수 있습니다.
+  포트원 계정에 생성된 상점을 식별하는 고유한 값으로 [관리자 콘솔 > 연동 정보](https://admin.portone.io/integration-v2/manage/channel) 우측 상단에서 확인할 수 있습니다.
 
 - channelKey: string
 
   **채널 키**
 
-  콘솔에서 채널을 연동할 때 생성된 키로 결제에 사용할 채널을 지정합니다.
+  포트원에 등록된 결제 채널 중 하나를 지정합니다.
+
+  [관리자 콘솔 > 연동 정보](https://admin.portone.io/integration-v2/manage/channel)에서 채널 연동 후 채널 키를 확인할 수 있습니다.
+
+  채널 키와 채널 그룹 ID 중 하나를 지정해야 합니다.
 
 - paymentId: string
 
-  **고객사 주문 고유 번호**
+  **결제 ID**
 
-  결제 건마다 고유하게 생성해야 합니다. 영문 대소문자, 숫자, 하이픈(`-`), 밑줄(`_`)만 사용하여
-  **40자 이내**로 입력해 주세요.
+  고객사에서 결제마다 고유한 ID를 정합니다.
+
+  이미 결제 완료된 `paymentId`로 결제를 요청하는 경우 실패합니다.
+
+  KICC에서는 40자 이하의 영문 대소문자, 숫자, 특수문자 `-`, `_`를 사용할 수 있습니다.
 
 - orderName: string
 
   **주문명**
 
-  **50바이트**까지만 전달됩니다.
+  KICC에는 50바이트까지만 전달됩니다. 해외 결제의 위챗페이, 알리페이 플러스에서는 영문만 사용하는 것을 권장합니다.
 
 - totalAmount: number
 
   **결제 금액**
 
-  결제 통화(`currency`)의 scale factor를 반영한 정수로 입력합니다.
+  결제 금액을 정수로 나타냅니다.
+
+  해외 통화의 경우 통화의 최소 단위(minor unit)를 기준으로 합니다. 예를 들어, USD의 최소 단위는 센트(0.01 USD)이므로, 6 USD의 경우 100배하여 600으로 입력합니다.
+
+  최소 단위는 [ISO 4217](https://www.iso.org/iso-4217-currency-codes.html)에 표준화된 것을 기준으로 합니다.
+  - KRW: 1배
+  - USD: 100배
+  - JPY: 1배
 
 - currency: string
 
   **결제 통화**
 
-  국내 결제는 원화만 지원하므로 `KRW`로 입력해야 합니다.
+  원화 결제 시 `KRW`입니다.
+
+  KICC 국내 결제는 `KRW`만 지원합니다. 해외 결제는 `KRW`와 `USD`를 지원합니다.
 
 - payMethod: string
 
-  **결제수단**
+  **결제수단 구분코드**
 
-  결제에 사용할 수단을 지정합니다.
+  PG사별 지원되는 결제수단이 모두 상이합니다.
 
-  - 신용카드: `CARD`
+  [각 PG사별 결제 연동 가이드](https://developers.portone.io/opi/ko/integration/pg/v2/readme?v=v2)를 참고하세요
+
+  KICC 국내 결제에서 지원하는 결제수단은 아래와 같습니다.
+  - 카드: `CARD`
   - 실시간 계좌이체: `TRANSFER`
   - 가상계좌: `VIRTUAL_ACCOUNT`
   - 휴대폰 소액결제: `MOBILE`
@@ -102,102 +124,111 @@ function requestPayment() {
 
 - customer?: object
 
-  **고객 정보**
+  **구매자 정보**
 
   - fullName?: string
 
     **구매자 전체 이름**
 
-    20바이트까지만 전달됩니다.
+    `fullName`이 사용되는 PG에서 `fullName`이 없고 `firstName`과 `lastName`이 있는 경우 `{firstName} {lastName}`이 대신 사용됩니다.
+    `fullName`과 `firstName`, `lastName`을 모두 입력하면 `fullName`을 사용합니다.
+
+    KICC에는 20바이트까지만 전달됩니다.
 
   - firstName?: string
 
-    **구매자 이름**
+    **구매자 성이 아닌 이름**
 
-    `lastName`과 함께 입력해야 합니다. `fullName` 없이 두 값을 입력하면
-    `{firstName} {lastName}`이 구매자 이름으로 전달됩니다.
+    `fullName` 없이 `firstName`을 입력하는 경우 `lastName`도 함께 입력해야 합니다.
 
   - lastName?: string
 
     **구매자 성**
 
-    `firstName`과 함께 입력해야 합니다.
+    `fullName` 없이 `lastName`을 입력하는 경우 `firstName`도 함께 입력해야 합니다.
 
   - phoneNumber?: string
 
-    **구매자 연락처**
+    **구매자 휴대전화 번호**
 
-    11자 이내로 입력해야 합니다.
+    KICC에서는 하이픈(`-`) 없이 11자 이내로 입력해야 합니다.
 
   - email?: string
 
-    **구매자 이메일**
+    **구매자 이메일 주소**
 
-    이메일 주소를 50자 이내로 입력해야 합니다.
+    올바른 형식의 이메일 주소여야 합니다.
+
+    KICC에서는 50자 이내로 입력해야 합니다.
 
   - address?: object
 
     **구매자 주소**
 
-    200바이트까지만 전달됩니다.
+    KICC에는 200바이트까지만 전달됩니다.
 
     - addressLine1: string
 
       **주소 첫째 줄**
-
     - addressLine2: string
 
       **주소 둘째 줄**
-
     - city?: string
 
       **도시**
-
     - province?: string
 
-      **주/도/시**
+      **주, 도, 시**
 
   - zipcode?: string
 
     **구매자 우편번호**
 
-    에스크로 결제에서 수취인의 우편번호로 전달됩니다. 숫자만 사용해 6자 이내로 입력해야 합니다.
-    그 외 결제에서는 이지페이(KICC)로 전달되지 않습니다.
+    KICC에서는 에스크로 결제의 수취인 우편번호로만 전달됩니다. 숫자만 사용해 6자 이내로 입력해야 합니다.
 
 - taxFreeAmount?: number
 
   **면세 금액**
 
+  결제 금액 중 면세 금액에 해당하는 금액입니다. 결제 금액과 같이 통화의 최소 단위를 기준으로 입력합니다.
+
+  미입력 시 0으로 취급됩니다.
+
 - vatAmount?: number
 
   **부가세 금액**
+
+  결제 금액과 같이 통화의 최소 단위를 기준으로 입력합니다.
 
   미입력 시 과세 금액의 1/11로 자동 계산됩니다.
 
 - locale?: string
 
-  **결제창 언어**
+  **UI 언어**
 
-  지원하는 언어는 다음과 같습니다. 지원하지 않는 값을 입력하면 기본 언어로 결제창이 열립니다.
-  카드사, 간편결제사 또는 통신사의 결제창을 바로 호출하면 `locale` 설정이 적용되지 않습니다.
+  KG이니시스, NHN KCP, KICC, 스마트로, KSNET, 웰컴페이먼츠 (PC), 한국결제네트웍스, 엑심베이, Triple-A, 페이먼트월에서 설정 가능하며, PG마다 지원하는 언어 목록은 차이가 있습니다.
 
+  KICC 국내 결제에서 지원하는 언어는 아래와 같습니다. 지원하지 않는 값을 입력하면 기본 언어로 결제창이 열립니다. 카드사, 간편결제사 또는 통신사의 결제창을 바로 호출하면 적용되지 않습니다.
   - 한국어: `KO_KR`
   - 영어: `EN_US`
   - 일본어: `JA_JP`
-  - 중국어: `ZH_CN` 또는 `ZH_TW`
+  - 중국어(중국 본토): `ZH_CN`
+  - 중국어(대만): `ZH_TW`
+
+  KICC 해외 결제에서 지원하는 언어는 아래와 같습니다. 기본값은 `ZH_CN`입니다.
+  - 중국어(중국 본토): `ZH_CN`
+  - 한국어: `KO_KR`
+  - 영어: `EN_US`
+  - 중국어(대만): `ZH_TW`
 
 - isEscrow?: boolean
 
-  **에스크로 사용 여부**
+  **에스크로 결제 여부**
 
-  실시간 계좌이체와 가상계좌 결제에서만 사용할 수 있습니다.
+  미입력 시 기본값: `false`
+  - 에스크로 설정은 PG사와 협의 이후 진행되어야 합니다.
 
-  `true`로 설정하면 다음 정보를 모두 입력해야 합니다.
-
-  - 구매자 이름: `customer.fullName` 또는 `customer.firstName`과 `customer.lastName`
-  - 구매자 연락처: `customer.phoneNumber`
-  - 구매자 이메일: `customer.email`
-  - 상품 정보: `products`
+  KICC에서는 실시간 계좌이체와 가상계좌 결제에서만 사용할 수 있습니다. `true`로 설정하면 구매자 이름(`customer.fullName` 또는 `customer.firstName`과 `customer.lastName`), 구매자 연락처(`customer.phoneNumber`), 구매자 이메일(`customer.email`), 상품 정보(`products`)를 모두 입력해야 합니다.
 
 - card?: object
 
@@ -205,72 +236,144 @@ function requestPayment() {
 
   - cardCompany?: string
 
-    **카드사**
+    **카드사 다이렉트 호출 시 필요한 카드사 식별 값**
 
-    지정한 카드사의 결제창을 바로 엽니다.
+    구매자가 카드사를 선택하지 않고 지정한 카드사의 결제창으로 바로 이동합니다.
 
-    - 신한카드: `SHINHAN_CARD`
-    - 삼성카드: `SAMSUNG_CARD`
-    - 현대카드: `HYUNDAI_CARD`
-    - 국민카드: `KOOKMIN_CARD`
-    - 롯데카드: `LOTTE_CARD`
-    - 하나카드: `HANA_CARD`
-    - 우리카드: `WOORI_CARD`
-    - BC카드: `BC_CARD`
-    - NH 농협카드: `NH_CARD`
-    - 씨티카드: `CITI_CARD`
-    - 수협카드: `SUHYUP_CARD`
-    - 광주카드: `GWANGJU_CARD`
-    - 전북카드: `JEONBUK_CARD`
-    - 제주카드: `JEJU_CARD`
-    - KDB산업은행 카드: `KOREA_DEVELOPMENT_BANK`
-    - 새마을금고 카드: `KFCC`
-    - 신협 카드: `SHINHYUP`
-    - 우체국 카드: `EPOST`
-    - 저축은행 카드: `SAVINGS_BANK_KOREA`
-    - 카카오뱅크 카드: `KAKAO_BANK`
-    - K뱅크 카드: `K_BANK`
-    - 토스뱅크 카드: `TOSS_BANK`
+    지원하는 카드사는 아래와 같습니다.
+    - `KOREA_DEVELOPMENT_BANK` (KDB산업은행 카드)
+    - `KFCC` (새마을금고 카드)
+    - `SHINHYUP` (신협 카드)
+    - `EPOST` (우체국 카드)
+    - `SAVINGS_BANK_KOREA` (저축은행 카드)
+    - `KAKAO_BANK` (카카오뱅크 카드)
+    - `WOORI_CARD` (우리카드)
+    - `BC_CARD` (BC카드)
+    - `GWANGJU_CARD` (광주카드)
+    - `SAMSUNG_CARD` (삼성카드)
+    - `SHINHAN_CARD` (신한카드)
+    - `HYUNDAI_CARD` (현대카드)
+    - `LOTTE_CARD` (롯데카드)
+    - `SUHYUP_CARD` (수협카드)
+    - `CITI_CARD` (씨티카드)
+    - `NH_CARD` (NH농협카드)
+    - `JEONBUK_CARD` (전북카드)
+    - `JEJU_CARD` (제주카드)
+    - `HANA_CARD` (하나카드)
+    - `KOOKMIN_CARD` (국민카드)
+    - `K_BANK` (케이뱅크 카드)
+    - `TOSS_BANK` (토스뱅크 카드)
 
   - availableCards?: string\[]
 
-    **노출할 카드사 목록**
+    **일부 카드사만 노출 설정**
+
+    일부 카드사만을 선택 가능하게 하고 싶은 경우 사용하는 옵션입니다.
 
     입력할 수 있는 카드사 코드는 `cardCompany`와 같습니다.
-    `cardCompany`를 입력하면 `availableCards`는 무시되고 지정한 카드사만 사용됩니다.
+
+    KICC에서는 `cardCompany`를 입력하면 `availableCards`는 무시되고 지정한 카드사만 사용됩니다.
 
   - useCardPoint?: boolean
 
-    **카드사 포인트 사용 여부**
+    **카드 포인트 사용 설정**
 
-    `true`로 설정하면 결제창에서 카드사 포인트 사용 여부를 선택할 수 있습니다.
+    KICC에서는 `true`로 설정하면 결제창에서 카드사 포인트 사용 여부를 선택할 수 있습니다.
 
   - installment?: object
 
     **할부 설정**
 
-    - monthOption?: object
+    신용카드 결제 시 할부 관련 설정을 제어합니다.
+
+    **사용 예시**
+
+    **3개월 고정 할부**
+
+    ```typescript
+    installment: {
+      monthOption: {
+        fixedMonth: 3
+      }
+    }
+    ```
+
+    **2\~6개월 할부 선택**
+
+    ```typescript
+    installment: {
+      monthOption: {
+        availableMonthList: [2, 3, 4, 5, 6]
+      }
+    }
+    ```
+
+    **무이자 할부 설정 (삼성카드 2,3개월)**
+
+    ```typescript
+    installment: {
+      freeInstallmentPlans: [{
+        cardCompany: 'SAMSUNG_CARD',
+        months: [2, 3]
+      }]
+    }
+    ```
+
+    **주의사항**
+
+    - 일반적으로 5만원 이상부터 할부가 가능합니다
+    - 1개월 할부는 일시불과 동일하게 처리됩니다
+    - 카드 다이렉트 호출 시 고정 할부만 가능한 PG사가 있습니다
+    - 무이자 할부는 가맹점이 수수료를 부담하는 방식입니다
+
+    * monthOption?: object
 
       **할부 개월 수 설정**
 
       `fixedMonth`와 `availableMonthList` 중 하나만 입력합니다.
 
+      카드사를 직접 호출할 때 3개월 할부로 고정하려면 `{ fixedMonth: 3 }`을 입력합니다.
+      구매자가 2\~6개월 중 선택하도록 하려면 카드사를 직접 호출하지 않고 `{ availableMonthList: [2, 3, 4, 5, 6] }`을 입력합니다.
+
       - fixedMonth?: number
 
-        **고정 할부 개월 수**
+        **구매자가 선택할 수 없도록 고정된 할부 개월수**
 
+        구매자가 할부 개월 수를 선택할 수 있도록 하려면 `availableMonthList`를 사용해주세요.
+
+        일시불은 `0`으로 설정합니다.
       - availableMonthList?: number\[]
 
-        **구매자가 선택할 수 있는 할부 개월 수 목록**
+        **구매자가 선택할 수 있는 할부 개월수 리스트**
 
-    - freeInstallmentPlans?: object\[]
+        구매자가 할부 개월 수를 선택할 수 없도록 하려면 `fixedMonth`를 사용해주세요.
+
+        목록에 `0`을 포함하면 일시불도 선택할 수 있습니다. 예를 들어 `[0, 2, 3, 4, 5, 6]`이면 일시불과 2\~6개월 할부를 선택할 수 있습니다.
+
+    * freeInstallmentPlans?: object\[]
 
       **무이자 할부 설정**
+
+      상점 부담 무이자 할부를 이용하려면 PG사와 사전 협의가 필요합니다.
+      요청에 상점 부담 무이자 필드를 직접 설정해야 하는지 PG사에 확인해 주세요.
+
+      예를 들어 삼성카드에 2개월과 3개월, 신한카드에 2\~6개월 무이자 할부를 제공하려면 `card`를 다음과 같이 설정합니다.
+
+      ```json
+      {
+        "availableCards": ["SAMSUNG_CARD", "SHINHAN_CARD"],
+        "installment": {
+          "freeInstallmentPlans": [
+            { "cardCompany": "SAMSUNG_CARD", "months": [2, 3] },
+            { "cardCompany": "SHINHAN_CARD", "months": [2, 3, 4, 5, 6] }
+          ]
+        }
+      }
+      ```
 
       - cardCompany: string
 
         **무이자 할부를 제공하는 카드사**
-
       - months: number\[]
 
         **무이자 할부를 제공하는 개월 수**
@@ -279,118 +382,173 @@ function requestPayment() {
 
   **간편결제 설정**
 
+  `payMethod`가 `EASY_PAY`일 때 사용합니다.
+
   - easyPayProvider?: string
 
-    **간편결제사**
+    **간편결제 UI 직접 호출**
 
-    간편결제 시 필수이며, 지정한 간편결제사의 결제창을 엽니다.
+    PG 제휴 간편결제의 UI를 직접 호출하기 위해, 간편결제 서비스를 지정합니다.
 
-    - 카카오페이: `KAKAOPAY`
-    - 네이버페이: `NAVERPAY`
-    - 토스페이: `TOSSPAY`
-    - 삼성페이: `SAMSUNGPAY`
-    - 애플페이: `APPLEPAY`
-    - 페이코: `PAYCO`
-
+    KICC 국내 결제에서는 간편결제 시 필수이며, 지정한 간편결제사의 결제창을 엽니다. 지원하는 간편결제는 아래와 같습니다.
+    - `KAKAOPAY` (카카오페이)
+    - `NAVERPAY` (네이버페이)
+    - `TOSSPAY` (토스페이)
+    - `SAMSUNGPAY` (삼성페이)
+    - `APPLEPAY` (애플페이)
+    - `PAYCO` (페이코)
   - availableCards?: string\[]
 
-    **노출할 카드사 목록**
+    **일부 카드사만 노출 설정**
+
+    일부 카드사만을 선택 가능하게 하고 싶은 경우 사용하는 옵션입니다.
 
     입력할 수 있는 카드사 코드는 `card.cardCompany`와 같습니다.
-    카드사 1곳만 입력할 수 있습니다.
 
+    KICC에서는 카드사 1곳만 입력할 수 있습니다.
   - availablePayMethods?: string\[]
 
-    **노출할 결제수단**
+    **표시할 간편결제 수단 목록**
 
-    네이버페이 결제 시 다음 값을 입력할 수 있습니다.
+    나이스페이먼츠, NHN KCP, KSNET에서 일부 간편결제의 UI를 직접 호출할 때 사용합니다.
 
-    - 네이버페이 카드: `CARD`
-    - 네이버페이 포인트/머니: `CHARGE`
+    PG 제휴를 통해 간편결제를 이용할 때에는 복합결제가 불가능한 경우가 많습니다. 즉, 전액 카드 결제나 전액 포인트 결제 등만 가능합니다.
+    보통 UI 안에서 결제 수단을 선택하게 되나, 일부 PG에서는 UI를 호출할 때 수단 중 하나를 지정할 수 있는 기능을 제공하기도 합니다.
+    이때 `availablePayMethods`가 사용됩니다.
 
+    단, 나이스페이먼츠를 통해 네이버페이 UI를 직접 호출할 때에는 **필수**임에 유의합니다.
+
+    KICC에서는 네이버페이 결제 시 사용합니다.
+    - `CARD`: 네이버페이 카드
+    - `CHARGE`: 네이버페이 포인트·머니
   - cashReceiptType?: string
 
-    **현금영수증 발급 유형**
+    **현금영수증 유형**
 
-    `customerIdentifier`와 함께 입력해야 합니다.
+    나이스페이먼츠, 토스페이먼츠 브랜드페이에서 사용합니다.
 
-    - 소득공제용: `PERSONAL`
-    - 지출증빙용: `CORPORATE`
-
+    KICC에서는 `customerIdentifier`와 함께 입력해야 하며, 소득공제용(`PERSONAL`)과 지출증빙용(`CORPORATE`)을 지원합니다.
   - customerIdentifier?: string
 
-    **현금영수증 발행 대상 식별 정보**
+    **현금영수증 구매자 번호**
 
-    카드번호, 사업자번호, 휴대폰번호 중 하나입니다.
-    하이픈 없이 숫자만 입력합니다.
+    카드일련번호, 주민등록번호, 사업자등록번호, 휴대전화번호 중 하나입니다.
 
+    `cashReceiptType`이 있고 `ANONYMOUS`가 아닐 때 필수입니다.
+
+    KICC에서는 카드번호, 사업자번호, 휴대폰번호 중 하나를 하이픈 없이 숫자만 입력합니다.
   - installment?: object
 
     **할부 설정**
 
-    `card.installment`와 동일한 형식입니다.
+    신용카드 결제 시 할부 관련 설정을 제어합니다.
+
+    **사용 예시**
+
+    **3개월 고정 할부**
+    ```typescript
+    installment: {
+      monthOption: {
+        fixedMonth: 3
+      }
+    }
+    ```
+    **2\~6개월 할부 선택**
+    ```typescript
+    installment: {
+      monthOption: {
+        availableMonthList: [2, 3, 4, 5, 6]
+      }
+    }
+    ```
+    **무이자 할부 설정 (삼성카드 2,3개월)**
+    ```typescript
+    installment: {
+      freeInstallmentPlans: [{
+        cardCompany: 'SAMSUNG_CARD',
+        months: [2, 3]
+      }]
+    }
+    ```
+    **주의사항**
+    - 일반적으로 5만원 이상부터 할부가 가능합니다
+    - 1개월 할부는 일시불과 동일하게 처리됩니다
+    - 카드 다이렉트 호출 시 고정 할부만 가능한 PG사가 있습니다
+    - 무이자 할부는 가맹점이 수수료를 부담하는 방식입니다
 
 - virtualAccount?: object
 
   **가상계좌 결제 설정**
 
+  `payMethod`가 `VIRTUAL_ACCOUNT`일 때 사용합니다.
+
   - accountExpiry: object
 
-    **입금 기한**
+    **가상계좌 입금 만료 기한**
 
-    가상계좌 결제에서는 반드시 입력해야 합니다. `validHours`와 `dueDate` 중 하나만 입력합니다.
-    입력한 값을 KST 기준 날짜(`YYYYMMDD`)와 시각(`HHmmss`)으로 변환해 전달합니다.
+    토스페이먼츠, KG이니시스, NHN KCP에서 지원합니다.
+
+    `validHours`와 `dueDate` 중 하나만 지정합니다.
+
+    나이스페이먼츠, 갤럭시아머니트리, KICC 가상계좌 결제에서 필수입니다.
+
+    KICC, 페이레터에서는 입력한 값을 KST 기준 날짜와 시각으로 변환해 전달합니다.
 
     - validHours?: number
 
       **유효 시간**
 
-      예를 들어 `3`을 입력하면 지금부터 3시간 후가 입금 기한으로 지정됩니다.
-
+      입금 기한을 시간 단위로 지정합니다. 예를 들어 `3`을 전달하면 지금으로부터 3시간 후가 입금 기한으로 지정됩니다.
     - dueDate?: string
 
       **만료 시각**
 
-      RFC 3339의 date-time 형식으로 입력해야 합니다.
+      RFC 3339 date-time 형식(예: `2025-01-01T23:59:59+09:00`)으로 입력하며, 시간대를 반드시 포함해야 합니다. 미래 시각만 허용됩니다.
 
 - mobile?: object
 
-  **휴대폰 소액결제 설정**
+  **휴대전화 결제 설정**
+
+  `payMethod`가 `MOBILE`일 때 사용합니다.
 
   - carrier?: string
 
-    **통신사**
+    **휴대폰 소액결제 통신사 바로 호출을 위한 통신사 구분 값**
 
-    지정한 통신사의 결제창을 바로 엽니다.
+    구매자가 통신사를 선택하지 않고 지정한 통신사가 자동 선택되도록 합니다.
 
-    - `SKT` (SK텔레콤)
-    - `KT` (KT)
-    - `LGU` (LG U+)
-    - `SK7` (SK 세븐모바일)
+    KICC에서는 `SKT`, `KT`, `LGU`, `SK7`을 지원합니다.
 
 - products?: object\[]
 
-  **상품 정보**
+  **구매 상품 정보**
 
-  에스크로 결제에서는 상품 정보를 1개 이상 20개 이하로 입력해야 합니다.
-  각 상품의 단가(`amount`)와 수량(`quantity`)을 곱한 금액의 합계가 `totalAmount`와 같아야 합니다.
+  KICC 에스크로 결제에서는 상품 정보를 1개 이상 20개 이하로 입력해야 합니다. 각 상품의 단가(`amount`)와 수량(`quantity`)을 곱한 금액의 합계가 `totalAmount`와 같아야 합니다.
 
   - id: string
 
     **상품 ID**
 
-    40바이트 이내로 입력해야 합니다.
+    상품 정보의 각 항목을 고유하게 식별하는 값입니다.
 
+    KICC에서는 40바이트 이내로 입력해야 합니다.
   - name: string
 
     **상품명**
 
-    50바이트까지만 전달됩니다.
-
+    KICC에는 50바이트까지만 전달됩니다.
   - amount: number
 
     **상품 단위 가격**
 
+    상품의 단위당 가격을 정수로 나타냅니다.
+
+    해외 통화의 경우 통화의 최소 단위(minor unit)를 기준으로 합니다. 예를 들어, USD의 최소 단위는 센트(0.01 USD)이므로, 6 USD의 경우 100배하여 600으로 입력합니다.
+
+    최소 단위는 [ISO 4217](https://www.iso.org/iso-4217-currency-codes.html)에 표준화된 것을 기준으로 합니다.
+    - KRW: 1배
+    - USD: 100배
+    - JPY: 1배
   - quantity: number
 
     **상품 수량**
@@ -480,20 +638,21 @@ function requestIssueBillingKey() {
 
   **빌링키 발급 수단**
 
-  - 카드: `CARD`
-  - 네이버페이: `EASY_PAY`
+  KICC는 카드(`CARD`)와 네이버페이(`EASY_PAY`)를 지원합니다.
 
 - issueId: string
 
   **빌링키 발급 건 고유 ID**
 
-  **필수 입력**이며, 1바이트 이상 40바이트 이하로 입력해야 합니다.
+  고객사에서 채번하는 고유 번호입니다.
+
+  KICC에서는 필수이며, 1바이트 이상 40바이트 이하로 입력합니다.
 
 - issueName: string
 
   **빌링키 발급 시 결제창에 표시되는 제목**
 
-  **필수 입력**이며, 1바이트 이상 50바이트 이하로 입력해야 합니다.
+  KICC에서는 필수이며, 1바이트 이상 50바이트 이하로 입력합니다.
 
 - customer?: object
 
@@ -506,46 +665,58 @@ function requestIssueBillingKey() {
 
     **구매자 전체 이름**
 
+    `fullName`이 사용되는 PG에서 `fullName`이 없고 `firstName`과 `lastName`이 있는 경우 `{firstName} {lastName}`이 대신 사용됩니다.
+    `fullName`과 `firstName`, `lastName`을 모두 입력하면 `fullName`을 사용합니다.
+
+    KICC에는 20바이트까지만 전달됩니다.
   - firstName?: string
 
-    **구매자 이름**
+    **구매자 성이 아닌 이름**
 
+    `fullName` 없이 `firstName`을 입력하는 경우 `lastName`도 함께 입력해야 합니다.
   - lastName?: string
 
     **구매자 성**
 
+    `fullName` 없이 `lastName`을 입력하는 경우 `firstName`도 함께 입력해야 합니다.
   - phoneNumber?: string
 
-    **구매자 연락처**
+    **구매자 휴대전화 번호**
 
+    KICC에서는 하이픈(`-`) 없이 11자 이내로 입력해야 합니다.
   - email?: string
 
-    **구매자 이메일**
+    **구매자 이메일 주소**
+
+    올바른 형식의 이메일 주소여야 합니다.
+
+    KICC에서는 50자 이내로 입력해야 합니다.
 
 - easyPay?: object
 
   **간편결제 설정**
 
+  `billingKeyMethod`가 `EASY_PAY`일 때 사용합니다.
+
   - easyPayProvider: string
 
-    **간편결제수단**
+    **간편결제 수단**
 
-    네이버페이(`NAVERPAY`)만 지원합니다.
+    PG 제휴 간편결제로 빌링키를 발급할 간편결제 서비스를 지정합니다.
 
+    KICC에서는 네이버페이(`NAVERPAY`)만 지원합니다.
   - availablePayMethods: string\[]
 
-    **노출할 결제수단**
+    **노출을 허용할 결제 수단의 종류**
 
-    네이버페이 빌링키를 발급할 때 **반드시 입력해야 합니다**. 목록의 첫 번째 값만 사용됩니다.
-
-    - 네이버페이 카드: `CARD`
-    - 네이버페이 포인트/머니: `CHARGE`
-
+    KICC 네이버페이 빌링키 발급에서는 반드시 입력해야 하며, 목록의 첫 번째 값만 사용됩니다.
+    - `CARD`: 네이버페이 카드
+    - `CHARGE`: 네이버페이 포인트·머니
   - availableCards?: string\[]
 
     **노출할 카드사 목록**
 
-    입력할 수 있는 카드사 코드는 SDK 결제 요청의 `card.cardCompany`와 같습니다.
+    입력할 수 있는 카드사 코드는 결제 요청의 `card.cardCompany`와 같습니다.
 
 - locale?: string
 
@@ -564,7 +735,7 @@ function requestIssueBillingKey() {
 
 ```ts
 const response = await axios({
-  url: `https://api.portone.io/payments/${PAYMENT_ID_HERE}/billing-key`,
+  url: `https://api.portone.io/payments/${encodeURIComponent(PAYMENT_ID_HERE)}/billing-key`,
   method: "post",
   headers: { Authorization: `PortOne ${PORTONE_API_SECRET}` },
   data: {

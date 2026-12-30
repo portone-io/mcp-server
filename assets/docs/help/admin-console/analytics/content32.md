@@ -142,8 +142,8 @@ searchTags:
 
 
 - **데이터 표기 기준**
-  - 카드결제 : 결제 요청시 지정된 결제수단 (pay\_method) 값이 card로 지정된 거래입니다.
-  - 간편결제 : 결제요청시 지정된 결제수단 (pay\_method)이나 결제대행사(pg\_provider)가 간편결제(예: naverpay , kakaopay) 로 지정된 거래입니다.
+  - 카드결제 : 결제 요청시 지정된 결제수단 (pay_method) 값이 card로 지정된 거래입니다.
+  - 간편결제 : 결제요청시 지정된 결제수단 (pay_method)이나 결제대행사(pg_provider)가 간편결제(예: naverpay , kakaopay) 로 지정된 거래입니다.
     - 결제 데이터 분석의 간편결제는 PG 제휴 혹은 직계약에 상관없이 최종 상세 결제 수단으로 표기됩니다. (예: 카카오페이, 네이버페이)
     - 참고
       - 간편결제를 PG를 통해 이용한 경우, 포트원 관리자 콘솔은 아래와 같이 별도 표기합니다.
@@ -156,11 +156,11 @@ searchTags:
       6가지 결제수단 중 선택한 기간 내에 결제가 발생한 결제수단만 노출합니다.
   - **해외결제**
     - 해외결제 결제수단 종류는 카드결제 계좌이체 기타 3가지이며, \[전체 결제수단] 페이지 내에서는 3가지 결제수단 중 선택한 기간 내에 결제가 발생한 결제수단만 노출합니다.
-      - pay\_method = card `카드결제`
-      - pay\_method = transfer `계좌이체`
-      - pay\_method = card 혹은 transfer가 아닌 것 `기타`
+      - pay_method = card `카드결제`
+      - pay_method = transfer `계좌이체`
+      - pay_method = card 혹은 transfer가 아닌 것 `기타`
     - 기타 결제수단은 카드와 계좌이체를 제외한 현지 결제수단 및 간편결제를 의미합니다.
-      - paymentwall의 경우, paymentwall에서 제공해주는 emb\_pg\_provider 리스트를 기반으로 합니다.
+      - paymentwall의 경우, paymentwall에서 제공해주는 emb_pg_provider 리스트를 기반으로 합니다.
 
 <Callout icon="💡" content="alipay, alipayplus, coinbasebitcoin, boostwallet, cherrycredits, danawallet, dokuwallet, ezpay, fasterpay, gcashph, gocpay, gopay, grabpayph, grabpaymalay, jeniuspay, kakaopaykr, lpay, linepay, linkaja, mcash, mercadopago, mobilemoneytanzania, mobilewalletseg, mycardwallet, krnaverepay, ovoid, pagaewallet, paycokr, paymayaph, paypal, paytmwallet, qrisid, linepayth, redcompra, sakuku, samsungpay, shopeepay, shopeepayph, shopeepayth, singteldash, twpay, promptpayth, tosspay, tngewallet, truemoneyth, wechatpayments, yandexmoney, ninepay" title=" emb_pg_provider 리스트" />
 
@@ -175,7 +175,7 @@ searchTags:
       - Visa, Master, Amex, JCB, Diners, UnionPay, 기타 해외
     - 기타
       - 시티카드, 은행카드, 혹은 카드사명을 알 수 없는 경우, 기타로 표기됩니다.
-  - 간편결제는 payment\_method 혹은 pg\_provider가 간편결제로 지정된 경우를 기준으로 표기됩니다.
+  - 간편결제는 payment_method 혹은 pg_provider가 간편결제로 지정된 경우를 기준으로 표기됩니다.
     - 카카오페이, 네이버페이, KB앱카드, 토스페이, 삼성페이, 애플페이, SSG Pay, 페이코
     - 기타
       - 위 8개 간편결제사 이외의 경우 및 간편결제사 명을 알 수 없는 경우,기타로 표기됩니다.

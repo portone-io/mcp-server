@@ -4666,7 +4666,7 @@
     "/customers": {
       "get": {
         "summary": "구독 고객 다건 조회",
-        "description": "구독 고객 다건 조회\n\n조건에 맞는 구독 고객 리스트를 조회합니다.",
+        "description": "구독 고객 다건 조회\n\n조건에 맞는 구독 고객 리스트를 생성 시각 역순으로 조회합니다. 삭제된 고객은 조회되지 않습니다. 결제 구분별 고객 수를 함께 반환합니다.",
         "operationId": "getSubscriptionCustomers",
         "parameters": [
           {
@@ -4682,7 +4682,7 @@
             },
             "x-portone-query-or-body": {
               "enabled": true,
-              "required": false
+              "required": true
             }
           }
         ],
@@ -4741,16 +4741,24 @@
             }
           }
         },
+        "security": [
+          {
+            "bearerJwt": []
+          },
+          {
+            "portOne": []
+          }
+        ],
         "x-portone-category": "subscription.customer",
         "x-portone-title": "구독 고객 다건 조회",
-        "x-portone-description": "조건에 맞는 구독 고객 리스트를 조회합니다.",
+        "x-portone-description": "조건에 맞는 구독 고객 리스트를 생성 시각 역순으로 조회합니다. 삭제된 고객은 조회되지 않습니다. 결제 구분별 고객 수를 함께 반환합니다.",
         "x-portone-error": {
           "$ref": "#/components/schemas/GetSubscriptionCustomersError"
         }
       },
       "post": {
         "summary": "구독 고객 등록",
-        "description": "구독 고객 등록\n\n빌링키와 함께 구독 고객을 등록합니다. 이미 있는 고객이면 입력한 필드만 갱신합니다. 이미 빌링키가 있는 고객이면 새 빌링키로 교체하며, 이전 빌링키는 해지하지 않습니다.",
+        "description": "구독 고객 등록\n\n구독 고객을 등록합니다. 빌링키를 함께 보내면 결제수단까지 등록하고, 보내지 않으면 결제수단 없이 고객만 등록합니다. 이미 있는 고객이면 입력한 필드만 갱신하며, 새 고객만 등록하려면 createOnly를 사용합니다. 이미 빌링키가 있는 고객에 빌링키를 보내면 새 빌링키로 교체하며, 이전 빌링키는 해지하지 않습니다. 삭제된 고객의 아이디로는 다시 등록할 수 없습니다.",
         "operationId": "createSubscriptionCustomer",
         "requestBody": {
           "description": "구독 고객 등록 입력 정보",
@@ -4817,7 +4825,7 @@
             }
           },
           "409": {
-            "description": "* `SubscriptionBillingKeyAlreadyRegisteredError`: 다른 구독 고객이 이미 사용 중인 빌링키인 경우\n* `SubscriptionBillingKeyModeMismatchError`: 구독 고객 모드와 다른 모드의 빌링키인 경우\n* `SubscriptionAlreadyExistsError`: 같은 아이디의 구독이 이미 존재하는 경우\n* `SubscriptionCustomerHasNoBillingKeyError`: 구독 고객에게 사용 가능한 빌링키가 없는 경우\n* `SubscriptionCustomerEmailRequiredError`: 인보이스 메일을 보내려는데 구독 고객의 이메일이 없는 경우\n* `SubscriptionProductArchivedError`: 구독 상품이 보관되어 수정할 수 없는 경우\n* `SubscriptionProductBillingPausedError`: 구독 상품의 청구가 중지된 경우\n* `SubscriptionIntervalMismatchError`: 담긴 정기 상품들의 청구 주기가 서로 다르거나, 시작한 구독의 청구 주기와 다른 경우\n* `SubscriptionCurrencyMismatchError`: 담긴 상품들의 통화가 다른 경우\n* `SubscriptionDiscountArchivedError`: 구독 할인이 보관된 경우\n* `SubscriptionDiscountRedeemByPassedError`: 구독 할인의 적용 마감일이 지난 경우\n* `SubscriptionDiscountAlreadyAppliedError`: 같은 구독 할인이 이미 붙어 있는 경우\n* `SubscriptionDiscountProductsNotInSubscriptionError`: 구독 할인의 적용 대상 상품이 구독에 담겨 있지 않은 경우\n* `SubscriptionDiscountCurrencyMismatchError`: 구독 할인의 통화가 구독의 통화와 다른 경우",
+            "description": "* `SubscriptionCustomerAlreadyExistsError`: 같은 아이디의 구독 고객이 이미 존재하는 경우\n* `SubscriptionBillingKeyAlreadyRegisteredError`: 다른 구독 고객이 이미 사용 중인 빌링키인 경우\n* `SubscriptionBillingKeyModeMismatchError`: 구독 고객 모드와 다른 모드의 빌링키인 경우\n* `SubscriptionAlreadyExistsError`: 같은 아이디의 구독이 이미 존재하는 경우\n* `SubscriptionCustomerHasNoBillingKeyError`: 구독 고객에게 사용 가능한 빌링키가 없는 경우\n* `SubscriptionCustomerEmailRequiredError`: 인보이스 메일을 보내려는데 구독 고객의 이메일이 없는 경우\n* `SubscriptionProductArchivedError`: 구독 상품이 보관되어 수정할 수 없는 경우\n* `SubscriptionProductBillingPausedError`: 구독 상품의 청구가 중지된 경우\n* `SubscriptionIntervalMismatchError`: 담긴 정기 상품들의 청구 주기가 서로 다르거나, 시작한 구독의 청구 주기와 다른 경우\n* `SubscriptionCurrencyMismatchError`: 담긴 상품들의 통화가 서로 다르거나, 시작한 구독의 통화 또는 붙어 있는 정액 할인의 통화와 다른 경우\n* `SubscriptionDiscountArchivedError`: 구독 할인이 보관된 경우\n* `SubscriptionDiscountRedeemByPassedError`: 구독 할인의 적용 마감일이 지난 경우\n* `SubscriptionDiscountAlreadyAppliedError`: 같은 구독 할인이 이미 붙어 있는 경우\n* `SubscriptionDiscountProductsNotInSubscriptionError`: 구독 할인의 적용 대상 상품이 구독에 담겨 있지 않은 경우\n* `SubscriptionDiscountCurrencyMismatchError`: 구독 할인의 통화가 구독의 통화와 다른 경우",
             "content": {
               "application/json": {
                 "schema": {
@@ -4827,11 +4835,247 @@
             }
           }
         },
+        "security": [
+          {
+            "bearerJwt": []
+          },
+          {
+            "portOne": []
+          }
+        ],
         "x-portone-category": "subscription.customer",
         "x-portone-title": "구독 고객 등록",
-        "x-portone-description": "빌링키와 함께 구독 고객을 등록합니다. 이미 있는 고객이면 입력한 필드만 갱신합니다. 이미 빌링키가 있는 고객이면 새 빌링키로 교체하며, 이전 빌링키는 해지하지 않습니다.",
+        "x-portone-description": "구독 고객을 등록합니다. 빌링키를 함께 보내면 결제수단까지 등록하고, 보내지 않으면 결제수단 없이 고객만 등록합니다. 이미 있는 고객이면 입력한 필드만 갱신하며, 새 고객만 등록하려면 createOnly를 사용합니다. 이미 빌링키가 있는 고객에 빌링키를 보내면 새 빌링키로 교체하며, 이전 빌링키는 해지하지 않습니다. 삭제된 고객의 아이디로는 다시 등록할 수 없습니다.",
         "x-portone-error": {
           "$ref": "#/components/schemas/CreateSubscriptionCustomerError"
+        }
+      }
+    },
+    "/customers/delete": {
+      "post": {
+        "summary": "구독 고객 일괄 삭제",
+        "description": "구독 고객 일괄 삭제\n\n고른 고객을 한 번에 삭제합니다. 최대 100건이며 아이디가 겹치면 안 됩니다. 되돌릴 수 없습니다. 고객의 끝나지 않은 구독을 모두 해지하고, 등록된 빌링키를 해지한 뒤 고객을 삭제하며, 삭제하면서 고객의 개인정보(이름·이메일·휴대폰 번호·사업자등록번호·메모·사용자 정의 데이터·결제수단 정보)를 지웁니다. 인보이스가 하나라도 있는 고객은 삭제하지 않고 구독과 빌링키도 그대로 둡니다. 빌링키 해지가 실패한 고객은 삭제하지 않으며(구독은 이미 해지된 상태로 남습니다), 다시 요청하면 처음 고른 삭제 사유로 이어서 처리합니다. 삭제된 고객은 조회되지 않고 그 아이디로 다시 등록할 수 없습니다. 구독 기록은 고객 아이디로만 남습니다. 이미 삭제된 고객은 그대로 성공으로 처리합니다.",
+        "operationId": "deleteSubscriptionCustomers",
+        "requestBody": {
+          "description": "구독 고객 일괄 삭제 입력 정보",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/DeleteSubscriptionCustomersBody"
+              }
+            }
+          },
+          "required": true,
+          "x-portone-title": "구독 고객 일괄 삭제 입력 정보"
+        },
+        "responses": {
+          "200": {
+            "description": "성공 응답으로 건별 결과를 반환합니다.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DeleteSubscriptionCustomersResponse"
+                }
+              }
+            },
+            "x-portone-description": "성공 응답으로 건별 결과를 반환합니다."
+          },
+          "400": {
+            "description": "* `InvalidRequestError`: 요청된 입력 정보가 유효하지 않은 경우",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DeleteSubscriptionCustomersError"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "* `UnauthorizedError`: 인증 정보가 올바르지 않은 경우",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DeleteSubscriptionCustomersError"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "* `ForbiddenError`: 요청이 거절된 경우",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DeleteSubscriptionCustomersError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearerJwt": []
+          },
+          {
+            "portOne": []
+          }
+        ],
+        "x-portone-category": "subscription.customer",
+        "x-portone-title": "구독 고객 일괄 삭제",
+        "x-portone-description": "고른 고객을 한 번에 삭제합니다. 최대 100건이며 아이디가 겹치면 안 됩니다. 되돌릴 수 없습니다. 고객의 끝나지 않은 구독을 모두 해지하고, 등록된 빌링키를 해지한 뒤 고객을 삭제하며, 삭제하면서 고객의 개인정보(이름·이메일·휴대폰 번호·사업자등록번호·메모·사용자 정의 데이터·결제수단 정보)를 지웁니다. 인보이스가 하나라도 있는 고객은 삭제하지 않고 구독과 빌링키도 그대로 둡니다. 빌링키 해지가 실패한 고객은 삭제하지 않으며(구독은 이미 해지된 상태로 남습니다), 다시 요청하면 처음 고른 삭제 사유로 이어서 처리합니다. 삭제된 고객은 조회되지 않고 그 아이디로 다시 등록할 수 없습니다. 구독 기록은 고객 아이디로만 남습니다. 이미 삭제된 고객은 그대로 성공으로 처리합니다.",
+        "x-portone-error": {
+          "$ref": "#/components/schemas/DeleteSubscriptionCustomersError"
+        }
+      }
+    },
+    "/customers/mark-dormant": {
+      "post": {
+        "summary": "구독 고객 일괄 휴면 전환",
+        "description": "구독 고객 일괄 휴면 전환\n\n고른 고객을 한 번에 휴면으로 전환합니다. 최대 100건이며 아이디가 겹치면 안 됩니다. 휴면 고객의 구독은 결제일이 와도 새 인보이스를 만들지 않습니다. 이미 만들어진 인보이스와 수동 청구·재시도는 막지 않습니다. 이미 휴면인 고객은 그대로 성공으로 처리합니다. 처리하지 못한 건은 사유를 담고 나머지는 진행합니다.",
+        "operationId": "markSubscriptionCustomersDormant",
+        "requestBody": {
+          "description": "구독 고객 일괄 휴면 전환 입력 정보",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/MarkSubscriptionCustomersDormantBody"
+              }
+            }
+          },
+          "required": true,
+          "x-portone-title": "구독 고객 일괄 휴면 전환 입력 정보"
+        },
+        "responses": {
+          "200": {
+            "description": "성공 응답으로 건별 결과를 반환합니다.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MarkSubscriptionCustomersDormantResponse"
+                }
+              }
+            },
+            "x-portone-description": "성공 응답으로 건별 결과를 반환합니다."
+          },
+          "400": {
+            "description": "* `InvalidRequestError`: 요청된 입력 정보가 유효하지 않은 경우",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MarkSubscriptionCustomersDormantError"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "* `UnauthorizedError`: 인증 정보가 올바르지 않은 경우",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MarkSubscriptionCustomersDormantError"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "* `ForbiddenError`: 요청이 거절된 경우",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MarkSubscriptionCustomersDormantError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearerJwt": []
+          },
+          {
+            "portOne": []
+          }
+        ],
+        "x-portone-category": "subscription.customer",
+        "x-portone-title": "구독 고객 일괄 휴면 전환",
+        "x-portone-description": "고른 고객을 한 번에 휴면으로 전환합니다. 최대 100건이며 아이디가 겹치면 안 됩니다. 휴면 고객의 구독은 결제일이 와도 새 인보이스를 만들지 않습니다. 이미 만들어진 인보이스와 수동 청구·재시도는 막지 않습니다. 이미 휴면인 고객은 그대로 성공으로 처리합니다. 처리하지 못한 건은 사유를 담고 나머지는 진행합니다.",
+        "x-portone-error": {
+          "$ref": "#/components/schemas/MarkSubscriptionCustomersDormantError"
+        }
+      }
+    },
+    "/customers/resume": {
+      "post": {
+        "summary": "구독 고객 일괄 재개",
+        "description": "구독 고객 일괄 재개\n\n고른 휴면 고객을 한 번에 재개합니다. 최대 100건이며 아이디가 겹치면 안 됩니다. 재개해도 곧바로 결제하지 않으며, 휴면 동안 지난 회차는 청구하지 않고 다음 청구일부터 청구합니다. 이미 활성인 고객은 그대로 성공으로 처리합니다. 처리하지 못한 건은 사유를 담고 나머지는 진행합니다.",
+        "operationId": "resumeSubscriptionCustomers",
+        "requestBody": {
+          "description": "구독 고객 일괄 재개 입력 정보",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ResumeSubscriptionCustomersBody"
+              }
+            }
+          },
+          "required": true,
+          "x-portone-title": "구독 고객 일괄 재개 입력 정보"
+        },
+        "responses": {
+          "200": {
+            "description": "성공 응답으로 건별 결과를 반환합니다.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResumeSubscriptionCustomersResponse"
+                }
+              }
+            },
+            "x-portone-description": "성공 응답으로 건별 결과를 반환합니다."
+          },
+          "400": {
+            "description": "* `InvalidRequestError`: 요청된 입력 정보가 유효하지 않은 경우",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResumeSubscriptionCustomersError"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "* `UnauthorizedError`: 인증 정보가 올바르지 않은 경우",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResumeSubscriptionCustomersError"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "* `ForbiddenError`: 요청이 거절된 경우",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResumeSubscriptionCustomersError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearerJwt": []
+          },
+          {
+            "portOne": []
+          }
+        ],
+        "x-portone-category": "subscription.customer",
+        "x-portone-title": "구독 고객 일괄 재개",
+        "x-portone-description": "고른 휴면 고객을 한 번에 재개합니다. 최대 100건이며 아이디가 겹치면 안 됩니다. 재개해도 곧바로 결제하지 않으며, 휴면 동안 지난 회차는 청구하지 않고 다음 청구일부터 청구합니다. 이미 활성인 고객은 그대로 성공으로 처리합니다. 처리하지 못한 건은 사유를 담고 나머지는 진행합니다.",
+        "x-portone-error": {
+          "$ref": "#/components/schemas/ResumeSubscriptionCustomersError"
         }
       }
     },
@@ -4915,6 +5159,14 @@
             }
           }
         },
+        "security": [
+          {
+            "bearerJwt": []
+          },
+          {
+            "portOne": []
+          }
+        ],
         "x-portone-category": "subscription.customer",
         "x-portone-title": "구독 고객 조회",
         "x-portone-description": "주어진 아이디로 구독 고객을 조회합니다.",
@@ -5013,6 +5265,14 @@
             }
           }
         },
+        "security": [
+          {
+            "bearerJwt": []
+          },
+          {
+            "portOne": []
+          }
+        ],
         "x-portone-category": "subscription.customer",
         "x-portone-title": "구독 고객 정보 수정",
         "x-portone-description": "구독 고객의 정보를 수정합니다. 입력하지 않은 필드는 기존 값을 유지하며, 아이디와 빌링키는 바꿀 수 없습니다.",
@@ -5050,7 +5310,7 @@
             },
             "x-portone-query-or-body": {
               "enabled": true,
-              "required": false
+              "required": true
             }
           }
         ],
@@ -5119,6 +5379,14 @@
             }
           }
         },
+        "security": [
+          {
+            "bearerJwt": []
+          },
+          {
+            "portOne": []
+          }
+        ],
         "x-portone-category": "subscription.customer",
         "x-portone-title": "고객의 인보이스 다건 조회",
         "x-portone-description": "한 고객의 모든 구독 인보이스를 청구 일시 역순으로 조회합니다.",
@@ -5229,6 +5497,14 @@
             }
           }
         },
+        "security": [
+          {
+            "bearerJwt": []
+          },
+          {
+            "portOne": []
+          }
+        ],
         "x-portone-category": "subscription.customer",
         "x-portone-title": "구독 고객 결제수단 해지",
         "x-portone-description": "고객의 현재 빌링키를 해지합니다. 구독은 유지되지만 빌링키가 없는 동안에는 청구일이 와도 인보이스를 만들지 않습니다. 빌링키를 다시 등록하면 지난 회차는 청구하지 않고 다음 청구일부터 청구합니다.",
@@ -5266,7 +5542,7 @@
             },
             "x-portone-query-or-body": {
               "enabled": true,
-              "required": false
+              "required": true
             }
           }
         ],
@@ -5335,6 +5611,14 @@
             }
           }
         },
+        "security": [
+          {
+            "bearerJwt": []
+          },
+          {
+            "portOne": []
+          }
+        ],
         "x-portone-category": "subscription.customer",
         "x-portone-title": "고객의 구독 다건 조회",
         "x-portone-description": "한 고객의 구독을 생성일 역순으로 조회합니다.",
@@ -5362,7 +5646,7 @@
             },
             "x-portone-query-or-body": {
               "enabled": true,
-              "required": false
+              "required": true
             }
           }
         ],
@@ -5421,6 +5705,14 @@
             }
           }
         },
+        "security": [
+          {
+            "bearerJwt": []
+          },
+          {
+            "portOne": []
+          }
+        ],
         "x-portone-category": "subscription.discount",
         "x-portone-title": "구독 할인 다건 조회",
         "x-portone-description": "조건에 맞는 구독 할인 리스트를 조회합니다.",
@@ -5497,6 +5789,14 @@
             }
           }
         },
+        "security": [
+          {
+            "bearerJwt": []
+          },
+          {
+            "portOne": []
+          }
+        ],
         "x-portone-category": "subscription.discount",
         "x-portone-title": "구독 할인 생성",
         "x-portone-description": "구독에 붙여 인보이스 금액을 깎는 할인을 생성합니다.",
@@ -5585,6 +5885,14 @@
             }
           }
         },
+        "security": [
+          {
+            "bearerJwt": []
+          },
+          {
+            "portOne": []
+          }
+        ],
         "x-portone-category": "subscription.discount",
         "x-portone-title": "구독 할인 조회",
         "x-portone-description": "주어진 아이디로 구독 할인을 조회합니다. 보관된 할인도 조회됩니다.",
@@ -5673,6 +5981,14 @@
             }
           }
         },
+        "security": [
+          {
+            "bearerJwt": []
+          },
+          {
+            "portOne": []
+          }
+        ],
         "x-portone-category": "subscription.discount",
         "x-portone-title": "구독 할인 수정",
         "x-portone-description": "구독 할인의 이름을 수정합니다. 적용 마감일이 지난 할인도 이름은 바꿀 수 있습니다. 할인 조건과 적용 마감일은 생성 후 바꿀 수 없으므로 바꾸려면 새 할인을 만들어야 합니다.",
@@ -5761,6 +6077,14 @@
             }
           }
         },
+        "security": [
+          {
+            "bearerJwt": []
+          },
+          {
+            "portOne": []
+          }
+        ],
         "x-portone-category": "subscription.discount",
         "x-portone-title": "구독 할인 보관",
         "x-portone-description": "구독 할인을 보관합니다. 보관된 할인은 새로 붙일 수 없고, 이미 붙은 구독에서는 잔여 회차까지 적용됩니다.",
@@ -5849,6 +6173,14 @@
             }
           }
         },
+        "security": [
+          {
+            "bearerJwt": []
+          },
+          {
+            "portOne": []
+          }
+        ],
         "x-portone-category": "subscription.discount",
         "x-portone-title": "구독 할인 보관 해제",
         "x-portone-description": "보관된 구독 할인의 보관을 해제해 다시 구독에 붙일 수 있게 합니다.",
@@ -6303,6 +6635,111 @@
         "x-portone-error": {
           "$ref": "#/components/schemas/GetIdentityVerificationError"
         }
+      },
+      "delete": {
+        "summary": "본인인증 삭제",
+        "description": "본인인증 삭제\n\n인증 완료된 본인인증 건을 개인정보와 함께 삭제합니다. 상점의 보관기간 설정과 관계없이 즉시 적용되며 되돌릴 수 없습니다.",
+        "operationId": "deleteIdentityVerification",
+        "parameters": [
+          {
+            "name": "identityVerificationId",
+            "in": "path",
+            "description": "본인인증 아이디",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "x-portone-title": "본인인증 아이디"
+          },
+          {
+            "name": "storeId",
+            "in": "query",
+            "description": "상점 아이디\n\n접근 권한이 있는 상점 아이디만 입력 가능하며, 미입력시 인증 정보의 상점 아이디를 사용합니다.",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "x-portone-title": "상점 아이디",
+            "x-portone-description": "접근 권한이 있는 상점 아이디만 입력 가능하며, 미입력시 인증 정보의 상점 아이디를 사용합니다."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "성공 응답",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DeleteIdentityVerificationResponse"
+                }
+              }
+            },
+            "x-portone-title": "성공 응답"
+          },
+          "400": {
+            "description": "* `InvalidRequestError`: 요청된 입력 정보가 유효하지 않은 경우",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DeleteIdentityVerificationError"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "* `UnauthorizedError`: 인증 정보가 올바르지 않은 경우",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DeleteIdentityVerificationError"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "* `ForbiddenError`: 요청이 거절된 경우",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DeleteIdentityVerificationError"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "* `IdentityVerificationNotFoundError`: 요청된 본인인증 건이 존재하지 않는 경우",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DeleteIdentityVerificationError"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "* `IdentityVerificationNotVerifiedError`: 본인인증 건이 인증 완료되지 않은 경우",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DeleteIdentityVerificationError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearerJwt": []
+          },
+          {
+            "portOne": []
+          }
+        ],
+        "x-portone-category": "identityVerification",
+        "x-portone-title": "본인인증 삭제",
+        "x-portone-description": "인증 완료된 본인인증 건을 개인정보와 함께 삭제합니다. 상점의 보관기간 설정과 관계없이 즉시 적용되며 되돌릴 수 없습니다.",
+        "x-portone-error": {
+          "$ref": "#/components/schemas/DeleteIdentityVerificationError"
+        }
       }
     },
     "/identity-verifications": {
@@ -6416,7 +6853,7 @@
             },
             "x-portone-query-or-body": {
               "enabled": true,
-              "required": false
+              "required": true
             }
           }
         ],
@@ -6475,6 +6912,14 @@
             }
           }
         },
+        "security": [
+          {
+            "bearerJwt": []
+          },
+          {
+            "portOne": []
+          }
+        ],
         "x-portone-category": "subscription.invoiceEmailTemplate",
         "x-portone-title": "인보이스 메일 템플릿 다건 조회",
         "x-portone-description": "상점의 인보이스 메일 템플릿 리스트를 조회합니다.",
@@ -6539,8 +6984,26 @@
                 }
               }
             }
+          },
+          "409": {
+            "description": "* `SubscriptionInvoiceEmailTemplateNameAlreadyExistsError`: 상점에 같은 이름의 인보이스 메일 템플릿이 이미 있는 경우",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CreateSubscriptionInvoiceEmailTemplateError"
+                }
+              }
+            }
           }
         },
+        "security": [
+          {
+            "bearerJwt": []
+          },
+          {
+            "portOne": []
+          }
+        ],
         "x-portone-category": "subscription.invoiceEmailTemplate",
         "x-portone-title": "인보이스 메일 템플릿 생성",
         "x-portone-description": "인보이스 메일 템플릿을 생성합니다. 생성한 템플릿은 비활성 상태입니다.",
@@ -6629,6 +7092,14 @@
             }
           }
         },
+        "security": [
+          {
+            "bearerJwt": []
+          },
+          {
+            "portOne": []
+          }
+        ],
         "x-portone-category": "subscription.invoiceEmailTemplate",
         "x-portone-title": "인보이스 메일 템플릿 조회",
         "x-portone-description": "주어진 아이디로 인보이스 메일 템플릿을 조회합니다.",
@@ -6725,6 +7196,14 @@
             }
           }
         },
+        "security": [
+          {
+            "bearerJwt": []
+          },
+          {
+            "portOne": []
+          }
+        ],
         "x-portone-category": "subscription.invoiceEmailTemplate",
         "x-portone-title": "인보이스 메일 템플릿 삭제",
         "x-portone-description": "인보이스 메일 템플릿을 삭제합니다. 활성 템플릿은 비활성화한 뒤 삭제할 수 있습니다.",
@@ -6734,7 +7213,7 @@
       },
       "patch": {
         "summary": "인보이스 메일 템플릿 수정",
-        "description": "인보이스 메일 템플릿 수정\n\n인보이스 메일 템플릿을 수정합니다. 입력하지 않은 필드는 기존 값을 유지합니다.",
+        "description": "인보이스 메일 템플릿 수정\n\n인보이스 메일 템플릿을 수정합니다. 입력하지 않은 필드는 기존 값을 유지합니다. 활성 템플릿의 발신 이메일을 우리 회사 이메일로 바꾸려면 상점에 인증된 발신 도메인이 있어야 합니다.",
         "operationId": "updateSubscriptionInvoiceEmailTemplate",
         "parameters": [
           {
@@ -6811,11 +7290,29 @@
                 }
               }
             }
+          },
+          "409": {
+            "description": "* `SubscriptionInvoiceEmailTemplateNameAlreadyExistsError`: 상점에 같은 이름의 인보이스 메일 템플릿이 이미 있는 경우\n* `SubscriptionInvoiceEmailSenderDomainNotVerifiedError`: 인증된 발신 도메인이 없어 우리 회사 이메일로 보내는 인보이스 메일 템플릿을 활성 상태로 둘 수 없는 경우",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UpdateSubscriptionInvoiceEmailTemplateError"
+                }
+              }
+            }
           }
         },
+        "security": [
+          {
+            "bearerJwt": []
+          },
+          {
+            "portOne": []
+          }
+        ],
         "x-portone-category": "subscription.invoiceEmailTemplate",
         "x-portone-title": "인보이스 메일 템플릿 수정",
-        "x-portone-description": "인보이스 메일 템플릿을 수정합니다. 입력하지 않은 필드는 기존 값을 유지합니다.",
+        "x-portone-description": "인보이스 메일 템플릿을 수정합니다. 입력하지 않은 필드는 기존 값을 유지합니다. 활성 템플릿의 발신 이메일을 우리 회사 이메일로 바꾸려면 상점에 인증된 발신 도메인이 있어야 합니다.",
         "x-portone-error": {
           "$ref": "#/components/schemas/UpdateSubscriptionInvoiceEmailTemplateError"
         }
@@ -6824,7 +7321,7 @@
     "/invoice-email-templates/{invoiceEmailTemplateId}/activate": {
       "post": {
         "summary": "인보이스 메일 템플릿 활성화",
-        "description": "인보이스 메일 템플릿 활성화\n\n템플릿을 활성화합니다. 상점의 다른 활성 템플릿은 비활성화됩니다.",
+        "description": "인보이스 메일 템플릿 활성화\n\n템플릿을 활성화합니다. 상점의 다른 활성 템플릿은 비활성화됩니다. 발신 이메일이 우리 회사 이메일인 템플릿은 상점에 인증된 발신 도메인이 있어야 활성화할 수 있습니다.",
         "operationId": "activateSubscriptionInvoiceEmailTemplate",
         "parameters": [
           {
@@ -6899,11 +7396,29 @@
                 }
               }
             }
+          },
+          "409": {
+            "description": "* `SubscriptionInvoiceEmailSenderDomainNotVerifiedError`: 인증된 발신 도메인이 없어 우리 회사 이메일로 보내는 인보이스 메일 템플릿을 활성 상태로 둘 수 없는 경우",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ActivateSubscriptionInvoiceEmailTemplateError"
+                }
+              }
+            }
           }
         },
+        "security": [
+          {
+            "bearerJwt": []
+          },
+          {
+            "portOne": []
+          }
+        ],
         "x-portone-category": "subscription.invoiceEmailTemplate",
         "x-portone-title": "인보이스 메일 템플릿 활성화",
-        "x-portone-description": "템플릿을 활성화합니다. 상점의 다른 활성 템플릿은 비활성화됩니다.",
+        "x-portone-description": "템플릿을 활성화합니다. 상점의 다른 활성 템플릿은 비활성화됩니다. 발신 이메일이 우리 회사 이메일인 템플릿은 상점에 인증된 발신 도메인이 있어야 활성화할 수 있습니다.",
         "x-portone-error": {
           "$ref": "#/components/schemas/ActivateSubscriptionInvoiceEmailTemplateError"
         }
@@ -6989,6 +7504,14 @@
             }
           }
         },
+        "security": [
+          {
+            "bearerJwt": []
+          },
+          {
+            "portOne": []
+          }
+        ],
         "x-portone-category": "subscription.invoiceEmailTemplate",
         "x-portone-title": "인보이스 메일 템플릿 비활성화",
         "x-portone-description": "템플릿을 비활성화합니다. 활성 템플릿이 없으면 인보이스 메일을 보내지 않습니다.",
@@ -7016,7 +7539,7 @@
             },
             "x-portone-query-or-body": {
               "enabled": true,
-              "required": false
+              "required": true
             }
           }
         ],
@@ -7075,6 +7598,14 @@
             }
           }
         },
+        "security": [
+          {
+            "bearerJwt": []
+          },
+          {
+            "portOne": []
+          }
+        ],
         "x-portone-category": "subscription.invoice",
         "x-portone-title": "구독 인보이스 다건 조회",
         "x-portone-description": "상점의 구독 인보이스를 조건에 맞춰 조회합니다. 기본은 생성 일시 역순입니다.",
@@ -7161,6 +7692,14 @@
             }
           }
         },
+        "security": [
+          {
+            "bearerJwt": []
+          },
+          {
+            "portOne": []
+          }
+        ],
         "x-portone-category": "subscription.invoice",
         "x-portone-title": "구독 인보이스 수동 청구",
         "x-portone-description": "정기 청구와 별개로 인보이스를 만들어 즉시 결제합니다. 결제 결과는 반환된 인보이스의 상태로 확인합니다.",
@@ -7247,6 +7786,14 @@
             }
           }
         },
+        "security": [
+          {
+            "bearerJwt": []
+          },
+          {
+            "portOne": []
+          }
+        ],
         "x-portone-category": "subscription.invoice",
         "x-portone-title": "구독 인보이스 집계 조회",
         "x-portone-description": "목록과 같은 조건으로 인보이스의 상태별 건수와 통화별 금액을 집계합니다. 상태별로 세므로 상태 조건은 받지 않습니다.",
@@ -7258,7 +7805,7 @@
     "/invoices/{invoiceId}/cancel": {
       "post": {
         "summary": "구독 인보이스 취소",
-        "description": "구독 인보이스 취소\n\n청구를 취소합니다. 이미 결제된 인보이스는 취소할 수 없습니다.",
+        "description": "구독 인보이스 취소\n\n청구를 취소합니다. 결제 실패 상태의 인보이스만 취소할 수 있습니다. 결제 대기·결제 완료·수동 완납·취소 상태에서는 취소할 수 없습니다.",
         "operationId": "cancelSubscriptionInvoice",
         "parameters": [
           {
@@ -7345,9 +7892,17 @@
             }
           }
         },
+        "security": [
+          {
+            "bearerJwt": []
+          },
+          {
+            "portOne": []
+          }
+        ],
         "x-portone-category": "subscription.invoice",
         "x-portone-title": "구독 인보이스 취소",
-        "x-portone-description": "청구를 취소합니다. 이미 결제된 인보이스는 취소할 수 없습니다.",
+        "x-portone-description": "청구를 취소합니다. 결제 실패 상태의 인보이스만 취소할 수 있습니다. 결제 대기·결제 완료·수동 완납·취소 상태에서는 취소할 수 없습니다.",
         "x-portone-error": {
           "$ref": "#/components/schemas/CancelSubscriptionInvoiceError"
         }
@@ -7443,6 +7998,14 @@
             }
           }
         },
+        "security": [
+          {
+            "bearerJwt": []
+          },
+          {
+            "portOne": []
+          }
+        ],
         "x-portone-category": "subscription.invoice",
         "x-portone-title": "구독 인보이스 재생성",
         "x-portone-description": "취소한 정기 청구 회차를 지금 시점의 상품·할인으로 다시 계산해 새 인보이스로 만들고 결제합니다. 원래 인보이스는 취소된 채로 남습니다. 금액을 그대로 다시 결제하려면 결제 재시도를 사용합니다.",
@@ -7541,6 +8104,14 @@
             }
           }
         },
+        "security": [
+          {
+            "bearerJwt": []
+          },
+          {
+            "portOne": []
+          }
+        ],
         "x-portone-category": "subscription.invoice",
         "x-portone-title": "구독 인보이스 결제 재시도",
         "x-portone-description": "결제에 실패한 인보이스를 같은 금액으로 다시 결제합니다.",
@@ -7641,6 +8212,14 @@
             }
           }
         },
+        "security": [
+          {
+            "bearerJwt": []
+          },
+          {
+            "portOne": []
+          }
+        ],
         "x-portone-category": "subscription.invoice",
         "x-portone-title": "구독 인보이스 수동 완납",
         "x-portone-description": "계좌 입금 등으로 대금을 따로 받은 인보이스를 완납 처리합니다.",
@@ -7729,6 +8308,14 @@
             }
           }
         },
+        "security": [
+          {
+            "bearerJwt": []
+          },
+          {
+            "portOne": []
+          }
+        ],
         "x-portone-category": "subscription.invoice",
         "x-portone-title": "구독 인보이스 조회",
         "x-portone-description": "주어진 아이디로 구독 인보이스를 조회합니다.",
@@ -10967,6 +11554,16 @@
           },
           "401": {
             "description": "* `UnauthorizedError`: 인증 정보가 올바르지 않은 경우",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ConfirmPaymentwallDeliveryError"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "* `ForbiddenError`: 요청이 거절된 경우",
             "content": {
               "application/json": {
                 "schema": {
@@ -17768,7 +18365,7 @@
             },
             "x-portone-query-or-body": {
               "enabled": true,
-              "required": false
+              "required": true
             }
           }
         ],
@@ -17827,6 +18424,14 @@
             }
           }
         },
+        "security": [
+          {
+            "bearerJwt": []
+          },
+          {
+            "portOne": []
+          }
+        ],
         "x-portone-category": "subscription.product",
         "x-portone-title": "구독 상품 다건 조회",
         "x-portone-description": "조건에 맞는 구독 상품 리스트를 조회합니다.",
@@ -17903,6 +18508,14 @@
             }
           }
         },
+        "security": [
+          {
+            "bearerJwt": []
+          },
+          {
+            "portOne": []
+          }
+        ],
         "x-portone-category": "subscription.product",
         "x-portone-title": "구독 상품 생성",
         "x-portone-description": "구독 결제에 사용할 상품을 생성합니다.",
@@ -17991,6 +18604,14 @@
             }
           }
         },
+        "security": [
+          {
+            "bearerJwt": []
+          },
+          {
+            "portOne": []
+          }
+        ],
         "x-portone-category": "subscription.product",
         "x-portone-title": "구독 상품 조회",
         "x-portone-description": "주어진 아이디로 구독 상품을 조회합니다.",
@@ -18089,6 +18710,14 @@
             }
           }
         },
+        "security": [
+          {
+            "bearerJwt": []
+          },
+          {
+            "portOne": []
+          }
+        ],
         "x-portone-category": "subscription.product",
         "x-portone-title": "구독 상품 수정",
         "x-portone-description": "구독 상품을 수정합니다. 입력하지 않은 필드는 기존 값을 유지하며, 보관된 상품은 수정할 수 없습니다.",
@@ -18177,6 +18806,14 @@
             }
           }
         },
+        "security": [
+          {
+            "bearerJwt": []
+          },
+          {
+            "portOne": []
+          }
+        ],
         "x-portone-category": "subscription.product",
         "x-portone-title": "구독 상품 보관",
         "x-portone-description": "구독 상품을 보관합니다. 보관된 상품은 새 구독에 담을 수 없고, 기존 구독의 청구는 유지됩니다.",
@@ -18265,6 +18902,14 @@
             }
           }
         },
+        "security": [
+          {
+            "bearerJwt": []
+          },
+          {
+            "portOne": []
+          }
+        ],
         "x-portone-category": "subscription.product",
         "x-portone-title": "구독 상품 청구 중지",
         "x-portone-description": "구독 상품의 청구를 중지합니다. 이 상품이 담긴 구독은 해당 회차를 청구하지 않습니다.",
@@ -18353,11 +18998,115 @@
             }
           }
         },
+        "security": [
+          {
+            "bearerJwt": []
+          },
+          {
+            "portOne": []
+          }
+        ],
         "x-portone-category": "subscription.product",
         "x-portone-title": "구독 상품 청구 재개",
         "x-portone-description": "중지된 구독 상품의 청구를 다시 시작합니다.",
         "x-portone-error": {
           "$ref": "#/components/schemas/ResumeSubscriptionProductBillingError"
+        }
+      }
+    },
+    "/products/{productId}/unarchive": {
+      "post": {
+        "summary": "구독 상품 보관 해제",
+        "description": "구독 상품 보관 해제\n\n보관된 구독 상품의 보관을 해제해 다시 새 구독에 담을 수 있게 합니다.",
+        "operationId": "unarchiveSubscriptionProduct",
+        "parameters": [
+          {
+            "name": "productId",
+            "in": "path",
+            "description": "구독 상품 아이디",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "x-portone-title": "구독 상품 아이디"
+          },
+          {
+            "name": "storeId",
+            "in": "query",
+            "description": "상점 아이디",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "x-portone-title": "상점 아이디"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "성공 응답으로 반영된 구독 상품을 반환합니다.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UnarchiveSubscriptionProductResponse"
+                }
+              }
+            },
+            "x-portone-description": "성공 응답으로 반영된 구독 상품을 반환합니다."
+          },
+          "400": {
+            "description": "* `InvalidRequestError`: 요청된 입력 정보가 유효하지 않은 경우",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UnarchiveSubscriptionProductError"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "* `UnauthorizedError`: 인증 정보가 올바르지 않은 경우",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UnarchiveSubscriptionProductError"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "* `ForbiddenError`: 요청이 거절된 경우",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UnarchiveSubscriptionProductError"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "* `SubscriptionProductNotFoundError`: 요청된 구독 상품이 존재하지 않는 경우",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UnarchiveSubscriptionProductError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearerJwt": []
+          },
+          {
+            "portOne": []
+          }
+        ],
+        "x-portone-category": "subscription.product",
+        "x-portone-title": "구독 상품 보관 해제",
+        "x-portone-description": "보관된 구독 상품의 보관을 해제해 다시 새 구독에 담을 수 있게 합니다.",
+        "x-portone-error": {
+          "$ref": "#/components/schemas/UnarchiveSubscriptionProductError"
         }
       }
     },
@@ -18447,6 +19196,232 @@
         }
       }
     },
+    "/smart-routing/avoided-pg-providers": {
+      "get": {
+        "summary": "스마트 라우팅 제외 PG사 다건 조회",
+        "description": "스마트 라우팅 제외 PG사 다건 조회\n\n현재 적용 중인 스마트 라우팅 제외 PG사를 조회합니다. 제외 만료 시점이 지난 PG사는 포함하지 않습니다.\n\n대표 상점의 인증 정보로만 호출할 수 있습니다.",
+        "operationId": "getSmartRoutingAvoidedPgProviders",
+        "responses": {
+          "200": {
+            "description": "성공 응답으로 제외 중인 PG사 리스트를 반환합니다.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GetSmartRoutingAvoidedPgProvidersResponse"
+                }
+              }
+            },
+            "x-portone-description": "성공 응답으로 제외 중인 PG사 리스트를 반환합니다."
+          },
+          "400": {
+            "description": "* `InvalidRequestError`: 요청된 입력 정보가 유효하지 않은 경우",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GetSmartRoutingAvoidedPgProvidersError"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "* `UnauthorizedError`: 인증 정보가 올바르지 않은 경우",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GetSmartRoutingAvoidedPgProvidersError"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "* `ForbiddenError`: 요청이 거절된 경우",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GetSmartRoutingAvoidedPgProvidersError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearerJwt": []
+          },
+          {
+            "portOne": []
+          }
+        ],
+        "x-portone-category": "smartRouting",
+        "x-portone-title": "스마트 라우팅 제외 PG사 다건 조회",
+        "x-portone-description": "현재 적용 중인 스마트 라우팅 제외 PG사를 조회합니다. 제외 만료 시점이 지난 PG사는 포함하지 않습니다.\n\n대표 상점의 인증 정보로만 호출할 수 있습니다.",
+        "x-portone-error": {
+          "$ref": "#/components/schemas/GetSmartRoutingAvoidedPgProvidersError"
+        }
+      }
+    },
+    "/smart-routing/avoided-pg-providers/{pgProvider}": {
+      "put": {
+        "summary": "스마트 라우팅 제외 PG사 등록",
+        "description": "스마트 라우팅 제외 PG사 등록\n\n스마트 라우팅 그룹으로 요청한 결제에서 지정한 PG사를 제외하도록 등록합니다. 고객사의 모든 상점에 적용되며, 이미 등록된 PG사를 다시 등록하면 제외 만료 시점을 입력한 값으로 교체합니다.\n\n그룹 내 모든 채널이 제외 대상이면 제외하지 않습니다.\n\n대표 상점의 인증 정보로만 호출할 수 있습니다.",
+        "operationId": "setSmartRoutingAvoidedPgProvider",
+        "parameters": [
+          {
+            "name": "pgProvider",
+            "in": "path",
+            "description": "PG사",
+            "required": true,
+            "schema": {
+              "$ref": "#/components/schemas/PgProvider"
+            },
+            "x-portone-title": "PG사"
+          }
+        ],
+        "requestBody": {
+          "description": "스마트 라우팅 제외 PG사 등록 입력 정보",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SetSmartRoutingAvoidedPgProviderBody"
+              }
+            }
+          },
+          "required": false,
+          "x-portone-title": "스마트 라우팅 제외 PG사 등록 입력 정보"
+        },
+        "responses": {
+          "200": {
+            "description": "성공 응답",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SetSmartRoutingAvoidedPgProviderResponse"
+                }
+              }
+            },
+            "x-portone-title": "성공 응답"
+          },
+          "400": {
+            "description": "* `InvalidRequestError`: 요청된 입력 정보가 유효하지 않은 경우",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SetSmartRoutingAvoidedPgProviderError"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "* `UnauthorizedError`: 인증 정보가 올바르지 않은 경우",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SetSmartRoutingAvoidedPgProviderError"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "* `ForbiddenError`: 요청이 거절된 경우",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SetSmartRoutingAvoidedPgProviderError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearerJwt": []
+          },
+          {
+            "portOne": []
+          }
+        ],
+        "x-portone-category": "smartRouting",
+        "x-portone-title": "스마트 라우팅 제외 PG사 등록",
+        "x-portone-description": "스마트 라우팅 그룹으로 요청한 결제에서 지정한 PG사를 제외하도록 등록합니다. 고객사의 모든 상점에 적용되며, 이미 등록된 PG사를 다시 등록하면 제외 만료 시점을 입력한 값으로 교체합니다.\n\n그룹 내 모든 채널이 제외 대상이면 제외하지 않습니다.\n\n대표 상점의 인증 정보로만 호출할 수 있습니다.",
+        "x-portone-error": {
+          "$ref": "#/components/schemas/SetSmartRoutingAvoidedPgProviderError"
+        }
+      },
+      "delete": {
+        "summary": "스마트 라우팅 제외 PG사 해제",
+        "description": "스마트 라우팅 제외 PG사 해제\n\n스마트 라우팅 제외 PG사를 해제합니다. 등록되어 있지 않은 PG사를 해제해도 성공합니다.\n\n대표 상점의 인증 정보로만 호출할 수 있습니다.",
+        "operationId": "deleteSmartRoutingAvoidedPgProvider",
+        "parameters": [
+          {
+            "name": "pgProvider",
+            "in": "path",
+            "description": "PG사",
+            "required": true,
+            "schema": {
+              "$ref": "#/components/schemas/PgProvider"
+            },
+            "x-portone-title": "PG사"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "성공 응답",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DeleteSmartRoutingAvoidedPgProviderResponse"
+                }
+              }
+            },
+            "x-portone-title": "성공 응답"
+          },
+          "400": {
+            "description": "* `InvalidRequestError`: 요청된 입력 정보가 유효하지 않은 경우",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DeleteSmartRoutingAvoidedPgProviderError"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "* `UnauthorizedError`: 인증 정보가 올바르지 않은 경우",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DeleteSmartRoutingAvoidedPgProviderError"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "* `ForbiddenError`: 요청이 거절된 경우",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DeleteSmartRoutingAvoidedPgProviderError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearerJwt": []
+          },
+          {
+            "portOne": []
+          }
+        ],
+        "x-portone-category": "smartRouting",
+        "x-portone-title": "스마트 라우팅 제외 PG사 해제",
+        "x-portone-description": "스마트 라우팅 제외 PG사를 해제합니다. 등록되어 있지 않은 PG사를 해제해도 성공합니다.\n\n대표 상점의 인증 정보로만 호출할 수 있습니다.",
+        "x-portone-error": {
+          "$ref": "#/components/schemas/DeleteSmartRoutingAvoidedPgProviderError"
+        }
+      }
+    },
     "/subscriptions": {
       "get": {
         "summary": "구독 다건 조회",
@@ -18466,7 +19441,7 @@
             },
             "x-portone-query-or-body": {
               "enabled": true,
-              "required": false
+              "required": true
             }
           }
         ],
@@ -18525,6 +19500,14 @@
             }
           }
         },
+        "security": [
+          {
+            "bearerJwt": []
+          },
+          {
+            "portOne": []
+          }
+        ],
         "x-portone-category": "subscription.subscription",
         "x-portone-title": "구독 다건 조회",
         "x-portone-description": "조건에 맞는 구독 리스트를 조회합니다.",
@@ -18601,7 +19584,7 @@
             }
           },
           "409": {
-            "description": "* `SubscriptionAlreadyExistsError`: 같은 아이디의 구독이 이미 존재하는 경우\n* `SubscriptionCustomerHasNoBillingKeyError`: 구독 고객에게 사용 가능한 빌링키가 없는 경우\n* `SubscriptionCustomerEmailRequiredError`: 인보이스 메일을 보내려는데 구독 고객의 이메일이 없는 경우\n* `SubscriptionProductArchivedError`: 구독 상품이 보관되어 수정할 수 없는 경우\n* `SubscriptionProductBillingPausedError`: 구독 상품의 청구가 중지된 경우\n* `SubscriptionIntervalMismatchError`: 담긴 정기 상품들의 청구 주기가 서로 다르거나, 시작한 구독의 청구 주기와 다른 경우\n* `SubscriptionCurrencyMismatchError`: 담긴 상품들의 통화가 다른 경우\n* `SubscriptionDiscountArchivedError`: 구독 할인이 보관된 경우\n* `SubscriptionDiscountRedeemByPassedError`: 구독 할인의 적용 마감일이 지난 경우\n* `SubscriptionDiscountAlreadyAppliedError`: 같은 구독 할인이 이미 붙어 있는 경우\n* `SubscriptionDiscountProductsNotInSubscriptionError`: 구독 할인의 적용 대상 상품이 구독에 담겨 있지 않은 경우\n* `SubscriptionDiscountCurrencyMismatchError`: 구독 할인의 통화가 구독의 통화와 다른 경우",
+            "description": "* `SubscriptionAlreadyExistsError`: 같은 아이디의 구독이 이미 존재하는 경우\n* `SubscriptionCustomerHasNoBillingKeyError`: 구독 고객에게 사용 가능한 빌링키가 없는 경우\n* `SubscriptionCustomerEmailRequiredError`: 인보이스 메일을 보내려는데 구독 고객의 이메일이 없는 경우\n* `SubscriptionProductArchivedError`: 구독 상품이 보관되어 수정할 수 없는 경우\n* `SubscriptionProductBillingPausedError`: 구독 상품의 청구가 중지된 경우\n* `SubscriptionIntervalMismatchError`: 담긴 정기 상품들의 청구 주기가 서로 다르거나, 시작한 구독의 청구 주기와 다른 경우\n* `SubscriptionCurrencyMismatchError`: 담긴 상품들의 통화가 서로 다르거나, 시작한 구독의 통화 또는 붙어 있는 정액 할인의 통화와 다른 경우\n* `SubscriptionDiscountArchivedError`: 구독 할인이 보관된 경우\n* `SubscriptionDiscountRedeemByPassedError`: 구독 할인의 적용 마감일이 지난 경우\n* `SubscriptionDiscountAlreadyAppliedError`: 같은 구독 할인이 이미 붙어 있는 경우\n* `SubscriptionDiscountProductsNotInSubscriptionError`: 구독 할인의 적용 대상 상품이 구독에 담겨 있지 않은 경우\n* `SubscriptionDiscountCurrencyMismatchError`: 구독 할인의 통화가 구독의 통화와 다른 경우",
             "content": {
               "application/json": {
                 "schema": {
@@ -18611,11 +19594,113 @@
             }
           }
         },
+        "security": [
+          {
+            "bearerJwt": []
+          },
+          {
+            "portOne": []
+          }
+        ],
         "x-portone-category": "subscription.subscription",
         "x-portone-title": "구독 생성",
         "x-portone-description": "이미 등록된 고객에게 구독을 추가합니다. 청구 시작일이 오늘이면 첫 인보이스를 즉시 결제합니다.",
         "x-portone-error": {
           "$ref": "#/components/schemas/CreateSubscriptionError"
+        }
+      }
+    },
+    "/subscriptions-stats": {
+      "get": {
+        "summary": "구독 집계 조회",
+        "description": "구독 집계 조회\n\n목록과 같은 조건으로 구독의 상태별 건수를 집계합니다. 상태별로 세므로 상태 조건은 받지 않습니다.",
+        "operationId": "getSubscriptionStats",
+        "parameters": [
+          {
+            "name": "requestBody",
+            "in": "query",
+            "required": false,
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GetSubscriptionStatsBody"
+                }
+              }
+            },
+            "x-portone-query-or-body": {
+              "enabled": true,
+              "required": false
+            }
+          }
+        ],
+        "requestBody": {
+          "description": "구독 집계 조회 입력 정보",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/GetSubscriptionStatsBody"
+              }
+            }
+          },
+          "required": false,
+          "x-portone-title": "구독 집계 조회 입력 정보"
+        },
+        "responses": {
+          "200": {
+            "description": "성공 응답으로 구독의 상태별 건수를 반환합니다.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GetSubscriptionStatsResponse"
+                }
+              }
+            },
+            "x-portone-description": "성공 응답으로 구독의 상태별 건수를 반환합니다."
+          },
+          "400": {
+            "description": "* `InvalidRequestError`: 요청된 입력 정보가 유효하지 않은 경우",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GetSubscriptionStatsError"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "* `UnauthorizedError`: 인증 정보가 올바르지 않은 경우",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GetSubscriptionStatsError"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "* `ForbiddenError`: 요청이 거절된 경우",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GetSubscriptionStatsError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearerJwt": []
+          },
+          {
+            "portOne": []
+          }
+        ],
+        "x-portone-category": "subscription.subscription",
+        "x-portone-title": "구독 집계 조회",
+        "x-portone-description": "목록과 같은 조건으로 구독의 상태별 건수를 집계합니다. 상태별로 세므로 상태 조건은 받지 않습니다.",
+        "x-portone-error": {
+          "$ref": "#/components/schemas/GetSubscriptionStatsError"
         }
       }
     },
@@ -18689,7 +19774,7 @@
             }
           },
           "409": {
-            "description": "* `SubscriptionAlreadyExistsError`: 같은 아이디의 구독이 이미 존재하는 경우\n* `SubscriptionCustomerEmailRequiredError`: 인보이스 메일을 보내려는데 구독 고객의 이메일이 없는 경우\n* `SubscriptionProductArchivedError`: 구독 상품이 보관되어 수정할 수 없는 경우\n* `SubscriptionProductBillingPausedError`: 구독 상품의 청구가 중지된 경우\n* `SubscriptionIntervalMismatchError`: 담긴 정기 상품들의 청구 주기가 서로 다르거나, 시작한 구독의 청구 주기와 다른 경우\n* `SubscriptionCurrencyMismatchError`: 담긴 상품들의 통화가 다른 경우\n* `SubscriptionDiscountArchivedError`: 구독 할인이 보관된 경우\n* `SubscriptionDiscountRedeemByPassedError`: 구독 할인의 적용 마감일이 지난 경우\n* `SubscriptionDiscountAlreadyAppliedError`: 같은 구독 할인이 이미 붙어 있는 경우\n* `SubscriptionDiscountProductsNotInSubscriptionError`: 구독 할인의 적용 대상 상품이 구독에 담겨 있지 않은 경우\n* `SubscriptionDiscountCurrencyMismatchError`: 구독 할인의 통화가 구독의 통화와 다른 경우",
+            "description": "* `SubscriptionAlreadyExistsError`: 같은 아이디의 구독이 이미 존재하는 경우\n* `SubscriptionCustomerEmailRequiredError`: 인보이스 메일을 보내려는데 구독 고객의 이메일이 없는 경우\n* `SubscriptionProductArchivedError`: 구독 상품이 보관되어 수정할 수 없는 경우\n* `SubscriptionProductBillingPausedError`: 구독 상품의 청구가 중지된 경우\n* `SubscriptionIntervalMismatchError`: 담긴 정기 상품들의 청구 주기가 서로 다르거나, 시작한 구독의 청구 주기와 다른 경우\n* `SubscriptionCurrencyMismatchError`: 담긴 상품들의 통화가 서로 다르거나, 시작한 구독의 통화 또는 붙어 있는 정액 할인의 통화와 다른 경우\n* `SubscriptionDiscountArchivedError`: 구독 할인이 보관된 경우\n* `SubscriptionDiscountRedeemByPassedError`: 구독 할인의 적용 마감일이 지난 경우\n* `SubscriptionDiscountAlreadyAppliedError`: 같은 구독 할인이 이미 붙어 있는 경우\n* `SubscriptionDiscountProductsNotInSubscriptionError`: 구독 할인의 적용 대상 상품이 구독에 담겨 있지 않은 경우\n* `SubscriptionDiscountCurrencyMismatchError`: 구독 할인의 통화가 구독의 통화와 다른 경우",
             "content": {
               "application/json": {
                 "schema": {
@@ -18699,6 +19784,14 @@
             }
           }
         },
+        "security": [
+          {
+            "bearerJwt": []
+          },
+          {
+            "portOne": []
+          }
+        ],
         "x-portone-category": "subscription.subscription",
         "x-portone-title": "구독 사전 등록",
         "x-portone-description": "결제수단 없이 구독을 미리 만듭니다. 구독 등록 SDK로 결제수단이 등록되면 그 시점에 구독이 시작되고 첫 회차를 결제합니다. 그 전까지 구독은 INCOMPLETE 상태이며 시작일이 없습니다. 고객이 없으면 함께 만들고, 있으면 입력한 필드만 갱신합니다.",
@@ -18787,6 +19880,14 @@
             }
           }
         },
+        "security": [
+          {
+            "bearerJwt": []
+          },
+          {
+            "portOne": []
+          }
+        ],
         "x-portone-category": "subscription.subscription",
         "x-portone-title": "구독 조회",
         "x-portone-description": "주어진 아이디로 구독을 조회합니다. 붙어 있는 할인과 다음 청구 예정 시각이 함께 내려갑니다.",
@@ -18875,7 +19976,7 @@
             }
           },
           "409": {
-            "description": "* `SubscriptionStatusNotAllowedError`: 현재 구독 상태에서 허용되지 않는 요청인 경우\n* `SubscriptionProductArchivedError`: 구독 상품이 보관되어 수정할 수 없는 경우\n* `SubscriptionProductBillingPausedError`: 구독 상품의 청구가 중지된 경우\n* `SubscriptionIntervalMismatchError`: 담긴 정기 상품들의 청구 주기가 서로 다르거나, 시작한 구독의 청구 주기와 다른 경우\n* `SubscriptionCustomerEmailRequiredError`: 인보이스 메일을 보내려는데 구독 고객의 이메일이 없는 경우\n* `SubscriptionCurrencyMismatchError`: 담긴 상품들의 통화가 다른 경우",
+            "description": "* `SubscriptionStatusNotAllowedError`: 현재 구독 상태에서 허용되지 않는 요청인 경우\n* `SubscriptionProductArchivedError`: 구독 상품이 보관되어 수정할 수 없는 경우\n* `SubscriptionProductBillingPausedError`: 구독 상품의 청구가 중지된 경우\n* `SubscriptionIntervalMismatchError`: 담긴 정기 상품들의 청구 주기가 서로 다르거나, 시작한 구독의 청구 주기와 다른 경우\n* `SubscriptionCustomerEmailRequiredError`: 인보이스 메일을 보내려는데 구독 고객의 이메일이 없는 경우\n* `SubscriptionCurrencyMismatchError`: 담긴 상품들의 통화가 서로 다르거나, 시작한 구독의 통화 또는 붙어 있는 정액 할인의 통화와 다른 경우\n* `SubscriptionOneTimeProductNotAddableError`: 첫 회차를 청구한 구독에 일회성 상품을 추가하려는 경우",
             "content": {
               "application/json": {
                 "schema": {
@@ -18885,6 +19986,14 @@
             }
           }
         },
+        "security": [
+          {
+            "bearerJwt": []
+          },
+          {
+            "portOne": []
+          }
+        ],
         "x-portone-category": "subscription.subscription",
         "x-portone-title": "구독 수정",
         "x-portone-description": "구독을 수정합니다. 입력하지 않은 필드는 기존 값을 유지하며, 변경은 다음 결제부터 반영됩니다. 일할 계산은 하지 않습니다.",
@@ -18973,6 +20082,14 @@
             }
           }
         },
+        "security": [
+          {
+            "bearerJwt": []
+          },
+          {
+            "portOne": []
+          }
+        ],
         "x-portone-category": "subscription.subscription",
         "x-portone-title": "구독 해지",
         "x-portone-description": "구독을 해지합니다. 해지한 구독은 다시 살릴 수 없습니다.",
@@ -19073,6 +20190,14 @@
             }
           }
         },
+        "security": [
+          {
+            "bearerJwt": []
+          },
+          {
+            "portOne": []
+          }
+        ],
         "x-portone-category": "subscription.subscription",
         "x-portone-title": "테스트 구독 즉시 청구",
         "x-portone-description": "테스트 고객의 구독을 지금 한 회차 청구합니다. 다음 청구 예정 회차를 앞당겨 청구하며, 결제 실패를 시험하려면 실패 시뮬레이션을 켭니다.",
@@ -19161,6 +20286,14 @@
             }
           }
         },
+        "security": [
+          {
+            "bearerJwt": []
+          },
+          {
+            "portOne": []
+          }
+        ],
         "x-portone-category": "subscription.subscription",
         "x-portone-title": "구독에 붙은 할인 조회",
         "x-portone-description": "구독에 붙어 있는 할인을 남은 회차와 상태와 함께 조회합니다. 제거된 할인은 빠집니다.",
@@ -19259,6 +20392,14 @@
             }
           }
         },
+        "security": [
+          {
+            "bearerJwt": []
+          },
+          {
+            "portOne": []
+          }
+        ],
         "x-portone-category": "subscription.subscription",
         "x-portone-title": "구독에 할인 추가",
         "x-portone-description": "구독에 할인을 붙입니다. 다음 결제부터 적용되며 결제 직전까지 추가할 수 있습니다. 개수 제한은 없고 같은 할인을 중복해서 붙일 수는 없습니다.",
@@ -19395,6 +20536,14 @@
             }
           }
         },
+        "security": [
+          {
+            "bearerJwt": []
+          },
+          {
+            "portOne": []
+          }
+        ],
         "x-portone-category": "subscription.subscription",
         "x-portone-title": "구독에서 할인 제거",
         "x-portone-description": "구독에서 할인을 제거합니다. 적용 범위를 지정하면 그 범위로 붙은 것만, 지정하지 않으면 그 할인이 붙은 모든 범위를 제거합니다. 다음 결제부터 그 할인이 적용되지 않습니다. 붙어 있지 않으면 아무 일도 하지 않습니다.",
@@ -19493,6 +20642,14 @@
             }
           }
         },
+        "security": [
+          {
+            "bearerJwt": []
+          },
+          {
+            "portOne": []
+          }
+        ],
         "x-portone-category": "subscription.subscription",
         "x-portone-title": "다음 인보이스 미리보기",
         "x-portone-description": "구독의 다음 회차가 어떻게 청구될지 미리 계산해 보여줍니다. 실제 인보이스를 만들지는 않습니다.",
@@ -19530,7 +20687,7 @@
             },
             "x-portone-query-or-body": {
               "enabled": true,
-              "required": false
+              "required": true
             }
           }
         ],
@@ -19599,6 +20756,14 @@
             }
           }
         },
+        "security": [
+          {
+            "bearerJwt": []
+          },
+          {
+            "portOne": []
+          }
+        ],
         "x-portone-category": "subscription.subscription",
         "x-portone-title": "구독의 인보이스 다건 조회",
         "x-portone-description": "한 구독의 인보이스를 청구 일시 역순으로 조회합니다.",
@@ -19697,6 +20862,14 @@
             }
           }
         },
+        "security": [
+          {
+            "bearerJwt": []
+          },
+          {
+            "portOne": []
+          }
+        ],
         "x-portone-category": "subscription.subscription",
         "x-portone-title": "구독 일시중지",
         "x-portone-description": "구독을 일시중지합니다. 중지 중에는 인보이스 생성과 결제가 없습니다.",
@@ -19795,6 +20968,14 @@
             }
           }
         },
+        "security": [
+          {
+            "bearerJwt": []
+          },
+          {
+            "portOne": []
+          }
+        ],
         "x-portone-category": "subscription.subscription",
         "x-portone-title": "구독 재개",
         "x-portone-description": "일시중지한 구독을 재개합니다. 청구 기준일과 기준 시각을 유지하므로 원래 정기결제일에 다음 인보이스를 만듭니다.",
@@ -19878,6 +21059,9 @@
             "$ref": "#/components/schemas/InvalidRequestError"
           },
           {
+            "$ref": "#/components/schemas/SubscriptionInvoiceEmailSenderDomainNotVerifiedError"
+          },
+          {
             "$ref": "#/components/schemas/SubscriptionInvoiceEmailTemplateNotFoundError"
           },
           {
@@ -19889,6 +21073,7 @@
           "mapping": {
             "FORBIDDEN": "#/components/schemas/ForbiddenError",
             "INVALID_REQUEST": "#/components/schemas/InvalidRequestError",
+            "SUBSCRIPTION_INVOICE_EMAIL_SENDER_DOMAIN_NOT_VERIFIED": "#/components/schemas/SubscriptionInvoiceEmailSenderDomainNotVerifiedError",
             "SUBSCRIPTION_INVOICE_EMAIL_TEMPLATE_NOT_FOUND": "#/components/schemas/SubscriptionInvoiceEmailTemplateNotFoundError",
             "UNAUTHORIZED": "#/components/schemas/UnauthorizedError"
           }
@@ -27506,6 +28691,9 @@
         "title": "ConfirmPaymentwallDeliveryError",
         "oneOf": [
           {
+            "$ref": "#/components/schemas/ForbiddenError"
+          },
+          {
             "$ref": "#/components/schemas/InvalidRequestError"
           },
           {
@@ -27518,6 +28706,7 @@
         "discriminator": {
           "propertyName": "type",
           "mapping": {
+            "FORBIDDEN": "#/components/schemas/ForbiddenError",
             "INVALID_REQUEST": "#/components/schemas/InvalidRequestError",
             "PAYMENT_NOT_FOUND": "#/components/schemas/PaymentNotFoundError",
             "UNAUTHORIZED": "#/components/schemas/UnauthorizedError"
@@ -30738,6 +31927,11 @@
             "type": "string",
             "title": "메모",
             "description": "고객사 내부 메모입니다."
+          },
+          "invoiceEmailLocale": {
+            "$ref": "#/components/schemas/SubscriptionInvoiceEmailLocale",
+            "title": "인보이스 메일 언어",
+            "description": "결제 결과 메일을 보낼 언어입니다. 미입력 시 한국어로 보냅니다. 결제 옵션의 언어와는 무관합니다."
           }
         },
         "x-portone-title": "구독 생성 입력 정보"
@@ -30746,9 +31940,6 @@
         "title": "구독 고객 등록 입력 정보",
         "description": "구독 고객 등록 입력 정보",
         "type": "object",
-        "required": [
-          "billingKey"
-        ],
         "properties": {
           "storeId": {
             "type": "string",
@@ -30758,7 +31949,7 @@
           "id": {
             "type": "string",
             "title": "고객 아이디",
-            "description": "미입력 시 새 고객으로 등록하고 아이디를 자동 생성합니다. 입력한 아이디의 고객이 있으면 그 고객을 갱신합니다."
+            "description": "미입력 시 새 고객으로 등록하고 아이디를 자동 생성합니다. 입력한 아이디의 고객이 있으면 그 고객을 갱신하고, createOnly가 true면 갱신하지 않고 실패합니다."
           },
           "name": {
             "type": "string",
@@ -30780,7 +31971,7 @@
           "billingKey": {
             "type": "string",
             "title": "등록할 빌링키",
-            "description": "해당 상점의 카드 빌링키여야 합니다."
+            "description": "해당 상점에서 발급된 카드·페이팔·간편결제 빌링키여야 합니다. 미입력 시 결제수단 없이 고객만 등록하며, 기존 고객이면 빌링키를 바꾸지 않습니다. 구독을 함께 만들려면 필수입니다."
           },
           "metadata": {
             "$ref": "#/components/schemas/Map_String",
@@ -30796,6 +31987,11 @@
             "$ref": "#/components/schemas/SubscriptionCustomerCreateSubscriptionInput",
             "title": "함께 만들 구독",
             "description": "입력하면 고객 등록과 구독 생성을 한 번에 처리합니다. 구독 생성이 실패하면 고객도 만들지 않습니다."
+          },
+          "createOnly": {
+            "type": "boolean",
+            "title": "신규 등록 전용 여부",
+            "description": "true면 새 고객만 등록합니다. 입력한 아이디의 고객이 이미 있으면 갱신하지 않고 실패합니다. 미입력 시 false입니다."
           }
         },
         "x-portone-title": "구독 고객 등록 입력 정보"
@@ -30823,6 +32019,9 @@
           },
           {
             "$ref": "#/components/schemas/SubscriptionCurrencyMismatchError"
+          },
+          {
+            "$ref": "#/components/schemas/SubscriptionCustomerAlreadyExistsError"
           },
           {
             "$ref": "#/components/schemas/SubscriptionCustomerEmailRequiredError"
@@ -30877,6 +32076,7 @@
             "SUBSCRIPTION_BILLING_KEY_MODE_MISMATCH": "#/components/schemas/SubscriptionBillingKeyModeMismatchError",
             "SUBSCRIPTION_BILLING_KEY_NOT_FOUND": "#/components/schemas/SubscriptionBillingKeyNotFoundError",
             "SUBSCRIPTION_CURRENCY_MISMATCH": "#/components/schemas/SubscriptionCurrencyMismatchError",
+            "SUBSCRIPTION_CUSTOMER_ALREADY_EXISTS": "#/components/schemas/SubscriptionCustomerAlreadyExistsError",
             "SUBSCRIPTION_CUSTOMER_EMAIL_REQUIRED": "#/components/schemas/SubscriptionCustomerEmailRequiredError",
             "SUBSCRIPTION_CUSTOMER_HAS_NO_BILLING_KEY": "#/components/schemas/SubscriptionCustomerHasNoBillingKeyError",
             "SUBSCRIPTION_CUSTOMER_NOT_FOUND": "#/components/schemas/SubscriptionCustomerNotFoundError",
@@ -31126,6 +32326,7 @@
         "required": [
           "name",
           "senders",
+          "fromEmail",
           "events"
         ],
         "properties": {
@@ -31147,6 +32348,10 @@
             "$ref": "#/components/schemas/SubscriptionInvoiceEmailSenders",
             "title": "발신자 정보"
           },
+          "fromEmail": {
+            "$ref": "#/components/schemas/SubscriptionInvoiceEmailFromEmail",
+            "title": "발신 이메일"
+          },
           "events": {
             "title": "보낼 메일 유형",
             "type": "array",
@@ -31167,6 +32372,9 @@
             "$ref": "#/components/schemas/InvalidRequestError"
           },
           {
+            "$ref": "#/components/schemas/SubscriptionInvoiceEmailTemplateNameAlreadyExistsError"
+          },
+          {
             "$ref": "#/components/schemas/UnauthorizedError"
           }
         ],
@@ -31175,6 +32383,7 @@
           "mapping": {
             "FORBIDDEN": "#/components/schemas/ForbiddenError",
             "INVALID_REQUEST": "#/components/schemas/InvalidRequestError",
+            "SUBSCRIPTION_INVOICE_EMAIL_TEMPLATE_NAME_ALREADY_EXISTS": "#/components/schemas/SubscriptionInvoiceEmailTemplateNameAlreadyExistsError",
             "UNAUTHORIZED": "#/components/schemas/UnauthorizedError"
           }
         }
@@ -31298,6 +32507,11 @@
             "$ref": "#/components/schemas/Currency",
             "title": "통화",
             "description": "KRW, USD, JPY만 지원합니다."
+          },
+          "taxType": {
+            "$ref": "#/components/schemas/SubscriptionProductTaxType",
+            "title": "과세 구분",
+            "description": "미입력 시 과세입니다."
           },
           "metadata": {
             "$ref": "#/components/schemas/Map_String",
@@ -32596,6 +33810,42 @@
         },
         "x-portone-title": "빌링키 삭제 성공 응답"
       },
+      "DeleteIdentityVerificationError": {
+        "title": "DeleteIdentityVerificationError",
+        "oneOf": [
+          {
+            "$ref": "#/components/schemas/ForbiddenError"
+          },
+          {
+            "$ref": "#/components/schemas/IdentityVerificationNotFoundError"
+          },
+          {
+            "$ref": "#/components/schemas/IdentityVerificationNotVerifiedError"
+          },
+          {
+            "$ref": "#/components/schemas/InvalidRequestError"
+          },
+          {
+            "$ref": "#/components/schemas/UnauthorizedError"
+          }
+        ],
+        "discriminator": {
+          "propertyName": "type",
+          "mapping": {
+            "FORBIDDEN": "#/components/schemas/ForbiddenError",
+            "IDENTITY_VERIFICATION_NOT_FOUND": "#/components/schemas/IdentityVerificationNotFoundError",
+            "IDENTITY_VERIFICATION_NOT_VERIFIED": "#/components/schemas/IdentityVerificationNotVerifiedError",
+            "INVALID_REQUEST": "#/components/schemas/InvalidRequestError",
+            "UNAUTHORIZED": "#/components/schemas/UnauthorizedError"
+          }
+        }
+      },
+      "DeleteIdentityVerificationResponse": {
+        "title": "본인인증 삭제 성공 응답",
+        "description": "본인인증 삭제 성공 응답",
+        "type": "object",
+        "x-portone-title": "본인인증 삭제 성공 응답"
+      },
       "DeletePlatformPartnerSettlementsBody": {
         "title": "DeletePlatformPartnerSettlementsBody",
         "type": "object",
@@ -32700,6 +33950,110 @@
       "DeletePlatformTransferResponse": {
         "title": "DeletePlatformTransferResponse",
         "type": "object"
+      },
+      "DeleteSmartRoutingAvoidedPgProviderError": {
+        "title": "DeleteSmartRoutingAvoidedPgProviderError",
+        "oneOf": [
+          {
+            "$ref": "#/components/schemas/ForbiddenError"
+          },
+          {
+            "$ref": "#/components/schemas/InvalidRequestError"
+          },
+          {
+            "$ref": "#/components/schemas/UnauthorizedError"
+          }
+        ],
+        "discriminator": {
+          "propertyName": "type",
+          "mapping": {
+            "FORBIDDEN": "#/components/schemas/ForbiddenError",
+            "INVALID_REQUEST": "#/components/schemas/InvalidRequestError",
+            "UNAUTHORIZED": "#/components/schemas/UnauthorizedError"
+          }
+        }
+      },
+      "DeleteSmartRoutingAvoidedPgProviderResponse": {
+        "title": "스마트 라우팅 제외 PG사 해제 성공 응답",
+        "description": "스마트 라우팅 제외 PG사 해제 성공 응답",
+        "type": "object",
+        "x-portone-title": "스마트 라우팅 제외 PG사 해제 성공 응답"
+      },
+      "DeleteSubscriptionCustomersBody": {
+        "title": "구독 고객 일괄 삭제 입력 정보",
+        "description": "구독 고객 일괄 삭제 입력 정보",
+        "type": "object",
+        "required": [
+          "customerIds",
+          "reason"
+        ],
+        "properties": {
+          "storeId": {
+            "type": "string",
+            "title": "상점 아이디",
+            "description": "접근 권한이 있는 상점 아이디만 입력 가능하며, 미입력시 인증 정보의 상점 아이디를 사용합니다."
+          },
+          "customerIds": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "title": "고객 아이디 리스트",
+            "description": "최대 100건이며 겹치면 안 됩니다."
+          },
+          "reason": {
+            "$ref": "#/components/schemas/SubscriptionCustomerDeleteReason",
+            "title": "삭제 사유",
+            "description": "고른 고객 모두에 똑같이 기록합니다."
+          },
+          "reasonDetail": {
+            "type": "string",
+            "title": "상세 사유",
+            "description": "삭제 사유가 기타일 때만 입력할 수 있으며 500자까지입니다. 저장하지 않고 빌링키 해지 사유로 결제사에만 전달합니다."
+          }
+        },
+        "x-portone-title": "구독 고객 일괄 삭제 입력 정보"
+      },
+      "DeleteSubscriptionCustomersError": {
+        "title": "DeleteSubscriptionCustomersError",
+        "oneOf": [
+          {
+            "$ref": "#/components/schemas/ForbiddenError"
+          },
+          {
+            "$ref": "#/components/schemas/InvalidRequestError"
+          },
+          {
+            "$ref": "#/components/schemas/UnauthorizedError"
+          }
+        ],
+        "discriminator": {
+          "propertyName": "type",
+          "mapping": {
+            "FORBIDDEN": "#/components/schemas/ForbiddenError",
+            "INVALID_REQUEST": "#/components/schemas/InvalidRequestError",
+            "UNAUTHORIZED": "#/components/schemas/UnauthorizedError"
+          }
+        }
+      },
+      "DeleteSubscriptionCustomersResponse": {
+        "title": "구독 고객 일괄 삭제 성공 응답",
+        "description": "구독 고객 일괄 삭제 성공 응답",
+        "type": "object",
+        "required": [
+          "items"
+        ],
+        "properties": {
+          "items": {
+            "title": "건별 결과",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/SubscriptionCustomerDeleteItem"
+            },
+            "description": "요청한 순서대로입니다."
+          }
+        },
+        "x-portone-title": "구독 고객 일괄 삭제 성공 응답"
       },
       "DeleteSubscriptionInvoiceEmailTemplateError": {
         "title": "DeleteSubscriptionInvoiceEmailTemplateError",
@@ -33757,7 +35111,13 @@
           "easyPayDiscountAmount": {
             "type": "integer",
             "format": "int64",
-            "title": "적립형 포인트의 환불 금액"
+            "title": "취소 금액 중 간편결제 할인 금액",
+            "description": "간편결제 내에서 적용된 할인에 해당하는 취소 금액입니다."
+          },
+          "kcpCouponDiscountAmount": {
+            "type": "integer",
+            "format": "int64",
+            "title": "취소 금액 중 KCP 쿠폰 할인 금액"
           },
           "reason": {
             "type": "string",
@@ -37010,6 +38370,46 @@
           }
         }
       },
+      "GetSmartRoutingAvoidedPgProvidersError": {
+        "title": "GetSmartRoutingAvoidedPgProvidersError",
+        "oneOf": [
+          {
+            "$ref": "#/components/schemas/ForbiddenError"
+          },
+          {
+            "$ref": "#/components/schemas/InvalidRequestError"
+          },
+          {
+            "$ref": "#/components/schemas/UnauthorizedError"
+          }
+        ],
+        "discriminator": {
+          "propertyName": "type",
+          "mapping": {
+            "FORBIDDEN": "#/components/schemas/ForbiddenError",
+            "INVALID_REQUEST": "#/components/schemas/InvalidRequestError",
+            "UNAUTHORIZED": "#/components/schemas/UnauthorizedError"
+          }
+        }
+      },
+      "GetSmartRoutingAvoidedPgProvidersResponse": {
+        "title": "스마트 라우팅 제외 PG사 다건 조회 성공 응답",
+        "description": "스마트 라우팅 제외 PG사 다건 조회 성공 응답",
+        "type": "object",
+        "required": [
+          "items"
+        ],
+        "properties": {
+          "items": {
+            "title": "제외 중인 PG사 리스트",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/SmartRoutingAvoidedPgProvider"
+            }
+          }
+        },
+        "x-portone-title": "스마트 라우팅 제외 PG사 다건 조회 성공 응답"
+      },
       "GetSubscriptionCustomerError": {
         "title": "GetSubscriptionCustomerError",
         "oneOf": [
@@ -37040,6 +38440,9 @@
         "title": "고객의 인보이스 다건 조회 입력 정보",
         "description": "고객의 인보이스 다건 조회 입력 정보",
         "type": "object",
+        "required": [
+          "page"
+        ],
         "properties": {
           "storeId": {
             "type": "string",
@@ -37133,6 +38536,9 @@
         "title": "고객의 구독 다건 조회 입력 정보",
         "description": "고객의 구독 다건 조회 입력 정보",
         "type": "object",
+        "required": [
+          "page"
+        ],
         "properties": {
           "storeId": {
             "type": "string",
@@ -37203,6 +38609,9 @@
         "title": "구독 고객 다건 조회 입력 정보",
         "description": "구독 고객 다건 조회 입력 정보",
         "type": "object",
+        "required": [
+          "page"
+        ],
         "properties": {
           "storeId": {
             "type": "string",
@@ -37217,6 +38626,10 @@
             "$ref": "#/components/schemas/Map_String",
             "title": "사용자 정의 데이터",
             "description": "입력한 key-value가 모두 일치하는 고객만 조회합니다."
+          },
+          "filter": {
+            "$ref": "#/components/schemas/SubscriptionCustomerFilterInput",
+            "title": "조회 조건"
           }
         },
         "x-portone-title": "구독 고객 다건 조회 입력 정보"
@@ -37249,7 +38662,8 @@
         "type": "object",
         "required": [
           "items",
-          "page"
+          "page",
+          "modeCounts"
         ],
         "properties": {
           "items": {
@@ -37261,7 +38675,16 @@
           },
           "page": {
             "$ref": "#/components/schemas/PageInfo",
-            "title": "페이지 정보"
+            "title": "페이지 정보",
+            "description": "총 건수는 조회 조건을 모두 적용한 고객 수입니다."
+          },
+          "modeCounts": {
+            "title": "결제 구분별 고객 수",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/SubscriptionCustomerModeCount"
+            },
+            "description": "조회 조건에서 결제 구분 리스트만 빼고 센 고객 수입니다. 해당하는 고객이 없는 구분도 0으로 포함됩니다."
           }
         },
         "x-portone-title": "구독 고객 다건 조회 성공 응답"
@@ -37355,6 +38778,9 @@
         "title": "구독 할인 다건 조회 입력 정보",
         "description": "구독 할인 다건 조회 입력 정보",
         "type": "object",
+        "required": [
+          "page"
+        ],
         "properties": {
           "storeId": {
             "type": "string",
@@ -37489,6 +38915,9 @@
         "title": "인보이스 메일 템플릿 다건 조회 입력 정보",
         "description": "인보이스 메일 템플릿 다건 조회 입력 정보",
         "type": "object",
+        "required": [
+          "page"
+        ],
         "properties": {
           "storeId": {
             "type": "string",
@@ -37675,6 +39104,9 @@
         "title": "구독 인보이스 다건 조회 입력 정보",
         "description": "구독 인보이스 다건 조회 입력 정보",
         "type": "object",
+        "required": [
+          "page"
+        ],
         "properties": {
           "storeId": {
             "type": "string",
@@ -37759,6 +39191,9 @@
         "title": "구독 인보이스 다건 조회 입력 정보",
         "description": "구독 인보이스 다건 조회 입력 정보",
         "type": "object",
+        "required": [
+          "page"
+        ],
         "properties": {
           "storeId": {
             "type": "string",
@@ -37878,6 +39313,9 @@
         "title": "구독 상품 다건 조회 입력 정보",
         "description": "구독 상품 다건 조회 입력 정보",
         "type": "object",
+        "required": [
+          "page"
+        ],
         "properties": {
           "storeId": {
             "type": "string",
@@ -37893,10 +39331,46 @@
             "title": "보관한 상품 포함 여부",
             "description": "미입력이거나 true면 보관한 상품도 포함해 조회하고, false면 보관하지 않은 상품만 조회합니다."
           },
+          "archivedOnly": {
+            "type": "boolean",
+            "title": "보관한 상품만 조회 여부",
+            "description": "true면 보관한 상품만 조회하며, 보관한 상품 포함 여부 입력은 무시합니다."
+          },
+          "pricingTypes": {
+            "title": "과금 유형 리스트",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/SubscriptionProductPricingType"
+            },
+            "description": "미입력 시 모든 과금 유형을 조회합니다."
+          },
+          "taxTypes": {
+            "title": "과세 구분 리스트",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/SubscriptionProductTaxType"
+            },
+            "description": "미입력 시 모든 과세 구분을 조회합니다."
+          },
+          "billingPaused": {
+            "type": "boolean",
+            "title": "청구 중지 여부",
+            "description": "true면 청구가 중지된 상품만, false면 청구 중인 상품만 조회합니다. 미입력 시 모두 조회합니다."
+          },
           "metadata": {
             "$ref": "#/components/schemas/Map_String",
             "title": "사용자 정의 데이터",
             "description": "입력한 key-value가 모두 일치하는 상품만 조회합니다."
+          },
+          "sortBy": {
+            "$ref": "#/components/schemas/SubscriptionProductSortBy",
+            "title": "정렬 기준",
+            "description": "미입력 시 생성 일시입니다. 값이 같은 상품은 생성 일시 내림차순으로 정렬합니다."
+          },
+          "sortOrder": {
+            "$ref": "#/components/schemas/SortOrder",
+            "title": "정렬 방향",
+            "description": "미입력 시 내림차순입니다."
           }
         },
         "x-portone-title": "구독 상품 다건 조회 입력 정보"
@@ -37929,7 +39403,8 @@
         "type": "object",
         "required": [
           "items",
-          "page"
+          "page",
+          "pricingTypeCounts"
         ],
         "properties": {
           "items": {
@@ -37942,6 +39417,14 @@
           "page": {
             "$ref": "#/components/schemas/PageInfo",
             "title": "페이지 정보"
+          },
+          "pricingTypeCounts": {
+            "title": "과금 유형별 상품 수",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/SubscriptionProductPricingTypeCount"
+            },
+            "description": "과금 유형 리스트 조건만 제외한 나머지 조건에 맞는 상품을 과금 유형별로 센 값입니다."
           }
         },
         "x-portone-title": "구독 상품 다건 조회 성공 응답"
@@ -37961,10 +39444,92 @@
         },
         "x-portone-title": "구독 조회 성공 응답"
       },
+      "GetSubscriptionStatsBody": {
+        "title": "구독 집계 조회 입력 정보",
+        "description": "구독 집계 조회 입력 정보",
+        "type": "object",
+        "properties": {
+          "storeId": {
+            "type": "string",
+            "title": "상점 아이디",
+            "description": "접근 권한이 있는 상점 아이디만 입력 가능하며, 미입력시 인증 정보의 상점 아이디를 사용합니다."
+          },
+          "customerId": {
+            "type": "string",
+            "title": "고객 아이디"
+          },
+          "metadata": {
+            "$ref": "#/components/schemas/Map_String",
+            "title": "사용자 정의 데이터",
+            "description": "입력한 key-value가 모두 일치하는 구독만 셉니다."
+          },
+          "intervalUnits": {
+            "title": "청구 주기 단위 리스트",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/SubscriptionIntervalUnit"
+            },
+            "description": "미입력 시 모든 청구 주기를 셉니다. 청구 주기가 없는 구독은 이 조건을 입력하면 세지 않습니다."
+          },
+          "latestInvoiceStatuses": {
+            "title": "마지막 인보이스 상태 리스트",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/SubscriptionLatestInvoiceStatusFilter"
+            },
+            "description": "미입력 시 마지막 인보이스 상태와 관계없이 셉니다."
+          }
+        },
+        "x-portone-title": "구독 집계 조회 입력 정보"
+      },
+      "GetSubscriptionStatsError": {
+        "title": "GetSubscriptionStatsError",
+        "oneOf": [
+          {
+            "$ref": "#/components/schemas/ForbiddenError"
+          },
+          {
+            "$ref": "#/components/schemas/InvalidRequestError"
+          },
+          {
+            "$ref": "#/components/schemas/UnauthorizedError"
+          }
+        ],
+        "discriminator": {
+          "propertyName": "type",
+          "mapping": {
+            "FORBIDDEN": "#/components/schemas/ForbiddenError",
+            "INVALID_REQUEST": "#/components/schemas/InvalidRequestError",
+            "UNAUTHORIZED": "#/components/schemas/UnauthorizedError"
+          }
+        }
+      },
+      "GetSubscriptionStatsResponse": {
+        "title": "구독 집계 조회 성공 응답",
+        "description": "구독 집계 조회 성공 응답",
+        "type": "object",
+        "required": [
+          "statusCounts"
+        ],
+        "properties": {
+          "statusCounts": {
+            "title": "상태별 건수",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/SubscriptionStatusCount"
+            },
+            "description": "모든 구독 상태가 하나씩 담깁니다. 해당하는 구독이 없는 상태의 건수는 0입니다."
+          }
+        },
+        "x-portone-title": "구독 집계 조회 성공 응답"
+      },
       "GetSubscriptionsBody": {
         "title": "구독 다건 조회 입력 정보",
         "description": "구독 다건 조회 입력 정보",
         "type": "object",
+        "required": [
+          "page"
+        ],
         "properties": {
           "storeId": {
             "type": "string",
@@ -37977,7 +39542,8 @@
           },
           "status": {
             "$ref": "#/components/schemas/SubscriptionStatus",
-            "title": "구독 상태"
+            "title": "구독 상태",
+            "description": "구독 상태 리스트와 함께 입력할 수 없습니다."
           },
           "customerId": {
             "type": "string",
@@ -37987,6 +39553,40 @@
             "$ref": "#/components/schemas/Map_String",
             "title": "사용자 정의 데이터",
             "description": "입력한 key-value가 모두 일치하는 구독만 조회합니다."
+          },
+          "statuses": {
+            "title": "구독 상태 리스트",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/SubscriptionStatus"
+            },
+            "description": "미입력 시 모든 상태를 조회합니다. 구독 상태와 함께 입력할 수 없습니다."
+          },
+          "intervalUnits": {
+            "title": "청구 주기 단위 리스트",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/SubscriptionIntervalUnit"
+            },
+            "description": "미입력 시 모든 청구 주기를 조회합니다. 청구 주기가 없는 구독은 이 조건을 입력하면 조회되지 않습니다."
+          },
+          "latestInvoiceStatuses": {
+            "title": "마지막 인보이스 상태 리스트",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/SubscriptionLatestInvoiceStatusFilter"
+            },
+            "description": "미입력 시 마지막 인보이스 상태와 관계없이 조회합니다."
+          },
+          "sortBy": {
+            "$ref": "#/components/schemas/SubscriptionSortBy",
+            "title": "정렬 기준",
+            "description": "미입력 시 생성 일시입니다. 값이 없는 구독은 정렬 방향과 관계없이 맨 뒤에 오고, 값이 같은 구독은 생성 일시 내림차순으로 정렬합니다."
+          },
+          "sortOrder": {
+            "$ref": "#/components/schemas/SortOrder",
+            "title": "정렬 방향",
+            "description": "미입력 시 내림차순입니다."
           }
         },
         "x-portone-title": "구독 다건 조회 입력 정보"
@@ -38301,6 +39901,24 @@
         },
         "x-portone-title": "본인인증 건이 API로 요청된 상태가 아닌 경우",
         "x-portone-status-code": 404
+      },
+      "IdentityVerificationNotVerifiedError": {
+        "title": "본인인증 건이 인증 완료되지 않은 경우",
+        "description": "본인인증 건이 인증 완료되지 않은 경우",
+        "type": "object",
+        "required": [
+          "type"
+        ],
+        "properties": {
+          "type": {
+            "type": "string"
+          },
+          "message": {
+            "type": "string"
+          }
+        },
+        "x-portone-title": "본인인증 건이 인증 완료되지 않은 경우",
+        "x-portone-status-code": 409
       },
       "IdentityVerificationOperator": {
         "title": "본인인증 통신사",
@@ -39834,6 +41452,71 @@
         "additionalProperties": {
           "type": "string"
         }
+      },
+      "MarkSubscriptionCustomersDormantBody": {
+        "title": "구독 고객 일괄 휴면 전환 입력 정보",
+        "description": "구독 고객 일괄 휴면 전환 입력 정보",
+        "type": "object",
+        "required": [
+          "customerIds"
+        ],
+        "properties": {
+          "storeId": {
+            "type": "string",
+            "title": "상점 아이디",
+            "description": "접근 권한이 있는 상점 아이디만 입력 가능하며, 미입력시 인증 정보의 상점 아이디를 사용합니다."
+          },
+          "customerIds": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "title": "고객 아이디 리스트",
+            "description": "최대 100건이며 겹치면 안 됩니다."
+          }
+        },
+        "x-portone-title": "구독 고객 일괄 휴면 전환 입력 정보"
+      },
+      "MarkSubscriptionCustomersDormantError": {
+        "title": "MarkSubscriptionCustomersDormantError",
+        "oneOf": [
+          {
+            "$ref": "#/components/schemas/ForbiddenError"
+          },
+          {
+            "$ref": "#/components/schemas/InvalidRequestError"
+          },
+          {
+            "$ref": "#/components/schemas/UnauthorizedError"
+          }
+        ],
+        "discriminator": {
+          "propertyName": "type",
+          "mapping": {
+            "FORBIDDEN": "#/components/schemas/ForbiddenError",
+            "INVALID_REQUEST": "#/components/schemas/InvalidRequestError",
+            "UNAUTHORIZED": "#/components/schemas/UnauthorizedError"
+          }
+        }
+      },
+      "MarkSubscriptionCustomersDormantResponse": {
+        "title": "구독 고객 일괄 휴면 전환 성공 응답",
+        "description": "구독 고객 일괄 휴면 전환 성공 응답",
+        "type": "object",
+        "required": [
+          "items"
+        ],
+        "properties": {
+          "items": {
+            "title": "건별 결과",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/SubscriptionCustomerBulkItem"
+            },
+            "description": "요청한 순서대로입니다."
+          }
+        },
+        "x-portone-title": "구독 고객 일괄 휴면 전환 성공 응답"
       },
       "MaxCancelCountReachedError": {
         "title": "취소 시도 횟수가 초과된 경우",
@@ -44730,7 +46413,6 @@
         "x-portone-enum": {
           "KICC": {},
           "SYRUP": {},
-          "KCP_BILLING": {},
           "SMARTRO_V2": {},
           "CHAI": {},
           "NICE_V2": {},
@@ -44745,6 +46427,7 @@
           "PAYLETTER_GLOBAL": {},
           "PAYCO": {},
           "PAYLETTER": {},
+          "KCP_BILLING": {},
           "SMILEPAY": {},
           "PAYMENTWALL": {},
           "NAVERPAY": {},
@@ -52028,6 +53711,11 @@
             "type": "string",
             "title": "메모",
             "description": "고객사 내부 메모입니다."
+          },
+          "invoiceEmailLocale": {
+            "$ref": "#/components/schemas/SubscriptionInvoiceEmailLocale",
+            "title": "인보이스 메일 언어",
+            "description": "결제 결과 메일을 보낼 언어입니다. 미입력 시 한국어로 보냅니다. 결제 옵션의 언어와는 무관합니다."
           }
         },
         "x-portone-title": "구독 사전 등록 입력 정보"
@@ -52955,11 +54643,15 @@
           "KOMOJU",
           "GRAB",
           "ATOME",
-          "PAYME"
+          "PAYME",
+          "INICIS_JP",
+          "PAYLETTER"
         ],
         "x-portone-enum": {
+          "PAYLETTER": {},
           "PAYMENTWALL": {},
           "HECTO": {},
+          "INICIS_JP": {},
           "TOSSPAY": {},
           "PAYPAL": {},
           "KPN": {},
@@ -53865,7 +55557,13 @@
           "easyPayDiscountAmount": {
             "type": "integer",
             "format": "int64",
-            "title": "적립형 포인트의 환불 금액"
+            "title": "취소 금액 중 간편결제 할인 금액",
+            "description": "간편결제 내에서 적용된 할인에 해당하는 취소 금액입니다."
+          },
+          "kcpCouponDiscountAmount": {
+            "type": "integer",
+            "format": "int64",
+            "title": "취소 금액 중 KCP 쿠폰 할인 금액"
           },
           "reason": {
             "type": "string",
@@ -54270,6 +55968,71 @@
           }
         },
         "x-portone-title": "웹훅 재발송 응답 정보"
+      },
+      "ResumeSubscriptionCustomersBody": {
+        "title": "구독 고객 일괄 재개 입력 정보",
+        "description": "구독 고객 일괄 재개 입력 정보",
+        "type": "object",
+        "required": [
+          "customerIds"
+        ],
+        "properties": {
+          "storeId": {
+            "type": "string",
+            "title": "상점 아이디",
+            "description": "접근 권한이 있는 상점 아이디만 입력 가능하며, 미입력시 인증 정보의 상점 아이디를 사용합니다."
+          },
+          "customerIds": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "title": "고객 아이디 리스트",
+            "description": "최대 100건이며 겹치면 안 됩니다."
+          }
+        },
+        "x-portone-title": "구독 고객 일괄 재개 입력 정보"
+      },
+      "ResumeSubscriptionCustomersError": {
+        "title": "ResumeSubscriptionCustomersError",
+        "oneOf": [
+          {
+            "$ref": "#/components/schemas/ForbiddenError"
+          },
+          {
+            "$ref": "#/components/schemas/InvalidRequestError"
+          },
+          {
+            "$ref": "#/components/schemas/UnauthorizedError"
+          }
+        ],
+        "discriminator": {
+          "propertyName": "type",
+          "mapping": {
+            "FORBIDDEN": "#/components/schemas/ForbiddenError",
+            "INVALID_REQUEST": "#/components/schemas/InvalidRequestError",
+            "UNAUTHORIZED": "#/components/schemas/UnauthorizedError"
+          }
+        }
+      },
+      "ResumeSubscriptionCustomersResponse": {
+        "title": "구독 고객 일괄 재개 성공 응답",
+        "description": "구독 고객 일괄 재개 성공 응답",
+        "type": "object",
+        "required": [
+          "items"
+        ],
+        "properties": {
+          "items": {
+            "title": "건별 결과",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/SubscriptionCustomerBulkItem"
+            },
+            "description": "요청한 순서대로입니다."
+          }
+        },
+        "x-portone-title": "구독 고객 일괄 재개 성공 응답"
       },
       "ResumeSubscriptionError": {
         "title": "ResumeSubscriptionError",
@@ -55728,6 +57491,48 @@
         "x-portone-title": "결제 세션이 존재하지 않는 경우",
         "x-portone-status-code": 404
       },
+      "SetSmartRoutingAvoidedPgProviderBody": {
+        "title": "스마트 라우팅 제외 PG사 등록 입력 정보",
+        "description": "스마트 라우팅 제외 PG사 등록 입력 정보",
+        "type": "object",
+        "properties": {
+          "until": {
+            "type": "string",
+            "format": "date-time",
+            "title": "제외 만료 시점",
+            "description": "현재보다 이후 시점이어야 합니다. 값을 입력하지 않으면 해제할 때까지 제외합니다."
+          }
+        },
+        "x-portone-title": "스마트 라우팅 제외 PG사 등록 입력 정보"
+      },
+      "SetSmartRoutingAvoidedPgProviderError": {
+        "title": "SetSmartRoutingAvoidedPgProviderError",
+        "oneOf": [
+          {
+            "$ref": "#/components/schemas/ForbiddenError"
+          },
+          {
+            "$ref": "#/components/schemas/InvalidRequestError"
+          },
+          {
+            "$ref": "#/components/schemas/UnauthorizedError"
+          }
+        ],
+        "discriminator": {
+          "propertyName": "type",
+          "mapping": {
+            "FORBIDDEN": "#/components/schemas/ForbiddenError",
+            "INVALID_REQUEST": "#/components/schemas/InvalidRequestError",
+            "UNAUTHORIZED": "#/components/schemas/UnauthorizedError"
+          }
+        }
+      },
+      "SetSmartRoutingAvoidedPgProviderResponse": {
+        "title": "스마트 라우팅 제외 PG사 등록 성공 응답",
+        "description": "스마트 라우팅 제외 PG사 등록 성공 응답",
+        "type": "object",
+        "x-portone-title": "스마트 라우팅 제외 PG사 등록 성공 응답"
+      },
       "SettleSubscriptionInvoiceBody": {
         "title": "구독 인보이스 수동 완납 입력 정보",
         "description": "구독 인보이스 수동 완납 입력 정보",
@@ -55751,6 +57556,11 @@
             "format": "date-time",
             "title": "입금 시각",
             "description": "실제로 돈을 받은 시각입니다. 지금보다 뒤일 수 없습니다."
+          },
+          "depositorName": {
+            "type": "string",
+            "title": "입금자명",
+            "description": "1자 이상 256자 이하입니다."
           },
           "memo": {
             "type": "string",
@@ -55858,6 +57668,28 @@
             "title": "신용카드/체크카드"
           }
         }
+      },
+      "SmartRoutingAvoidedPgProvider": {
+        "title": "스마트 라우팅 제외 PG사",
+        "description": "스마트 라우팅 제외 PG사\n\n스마트 라우팅 그룹으로 요청한 결제에서 제외하는 PG사",
+        "type": "object",
+        "required": [
+          "pgProvider"
+        ],
+        "properties": {
+          "pgProvider": {
+            "$ref": "#/components/schemas/PgProvider",
+            "title": "PG사"
+          },
+          "until": {
+            "type": "string",
+            "format": "date-time",
+            "title": "제외 만료 시점",
+            "description": "값이 없으면 해제할 때까지 제외합니다."
+          }
+        },
+        "x-portone-title": "스마트 라우팅 제외 PG사",
+        "x-portone-description": "스마트 라우팅 그룹으로 요청한 결제에서 제외하는 PG사"
       },
       "SortOrder": {
         "title": "정렬 방식",
@@ -56075,6 +57907,7 @@
           "id",
           "customerId",
           "items",
+          "currency",
           "discounts",
           "sendInvoiceEmail",
           "status",
@@ -56105,6 +57938,11 @@
             "$ref": "#/components/schemas/SubscriptionInterval",
             "title": "청구 주기",
             "description": "담긴 정기 상품들의 공통 주기입니다. 일회성 상품만 담긴 구독에는 없습니다."
+          },
+          "currency": {
+            "$ref": "#/components/schemas/Currency",
+            "title": "통화",
+            "description": "청구 통화입니다. 담긴 상품들의 통화와 같고, 시작한 구독은 통화가 바뀌지 않습니다."
           },
           "billStartDate": {
             "description": "구독 시작일이자 청구 기준일의 최초 출처입니다. 사전 등록한 구독은 구독 등록이 끝난 날로 정해지며, 그 전에는 없습니다.",
@@ -56184,6 +58022,11 @@
             "type": "string",
             "title": "메모",
             "description": "고객사 내부 메모입니다."
+          },
+          "invoiceEmailLocale": {
+            "$ref": "#/components/schemas/SubscriptionInvoiceEmailLocale",
+            "title": "인보이스 메일 언어",
+            "description": "지정하지 않았으면 없습니다. 이때 메일은 한국어로 보냅니다."
           },
           "createdAt": {
             "type": "string",
@@ -56330,8 +58173,8 @@
         "x-portone-status-code": 502
       },
       "SubscriptionCurrencyMismatchError": {
-        "title": "담긴 상품들의 통화가 다른 경우",
-        "description": "담긴 상품들의 통화가 다른 경우",
+        "title": "담긴 상품들의 통화가 서로 다르거나, 시작한 구독의 통화 또는 붙어 있는 정액 할인의 통화와 다른 경우",
+        "description": "담긴 상품들의 통화가 서로 다르거나, 시작한 구독의 통화 또는 붙어 있는 정액 할인의 통화와 다른 경우",
         "type": "object",
         "required": [
           "type"
@@ -56344,7 +58187,7 @@
             "type": "string"
           }
         },
-        "x-portone-title": "담긴 상품들의 통화가 다른 경우",
+        "x-portone-title": "담긴 상품들의 통화가 서로 다르거나, 시작한 구독의 통화 또는 붙어 있는 정액 할인의 통화와 다른 경우",
         "x-portone-status-code": 409
       },
       "SubscriptionCustomer": {
@@ -56399,7 +58242,12 @@
           "card": {
             "$ref": "#/components/schemas/SubscriptionCustomerCard",
             "title": "현재 빌링키의 카드",
-            "description": "빌링키가 없거나 결제사가 카드 정보를 주지 않았으면 없습니다."
+            "description": "빌링키가 없거나 결제사가 카드 정보를 주지 않았으면 없습니다. 간편결제에 등록한 카드는 easyPay에 있습니다."
+          },
+          "easyPay": {
+            "$ref": "#/components/schemas/SubscriptionCustomerEasyPay",
+            "title": "현재 빌링키의 간편결제 정보",
+            "description": "현재 빌링키가 간편결제일 때만 있습니다."
           },
           "isTest": {
             "type": "boolean",
@@ -56428,6 +58276,224 @@
         },
         "x-portone-title": "구독 고객",
         "x-portone-description": "구독 결제의 대상이 되는 고객입니다. 고객당 빌링키는 하나입니다."
+      },
+      "SubscriptionCustomerAlreadyExistsError": {
+        "title": "같은 아이디의 구독 고객이 이미 존재하는 경우",
+        "description": "같은 아이디의 구독 고객이 이미 존재하는 경우\n\n삭제된 고객의 아이디도 다시 쓸 수 없습니다.",
+        "type": "object",
+        "required": [
+          "type"
+        ],
+        "properties": {
+          "type": {
+            "type": "string"
+          },
+          "message": {
+            "type": "string"
+          }
+        },
+        "x-portone-title": "같은 아이디의 구독 고객이 이미 존재하는 경우",
+        "x-portone-description": "삭제된 고객의 아이디도 다시 쓸 수 없습니다.",
+        "x-portone-status-code": 409
+      },
+      "SubscriptionCustomerBillingKeyMethod": {
+        "title": "구독 고객 빌링키 결제수단",
+        "description": "구독 고객 빌링키 결제수단",
+        "type": "string",
+        "enum": [
+          "CARD",
+          "PAYPAL",
+          "EASY_PAY"
+        ],
+        "x-portone-title": "구독 고객 빌링키 결제수단",
+        "x-portone-enum": {
+          "CARD": {
+            "title": "카드"
+          },
+          "PAYPAL": {
+            "title": "페이팔"
+          },
+          "EASY_PAY": {
+            "title": "간편결제"
+          }
+        }
+      },
+      "SubscriptionCustomerBulkFailure": {
+        "title": "구독 고객 일괄 처리에서 한 건을 처리하지 못한 사유",
+        "description": "구독 고객 일괄 처리에서 한 건을 처리하지 못한 사유",
+        "oneOf": [
+          {
+            "$ref": "#/components/schemas/SubscriptionCustomerBulkFailureBillingKeyHasSchedules"
+          },
+          {
+            "$ref": "#/components/schemas/SubscriptionCustomerBulkFailureBillingKeyRevokeFailed"
+          },
+          {
+            "$ref": "#/components/schemas/SubscriptionCustomerBulkFailureCustomerHasInvoices"
+          },
+          {
+            "$ref": "#/components/schemas/SubscriptionCustomerBulkFailureCustomerNotFound"
+          },
+          {
+            "$ref": "#/components/schemas/SubscriptionCustomerBulkFailureInternal"
+          }
+        ],
+        "discriminator": {
+          "propertyName": "type",
+          "mapping": {
+            "INTERNAL": "#/components/schemas/SubscriptionCustomerBulkFailureInternal",
+            "SUBSCRIPTION_BILLING_KEY_HAS_SCHEDULES": "#/components/schemas/SubscriptionCustomerBulkFailureBillingKeyHasSchedules",
+            "SUBSCRIPTION_BILLING_KEY_REVOKE_FAILED": "#/components/schemas/SubscriptionCustomerBulkFailureBillingKeyRevokeFailed",
+            "SUBSCRIPTION_CUSTOMER_HAS_INVOICES": "#/components/schemas/SubscriptionCustomerBulkFailureCustomerHasInvoices",
+            "SUBSCRIPTION_CUSTOMER_NOT_FOUND": "#/components/schemas/SubscriptionCustomerBulkFailureCustomerNotFound"
+          }
+        },
+        "x-portone-title": "구독 고객 일괄 처리에서 한 건을 처리하지 못한 사유",
+        "x-portone-discriminator": {
+          "SUBSCRIPTION_CUSTOMER_HAS_INVOICES": {
+            "title": "인보이스가 있는 고객을 삭제하려는 경우"
+          },
+          "SUBSCRIPTION_BILLING_KEY_REVOKE_FAILED": {
+            "title": "빌링키 해지가 실패한 경우"
+          },
+          "SUBSCRIPTION_BILLING_KEY_HAS_SCHEDULES": {
+            "title": "해지하려는 빌링키에 예약 결제가 걸려 있는 경우"
+          },
+          "INTERNAL": {
+            "title": "그 건을 처리하다 오류가 발생한 경우"
+          },
+          "SUBSCRIPTION_CUSTOMER_NOT_FOUND": {
+            "title": "구독 고객이 존재하지 않는 경우"
+          }
+        }
+      },
+      "SubscriptionCustomerBulkFailureBillingKeyHasSchedules": {
+        "title": "해지하려는 빌링키에 예약 결제가 걸려 있는 경우",
+        "description": "해지하려는 빌링키에 예약 결제가 걸려 있는 경우\n\n고객 삭제에서만 발생합니다. 고객은 삭제되지 않았고, 구독은 이미 해지되었습니다.",
+        "type": "object",
+        "required": [
+          "type"
+        ],
+        "properties": {
+          "type": {
+            "type": "string"
+          },
+          "message": {
+            "type": "string"
+          }
+        },
+        "x-portone-title": "해지하려는 빌링키에 예약 결제가 걸려 있는 경우",
+        "x-portone-description": "고객 삭제에서만 발생합니다. 고객은 삭제되지 않았고, 구독은 이미 해지되었습니다.",
+        "x-portone-status-code": 409
+      },
+      "SubscriptionCustomerBulkFailureBillingKeyRevokeFailed": {
+        "title": "빌링키 해지가 실패한 경우",
+        "description": "빌링키 해지가 실패한 경우\n\n고객 삭제에서만 발생합니다. 고객은 삭제되지 않았고, 구독은 이미 해지되었습니다.",
+        "type": "object",
+        "required": [
+          "type"
+        ],
+        "properties": {
+          "type": {
+            "type": "string"
+          },
+          "message": {
+            "type": "string"
+          },
+          "pgCode": {
+            "type": "string",
+            "title": "결제사 오류 코드"
+          },
+          "pgMessage": {
+            "type": "string",
+            "title": "결제사 오류 메시지"
+          }
+        },
+        "x-portone-title": "빌링키 해지가 실패한 경우",
+        "x-portone-description": "고객 삭제에서만 발생합니다. 고객은 삭제되지 않았고, 구독은 이미 해지되었습니다.",
+        "x-portone-status-code": 502
+      },
+      "SubscriptionCustomerBulkFailureCustomerHasInvoices": {
+        "title": "인보이스가 있는 고객을 삭제하려는 경우",
+        "description": "인보이스가 있는 고객을 삭제하려는 경우\n\n고객 삭제에서만 발생합니다. 고객·구독·빌링키는 그대로입니다.",
+        "type": "object",
+        "required": [
+          "type"
+        ],
+        "properties": {
+          "type": {
+            "type": "string"
+          },
+          "message": {
+            "type": "string"
+          }
+        },
+        "x-portone-title": "인보이스가 있는 고객을 삭제하려는 경우",
+        "x-portone-description": "고객 삭제에서만 발생합니다. 고객·구독·빌링키는 그대로입니다.",
+        "x-portone-status-code": 409
+      },
+      "SubscriptionCustomerBulkFailureCustomerNotFound": {
+        "title": "구독 고객이 존재하지 않는 경우",
+        "description": "구독 고객이 존재하지 않는 경우\n\n삭제된 고객도 여기에 해당합니다.",
+        "type": "object",
+        "required": [
+          "type"
+        ],
+        "properties": {
+          "type": {
+            "type": "string"
+          },
+          "message": {
+            "type": "string"
+          }
+        },
+        "x-portone-title": "구독 고객이 존재하지 않는 경우",
+        "x-portone-description": "삭제된 고객도 여기에 해당합니다.",
+        "x-portone-status-code": 404
+      },
+      "SubscriptionCustomerBulkFailureInternal": {
+        "title": "그 건을 처리하다 오류가 발생한 경우",
+        "description": "그 건을 처리하다 오류가 발생한 경우\n\n반영 여부는 고객을 다시 조회해 확인해야 합니다.",
+        "type": "object",
+        "required": [
+          "type"
+        ],
+        "properties": {
+          "type": {
+            "type": "string"
+          },
+          "message": {
+            "type": "string"
+          }
+        },
+        "x-portone-title": "그 건을 처리하다 오류가 발생한 경우",
+        "x-portone-description": "반영 여부는 고객을 다시 조회해 확인해야 합니다.",
+        "x-portone-status-code": 500
+      },
+      "SubscriptionCustomerBulkItem": {
+        "title": "구독 고객 한 건의 처리 결과",
+        "description": "구독 고객 한 건의 처리 결과",
+        "type": "object",
+        "required": [
+          "customerId"
+        ],
+        "properties": {
+          "customerId": {
+            "type": "string",
+            "title": "고객 아이디"
+          },
+          "customer": {
+            "$ref": "#/components/schemas/SubscriptionCustomer",
+            "title": "반영된 고객",
+            "description": "처리한 경우에만 있습니다."
+          },
+          "failure": {
+            "$ref": "#/components/schemas/SubscriptionCustomerBulkFailure",
+            "title": "처리하지 못한 사유",
+            "description": "처리하지 못한 경우에만 있습니다."
+          }
+        },
+        "x-portone-title": "구독 고객 한 건의 처리 결과"
       },
       "SubscriptionCustomerCard": {
         "title": "구독 고객 카드 정보",
@@ -56506,9 +58572,213 @@
             "type": "string",
             "title": "메모",
             "description": "고객사 내부 메모입니다."
+          },
+          "invoiceEmailLocale": {
+            "$ref": "#/components/schemas/SubscriptionInvoiceEmailLocale",
+            "title": "인보이스 메일 언어",
+            "description": "결제 결과 메일을 보낼 언어입니다. 미입력 시 한국어로 보냅니다. 결제 옵션의 언어와는 무관합니다."
           }
         },
         "x-portone-title": "함께 만들 구독 정보"
+      },
+      "SubscriptionCustomerDeleteItem": {
+        "title": "구독 고객 한 건의 삭제 결과",
+        "description": "구독 고객 한 건의 삭제 결과",
+        "type": "object",
+        "required": [
+          "customerId"
+        ],
+        "properties": {
+          "customerId": {
+            "type": "string",
+            "title": "고객 아이디"
+          },
+          "deletedAt": {
+            "type": "string",
+            "format": "date-time",
+            "title": "삭제 시각",
+            "description": "삭제한 경우에만 있습니다. 이미 삭제된 고객이면 처음 삭제한 시각입니다."
+          },
+          "failure": {
+            "$ref": "#/components/schemas/SubscriptionCustomerBulkFailure",
+            "title": "삭제하지 못한 사유",
+            "description": "삭제하지 못한 경우에만 있습니다."
+          }
+        },
+        "x-portone-title": "구독 고객 한 건의 삭제 결과"
+      },
+      "SubscriptionCustomerDeleteReason": {
+        "title": "구독 고객 삭제 사유",
+        "description": "구독 고객 삭제 사유",
+        "type": "string",
+        "enum": [
+          "CUSTOMER_REQUEST",
+          "LONG_INACTIVE",
+          "PAYMENT_FAILURES",
+          "DUPLICATE",
+          "OTHER"
+        ],
+        "x-portone-title": "구독 고객 삭제 사유",
+        "x-portone-enum": {
+          "DUPLICATE": {
+            "title": "중복 등록"
+          },
+          "OTHER": {
+            "title": "기타"
+          },
+          "PAYMENT_FAILURES": {
+            "title": "결제 실패 누적"
+          },
+          "LONG_INACTIVE": {
+            "title": "장기 미이용"
+          },
+          "CUSTOMER_REQUEST": {
+            "title": "고객 요청"
+          }
+        }
+      },
+      "SubscriptionCustomerEasyPay": {
+        "title": "구독 고객 간편결제 정보",
+        "description": "구독 고객 간편결제 정보",
+        "type": "object",
+        "properties": {
+          "provider": {
+            "$ref": "#/components/schemas/EasyPayProvider",
+            "title": "간편결제사",
+            "description": "알 수 없는 간편결제사면 없습니다."
+          },
+          "method": {
+            "$ref": "#/components/schemas/SubscriptionCustomerEasyPayMethod",
+            "title": "간편결제 수단",
+            "description": "결제사가 간편결제 수단을 주지 않았으면 없습니다."
+          },
+          "methodType": {
+            "$ref": "#/components/schemas/SubscriptionCustomerEasyPayMethodType",
+            "title": "하위 결제수단",
+            "description": "결제사가 하위 수단을 주지 않았으면 없습니다."
+          },
+          "card": {
+            "$ref": "#/components/schemas/SubscriptionCustomerCard",
+            "title": "카드",
+            "description": "하위 수단이 카드이고 결제사가 카드 정보를 준 경우에만 있습니다."
+          },
+          "bankName": {
+            "type": "string",
+            "title": "은행 이름",
+            "description": "하위 수단이 계좌이고 은행 이름을 아는 경우에만 있습니다."
+          }
+        },
+        "x-portone-title": "구독 고객 간편결제 정보"
+      },
+      "SubscriptionCustomerEasyPayCard": {
+        "title": "카드",
+        "description": "카드",
+        "type": "object",
+        "required": [
+          "type",
+          "card"
+        ],
+        "properties": {
+          "type": {
+            "type": "string",
+            "title": "구독 고객 간편결제 수단"
+          },
+          "card": {
+            "$ref": "#/components/schemas/SubscriptionCustomerCard",
+            "title": "카드 정보"
+          }
+        },
+        "x-portone-title": "카드"
+      },
+      "SubscriptionCustomerEasyPayCharge": {
+        "title": "충전식 포인트",
+        "description": "충전식 포인트",
+        "type": "object",
+        "required": [
+          "type"
+        ],
+        "properties": {
+          "type": {
+            "type": "string",
+            "title": "구독 고객 간편결제 수단"
+          }
+        },
+        "x-portone-title": "충전식 포인트"
+      },
+      "SubscriptionCustomerEasyPayMethod": {
+        "title": "SubscriptionCustomerEasyPayMethod",
+        "oneOf": [
+          {
+            "$ref": "#/components/schemas/SubscriptionCustomerEasyPayCard"
+          },
+          {
+            "$ref": "#/components/schemas/SubscriptionCustomerEasyPayCharge"
+          },
+          {
+            "$ref": "#/components/schemas/SubscriptionCustomerEasyPayTransfer"
+          }
+        ],
+        "discriminator": {
+          "propertyName": "type",
+          "mapping": {
+            "CARD": "#/components/schemas/SubscriptionCustomerEasyPayCard",
+            "CHARGE": "#/components/schemas/SubscriptionCustomerEasyPayCharge",
+            "TRANSFER": "#/components/schemas/SubscriptionCustomerEasyPayTransfer"
+          }
+        },
+        "x-portone-discriminator": {
+          "CARD": {
+            "title": "카드"
+          },
+          "CHARGE": {
+            "title": "충전식 포인트"
+          },
+          "TRANSFER": {
+            "title": "계좌"
+          }
+        }
+      },
+      "SubscriptionCustomerEasyPayMethodType": {
+        "title": "구독 고객 간편결제 하위 수단",
+        "description": "구독 고객 간편결제 하위 수단",
+        "type": "string",
+        "enum": [
+          "CARD",
+          "CHARGE",
+          "TRANSFER"
+        ],
+        "x-portone-title": "구독 고객 간편결제 하위 수단",
+        "x-portone-enum": {
+          "CARD": {
+            "title": "카드"
+          },
+          "CHARGE": {
+            "title": "충전식 포인트"
+          },
+          "TRANSFER": {
+            "title": "계좌"
+          }
+        }
+      },
+      "SubscriptionCustomerEasyPayTransfer": {
+        "title": "계좌",
+        "description": "계좌",
+        "type": "object",
+        "required": [
+          "type"
+        ],
+        "properties": {
+          "type": {
+            "type": "string",
+            "title": "구독 고객 간편결제 수단"
+          },
+          "bankName": {
+            "type": "string",
+            "title": "은행 이름",
+            "description": "이름을 알 수 없는 은행이면 없습니다."
+          }
+        },
+        "x-portone-title": "계좌"
       },
       "SubscriptionCustomerEmailRequiredError": {
         "title": "인보이스 메일을 보내려는데 구독 고객의 이메일이 없는 경우",
@@ -56527,6 +58797,71 @@
         },
         "x-portone-title": "인보이스 메일을 보내려는데 구독 고객의 이메일이 없는 경우",
         "x-portone-status-code": 409
+      },
+      "SubscriptionCustomerFilterInput": {
+        "title": "구독 고객 조회 조건",
+        "description": "구독 고객 조회 조건\n\n입력한 조건을 모두 만족하는 고객만 조회합니다. 삭제된 고객은 조회되지 않습니다.",
+        "type": "object",
+        "properties": {
+          "createdFrom": {
+            "type": "string",
+            "format": "date-time",
+            "title": "등록 시작 일시",
+            "description": "고객 생성 시각 기준이며, 미입력 시 제한하지 않습니다."
+          },
+          "createdTo": {
+            "type": "string",
+            "format": "date-time",
+            "title": "등록 종료 일시",
+            "description": "고객 생성 시각 기준이며, 미입력 시 제한하지 않습니다."
+          },
+          "id": {
+            "type": "string",
+            "title": "고객 아이디",
+            "description": "부분 일치이며 대소문자를 구분하지 않습니다."
+          },
+          "name": {
+            "type": "string",
+            "title": "고객명",
+            "description": "부분 일치이며 대소문자를 구분하지 않습니다."
+          },
+          "email": {
+            "type": "string",
+            "title": "이메일",
+            "description": "부분 일치이며 대소문자를 구분하지 않습니다. 개인정보가 가려져 조회되는 권한으로는 사용할 수 없습니다."
+          },
+          "phoneNumber": {
+            "type": "string",
+            "title": "휴대폰 번호",
+            "description": "부분 일치이며, 하이픈 등을 뺀 숫자만 비교해도 일치하면 조회합니다. 개인정보가 가려져 조회되는 권한으로는 사용할 수 없습니다."
+          },
+          "modes": {
+            "title": "결제 구분 리스트",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/SubscriptionCustomerModeFilter"
+            },
+            "description": "미입력 시 모든 구분을 조회합니다. 결제 구분별 고객 수에는 이 조건이 적용되지 않습니다."
+          },
+          "paymentMethods": {
+            "title": "결제수단 리스트",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/SubscriptionCustomerPaymentMethodFilter"
+            },
+            "description": "미입력 시 모든 결제수단을 조회합니다."
+          },
+          "statuses": {
+            "title": "고객 상태 리스트",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/SubscriptionCustomerStatus"
+            },
+            "description": "미입력 시 모든 상태를 조회합니다."
+          }
+        },
+        "x-portone-title": "구독 고객 조회 조건",
+        "x-portone-description": "입력한 조건을 모두 만족하는 고객만 조회합니다. 삭제된 고객은 조회되지 않습니다."
       },
       "SubscriptionCustomerHasNoBillingKeyError": {
         "title": "구독 고객에게 사용 가능한 빌링키가 없는 경우",
@@ -56561,6 +58896,51 @@
           },
           "TEST": {
             "title": "테스트 채널"
+          }
+        }
+      },
+      "SubscriptionCustomerModeCount": {
+        "title": "결제 구분별 구독 고객 수",
+        "description": "결제 구분별 구독 고객 수",
+        "type": "object",
+        "required": [
+          "mode",
+          "count"
+        ],
+        "properties": {
+          "mode": {
+            "$ref": "#/components/schemas/SubscriptionCustomerModeFilter",
+            "title": "결제 구분"
+          },
+          "count": {
+            "type": "integer",
+            "format": "int32",
+            "title": "고객 수"
+          }
+        },
+        "x-portone-title": "결제 구분별 구독 고객 수"
+      },
+      "SubscriptionCustomerModeFilter": {
+        "title": "구독 고객 결제 구분",
+        "description": "구독 고객 결제 구분\n\n처음 등록한 빌링키의 채널 유형입니다.",
+        "type": "string",
+        "enum": [
+          "LIVE",
+          "TEST",
+          "UNDECIDED"
+        ],
+        "x-portone-title": "구독 고객 결제 구분",
+        "x-portone-description": "처음 등록한 빌링키의 채널 유형입니다.",
+        "x-portone-enum": {
+          "LIVE": {
+            "title": "실 채널"
+          },
+          "TEST": {
+            "title": "테스트 채널"
+          },
+          "UNDECIDED": {
+            "title": "미정",
+            "description": "빌링키를 등록한 적이 없어 아직 정해지지 않은 고객입니다."
           }
         }
       },
@@ -56600,17 +58980,49 @@
         "x-portone-title": "구독 고객이 테스트 고객이 아닌 경우",
         "x-portone-status-code": 409
       },
+      "SubscriptionCustomerPaymentMethodFilter": {
+        "title": "구독 고객 결제수단 조건",
+        "description": "구독 고객 결제수단 조건",
+        "type": "string",
+        "enum": [
+          "CARD",
+          "PAYPAL",
+          "EASY_PAY",
+          "NONE"
+        ],
+        "x-portone-title": "구독 고객 결제수단 조건",
+        "x-portone-enum": {
+          "CARD": {
+            "title": "카드"
+          },
+          "PAYPAL": {
+            "title": "페이팔"
+          },
+          "EASY_PAY": {
+            "title": "간편결제"
+          },
+          "NONE": {
+            "title": "결제수단 없음",
+            "description": "현재 빌링키가 없는 고객입니다."
+          }
+        }
+      },
       "SubscriptionCustomerStatus": {
         "title": "구독 고객 상태",
         "description": "구독 고객 상태",
         "type": "string",
         "enum": [
-          "ACTIVE"
+          "ACTIVE",
+          "DORMANT"
         ],
         "x-portone-title": "구독 고객 상태",
         "x-portone-enum": {
           "ACTIVE": {
             "title": "활성"
+          },
+          "DORMANT": {
+            "title": "휴면",
+            "description": "휴면 고객의 구독은 결제일이 와도 새 인보이스를 만들지 않습니다. 이미 만들어진 인보이스와 수동 청구·재시도는 그대로입니다."
           }
         }
       },
@@ -57174,6 +59586,7 @@
           "currency",
           "supplyAmount",
           "vatAmount",
+          "taxFreeAmount",
           "totalAmount",
           "method",
           "isTest",
@@ -57245,7 +59658,13 @@
             "type": "integer",
             "format": "int64",
             "title": "부가세",
-            "description": "KRW에서만 계산하며 다른 통화는 0입니다."
+            "description": "KRW에서만 계산하며 다른 통화는 0입니다. 면세 금액에는 붙지 않습니다."
+          },
+          "taxFreeAmount": {
+            "type": "integer",
+            "format": "int64",
+            "title": "면세 금액",
+            "description": "청구 총액 중 면세 금액입니다. 면세 상품이 없으면 0입니다."
           },
           "totalAmount": {
             "type": "integer",
@@ -57420,6 +59839,117 @@
           }
         }
       },
+      "SubscriptionInvoiceEmailFailureReason": {
+        "title": "인보이스 메일 발송 실패 사유",
+        "description": "인보이스 메일 발송 실패 사유",
+        "type": "string",
+        "enum": [
+          "SENDER_DOMAIN_NOT_VERIFIED",
+          "SEND_FAILED",
+          "INTERNAL_ERROR"
+        ],
+        "x-portone-title": "인보이스 메일 발송 실패 사유",
+        "x-portone-enum": {
+          "SENDER_DOMAIN_NOT_VERIFIED": {
+            "title": "발신 도메인 인증 실패",
+            "description": "고객사가 인증한 발신 도메인 주소를 메일 발송 서버가 거절했습니다. 도메인의 DNS 설정을 확인해 주세요."
+          },
+          "SEND_FAILED": {
+            "title": "발송 실패",
+            "description": "메일 발송 서버 오류로 보내지 못했습니다."
+          },
+          "INTERNAL_ERROR": {
+            "title": "내부 오류",
+            "description": "메일을 만드는 중 포트원 내부 오류로 보내지 못했습니다."
+          }
+        }
+      },
+      "SubscriptionInvoiceEmailFromEmail": {
+        "title": "SubscriptionInvoiceEmailFromEmail",
+        "oneOf": [
+          {
+            "$ref": "#/components/schemas/SubscriptionInvoiceEmailFromEmailCompany"
+          },
+          {
+            "$ref": "#/components/schemas/SubscriptionInvoiceEmailFromEmailPortone"
+          }
+        ],
+        "discriminator": {
+          "propertyName": "type",
+          "mapping": {
+            "COMPANY": "#/components/schemas/SubscriptionInvoiceEmailFromEmailCompany",
+            "PORTONE": "#/components/schemas/SubscriptionInvoiceEmailFromEmailPortone"
+          }
+        },
+        "x-portone-discriminator": {
+          "PORTONE": {
+            "title": "포트원 이메일"
+          },
+          "COMPANY": {
+            "title": "우리 회사 이메일"
+          }
+        }
+      },
+      "SubscriptionInvoiceEmailFromEmailCompany": {
+        "title": "우리 회사 이메일",
+        "description": "우리 회사 이메일\n\n상점이 인증한 발신 도메인에 localPart를 붙인 주소로 보냅니다. 인증한 도메인이 없으면 이 발신 이메일을 쓰는 템플릿을 활성화할 수 없고, 활성화한 뒤 도메인이 없어지면 메일을 보내지 않습니다.",
+        "type": "object",
+        "required": [
+          "type",
+          "localPart"
+        ],
+        "properties": {
+          "type": {
+            "type": "string",
+            "title": "인보이스 메일 발신 이메일"
+          },
+          "localPart": {
+            "type": "string",
+            "title": "이메일 주소의 @ 앞부분",
+            "description": "64자 이하의 영문, 숫자, _, +, -로 입력하고 마침표(.)는 그 사이에만 쓸 수 있습니다."
+          }
+        },
+        "x-portone-title": "우리 회사 이메일",
+        "x-portone-description": "상점이 인증한 발신 도메인에 localPart를 붙인 주소로 보냅니다. 인증한 도메인이 없으면 이 발신 이메일을 쓰는 템플릿을 활성화할 수 없고, 활성화한 뒤 도메인이 없어지면 메일을 보내지 않습니다."
+      },
+      "SubscriptionInvoiceEmailFromEmailPortone": {
+        "title": "포트원 이메일",
+        "description": "포트원 이메일\n\n포트원 주소(no-reply@portone.io)로 보냅니다.",
+        "type": "object",
+        "required": [
+          "type"
+        ],
+        "properties": {
+          "type": {
+            "type": "string",
+            "title": "인보이스 메일 발신 이메일"
+          }
+        },
+        "x-portone-title": "포트원 이메일",
+        "x-portone-description": "포트원 주소(no-reply@portone.io)로 보냅니다."
+      },
+      "SubscriptionInvoiceEmailLocale": {
+        "title": "인보이스 메일 언어",
+        "description": "인보이스 메일 언어",
+        "type": "string",
+        "enum": [
+          "KO_KR",
+          "EN_US",
+          "JA_JP"
+        ],
+        "x-portone-title": "인보이스 메일 언어",
+        "x-portone-enum": {
+          "KO_KR": {
+            "title": "한국어"
+          },
+          "EN_US": {
+            "title": "영어"
+          },
+          "JA_JP": {
+            "title": "일본어"
+          }
+        }
+      },
       "SubscriptionInvoiceEmailSender": {
         "title": "인보이스 메일 발신자 정보",
         "description": "인보이스 메일 발신자 정보\n\n메일 본문 하단에 표시됩니다. 이메일은 회신 주소로도 씁니다.",
@@ -57452,6 +59982,24 @@
         },
         "x-portone-title": "인보이스 메일 발신자 정보",
         "x-portone-description": "메일 본문 하단에 표시됩니다. 이메일은 회신 주소로도 씁니다."
+      },
+      "SubscriptionInvoiceEmailSenderDomainNotVerifiedError": {
+        "title": "인증된 발신 도메인이 없어 우리 회사 이메일로 보내는 인보이스 메일 템플릿을 활성 상태로 둘 수 없는 경우",
+        "description": "인증된 발신 도메인이 없어 우리 회사 이메일로 보내는 인보이스 메일 템플릿을 활성 상태로 둘 수 없는 경우",
+        "type": "object",
+        "required": [
+          "type"
+        ],
+        "properties": {
+          "type": {
+            "type": "string"
+          },
+          "message": {
+            "type": "string"
+          }
+        },
+        "x-portone-title": "인증된 발신 도메인이 없어 우리 회사 이메일로 보내는 인보이스 메일 템플릿을 활성 상태로 둘 수 없는 경우",
+        "x-portone-status-code": 409
       },
       "SubscriptionInvoiceEmailSenders": {
         "title": "메일 언어별 발신자 정보",
@@ -57486,6 +60034,7 @@
           "id",
           "name",
           "senders",
+          "fromEmail",
           "events",
           "isActive",
           "createdAt",
@@ -57508,6 +60057,10 @@
           "senders": {
             "$ref": "#/components/schemas/SubscriptionInvoiceEmailSenders",
             "title": "발신자 정보"
+          },
+          "fromEmail": {
+            "$ref": "#/components/schemas/SubscriptionInvoiceEmailFromEmail",
+            "title": "발신 이메일"
           },
           "events": {
             "title": "보낼 메일 유형",
@@ -57550,6 +60103,24 @@
           }
         },
         "x-portone-title": "활성 인보이스 메일 템플릿이라 삭제할 수 없는 경우",
+        "x-portone-status-code": 409
+      },
+      "SubscriptionInvoiceEmailTemplateNameAlreadyExistsError": {
+        "title": "상점에 같은 이름의 인보이스 메일 템플릿이 이미 있는 경우",
+        "description": "상점에 같은 이름의 인보이스 메일 템플릿이 이미 있는 경우",
+        "type": "object",
+        "required": [
+          "type"
+        ],
+        "properties": {
+          "type": {
+            "type": "string"
+          },
+          "message": {
+            "type": "string"
+          }
+        },
+        "x-portone-title": "상점에 같은 이름의 인보이스 메일 템플릿이 이미 있는 경우",
         "x-portone-status-code": 409
       },
       "SubscriptionInvoiceEmailTemplateNotFoundError": {
@@ -57619,6 +60190,12 @@
             "$ref": "#/components/schemas/SubscriptionInvoiceEventCanceled"
           },
           {
+            "$ref": "#/components/schemas/SubscriptionInvoiceEventInvoiceEmailFailed"
+          },
+          {
+            "$ref": "#/components/schemas/SubscriptionInvoiceEventInvoiceEmailSent"
+          },
+          {
             "$ref": "#/components/schemas/SubscriptionInvoiceEventPaymentFailed"
           },
           {
@@ -57641,6 +60218,8 @@
           "propertyName": "type",
           "mapping": {
             "CANCELED": "#/components/schemas/SubscriptionInvoiceEventCanceled",
+            "INVOICE_EMAIL_FAILED": "#/components/schemas/SubscriptionInvoiceEventInvoiceEmailFailed",
+            "INVOICE_EMAIL_SENT": "#/components/schemas/SubscriptionInvoiceEventInvoiceEmailSent",
             "PAYMENT_FAILED": "#/components/schemas/SubscriptionInvoiceEventPaymentFailed",
             "PAYMENT_METHOD_CHANGED": "#/components/schemas/SubscriptionInvoiceEventPaymentMethodChanged",
             "PAYMENT_REFUNDED": "#/components/schemas/SubscriptionInvoiceEventPaymentRefunded",
@@ -57652,6 +60231,12 @@
         "x-portone-discriminator": {
           "PAYMENT_FAILED": {
             "title": "결제 실패"
+          },
+          "INVOICE_EMAIL_SENT": {
+            "title": "인보이스 메일 발송"
+          },
+          "INVOICE_EMAIL_FAILED": {
+            "title": "인보이스 메일 발송 실패"
           },
           "ZERO_AMOUNT_PAID": {
             "title": "0원 완납"
@@ -57672,6 +60257,64 @@
             "title": "결제 환불"
           }
         }
+      },
+      "SubscriptionInvoiceEventInvoiceEmailFailed": {
+        "title": "인보이스 메일 발송 실패",
+        "description": "인보이스 메일 발송 실패\n\n여러 번 다시 시도했지만 보내지 못했습니다. 처리내역 시각은 발송을 멈춘 시각입니다.",
+        "type": "object",
+        "required": [
+          "type",
+          "emailType",
+          "toAddress",
+          "reason"
+        ],
+        "properties": {
+          "type": {
+            "type": "string",
+            "title": "구독 인보이스 처리내역 내용"
+          },
+          "emailType": {
+            "$ref": "#/components/schemas/SubscriptionInvoiceEmailEventType",
+            "title": "메일 유형"
+          },
+          "toAddress": {
+            "type": "string",
+            "title": "받는 이메일 주소"
+          },
+          "reason": {
+            "$ref": "#/components/schemas/SubscriptionInvoiceEmailFailureReason",
+            "title": "실패 사유"
+          }
+        },
+        "x-portone-title": "인보이스 메일 발송 실패",
+        "x-portone-description": "여러 번 다시 시도했지만 보내지 못했습니다. 처리내역 시각은 발송을 멈춘 시각입니다."
+      },
+      "SubscriptionInvoiceEventInvoiceEmailSent": {
+        "title": "인보이스 메일 발송",
+        "description": "인보이스 메일 발송\n\n처리내역 시각은 보낸 시각입니다.",
+        "type": "object",
+        "required": [
+          "type",
+          "emailType",
+          "toAddress"
+        ],
+        "properties": {
+          "type": {
+            "type": "string",
+            "title": "구독 인보이스 처리내역 내용"
+          },
+          "emailType": {
+            "$ref": "#/components/schemas/SubscriptionInvoiceEmailEventType",
+            "title": "메일 유형"
+          },
+          "toAddress": {
+            "type": "string",
+            "title": "받는 이메일 주소",
+            "description": "보낸 뒤 고객 정보가 바뀌어도 보낸 때의 주소입니다."
+          }
+        },
+        "x-portone-title": "인보이스 메일 발송",
+        "x-portone-description": "처리내역 시각은 보낸 시각입니다."
       },
       "SubscriptionInvoiceEventPaymentFailed": {
         "title": "결제 실패",
@@ -57782,6 +60425,10 @@
             "type": "string",
             "format": "date-time",
             "title": "입금 시각"
+          },
+          "depositorName": {
+            "type": "string",
+            "title": "입금자명"
           }
         },
         "x-portone-title": "수동 완납",
@@ -57844,6 +60491,11 @@
             "type": "string",
             "title": "구독 아이디"
           },
+          "productId": {
+            "type": "string",
+            "title": "상품 아이디",
+            "description": "청구 시점 항목에 이 상품이 있는 인보이스를 조회합니다. 상품 없이 입력한 수동 청구 항목은 해당하지 않습니다."
+          },
           "customerName": {
             "type": "string",
             "title": "고객 이름",
@@ -57853,6 +60505,14 @@
             "type": "boolean",
             "title": "테스트 인보이스 여부",
             "description": "true면 테스트 인보이스만, 미입력이거나 false면 라이브 인보이스만 조회합니다."
+          },
+          "failureReasons": {
+            "title": "결제 실패 사유 리스트",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/SubscriptionInvoicePaymentFailureReason"
+            },
+            "description": "결제 실패 상태 인보이스를 마지막 실패 사유로 거릅니다. 다른 상태의 인보이스에는 적용되지 않습니다. 다건 조회에서 인보이스 상태 리스트를 입력했다면 결제 실패 상태가 포함되어야 합니다."
           }
         },
         "x-portone-title": "구독 인보이스 조회 조건",
@@ -57866,7 +60526,8 @@
           "name",
           "unitPrice",
           "quantity",
-          "amount"
+          "amount",
+          "taxType"
         ],
         "properties": {
           "productId": {
@@ -57893,6 +60554,11 @@
             "format": "int64",
             "title": "항목 금액",
             "description": "단가와 수량을 곱한 금액입니다."
+          },
+          "taxType": {
+            "$ref": "#/components/schemas/SubscriptionProductTaxType",
+            "title": "과세 구분",
+            "description": "인보이스 발행 시점 상품의 과세 구분입니다. 수동 청구로 추가한 임의 항목은 과세입니다."
           }
         },
         "x-portone-title": "구독 인보이스 항목"
@@ -57987,7 +60653,8 @@
         "type": "string",
         "enum": [
           "CARD_BILLING",
-          "PAYPAL_BILLING"
+          "PAYPAL_BILLING",
+          "EASY_PAY_BILLING"
         ],
         "x-portone-title": "구독 인보이스 결제 수단",
         "x-portone-enum": {
@@ -57996,6 +60663,9 @@
           },
           "PAYPAL_BILLING": {
             "title": "페이팔 빌링키"
+          },
+          "EASY_PAY_BILLING": {
+            "title": "간편결제 빌링키"
           }
         }
       },
@@ -58241,6 +60911,7 @@
           "currency",
           "supplyAmount",
           "vatAmount",
+          "taxFreeAmount",
           "totalAmount"
         ],
         "properties": {
@@ -58281,6 +60952,12 @@
             "type": "integer",
             "format": "int64",
             "title": "부가세"
+          },
+          "taxFreeAmount": {
+            "type": "integer",
+            "format": "int64",
+            "title": "면세 금액",
+            "description": "청구 총액 중 면세 금액입니다. 면세 상품이 없으면 0입니다."
           },
           "totalAmount": {
             "type": "integer",
@@ -58333,6 +61010,10 @@
           "method": {
             "$ref": "#/components/schemas/SubscriptionInvoiceSettlementMethod",
             "title": "완납 방법"
+          },
+          "depositorName": {
+            "type": "string",
+            "title": "입금자명"
           }
         },
         "x-portone-title": "구독 인보이스 수동 완납 정보"
@@ -58527,6 +61208,42 @@
         },
         "x-portone-title": "구독 항목"
       },
+      "SubscriptionLatestInvoiceStatusFilter": {
+        "title": "구독의 마지막 인보이스 상태 조건",
+        "description": "구독의 마지막 인보이스 상태 조건\n\n마지막 인보이스는 구독 등록을 기다리는 인보이스를 뺀 인보이스 중 청구 일시가 가장 늦은 것입니다. 기간 제한 없이 모든 인보이스에서 고릅니다.",
+        "type": "string",
+        "enum": [
+          "PENDING",
+          "PAID",
+          "FAILED",
+          "CANCELED",
+          "PAID_MANUALLY",
+          "NONE"
+        ],
+        "x-portone-title": "구독의 마지막 인보이스 상태 조건",
+        "x-portone-description": "마지막 인보이스는 구독 등록을 기다리는 인보이스를 뺀 인보이스 중 청구 일시가 가장 늦은 것입니다. 기간 제한 없이 모든 인보이스에서 고릅니다.",
+        "x-portone-enum": {
+          "PAID_MANUALLY": {
+            "title": "수동 완납 처리됨"
+          },
+          "PENDING": {
+            "title": "결제 결과 대기 중"
+          },
+          "NONE": {
+            "title": "인보이스 없음",
+            "description": "마지막 인보이스가 없는 구독입니다."
+          },
+          "PAID": {
+            "title": "결제 완료"
+          },
+          "CANCELED": {
+            "title": "취소됨"
+          },
+          "FAILED": {
+            "title": "결제 실패"
+          }
+        }
+      },
       "SubscriptionNotFoundError": {
         "title": "요청된 구독이 존재하지 않는 경우",
         "description": "요청된 구독이 존재하지 않는 경우",
@@ -58544,6 +61261,32 @@
         },
         "x-portone-title": "요청된 구독이 존재하지 않는 경우",
         "x-portone-status-code": 404
+      },
+      "SubscriptionOneTimeProductNotAddableError": {
+        "title": "첫 회차를 청구한 구독에 일회성 상품을 추가하려는 경우",
+        "description": "첫 회차를 청구한 구독에 일회성 상품을 추가하려는 경우",
+        "type": "object",
+        "required": [
+          "type",
+          "productIds"
+        ],
+        "properties": {
+          "type": {
+            "type": "string"
+          },
+          "message": {
+            "type": "string"
+          },
+          "productIds": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "title": "추가할 수 없는 일회성 상품 아이디"
+          }
+        },
+        "x-portone-title": "첫 회차를 청구한 구독에 일회성 상품을 추가하려는 경우",
+        "x-portone-status-code": 409
       },
       "SubscriptionPaymentOptions": {
         "title": "구독 결제 옵션",
@@ -58638,8 +61381,10 @@
           "pricingType",
           "amount",
           "currency",
+          "taxType",
           "billingPaused",
           "archived",
+          "activeSubscriptionCount",
           "metadata",
           "createdAt",
           "updatedAt"
@@ -58676,6 +61421,11 @@
             "$ref": "#/components/schemas/Currency",
             "title": "통화"
           },
+          "taxType": {
+            "$ref": "#/components/schemas/SubscriptionProductTaxType",
+            "title": "과세 구분",
+            "description": "변경하면 이후에 생성되는 인보이스부터 반영됩니다."
+          },
           "billingPaused": {
             "type": "boolean",
             "title": "청구 중지 여부",
@@ -58685,6 +61435,12 @@
             "type": "boolean",
             "title": "보관 여부",
             "description": "보관된 상품은 새 구독에 담을 수 없고, 기존 구독의 청구는 유지됩니다."
+          },
+          "activeSubscriptionCount": {
+            "type": "integer",
+            "format": "int64",
+            "title": "활성 구독 수",
+            "description": "이 상품이 담긴 활성 상태 구독의 수입니다."
           },
           "metadata": {
             "$ref": "#/components/schemas/Map_String",
@@ -58801,6 +61557,92 @@
           }
         }
       },
+      "SubscriptionProductPricingTypeCount": {
+        "title": "구독 상품 과금 유형별 건수",
+        "description": "구독 상품 과금 유형별 건수",
+        "type": "object",
+        "required": [
+          "pricingType",
+          "count"
+        ],
+        "properties": {
+          "pricingType": {
+            "$ref": "#/components/schemas/SubscriptionProductPricingType",
+            "title": "과금 유형"
+          },
+          "count": {
+            "type": "integer",
+            "format": "int64",
+            "title": "상품 수"
+          }
+        },
+        "x-portone-title": "구독 상품 과금 유형별 건수"
+      },
+      "SubscriptionProductSortBy": {
+        "title": "구독 상품 정렬 기준",
+        "description": "구독 상품 정렬 기준",
+        "type": "string",
+        "enum": [
+          "CREATED_AT",
+          "AMOUNT",
+          "ACTIVE_SUBSCRIPTION_COUNT"
+        ],
+        "x-portone-title": "구독 상품 정렬 기준",
+        "x-portone-enum": {
+          "CREATED_AT": {
+            "title": "생성 일시"
+          },
+          "AMOUNT": {
+            "title": "상품 가격",
+            "description": "통화를 구분하지 않고 금액의 숫자로 비교합니다."
+          },
+          "ACTIVE_SUBSCRIPTION_COUNT": {
+            "title": "활성 구독 수"
+          }
+        }
+      },
+      "SubscriptionProductTaxType": {
+        "title": "구독 상품 과세 구분",
+        "description": "구독 상품 과세 구분",
+        "type": "string",
+        "enum": [
+          "TAXABLE",
+          "TAX_FREE"
+        ],
+        "x-portone-title": "구독 상품 과세 구분",
+        "x-portone-enum": {
+          "TAXABLE": {
+            "title": "과세",
+            "description": "부가세를 포함해 청구합니다."
+          },
+          "TAX_FREE": {
+            "title": "면세",
+            "description": "이 상품의 금액은 부가세 없이 면세 금액으로 청구합니다."
+          }
+        }
+      },
+      "SubscriptionSortBy": {
+        "title": "구독 정렬 기준",
+        "description": "구독 정렬 기준",
+        "type": "string",
+        "enum": [
+          "CREATED_AT",
+          "BILL_START_DATE",
+          "NEXT_BILLING_AT"
+        ],
+        "x-portone-title": "구독 정렬 기준",
+        "x-portone-enum": {
+          "CREATED_AT": {
+            "title": "생성 일시"
+          },
+          "BILL_START_DATE": {
+            "title": "결제 시작일"
+          },
+          "NEXT_BILLING_AT": {
+            "title": "다음 청구 일시"
+          }
+        }
+      },
       "SubscriptionStatus": {
         "title": "구독 상태",
         "description": "구독 상태",
@@ -58818,7 +61660,7 @@
           },
           "INCOMPLETE": {
             "title": "첫 회차 미수납",
-            "description": "첫 청구가 실패한 상태입니다. 해당 인보이스의 대금을 받으면 청구 중으로 돌아갑니다."
+            "description": "첫 회차 대금을 아직 받지 못한 상태입니다. 첫 청구가 실패했거나, 사전 등록한 구독이 구독 등록(결제수단 등록과 첫 결제)을 기다리는 중입니다. 첫 회차 대금을 받으면 청구 중이 됩니다."
           },
           "PAUSED": {
             "title": "일시중지"
@@ -58827,6 +61669,27 @@
             "title": "종료"
           }
         }
+      },
+      "SubscriptionStatusCount": {
+        "title": "구독 상태별 건수",
+        "description": "구독 상태별 건수",
+        "type": "object",
+        "required": [
+          "status",
+          "count"
+        ],
+        "properties": {
+          "status": {
+            "$ref": "#/components/schemas/SubscriptionStatus",
+            "title": "구독 상태"
+          },
+          "count": {
+            "type": "integer",
+            "format": "int64",
+            "title": "건수"
+          }
+        },
+        "x-portone-title": "구독 상태별 건수"
       },
       "SubscriptionStatusNotAllowedError": {
         "title": "현재 구독 상태에서 허용되지 않는 요청인 경우",
@@ -58895,7 +61758,13 @@
           "easyPayDiscountAmount": {
             "type": "integer",
             "format": "int64",
-            "title": "적립형 포인트의 환불 금액"
+            "title": "취소 금액 중 간편결제 할인 금액",
+            "description": "간편결제 내에서 적용된 할인에 해당하는 취소 금액입니다."
+          },
+          "kcpCouponDiscountAmount": {
+            "type": "integer",
+            "format": "int64",
+            "title": "취소 금액 중 KCP 쿠폰 할인 금액"
           },
           "reason": {
             "type": "string",
@@ -59301,6 +62170,47 @@
           }
         },
         "x-portone-title": "구독 할인 보관 해제 성공 응답"
+      },
+      "UnarchiveSubscriptionProductError": {
+        "title": "UnarchiveSubscriptionProductError",
+        "oneOf": [
+          {
+            "$ref": "#/components/schemas/ForbiddenError"
+          },
+          {
+            "$ref": "#/components/schemas/InvalidRequestError"
+          },
+          {
+            "$ref": "#/components/schemas/SubscriptionProductNotFoundError"
+          },
+          {
+            "$ref": "#/components/schemas/UnauthorizedError"
+          }
+        ],
+        "discriminator": {
+          "propertyName": "type",
+          "mapping": {
+            "FORBIDDEN": "#/components/schemas/ForbiddenError",
+            "INVALID_REQUEST": "#/components/schemas/InvalidRequestError",
+            "SUBSCRIPTION_PRODUCT_NOT_FOUND": "#/components/schemas/SubscriptionProductNotFoundError",
+            "UNAUTHORIZED": "#/components/schemas/UnauthorizedError"
+          }
+        }
+      },
+      "UnarchiveSubscriptionProductResponse": {
+        "title": "구독 상품 보관 해제 성공 응답",
+        "description": "구독 상품 보관 해제 성공 응답",
+        "type": "object",
+        "required": [
+          "product"
+        ],
+        "properties": {
+          "product": {
+            "$ref": "#/components/schemas/SubscriptionProduct",
+            "title": "반영된 구독 상품"
+          }
+        },
+        "x-portone-title": "구독 상품 보관 해제 성공 응답"
       },
       "UnauthorizedError": {
         "title": "인증 정보가 올바르지 않은 경우",
@@ -60133,7 +63043,7 @@
       },
       "UpdateSubscriptionBody": {
         "title": "구독 수정 입력 정보",
-        "description": "구독 수정 입력 정보",
+        "description": "구독 수정 입력 정보\n\n입력한 필드만 고칩니다. 생성할 때 필수인 필드는 null을 보내도 무시됩니다.",
         "type": "object",
         "properties": {
           "storeId": {
@@ -60147,7 +63057,7 @@
             "items": {
               "$ref": "#/components/schemas/SubscriptionItem"
             },
-            "description": "전체 교체입니다. 추가·삭제·수량 변경을 한 번에 보냅니다. 정기 과금 상품이 하나 이상 있어야 하고, 담긴 정기 상품들의 청구 주기가 같아야 합니다. 시작한 구독은 청구 주기가 다른 정기 상품으로 바꿀 수 없고, 사전 등록 상태(구독 등록 전)에서는 새 상품의 청구 주기를 따릅니다."
+            "description": "전체 교체입니다. 추가·삭제·수량 변경을 한 번에 보냅니다. 정기 과금 상품이 하나 이상 있어야 하고, 담긴 정기 상품들의 청구 주기와 담긴 상품들의 통화가 같아야 합니다. 시작한 구독은 청구 주기나 통화가 다른 상품으로 바꿀 수 없고, 사전 등록 상태(구독 등록 전)에서는 새 상품의 청구 주기와 통화를 따릅니다. 통화가 바뀔 때 통화가 다른 정액 할인이 붙어 있으면 바꿀 수 없으니 할인을 먼저 떼어야 합니다. 일회성 상품은 첫 회차에만 청구되므로, 첫 회차를 청구한 뒤에는 일회성 상품을 새로 담을 수 없습니다."
           },
           "endDate": {
             "description": "구독이 끝나는 날로, 오늘보다 뒤여야 합니다. 이날과 그 뒤로는 청구하지 않습니다. null을 보내면 무기한이 됩니다.",
@@ -60158,10 +63068,11 @@
           },
           "sendInvoiceEmail": {
             "type": "boolean",
-            "title": "인보이스 메일 발송 여부"
+            "title": "인보이스 메일 발송 여부",
+            "description": "null을 보내도 무시됩니다."
           },
           "nextBillingDate": {
-            "description": "정기결제일을 옮깁니다. 오늘보다 뒤이고 종료일보다 앞이어야 하며, 지정한 날짜가 새 청구 기준일이 됩니다. 기준 시각과 회차 번호는 유지됩니다. 사전 등록한 구독은 구독 등록 전에 지정할 수 없습니다.",
+            "description": "정기결제일을 옮깁니다. 오늘보다 뒤이고 종료일보다 앞이어야 하며, 지정한 날짜가 새 청구 기준일이 됩니다. 기준 시각과 회차 번호는 유지됩니다. 사전 등록한 구독은 구독 등록 전에 지정할 수 없습니다. null을 보내도 무시됩니다.",
             "type": "string",
             "format": "date",
             "x-portone-description": "날짜를 나타내는 문자열로, `yyyy-MM-dd` 형식을 따릅니다.",
@@ -60170,24 +63081,73 @@
           "metadata": {
             "$ref": "#/components/schemas/Map_String",
             "title": "사용자 정의 데이터",
-            "description": "입력한 값으로 전체를 교체합니다."
+            "description": "입력한 값으로 전체를 교체합니다. null을 보내도 무시됩니다."
           },
           "paymentOptions": {
             "$ref": "#/components/schemas/UpdateSubscriptionBodyPaymentOptions",
             "title": "결제 옵션",
-            "description": "입력한 필드만 고치고, null을 보낸 필드는 지웁니다. 다음 결제와 실패한 인보이스의 재시도부터 반영됩니다. 고객에게 등록된 결제수단이 있으면 고친 값으로 결제할 수 있는지 미리 확인하고, 결제할 수 없으면 수정하지 않습니다."
+            "description": "입력한 필드만 고치고, null을 보낸 필드는 지웁니다. 다음 결제와 실패한 인보이스의 재시도부터 반영됩니다. 고객에게 등록된 결제수단이 있으면 고친 값으로 결제할 수 있는지 미리 확인하고, 결제할 수 없으면 수정하지 않습니다. 결제 옵션 자체에 null을 보내면 무시됩니다."
           },
           "memo": {
             "type": "string",
             "title": "메모",
-            "description": "고객사 내부 메모입니다."
+            "description": "고객사 내부 메모입니다. null을 보내면 지웁니다."
+          },
+          "invoiceEmailLocale": {
+            "$ref": "#/components/schemas/SubscriptionInvoiceEmailLocale",
+            "title": "인보이스 메일 언어",
+            "description": "다음에 보내는 결제 결과 메일부터 반영됩니다. null을 보내면 지우고, 이후 메일은 한국어로 보냅니다."
           }
         },
-        "x-portone-title": "구독 수정 입력 정보"
+        "x-portone-title": "구독 수정 입력 정보",
+        "x-portone-description": "입력한 필드만 고칩니다. 생성할 때 필수인 필드는 null을 보내도 무시됩니다."
+      },
+      "UpdateSubscriptionBodyPaymentOptions": {
+        "title": "구독 결제 옵션 수정 입력",
+        "description": "구독 결제 옵션 수정 입력\n\n입력한 필드만 고칩니다. null을 보내면 그 필드를 지웁니다.",
+        "type": "object",
+        "properties": {
+          "locale": {
+            "$ref": "#/components/schemas/Locale",
+            "title": "결제 시 사용할 언어",
+            "description": "엑심베이의 경우 필수 입력입니다."
+          },
+          "productType": {
+            "$ref": "#/components/schemas/PaymentProductType",
+            "title": "상품 유형"
+          },
+          "installmentMonth": {
+            "type": "integer",
+            "format": "int32",
+            "title": "할부 개월 수"
+          },
+          "useFreeInterestFromMerchant": {
+            "type": "boolean",
+            "title": "무이자 할부 이자를 고객사가 부담할지 여부"
+          },
+          "useCardPoint": {
+            "type": "boolean",
+            "title": "카드 포인트 사용 여부"
+          },
+          "country": {
+            "$ref": "#/components/schemas/Country",
+            "title": "결제 국가"
+          },
+          "bypass": {
+            "type": "object",
+            "title": "PG사별 추가 파라미터 (\"PG사별 연동 가이드\" 참고)"
+          },
+          "customData": {
+            "type": "string",
+            "title": "사용자 지정 데이터"
+          }
+        },
+        "x-portone-title": "구독 결제 옵션 수정 입력",
+        "x-portone-description": "입력한 필드만 고칩니다. null을 보내면 그 필드를 지웁니다."
       },
       "UpdateSubscriptionCustomerBody": {
         "title": "구독 고객 정보 수정 입력 정보",
-        "description": "구독 고객 정보 수정 입력 정보",
+        "description": "구독 고객 정보 수정 입력 정보\n\n입력한 필드만 고칩니다. 생성할 때 필수인 필드는 null을 보내도 무시됩니다.",
         "type": "object",
         "properties": {
           "storeId": {
@@ -60197,33 +63157,37 @@
           },
           "name": {
             "type": "string",
-            "title": "고객명"
+            "title": "고객명",
+            "description": "null을 보내도 무시됩니다."
           },
           "email": {
             "type": "string",
             "title": "이메일",
-            "description": "변경은 다음 인보이스 메일부터 반영됩니다."
+            "description": "변경은 다음 인보이스 메일부터 반영됩니다. null을 보내면 지웁니다."
           },
           "phoneNumber": {
             "type": "string",
-            "title": "휴대폰 번호"
+            "title": "휴대폰 번호",
+            "description": "null을 보내면 지웁니다."
           },
           "businessRegistrationNumber": {
             "type": "string",
-            "title": "사업자등록번호"
+            "title": "사업자등록번호",
+            "description": "null을 보내면 지웁니다."
           },
           "metadata": {
             "$ref": "#/components/schemas/Map_String",
             "title": "사용자 정의 데이터",
-            "description": "입력한 값으로 전체를 교체합니다."
+            "description": "입력한 값으로 전체를 교체합니다. null을 보내도 무시됩니다."
           },
           "memo": {
             "type": "string",
             "title": "메모",
-            "description": "고객사 내부 메모입니다."
+            "description": "고객사 내부 메모입니다. null을 보내면 지웁니다."
           }
         },
-        "x-portone-title": "구독 고객 정보 수정 입력 정보"
+        "x-portone-title": "구독 고객 정보 수정 입력 정보",
+        "x-portone-description": "입력한 필드만 고칩니다. 생성할 때 필수인 필드는 null을 보내도 무시됩니다."
       },
       "UpdateSubscriptionCustomerError": {
         "title": "UpdateSubscriptionCustomerError",
@@ -60272,7 +63236,7 @@
       },
       "UpdateSubscriptionDiscountBody": {
         "title": "구독 할인 수정 입력 정보",
-        "description": "구독 할인 수정 입력 정보",
+        "description": "구독 할인 수정 입력 정보\n\n입력한 필드만 고칩니다. 생성할 때 필수인 필드는 null을 보내도 무시됩니다.",
         "type": "object",
         "properties": {
           "storeId": {
@@ -60285,7 +63249,8 @@
             "title": "할인명"
           }
         },
-        "x-portone-title": "구독 할인 수정 입력 정보"
+        "x-portone-title": "구독 할인 수정 입력 정보",
+        "x-portone-description": "입력한 필드만 고칩니다. 생성할 때 필수인 필드는 null을 보내도 무시됩니다."
       },
       "UpdateSubscriptionDiscountError": {
         "title": "UpdateSubscriptionDiscountError",
@@ -60350,6 +63315,9 @@
             "$ref": "#/components/schemas/SubscriptionNotFoundError"
           },
           {
+            "$ref": "#/components/schemas/SubscriptionOneTimeProductNotAddableError"
+          },
+          {
             "$ref": "#/components/schemas/SubscriptionProductArchivedError"
           },
           {
@@ -60374,6 +63342,7 @@
             "SUBSCRIPTION_CUSTOMER_EMAIL_REQUIRED": "#/components/schemas/SubscriptionCustomerEmailRequiredError",
             "SUBSCRIPTION_INTERVAL_MISMATCH": "#/components/schemas/SubscriptionIntervalMismatchError",
             "SUBSCRIPTION_NOT_FOUND": "#/components/schemas/SubscriptionNotFoundError",
+            "SUBSCRIPTION_ONE_TIME_PRODUCT_NOT_ADDABLE": "#/components/schemas/SubscriptionOneTimeProductNotAddableError",
             "SUBSCRIPTION_PRODUCT_ARCHIVED": "#/components/schemas/SubscriptionProductArchivedError",
             "SUBSCRIPTION_PRODUCT_BILLING_PAUSED": "#/components/schemas/SubscriptionProductBillingPausedError",
             "SUBSCRIPTION_PRODUCT_NOT_FOUND": "#/components/schemas/SubscriptionProductNotFoundError",
@@ -60384,7 +63353,7 @@
       },
       "UpdateSubscriptionInvoiceEmailTemplateBody": {
         "title": "인보이스 메일 템플릿 수정 입력 정보",
-        "description": "인보이스 메일 템플릿 수정 입력 정보",
+        "description": "인보이스 메일 템플릿 수정 입력 정보\n\n입력한 필드만 고칩니다. 생성할 때 필수인 필드는 null을 보내도 무시됩니다.",
         "type": "object",
         "properties": {
           "storeId": {
@@ -60399,11 +63368,16 @@
           "logoImageUrl": {
             "type": "string",
             "title": "로고 이미지 주소",
-            "description": "메일 상단에 표시할 로고 이미지 주소입니다. 인증 없이 열리는 https 주소를 입력해 주세요. 가로 100px, 세로 24px 영역에 비율을 유지해 표시됩니다."
+            "description": "메일 상단에 표시할 로고 이미지 주소입니다. 인증 없이 열리는 https 주소를 입력해 주세요. 가로 100px, 세로 24px 영역에 비율을 유지해 표시됩니다. null을 보내면 지웁니다."
           },
           "senders": {
             "$ref": "#/components/schemas/UpdateSubscriptionInvoiceEmailTemplateBodySenders",
             "title": "발신자 정보"
+          },
+          "fromEmail": {
+            "$ref": "#/components/schemas/SubscriptionInvoiceEmailFromEmail",
+            "title": "발신 이메일",
+            "description": "입력한 값으로 교체합니다."
           },
           "events": {
             "title": "보낼 메일 유형",
@@ -60414,7 +63388,8 @@
             "description": "입력한 값으로 전체를 교체합니다."
           }
         },
-        "x-portone-title": "인보이스 메일 템플릿 수정 입력 정보"
+        "x-portone-title": "인보이스 메일 템플릿 수정 입력 정보",
+        "x-portone-description": "입력한 필드만 고칩니다. 생성할 때 필수인 필드는 null을 보내도 무시됩니다."
       },
       "UpdateSubscriptionInvoiceEmailTemplateBodySender": {
         "title": "인보이스 메일 발신자 정보 수정 입력",
@@ -60461,11 +63436,13 @@
           },
           "enUs": {
             "$ref": "#/components/schemas/UpdateSubscriptionInvoiceEmailTemplateBodySender",
-            "title": "영어"
+            "title": "영어",
+            "description": "null을 보내면 지웁니다."
           },
           "jaJp": {
             "$ref": "#/components/schemas/UpdateSubscriptionInvoiceEmailTemplateBodySender",
-            "title": "일본어"
+            "title": "일본어",
+            "description": "null을 보내면 지웁니다."
           }
         },
         "x-portone-title": "메일 언어별 발신자 정보 수정 입력",
@@ -60481,6 +63458,12 @@
             "$ref": "#/components/schemas/InvalidRequestError"
           },
           {
+            "$ref": "#/components/schemas/SubscriptionInvoiceEmailSenderDomainNotVerifiedError"
+          },
+          {
+            "$ref": "#/components/schemas/SubscriptionInvoiceEmailTemplateNameAlreadyExistsError"
+          },
+          {
             "$ref": "#/components/schemas/SubscriptionInvoiceEmailTemplateNotFoundError"
           },
           {
@@ -60492,6 +63475,8 @@
           "mapping": {
             "FORBIDDEN": "#/components/schemas/ForbiddenError",
             "INVALID_REQUEST": "#/components/schemas/InvalidRequestError",
+            "SUBSCRIPTION_INVOICE_EMAIL_SENDER_DOMAIN_NOT_VERIFIED": "#/components/schemas/SubscriptionInvoiceEmailSenderDomainNotVerifiedError",
+            "SUBSCRIPTION_INVOICE_EMAIL_TEMPLATE_NAME_ALREADY_EXISTS": "#/components/schemas/SubscriptionInvoiceEmailTemplateNameAlreadyExistsError",
             "SUBSCRIPTION_INVOICE_EMAIL_TEMPLATE_NOT_FOUND": "#/components/schemas/SubscriptionInvoiceEmailTemplateNotFoundError",
             "UNAUTHORIZED": "#/components/schemas/UnauthorizedError"
           }
@@ -60514,7 +63499,7 @@
       },
       "UpdateSubscriptionProductBody": {
         "title": "구독 상품 수정 입력 정보",
-        "description": "구독 상품 수정 입력 정보",
+        "description": "구독 상품 수정 입력 정보\n\n입력한 필드만 고칩니다. 생성할 때 필수인 필드는 null을 보내도 무시됩니다.",
         "type": "object",
         "properties": {
           "storeId": {
@@ -60528,20 +63513,27 @@
           },
           "description": {
             "type": "string",
-            "title": "상품 설명"
+            "title": "상품 설명",
+            "description": "null을 보내면 지웁니다."
           },
           "amount": {
             "type": "integer",
             "format": "int64",
             "title": "상품 가격"
           },
+          "taxType": {
+            "$ref": "#/components/schemas/SubscriptionProductTaxType",
+            "title": "과세 구분",
+            "description": "변경하면 이후에 생성되는 인보이스부터 반영됩니다."
+          },
           "metadata": {
             "$ref": "#/components/schemas/Map_String",
             "title": "사용자 정의 데이터",
-            "description": "입력한 값으로 전체를 교체합니다."
+            "description": "입력한 값으로 전체를 교체합니다. null을 보내도 무시됩니다."
           }
         },
-        "x-portone-title": "구독 상품 수정 입력 정보"
+        "x-portone-title": "구독 상품 수정 입력 정보",
+        "x-portone-description": "입력한 필드만 고칩니다. 생성할 때 필수인 필드는 null을 보내도 무시됩니다."
       },
       "UpdateSubscriptionProductError": {
         "title": "UpdateSubscriptionProductError",
@@ -61108,67 +64100,6 @@
             "UNAUTHORIZED": "#/components/schemas/UnauthorizedError"
           }
         }
-      },
-      "SubscriptionCustomerBillingKeyMethod": {
-        "title": "구독 고객 빌링키 결제수단",
-        "description": "구독 고객 빌링키 결제수단",
-        "type": "string",
-        "enum": [
-          "CARD",
-          "PAYPAL"
-        ],
-        "x-portone-title": "구독 고객 빌링키 결제수단",
-        "x-portone-enum": {
-          "CARD": {
-            "title": "카드"
-          },
-          "PAYPAL": {
-            "title": "페이팔"
-          }
-        }
-      },
-      "UpdateSubscriptionBodyPaymentOptions": {
-        "title": "구독 결제 옵션 수정 입력",
-        "description": "구독 결제 옵션 수정 입력\n\n입력한 필드만 고칩니다. null을 보내면 그 필드를 지웁니다.",
-        "type": "object",
-        "properties": {
-          "locale": {
-            "$ref": "#/components/schemas/Locale",
-            "title": "결제 시 사용할 언어",
-            "description": "엑심베이의 경우 필수 입력입니다."
-          },
-          "productType": {
-            "$ref": "#/components/schemas/PaymentProductType",
-            "title": "상품 유형"
-          },
-          "installmentMonth": {
-            "type": "integer",
-            "format": "int32",
-            "title": "할부 개월 수"
-          },
-          "useFreeInterestFromMerchant": {
-            "type": "boolean",
-            "title": "무이자 할부 이자를 고객사가 부담할지 여부"
-          },
-          "useCardPoint": {
-            "type": "boolean",
-            "title": "카드 포인트 사용 여부"
-          },
-          "country": {
-            "$ref": "#/components/schemas/Country",
-            "title": "결제 국가"
-          },
-          "bypass": {
-            "type": "object",
-            "title": "PG사별 추가 파라미터 (\"PG사별 연동 가이드\" 참고)"
-          },
-          "customData": {
-            "type": "string",
-            "title": "사용자 지정 데이터"
-          }
-        },
-        "x-portone-title": "구독 결제 옵션 수정 입력",
-        "x-portone-description": "입력한 필드만 고칩니다. null을 보내면 그 필드를 지웁니다."
       }
     },
     "securitySchemes": {
@@ -61360,8 +64291,13 @@
     },
     {
       "id": "ap",
-      "title": "AP API",
-      "description": "AP 기능을 제공합니다."
+      "title": "Split API",
+      "description": "Split 기능을 제공합니다."
+    },
+    {
+      "id": "smartRouting",
+      "title": "스마트 라우팅 관련 API",
+      "description": "스마트 라우팅과 관련된 API 기능을 제공합니다."
     },
     {
       "id": "common",

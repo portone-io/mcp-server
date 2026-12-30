@@ -3,6 +3,7 @@ title: 페이코
 description: 페이코 결제 연동방법을 안내합니다.
 targetVersions:
   - v1
+targetPg: payco
 ---
 
 ## 1. 페이코 채널 설정하기
@@ -90,7 +91,7 @@ IMP.request_pay(
 
 - name: string
 
-  **주문명**
+  주문명
 
 - amount: number
 
@@ -100,11 +101,11 @@ IMP.request_pay(
 
 - buyer_name?: string
 
-  **구매자 이름**
+  구매자 이름
 
 - buyer_email?: string
 
-  **구매자 이메일**
+  구매자 이메일 주소
 
 - buyer_tel: string
 
@@ -114,23 +115,23 @@ IMP.request_pay(
 
 - buyer_addr?: string
 
-  **구매자 주소**
+  구매자 주소
 
 - buyer_postcode?: string
 
-  **구매자 우편번호**
+  구매자 우편번호
 
 - tax_free?: number
 
-  **면세금액**
+  면세 금액
 
 - vbank_due?: string
 
-  **가상계좌 입금마감일시**
+  가상계좌 입금기한
 
 - language?: string
 
-  **결제창 언어**
+  결제창 언어
 
 - m_redirect_url?: string
 
@@ -142,11 +143,11 @@ IMP.request_pay(
 
 - notice_url?: string | string\[]
 
-  **웹훅 수신 URL**
+  웹훅 URL
 
 - confirm_url?: string
 
-  **Confirm process URL**
+  Confirm URL
 
 - custom_data?: object
 
@@ -154,7 +155,7 @@ IMP.request_pay(
 
 - customer_id?: string
 
-  **구매자 고유 ID**
+  구매자 고유 ID
 
 </div>
 
@@ -246,19 +247,19 @@ IMP.request_pay(
 
 - buyer_name?: string
 
-  **구매자 이름**
+  구매자 이름
 
 - buyer_email?: string
 
-  **구매자 이메일**
+  구매자 이메일 주소
 
 - buyer_tel?: string
 
-  **구매자 연락처**
+  구매자 연락처
 
 - notice_url?: string | string\[]
 
-  **웹훅 수신 URL**
+  웹훅 URL
 
 - custom_data?: object
 

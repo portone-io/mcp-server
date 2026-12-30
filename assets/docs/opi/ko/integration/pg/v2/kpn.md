@@ -3,6 +3,7 @@ title: 한국결제네트웍스(KPN)
 description: 한국결제네트웍스(KPN) 결제 연동 방법을 안내합니다.
 targetVersions:
   - v2
+targetPg: kpn
 ---
 
 ## 채널 설정하기
@@ -89,67 +90,87 @@ function requestPayment() {
 
   **상점 아이디**
 
-  포트원 계정에 생성된 상점을 식별하는 고유한 값으로 관리자 콘솔에서 확인할 수 있습니다.
+  포트원 계정에 생성된 상점을 식별하는 고유한 값으로 [관리자 콘솔 > 연동 정보](https://admin.portone.io/integration-v2/manage/channel) 우측 상단에서 확인할 수 있습니다.
 
 - paymentId: string
 
-  **고객사 주문 고유 번호**
+  **결제 ID**
 
-  고객사에서 채번하는 주문 고유 번호로 매번 고유하게 채번되어야 합니다. 이미 승인 완료된 `paymentId`로 결제를 시도하는 경우 에러가 발생합니다.
+  고객사에서 결제마다 고유한 ID를 정합니다.
+
+  이미 결제 완료된 `paymentId`로 결제를 요청하는 경우 실패합니다.
+
+  한국결제네트웍스에서는 32자 이하의 영문 대소문자, 숫자를 사용할 수 있습니다.
 
 - orderName: string
 
   **주문명**
 
-  주문명으로 고객사에서 자유롭게 입력합니다.
+  한국결제네트웍스에서는 최대 256바이트까지 입력할 수 있습니다.
 
 - channelKey: string
 
   **채널 키**
 
-  포트원 콘솔 내 \[결제연동] > \[채널관리] 화면에서 채널 추가 시 생성되는 값입니다. 결제 호출 시 채널을 지정할 때 사용됩니다.
+  포트원에 등록된 결제 채널 중 하나를 지정합니다.
+
+  [관리자 콘솔 > 연동 정보](https://admin.portone.io/integration-v2/manage/channel)에서 채널 연동 후 채널 키를 확인할 수 있습니다.
+
+  채널 키와 채널 그룹 ID 중 하나를 지정해야 합니다.
 
 - totalAmount: number
 
   **결제 금액**
 
-  결제 금액으로 결제를 원하는 통화(currency)별 scale factor(소수점 몇번째 자리까지 유효한지)를 고려한 number 형식만 허용됩니다.
+  결제 금액을 정수로 나타냅니다.
+
+  해외 통화의 경우 통화의 최소 단위(minor unit)를 기준으로 합니다. 예를 들어, USD의 최소 단위는 센트(0.01 USD)이므로, 6 USD의 경우 100배하여 600으로 입력합니다.
+
+  최소 단위는 [ISO 4217](https://www.iso.org/iso-4217-currency-codes.html)에 표준화된 것을 기준으로 합니다.
+  - KRW: 1배
+  - USD: 100배
+  - JPY: 1배
 
 - currency: string
 
   **결제 통화**
 
-  결제통화로 원화 결제 시 `KRW`로 입력해야 합니다.
+  원화 결제 시 `KRW`입니다.
+
+  한국결제네트웍스는 `KRW`와 `USD`를 지원합니다.
 
 - payMethod: string
 
   **결제수단 구분코드**
 
-  결제 호출 시 결제수단을 지정할 때 사용됩니다.
+  PG사별 지원되는 결제수단이 모두 상이합니다.
 
-  - 신용카드 : `CARD`
-  - 실시간 계좌이체 : `TRANSFER`
-  - 가상계좌 : `VIRTUAL_ACCOUNT`
-  - 휴대폰 소액결제 : `MOBILE`
-  - 간편 결제 : `EASY_PAY`
+  [각 PG사별 결제 연동 가이드](https://developers.portone.io/opi/ko/integration/pg/v2/readme?v=v2)를 참고하세요
+
+  지원하는 결제수단은 아래와 같습니다.
+  - 카드: `CARD`
+  - 실시간 계좌이체: `TRANSFER`
+  - 가상계좌: `VIRTUAL_ACCOUNT`
+  - 휴대폰 소액결제: `MOBILE`
+  - 간편결제: `EASY_PAY`
 
 - bypass?: object
 
-  **PG사 결제창 호출 시 PG사로 그대로 bypass할 파라미터들의 모음**
+  **PG사 결제창 호출 시 PG사로 그대로 bypass할 값들의 모음**
 
   - kpn?: object
 
-    **한국결제네트웍스(KPN)에서 제공하는 파라미터**
+    **KPN bypass 파라미터**
 
     - CardSelect?: enum\[]
 
-      **일부 렌더링할 결제방식 목록**
+      **카드 결제 특수 결제방식 노출**
 
-      특정 카드사로 구별되지 않는 결제수단을 지정할 때 사용합니다.
-
-      - 해외카드 (VISA + MASTER + JCB) : `GLOBAL`
-      - 구인증 : `LEGACY_AUTH`
-      - 키인 : `KEY_IN`
+      카드 결제 시 특정 카드사에 해당하지 않는 특수 결제방식을 노출합니다.
+      - `GLOBAL`: 해외 카드(Visa, Mastercard, JCB)
+      - `11PAY`: 11Pay(SK Pay)
+      - `LEGACY_AUTH`: 구 인증 결제
+      - `KEY_IN`: 키인 결제
 
 ### 유의사항
 
@@ -452,23 +473,27 @@ function requestIssueBillingKey() {
 
   **상점 아이디**
 
-  포트원 계정에 생성된 상점을 식별하는 고유한 값으로 관리자 콘솔에서 확인할 수 있습니다.
+  포트원 계정에 생성된 상점을 식별하는 고유한 값으로 [관리자 콘솔 > 연동 정보](https://admin.portone.io/integration-v2/manage/channel) 우측 상단에서 확인할 수 있습니다.
 
 - channelKey: string
 
   **채널 키**
 
-  포트원 콘솔 내 \[결제연동] > \[채널관리] 화면에서 채널 추가 시 생성되는 값입니다. 결제 호출 시 채널을 지정할 때 사용됩니다.
+  포트원에 등록된 결제 채널 중 하나를 지정합니다.
+
+  [관리자 콘솔 > 연동 정보](https://admin.portone.io/integration-v2/manage/channel)에서 채널 연동 후 채널 키를 확인할 수 있습니다.
+
+  채널 키와 채널 그룹 ID 중 하나를 지정해야 합니다.
 
 - billingKeyMethod: string
 
-  **빌링키 발급수단**
+  **빌링키 발급 수단**
 
-  한국결제네트웍스(KPN)는 빌링키 발급 수단으로 카드만을 지원하므로 해당 파라미터는 `CARD`로 고정해야 합니다.
+  갤럭시아머니트리, NHN KCP, 한국결제네트웍스, 페이레터, 스마트로, 웰컴페이먼츠는 카드(`CARD`)만 지원합니다.
 
 - customer?: object
 
-  **고객 정보**
+  **구매자 정보**
 
   - customerId?: string
 
@@ -480,21 +505,31 @@ function requestIssueBillingKey() {
 
     **구매자 전체 이름**
 
-    - 한국결제네트웍스(KPN)의 경우 `fullName` 혹은 (`firstName` + `lastName`)을 필수로 입력해야 합니다.
+    `fullName`이 사용되는 PG에서 `fullName`이 없고 `firstName`과 `lastName`이 있는 경우 `{firstName} {lastName}`이 대신 사용됩니다.
+    `fullName`과 `firstName`, `lastName`을 모두 입력하면 `fullName`을 사용합니다.
+
+    한국결제네트웍스에 전달됩니다. `fullName` 또는 `firstName`과 `lastName`이 필수입니다. 최대 100자입니다.
 
   - firstName?: string
 
-    **구매자 이름**
+    **구매자 성이 아닌 이름**
 
-    - 한국결제네트웍스(KPN)의 경우 `fullName` 혹은 (`firstName` + `lastName`)을 필수로 입력해야 합니다.
+    `fullName` 없이 `firstName`을 입력하는 경우 `lastName`도 함께 입력해야 합니다.
+
+    `fullName`을 입력하지 않는 경우 `firstName`과 `lastName`이 필수입니다.
 
   - lastName?: string
 
     **구매자 성**
 
-    - 한국결제네트웍스(KPN)의 경우 `fullName` 혹은 (`firstName` + `lastName`)을 필수로 입력해야 합니다.
+    `fullName` 없이 `lastName`을 입력하는 경우 `firstName`도 함께 입력해야 합니다.
+
+    `fullName`을 입력하지 않는 경우 `firstName`과 `lastName`이 필수입니다.
 
 ### 유의사항
+
+PC에서 휴대폰 인증 팝업이 열리지 않거나, 인증을 마쳐도 카드 입력 단계로 넘어가지 않으면
+[문제 해결](https://developers.portone.io/opi/ko/support/troubleshooting)에서 팝업 허용 여부와 가맹점 페이지의 응답 헤더를 확인해 주세요.
 
 <details>
 
@@ -559,12 +594,12 @@ function requestSubscriptionRegistration() {
 
 ## API 수기(키인) 결제 요청하기
 
-수기(키인)로 결제하기 위해서는 `POST /payments/${PAYMENT_ID_HERE}/instant` API를 통해 결제를 요청해야 합니다.
+수기(키인)로 결제하기 위해서는 `POST /payments/{paymentId}/instant` API를 통해 결제를 요청해야 합니다.
 
 ```typescript title="API 수기(키인) 결제 요청"
 // ... 수기(키인) 결제
 const issueResponse = await axios({
-  url: `https://api.portone.io/payments/${PAYMENT_ID_HERE}/instant`,
+  url: `https://api.portone.io/payments/${encodeURIComponent(PAYMENT_ID_HERE)}/instant`,
   method: "post",
   headers: { Authorization: `PortOne ${PORTONE_API_SECRET}` },
   data: {
@@ -922,13 +957,13 @@ const issueResponse = await axios({
 
 ## API 빌링키 단건 결제 요청하기
 
-발급된 빌링키로 단건 결제를 진행하려면 `POST /payments/${PAYMENT_ID_HERE}/billing-key` API를 이용하여 결제를 요청하실 수 있습니다.
+발급된 빌링키로 단건 결제를 진행하려면 `POST /payments/{paymentId}/billing-key` API를 이용하여 결제를 요청하실 수 있습니다.
 
 한국결제네트웍스(KPN) 기준으로 작성한 예시 코드는 아래와 같습니다.
 
 ```typescript title="API 빌링키 단건 결제"
 const response = await axios({
-  url: `https://api.portone.io/payments/${PAYMENT_ID_HERE}/billing-key`,
+  url: `https://api.portone.io/payments/${encodeURIComponent(PAYMENT_ID_HERE)}/billing-key`,
   method: "post",
   headers: { Authorization: `PortOne ${PORTONE_API_SECRET}` },
   data: {
@@ -1021,13 +1056,13 @@ const response = await axios({
 
 ## API 빌링키 예약/반복 결제 요청하기
 
-예약 결제를 진행하려면 `POST /payments/${PAYMENT_ID_HERE}/schedule` API를 이용하여 결제를 예약하실 수 있습니다.
+예약 결제를 진행하려면 `POST /payments/{paymentId}/schedule` API를 이용하여 결제를 예약하실 수 있습니다.
 
 한국결제네트웍스(KPN) 기준으로 작성한 예시 코드는 아래와 같습니다.
 
 ```typescript title="API 예약/반복 결제"
 const response = await axios({
-  url: `https://api.portone.io/payments/${PAYMENT_ID_HERE}/schedule`,
+  url: `https://api.portone.io/payments/${encodeURIComponent(PAYMENT_ID_HERE)}/schedule`,
   method: "post",
   headers: { Authorization: `PortOne ${PORTONE_API_SECRET}` },
   data: {
