@@ -1,5 +1,16 @@
 # @portone/mcp-server
 
+## 0.22.0
+
+### Minor Changes
+
+- a98f409: 전자결제 신청 내역과 상태를 조회하는 `listPgApplications` 도구 추가. `PORTONE_ONBOARDING_SERVICE_URL`로 엔드포인트를 오버라이드할 수 있습니다.
+- 1f6051b: 문서 업데이트
+
+### Patch Changes
+
+- 4dc8b75: 보안 취약점 해소를 위해 의존성을 업데이트하고 사용하지 않는 의존성을 제거했습니다.
+
 ## 0.21.0
 
 ### Minor Changes
