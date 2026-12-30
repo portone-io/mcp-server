@@ -3,6 +3,7 @@ title: 헥토파이낸셜
 description: 헥토파이낸셜 결제 연동 방법을 안내합니다.
 targetVersions:
   - v1
+targetPg: settle
 ---
 
 ## 1. 헥토파이낸셜 채널 설정하기
@@ -112,19 +113,19 @@ IMP.request_pay(
 
 - buyer_name?: string
 
-  **구매자 이름**
+  구매자 이름
 
 - buyer_email?: string
 
-  **구매자 이메일**
+  구매자 이메일 주소
 
 - buyer_addr?: string
 
-  **구매자 주소**
+  구매자 주소
 
 - buyer_postcode?: string
 
-  **구매자 우편번호**
+  구매자 우편번호
 
 - company_en?: string
 
@@ -148,7 +149,7 @@ IMP.request_pay(
 
 - notice_url?: string | string\[]
 
-  **웹훅 수신 URL**
+  웹훅 URL
 
 - custom_data?: object
 

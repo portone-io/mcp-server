@@ -3,6 +3,7 @@ title: 페이레터
 description: 페이레터 국내결제 연동 방법을 안내합니다.
 targetVersions:
   - v1
+targetPg: payletter
 ---
 
 ## 채널 설정하기
@@ -198,7 +199,7 @@ IMP.request_pay(
 
 - tax_free?: number
 
-  **면세 금액**
+  면세 금액
 
 - vat_amount?: number
 
@@ -232,7 +233,7 @@ IMP.request_pay(
 
 - notice_url?: string | string\[]
 
-  **웹훅 수신 URL**
+  웹훅 URL
 
 - app_scheme?: string
 

@@ -3,6 +3,7 @@ title: 연동 유의사항
 description: (신)페이팔 일반결제(SPB) 이용시 특이사항을 확인할수 있습니다.
 targetVersions:
   - v1
+targetPg: paypal
 ---
 
 <details>
@@ -340,6 +341,8 @@ IMP.loadUI 함수를 호출해 페이팔 결제 버튼을 렌더링하면 구매
   (관련 이미지 첨부)
 
 - bypass?: object
+
+  결제창 호출시, PG사로 bypass 하는 값
 
   - paypal_v2?: object
 

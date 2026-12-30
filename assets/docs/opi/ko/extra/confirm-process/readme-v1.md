@@ -53,9 +53,7 @@ versionVariants:
 
 기술지원 메일(<tech.support@portone.io>)로 **고객사 식별코드**를 기재하여 메일 발송
 
-(이미지 첨부: 포트원 콘솔 내 고객사 식별코드 확인 예시)
-
-포트원 콘솔 로그인 후 \[결제연동] → \[식별코드 ・ API Keys] → \[V1 API] 페이지에서 확인할 수 있습니다.
+포트원 콘솔 로그인 후 \[결제 연동] → \[연동 정보] → [식별코드 ・ API Keys](https://admin.portone.io/integration-v2/manage/api-keys) → \[V1 API] 페이지에서 확인할 수 있습니다.
 
 </div>
 

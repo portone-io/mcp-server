@@ -3,6 +3,7 @@ title: 헥토파이낸셜 해외결제
 description: 헥토파이낸셜 해외결제 결제 연동 방법을 안내합니다.
 targetVersions:
   - v2
+targetPg: hecto_global
 ---
 
 ## 채널 설정하기
@@ -63,26 +64,31 @@ function requestPayment() {
 
   **상점 아이디**
 
-  포트원 계정에 생성된 상점을 식별하는 고유한 값으로 관리자 콘솔에서 확인할 수 있습니다.
+  포트원 계정에 생성된 상점을 식별하는 고유한 값으로 [관리자 콘솔 > 연동 정보](https://admin.portone.io/integration-v2/manage/channel) 우측 상단에서 확인할 수 있습니다.
 
 - paymentId: string
 
-  **고객사 주문 고유 번호**
+  **결제 ID**
 
-  고객사에서 채번하는 주문 고유 번호로 매번 고유하게 채번되어야 합니다.
+  고객사에서 결제마다 고유한 ID를 정합니다.
+
+  이미 결제 완료된 `paymentId`로 결제를 요청하는 경우 실패합니다.
 
 - orderName: string
 
   **주문명**
 
-  주문명으로 고객사에서 자유롭게 입력합니다.
-  UTF-8 기준 최대 128Byte까지 허용합니다.
+  헥토파이낸셜 해외결제에서는 UTF-8 기준 최대 128바이트까지 입력할 수 있습니다.
 
 - channelKey: string
 
   **채널 키**
 
-  포트원 콘솔 내 \[연동 관리] > \[연동 정보] > \[채널 관리] 화면에서 채널 추가 시 생성되는 값입니다. 결제 호출 시 채널을 지정할 때 사용됩니다.
+  포트원에 등록된 결제 채널 중 하나를 지정합니다.
+
+  [관리자 콘솔 > 연동 정보](https://admin.portone.io/integration-v2/manage/channel)에서 채널 연동 후 채널 키를 확인할 수 있습니다.
+
+  채널 키와 채널 그룹 ID 중 하나를 지정해야 합니다.
 
 - totalAmount: number
 
@@ -93,76 +99,84 @@ function requestPayment() {
   해외 통화의 경우 통화의 최소 단위(minor unit)를 기준으로 합니다. 예를 들어, USD의 최소 단위는 센트(0.01 USD)이므로, 6 USD의 경우 100배하여 600으로 입력합니다.
 
   최소 단위는 [ISO 4217](https://www.iso.org/iso-4217-currency-codes.html)에 표준화된 것을 기준으로 합니다.
-
   - KRW: 1배
   - USD: 100배
   - JPY: 1배
 
 - currency: string
 
-  **결제 통화 코드**
+  **결제 통화**
 
-  헥토파이낸셜에서 발급받은 상점 아이디에 설정된 통화 코드를 입력합니다.
+  원화 결제 시 `KRW`입니다.
 
-  - ISO 4217 통화 코드
-  - [ISO 4217](https://en.wikipedia.org/wiki/ISO_4217)
+  헥토파이낸셜 해외결제에서는 발급받은 상점 아이디에 설정된 통화를 입력합니다.
 
 - payMethod: string
 
   **결제수단 구분코드**
 
-  결제 호출 시 결제수단을 지정할 때 사용됩니다.
+  PG사별 지원되는 결제수단이 모두 상이합니다.
 
-  - 신용카드 : `CARD`
-  - 간편 결제 : `EASY_PAY`
+  [각 PG사별 결제 연동 가이드](https://developers.portone.io/opi/ko/integration/pg/v2/readme?v=v2)를 참고하세요
+
+  헥토파이낸셜 해외결제에서 지원하는 결제수단은 아래와 같습니다.
+  - 카드: `CARD`
+  - 간편결제: `EASY_PAY`
 
 - easyPay?: object
 
-  **간편 결제 시 파라미터**
+  **간편결제 설정**
+
+  `payMethod`가 `EASY_PAY`일 때 사용합니다.
 
   - easyPayProvider: string
 
-    **간편 결제 수단**
+    **간편결제 UI 직접 호출**
 
-    - auPAY : `AUPAY`
-    - PayPay : `PAYPAY`
-    - 라쿠텐페이 : `RAKUTENPAY`
-    - Merpay : `MERPAY`
-    - 애플페이 : `APPLEPAY`
-    - 구글페이 : `GOOGLE_PAY`
+    PG 제휴 간편결제의 UI를 직접 호출하기 위해, 간편결제 서비스를 지정합니다.
+
+    헥토파이낸셜 해외결제에서 지원하는 간편결제는 아래와 같습니다.
+    - `AUPAY` (auPAY)
+    - `PAYPAY` (PayPay)
+    - `RAKUTENPAY` (라쿠텐페이)
+    - `MERPAY` (Merpay)
+    - `APPLEPAY` (애플페이)
+    - `GOOGLE_PAY` (구글페이)
 
 - customer: object
 
-  **고객 정보**
+  **구매자 정보**
 
-  구매자 고유 ID는 필수 입력 항목입니다.
+  헥토파이낸셜 해외결제에서는 구매자 ID가 필수입니다.
 
   - customerId: string
 
-    **구매자 고유 ID**
+    **구매자 ID**
 
-    고객사가 구매자를 특정하기 위해 채번한 고유 번호입니다.
-    UTF-8 기준 최대 50Byte까지 허용합니다.
+    고객사에서 구매자를 식별하기 위해 정한 고유한 ID입니다.
 
+    헥토파이낸셜 해외결제에서는 필수입니다. UTF-8 기준 최대 50바이트입니다.
   - email?: string
 
-    **구매자 이메일**
+    **구매자 이메일 주소**
 
-    UTF-8 기준 최대 60Byte까지 허용합니다.
+    올바른 형식의 이메일 주소여야 합니다.
 
+    헥토파이낸셜 해외결제에서는 UTF-8 기준 최대 60바이트입니다.
   - firstName?: string
 
-    **구매자 이름**
+    **구매자 성이 아닌 이름**
 
-    구매자 이메일을 입력하는 경우 필수 항목입니다.
-    UTF-8 기준 최대 32Byte까지 허용합니다.
+    `fullName` 없이 `firstName`을 입력하는 경우 `lastName`도 함께 입력해야 합니다.
 
+    헥토파이낸셜 해외결제에서는 구매자 이메일 주소를 입력하는 경우 필수입니다. UTF-8 기준 최대 32바이트입니다.
   - lastName?: string
 
     **구매자 성**
 
-    구매자 이메일을 입력하는 경우 필수 항목입니다.
-    UTF-8 기준 최대 32Byte까지 허용합니다.
+    `fullName` 없이 `lastName`을 입력하는 경우 `firstName`도 함께 입력해야 합니다.
+
+    헥토파이낸셜 해외결제에서는 구매자 이메일 주소를 입력하는 경우 필수입니다. UTF-8 기준 최대 32바이트입니다.
 
 - storeDetails: object
 
@@ -172,14 +186,13 @@ function requestPayment() {
 
     **사업자명 (상호)**
 
-    헥토파이낸셜에 상점명으로 전달됩니다.
-    UTF-8 기준 최대 100Byte까지 허용합니다.
+    헥토파이낸셜 해외결제에서 상점 이름으로 전달됩니다. UTF-8 기준 최대 100바이트까지 허용합니다.
 
 - merpayCategoryId?: string
 
   **Merpay 상품 카테고리 ID**
 
-  Merpay 결제 시 필수 항목입니다.
+  Merpay 결제 시 필수입니다.
 
   상품 카테고리 ID는 [GMO Payment Gateway 문서](https://docs.gmo-pg.com/mulpay/docs/payment-method/wallet/merpay/itemcategoryid)에서 `プロトコルタイプ・リンクタイプ Plus` 탭을 참고하시면 됩니다.
 

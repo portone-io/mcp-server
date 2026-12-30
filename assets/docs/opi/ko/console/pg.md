@@ -9,12 +9,8 @@ targetVersions:
 
 ## PG 설정하기
 
-추가 설정이 필요한 PG설정정보를 아래와 같이 설정해 주세요.
-
-[포트원 관리자 콘솔](https://admin.portone.io/) > 결제 연동 > 테스트/실 연동 > 실 연동 또는 테스트
-연동 선택 > PG사 / PG 모듈 선택 > \[+추가] 클릭
-
-(관련 이미지 첨부)
+추가로 사용할 결제대행사가 있다면 [결제 채널 관리 가이드](https://developers.portone.io/opi/ko/console/guide/channel-manage?v=v1)를 따라 채널을 추가하세요.
+실제 결제용과 테스트용 중 필요한 연동 환경을 선택하세요.
 
 ## 특정 PG사의 결제창 열기 <a href="#pg" id="pg" />
 

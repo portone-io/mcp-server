@@ -20,7 +20,8 @@ targetVersions:
 
 <div class="hint" data-style="warning">
 
-구독 결제는 V2 연동에서만 사용할 수 있으며, 결제수단은 카드 빌링키와 페이팔 빌링키를 지원합니다.
+구독 결제는 V2 연동에서만 사용할 수 있으며, 카드·간편결제·페이팔 빌링키를 지원합니다.
+결제수단별로 [지원하는 결제대행사](https://developers.portone.io/opi/ko/extra/subscription/integration#지원-결제대행사)를 확인해 주세요.
 
 </div>
 

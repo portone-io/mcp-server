@@ -32,7 +32,7 @@ searchTags:
 
 ##### **2. API 호출 후 응답**
 
-##### API 호출하시면 매출전표 URL을 나타내는 receipt\_url 파라미터가 응답됩니다.
+##### API 호출하시면 매출전표 URL을 나타내는 receipt_url 파라미터가 응답됩니다.
 
 - 결제정보 조회 API : GET /payments/`{imp_uid}`
 - 결제정보 조회 API : GET /payments/`{imp_uid}`

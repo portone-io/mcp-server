@@ -89,7 +89,7 @@ const getPaymentAmount = (discountScheme, amount) => {
 
 const orderAmount = getOrderAmount();
 const response = await fetch(
-  `https://api.portone.io/promotions/${promotionId}`,
+  `https://api.portone.io/promotions/${encodeURIComponent(promotionId)}`,
   {
     method: "GET",
     headers: {
@@ -224,11 +224,11 @@ PortOne.requestPayment({
 
     **카드 다이렉트 호출**
 
-  - code?: string
+    - code?: string
 
-    **카드사 코드**
+      **카드사 코드**
 
-    카드 다이렉트 호출 시 [카드사 코드](https://developers.portone.io/opi/ko/support/code-info/card-code) 문서를 참조하여 프로모션과 동일한 카드사로 지정해야 합니다.
+      카드 다이렉트 호출 시 [카드사 코드](https://developers.portone.io/opi/ko/support/code-info/card-code) 문서를 참조하여 프로모션과 동일한 카드사로 지정해야 합니다.
 
 <!-- VERSION-SPECIFIC: V1 ONLY CONTENT END -->
 
@@ -236,16 +236,15 @@ PortOne.requestPayment({
 
 - promotionId?: string
 
-  **프로모션 ID**
+  **프로모션 아이디**
 
-  관리자 콘솔의 \[프로모션] 메뉴에서 확인할 수 있습니다.
+  포트원의 프로모션 기능 이용시 지정합니다.
 
-  프로모션 ID 지정 및 카드 다이렉트 방식으로 결제창을 호출하면, 프로모션 내 설정된 할인 조건 및 금액에 따라
-  할인 금액이 적용되어 결제가 진행됩니다.
+  관리자 콘솔의 \[프로모션] 메뉴에서 확인할 수 있습니다. 프로모션 ID를 지정하고 카드 다이렉트 방식으로 결제창을 호출하면, 프로모션에 설정된 할인 조건과 금액에 따라 할인이 적용됩니다.
 
 - card?: object
 
-  **카드 정보**
+  **카드 결제 설정**
 
   - cardCompany?: string
 

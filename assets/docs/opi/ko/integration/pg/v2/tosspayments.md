@@ -3,6 +3,7 @@ title: 토스페이먼츠
 description: 토스페이먼츠 결제 연동 방법을 안내합니다.
 targetVersions:
   - v2
+targetPg: toss
 versionVariants:
   v1: /opi/ko/integration/pg/v1/newtoss/readme
 ---
@@ -108,7 +109,7 @@ function requestSubscriptionRegistration() {
 ## API 빌링키 발급 및 예약/반복 결제 요청하기
 
 빌링키를 발급하기 위해서는 `POST /billing-keys`를 이용하여 빌링키 발급 요청을 해야합니다. 이후
-발급된 빌링키로 예약/반복 결제를 하기위해 `POST /payments/${PAYMENT_ID_HERE}/schedules` 를 이용하여
+발급된 빌링키로 예약/반복 결제를 하기위해 `POST /payments/{paymentId}/schedule` 를 이용하여
 결제를 예약합니다.
 
 <div class="tabs-container">
@@ -149,7 +150,7 @@ const issueResponse = await axios({
 async function schedulePayment() {
   // 포트원 결제 예약 API 호출
   const response = await axios({
-    url: `https://api.portone.io/payments/${encodeURIComponent(PAYMENT_ID_HERE)}/schedules`,
+    url: `https://api.portone.io/payments/${encodeURIComponent(PAYMENT_ID_HERE)}/schedule`,
     method: "post",
     headers: { Authorization: `PortOne ${PORTONE_API_SECRET}` },
     data: {
@@ -180,45 +181,66 @@ async function schedulePayment() {
 
 - storeId: string
 
-  **상점 ID**
+  **상점 아이디**
 
-  고객사의 상점을 식별하는 고유한 값입니다.
-
+  포트원 계정에 생성된 상점을 식별하는 고유한 값으로 [관리자 콘솔 > 연동 정보](https://admin.portone.io/integration-v2/manage/channel) 우측 상단에서 확인할 수 있습니다.
 - paymentId: string
 
   **결제 ID**
 
-  고객사가 채번하는 주문 고유 번호로 매번 고유하게 채번되어야 합니다.
+  고객사에서 결제마다 고유한 ID를 정합니다.
 
+  이미 결제 완료된 `paymentId`로 결제를 요청하는 경우 실패합니다.
+
+  토스페이먼츠에서는 6\~64자의 영문 대소문자, 숫자, 특수문자 `-`, `_`, `=`를 사용할 수 있습니다.
 - orderName: string
 
   **주문명**
 
-  고객사에서 자유롭게 입력합니다.
-
+  토스페이먼츠에서는 최대 100자까지 입력할 수 있습니다.
 - channelKey: string
 
   **채널 키**
 
-  콘솔의 결제 연동 메뉴에 표시되는 채널 키를 입력해야 합니다.
+  포트원에 등록된 결제 채널 중 하나를 지정합니다.
 
+  [관리자 콘솔 > 연동 정보](https://admin.portone.io/integration-v2/manage/channel)에서 채널 연동 후 채널 키를 확인할 수 있습니다.
+
+  채널 키와 채널 그룹 ID 중 하나를 지정해야 합니다.
 - totalAmount: number
 
   **결제 금액**
 
-  결제를 원하는 통화(`currency`)별 scale factor(소수점 몇 번째 자리까지 유효한지)를 고려한 정수로 입력합니다.
+  결제 금액을 정수로 나타냅니다.
 
+  해외 통화의 경우 통화의 최소 단위(minor unit)를 기준으로 합니다. 예를 들어, USD의 최소 단위는 센트(0.01 USD)이므로, 6 USD의 경우 100배하여 600으로 입력합니다.
+
+  최소 단위는 [ISO 4217](https://www.iso.org/iso-4217-currency-codes.html)에 표준화된 것을 기준으로 합니다.
+  - KRW: 1배
+  - USD: 100배
+  - JPY: 1배
 - currency: string
 
   **결제 통화**
 
-  원화 결제를 원할 시 `KRW`로 입력합니다.
+  원화 결제 시 `KRW`입니다.
 
+  토스페이먼츠는 `KRW`만 지원합니다. 페이팔 결제에서는 `USD`만 지원합니다.
 - payMethod: string
 
-  **결제수단 코드**
+  **결제수단 구분코드**
 
-  결제수단을 구분하는 코드입니다. 원하는 결제수단 값을 입력해야 합니다.
+  PG사별 지원되는 결제수단이 모두 상이합니다.
+
+  [각 PG사별 결제 연동 가이드](https://developers.portone.io/opi/ko/integration/pg/v2/readme?v=v2)를 참고하세요
+
+  토스페이먼츠에서 지원하는 결제수단은 아래와 같습니다. 휴대폰 소액결제, 간편결제, 상품권 결제는 별도 계약이 필요합니다.
+  - 카드: `CARD`
+  - 실시간 계좌이체: `TRANSFER`
+  - 가상계좌: `VIRTUAL_ACCOUNT`
+  - 휴대폰 소액결제: `MOBILE`
+  - 상품권: `GIFT_CERTIFICATE`
+  - 간편결제: `EASY_PAY`
 
 ## 유의할 파라미터 - SDK
 
@@ -253,150 +275,231 @@ async function schedulePayment() {
 
 - easyPay?: object
 
-  **간편결제 파라미터**
+  **간편결제 설정**
+
+  `payMethod`가 `EASY_PAY`일 때 사용합니다.
 
   - easyPayProvider?: string
 
-    **간편결제사**
+    **간편결제 UI 직접 호출**
 
-    간편결제 결제 요청 시, 사용하고자 하는 간편 결제사에 따라 아래 값 중 하나를 입력합니다.
+    PG 제휴 간편결제의 UI를 직접 호출하기 위해, 간편결제 서비스를 지정합니다.
 
-    - 페이코 : `PAYCO`
-    - 삼성페이 : `SAMSUNGPAY`
-    - SSG페이 : `SSGPAY`
-    - 카카오페이 : `KAKAOPAY`
-    - 네이버페이 : `NAVERPAY`
-    - L페이 : `LPAY`
-    - 토스페이 : `TOSSPAY`
-    - 애플페이 : `APPLEPAY`
-    - 페이팔 : `PAYPAL`
+    토스페이먼츠에서 지원하는 간편결제는 아래와 같습니다.
+    - `PAYCO` (페이코)
+    - `SAMSUNGPAY` (삼성페이)
+    - `APPLEPAY` (애플페이)
+    - `SSGPAY` (SSG페이)
+    - `KAKAOPAY` (카카오페이)
+    - `NAVERPAY` (네이버페이)
+    - `LPAY` (L페이)
+    - `TOSSPAY` (토스페이)
+    - `PAYPAL` (페이팔)
 
 - giftCertificate?: object
 
-  **상품권 결제 파라미터**
+  **상품권 결제 설정**
+
+  `payMethod`가 `GIFT_CERTIFICATE`일 때 사용합니다.
 
   - giftCertificateType?: string
 
-    **상품권 종류**
-
-    상품권 결제 요청 시, 사용하고자 하는 상품권 종류에 따라 아래 값 중 하나를 입력합니다.
-
-    - 도서문화상품권 : `BOOKNLIFE`
-    - 스마트문상 ((구)게임문화상품권) : `SMART_MUNSANG`
-    - 컬쳐랜드 문화상품권 : `CULTURELAND`
+    토스페이먼츠, KG이니시스에서 지원하는 상품권은 아래와 같습니다. 토스페이먼츠에서는 필수이며, KG이니시스에서는 모바일 환경에서 필수입니다.
+    - `BOOKNLIFE` (도서문화상품권)
+    - `SMART_MUNSANG` (스마트문상, (구)게임문화상품권)
+    - `CULTURELAND` (컬쳐랜드 문화상품권)
 
 - paymentId: string
 
   **결제 ID**
 
-  토스페이먼츠를 사용하는 경우 영문 대소문자, 숫자, 특수문자(`-`, `_`)만 허용되며, 6자 이상 64자 이하만 가능합니다.
+  고객사에서 결제마다 고유한 ID를 정합니다.
+
+  이미 결제 완료된 `paymentId`로 결제를 요청하는 경우 실패합니다.
+
+  토스페이먼츠에서는 6\~64자의 영문 대소문자, 숫자, 특수문자 `-`, `_`, `=`를 사용할 수 있습니다.
 
 - currency: string
 
-  **결제통화**
+  **결제 통화**
 
-  토스페이먼츠의 경우 원화(`KRW`) 결제가 기본이며, 페이팔 결제에선 `USD`만 허용됩니다. 그 외 통화는 에러를 리턴합니다.
+  원화 결제 시 `KRW`입니다.
+
+  토스페이먼츠는 `KRW`만 지원합니다. 페이팔 결제에서는 `USD`만 지원합니다.
 
 - country?: string
 
-  **국가 코드**
+  **국가**
 
-  페이팔 결제 시 필수입니다. ISO 3166-1 alpha-2 형식의 국가 코드를 입력합니다.
+  [ISO 3166-1 alpha-2](https://en.wikipedia.org/wiki/ISO_3166-1_alpha-2) 코드입니다.
+
+  토스페이먼츠 페이팔 간편결제(`easyPay.easyPayProvider`가 `PAYPAL`)에서 필수입니다.
 
 - products?: object\[]
 
-  **구매 상품 상세 정보**
+  **구매 상품 정보**
 
-  페이팔 결제 시 사용합니다. 각 상품의 `amount × quantity` 합계는 `totalAmount`와 반드시 일치해야 하며, 일치하지 않으면 에러가 리턴되고 결제창이 호출되지 않습니다.
+  토스페이먼츠 페이팔 결제 시 사용합니다. 각 상품의 `amount × quantity` 합계가 `totalAmount`와 일치해야 하며, 일치하지 않으면 오류가 반환되고 결제창이 호출되지 않습니다.
+
+  ```json
+  [
+    { "id": "1666779119262", "name": "Blue Widget", "code": "WIDGET_BLUE", "amount": 2999, "quantity": 1 },
+    { "id": "1666779134572", "name": "Red Hat", "code": "HAT_RED", "amount": 1500, "quantity": 1 }
+  ]
+  ```
 
   - id: string
 
     **상품 ID**
 
-    각 항목을 고유하게 식별하는 값입니다.
-
+    상품 정보의 각 항목을 고유하게 식별하는 값입니다.
   - name: string
 
     **상품명**
-
   - amount: number
 
     **상품 단위 가격**
 
-    정수로 입력합니다. 해외 통화의 경우 [ISO 4217](https://www.iso.org/iso-4217-currency-codes.html)의 최소 단위(minor unit)를 기준으로 합니다. (예: USD는 100배 — `$2.99` → `299`)
+    상품의 단위당 가격을 정수로 나타냅니다.
 
+    해외 통화의 경우 통화의 최소 단위(minor unit)를 기준으로 합니다. 예를 들어, USD의 최소 단위는 센트(0.01 USD)이므로, 6 USD의 경우 100배하여 600으로 입력합니다.
+
+    최소 단위는 [ISO 4217](https://www.iso.org/iso-4217-currency-codes.html)에 표준화된 것을 기준으로 합니다.
+    - KRW: 1배
+    - USD: 100배
+    - JPY: 1배
   - quantity: number
 
     **상품 수량**
-
   - description: string
 
     **상품 설명**
 
-  ```json
-  [
-    {
-      "id": "1666779119262",
-      "name": "Blue Widget",
-      "code": "WIDGET_BLUE",
-      "amount": 2999,
-      "quantity": 1
-    },
-    {
-      "id": "1666779134572",
-      "name": "Red Hat",
-      "code": "HAT_RED",
-      "amount": 1500,
-      "quantity": 1
-    }
-  ]
-  ```
+    토스페이먼츠 페이팔 결제 시 사용합니다.
 
 - isCulturalExpense?: boolean
 
   **문화비 지출 여부**
 
-  문화비(도서, 공연, 박물관 등) 지출 여부를 구분하고자 할 때 입력합니다.
+  도서, 공연, 박물관 등 문화비 지출 여부
 
 - card?: object
 
-  **카드 결제 파라미터**
+  **카드 결제 설정**
 
   - installment?: object
 
-    **할부 결제 옵션**
+    **할부 설정**
+
+    신용카드 결제 시 할부 관련 설정을 제어합니다.
+
+    **사용 예시**
+
+    **3개월 고정 할부**
+
+    ```typescript
+    installment: {
+      monthOption: {
+        fixedMonth: 3
+      }
+    }
+    ```
+
+    **2\~6개월 할부 선택**
+
+    ```typescript
+    installment: {
+      monthOption: {
+        availableMonthList: [2, 3, 4, 5, 6]
+      }
+    }
+    ```
+
+    **무이자 할부 설정 (삼성카드 2,3개월)**
+
+    ```typescript
+    installment: {
+      freeInstallmentPlans: [{
+        cardCompany: 'SAMSUNG_CARD',
+        months: [2, 3]
+      }]
+    }
+    ```
+
+    **주의사항**
+
+    - 일반적으로 5만원 이상부터 할부가 가능합니다
+    - 1개월 할부는 일시불과 동일하게 처리됩니다
+    - 카드 다이렉트 호출 시 고정 할부만 가능한 PG사가 있습니다
+    - 무이자 할부는 가맹점이 수수료를 부담하는 방식입니다
+
+    토스페이먼츠, 스마트로에서 신용카드 할부를 이용하려면 별도 계약이 필요합니다.
 
     - monthOption?: object
 
-      **할부 개월 옵션**
+      **할부 개월 수 설정**
+
+      `fixedMonth`와 `availableMonthList` 중 하나만 입력합니다.
+
+      토스페이먼츠는 `fixedMonth`와 `availableMonthList`를 지원합니다. 일시불(`0`)과 2개월부터 12개월까지의 할부를 설정할 수 있습니다. `availableMonthList`를 사용하면 배열의 최댓값이 고객이 선택할 수 있는 최대 할부 개월 수가 됩니다.
 
       - fixedMonth?: number
 
-        **고정 할부 개월수**
+        **구매자가 선택할 수 없도록 고정된 할부 개월수**
 
-        토스페이먼츠의 경우 현대카드는 1만원, 그 외는 5만원 이상 결제에 대해서만 적용됩니다.
+        구매자가 할부 개월 수를 선택할 수 있도록 하려면 `availableMonthList`를 사용해주세요.
+
+        일시불은 `0`으로 설정합니다.
+
+        토스페이먼츠에서는 현대카드는 1만원, 그 외 카드는 5만원 이상 결제에만 적용됩니다.
 
 - bypass?: object
 
-  **결제대행사 전용 파라미터**
-
-  토스페이먼츠에서는 아래의 파라미터를 지원합니다.
+  **PG사 결제창 호출 시 PG사로 그대로 bypass할 값들의 모음**
 
   - tosspayments?: object
 
-    **토스페이먼츠 전용 bypass 컨테이너**
+    **토스페이먼츠 bypass 파라미터**
+
+    예시:
+
+    ```json
+    {
+      "tosspayments": {
+        "discountCode": "즉시 할인 코드(카드사 고유 번호)",
+        "useInternationalCardOnly": true,
+        "paypal": {
+          "shipping": {
+            "fullName": "John Smith",
+            "address": {
+              "country": "US",
+              "line1": "706 E Alisal St",
+              "area1": "CA",
+              "area2": "Salinas",
+              "postalCode": "93905"
+            }
+          },
+          "setTransactionContext": {
+            "sender_account_id": "10000600",
+            "sender_email": "john@example.com",
+            "sender_country_code": "US"
+          }
+        }
+      }
+    }
+    ```
 
     - discountCode?: string
 
       **즉시 할인 코드**
 
-      토스페이먼츠와 고객사 간의 계약에 따라 프로모션을 적용할 때 사용합니다. 카드사 고유 번호를 입력합니다.
+      토스페이먼츠와 고객사 간의 계약에 따라 결제수단에 프로모션을 적용할 때, 토스페이먼츠로부터 제공받은 코드(카드사 고유 번호)를 입력합니다.
 
     - useInternationalCardOnly?: boolean
 
       **해외 카드 전용 결제 여부**
 
-      `true`로 설정하면 해외 카드로만 결제가 가능하도록 제한합니다.
+      `true`로 설정하면 해외 카드로만 결제할 수 있습니다.
 
     - paypal?: object
 
@@ -424,33 +527,27 @@ async function schedulePayment() {
 
             **국가 코드**
 
-            ISO 3166-1 alpha-2 형식의 국가 코드를 입력합니다. (예: 미국 `"US"`, 한국 `"KR"`)
-            `address` 객체를 전달할 경우 반드시 입력해야 합니다.
-
+            배송지 국가의 ISO 3166-1 alpha-2 코드를 입력합니다. (예: 미국 `"US"`, 한국 `"KR"`) `address` 객체를 전달할 경우 반드시 입력해야 합니다.
           - line1?: string
 
             **주소 첫 번째 줄**
 
             도로명/번지 등 기본 주소를 입력합니다. (예: `"706 E Alisal St"`)
-
           - line2?: string
 
             **주소 두 번째 줄**
 
             동·호수, 빌딩명 등 상세 주소를 입력합니다. (예: `"Suite 200"`)
-
           - area1?: string
 
             **상위 행정구역**
 
             주(state) / 도(province) / 광역시 등 국가별 상위 행정구역을 입력합니다. (예: 미국 캘리포니아주 `"CA"`)
-
           - area2: string
 
             **도시(city) 명**
 
             도시명을 입력합니다. (예: `"Salinas"`)
-
           - postalCode?: string
 
             **우편번호**
@@ -464,32 +561,6 @@ async function schedulePayment() {
         페이팔의 부정 거래·결제 취소·환불 등 리스크 관리에 활용되는 자유 JSON 객체입니다. 결제 거래의 안전성과 신뢰성 확보를 위해 반드시 전달해야 합니다.
 
         업종별 권장 STC 키 정의는 [페이팔 STC 가이드](https://static.tosspayments.com/public/STC.pdf)를 참고해 업종(industry)에 맞는 파라미터를 추가합니다. 문서 표의 `Data Field Name` 컬럼 값을 객체의 key로, 같은 행의 `Description`에 부합하는 값을 객체의 value로 입력합니다.
-
-  ```json
-  {
-    "tosspayments": {
-      "discountCode": "즉시 할인 코드(카드사 고유 번호)",
-      "useInternationalCardOnly": true,
-      "paypal": {
-        "shipping": {
-          "fullName": "John Smith",
-          "address": {
-            "country": "US",
-            "line1": "706 E Alisal St",
-            "area1": "CA",
-            "area2": "Salinas",
-            "postalCode": "93905"
-          }
-        },
-        "setTransactionContext": {
-          "sender_account_id": "10000600",
-          "sender_email": "john@example.com",
-          "sender_country_code": "US"
-        }
-      }
-    }
-  }
-  ```
 
 ### 빌링키 발급 (`requestIssueBillingKey`)
 
@@ -762,15 +833,24 @@ async function schedulePayment() {
 
 - country: string
 
-  **국가 코드**
+  **국가**
 
-  ISO 3166-1 alpha-2 형식의 국가 코드를 입력합니다. (예: `"US"`) 구매자의 결제 국가를 의미하며, 미입력 시 결제가 거부됩니다.
+  [ISO 3166-1 alpha-2](https://en.wikipedia.org/wiki/ISO_3166-1_alpha-2) 코드입니다.
+
+  토스페이먼츠 페이팔 간편결제(`easyPay.easyPayProvider`가 `PAYPAL`)에서 필수입니다.
 
 - totalAmount: number
 
   **결제 금액**
 
-  USD 최소 단위(센트) 기준 정수로 입력합니다. (예: `$29.99` → `2999`)
+  결제 금액을 정수로 나타냅니다.
+
+  해외 통화의 경우 통화의 최소 단위(minor unit)를 기준으로 합니다. 예를 들어, USD의 최소 단위는 센트(0.01 USD)이므로, 6 USD의 경우 100배하여 600으로 입력합니다.
+
+  최소 단위는 [ISO 4217](https://www.iso.org/iso-4217-currency-codes.html)에 표준화된 것을 기준으로 합니다.
+  - KRW: 1배
+  - USD: 100배
+  - JPY: 1배
 
 - customer: object
 
@@ -821,31 +901,26 @@ async function schedulePayment() {
     **국가 코드**
 
     배송지 국가의 ISO 3166-1 alpha-2 코드를 입력합니다. (예: 미국 `"US"`, 한국 `"KR"`) `address` 객체를 전달할 경우 반드시 입력해야 합니다.
-
   - line1?: string
 
     **주소 첫 번째 줄**
 
     도로명/번지 등 기본 주소를 입력합니다. (예: `"706 E Alisal St"`)
-
   - line2?: string
 
     **주소 두 번째 줄**
 
     동·호수, 빌딩명 등 상세 주소를 입력합니다. (예: `"Suite 200"`)
-
   - area1?: string
 
     **상위 행정구역**
 
     주(state) / 도(province) / 광역시 등 국가별 상위 행정구역을 입력합니다. (예: 미국 캘리포니아주 `"CA"`)
-
   - area2: string
 
     **도시(city) 명**
 
     도시명을 입력합니다. (예: `"Salinas"`)
-
   - postalCode?: string
 
     **우편번호**

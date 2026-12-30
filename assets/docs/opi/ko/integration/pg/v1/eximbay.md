@@ -3,6 +3,7 @@ title: 엑심베이
 description: 엑심베이 결제 연동 방법을 안내합니다.
 targetVersions:
   - v1
+targetPg: eximbay
 ---
 
 ## 1. 엑심베이 채널 설정하기
@@ -91,7 +92,7 @@ IMP.request_pay(
 
 - name: string
 
-  **주문명**
+  주문명
 
 - buyer_name: string
 
@@ -99,7 +100,7 @@ IMP.request_pay(
 
 - buyer_email?: string
 
-  **구매자 이메일**
+  구매자 이메일 주소
 
 - buyer_tel: string
 
@@ -148,7 +149,7 @@ IMP.request_pay(
 
 - notice_url?: string | string\[]
 
-  **웹훅 수신 URL**
+  웹훅 URL
 
 - custom_data?: object
 

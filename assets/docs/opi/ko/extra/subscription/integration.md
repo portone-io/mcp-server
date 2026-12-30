@@ -207,7 +207,7 @@ await fetch("/api/subscription/complete", {
 
   **상점 아이디**
 
-  포트원 계정에 생성된 상점을 식별하는 고유한 값으로 관리자 콘솔에서 확인할 수 있습니다.
+  포트원 계정에 생성된 상점을 식별하는 고유한 값으로 [관리자 콘솔 > 연동 정보](https://admin.portone.io/integration-v2/manage/channel) 우측 상단에서 확인할 수 있습니다.
 
 - channelKey: string
 
@@ -218,49 +218,225 @@ await fetch("/api/subscription/complete", {
 
 - subscriptionId: string
 
-  **구독 아이디**
+  **구독 ID**
 
-  구독 사전 등록 API로 만든 구독의 아이디입니다.
+  결제수단을 등록할 구독의 ID입니다. 구독 사전 등록 API로 만든 구독의 ID를 입력합니다.
 
 - registrationSecret: string
 
   **구독 등록 비밀값**
 
-  구독 사전 등록 API 응답의 `registrationSecret`입니다. 구독 아이디와 맞지 않으면 구독 등록 창이 열리지 않습니다.
+  구독 사전 등록 API 응답의 `registrationSecret`입니다.
+  구독 ID와 짝이 맞아야 결제창이 열립니다. URL에 넣지 말고 결제 페이지 응답 본문으로 전달해 주세요.
 
 - billingKeyMethod?: string
 
-  **결제수단**
+  **빌링키 발급 수단**
 
-  `CARD` 또는 `PAYPAL`입니다. 미입력 시 `CARD`입니다. `PAYPAL`은 페이팔(RT) 채널에서만 사용할 수 있습니다.
+  지정하지 않으면 `CARD`입니다. `PAYPAL`은 페이팔(RT) 채널에서만 사용할 수 있습니다.
+
+  간편결제로 등록하려면 `EASY_PAY`를 지정합니다. [결제수단별 지원 채널](#지원-결제대행사)을 확인해 주세요.
+
+- easyPay?: object
+
+  **간편결제 옵션**
+
+  `billingKeyMethod`가 `EASY_PAY`일 때만 사용합니다.
+  PG사 제휴로 간편결제를 이용하는 경우(나이스페이먼츠 V2, KG이니시스 V2, KICC V2) `easyPayProvider`는 필수입니다.
+  KICC V2는 `availablePayMethods`도 필수입니다.
+
+  예를 들어 KICC V2 채널에서 네이버페이 카드로 등록하려면 요청에 다음 값을 포함합니다.
+
+  ```json
+  {
+    "billingKeyMethod": "EASY_PAY",
+    "issueId": "issue-0193c1a2",
+    "easyPay": {
+      "easyPayProvider": "NAVERPAY",
+      "availablePayMethods": ["CARD"]
+    }
+  }
+  ```
+
+  - easyPayProvider?: string
+
+    **간편결제 수단**
+
+    PG 제휴 간편결제로 빌링키를 발급할 간편결제 서비스를 지정합니다.
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['inicis'].includes(name) START -->
+
+    KG이니시스에서는 카카오페이(`KAKAOPAY`)만 지원합니다.
+
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['inicis'].includes(name) END -->
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['nice'].includes(name) START -->
+
+    나이스페이먼츠에서는 카카오페이(`KAKAOPAY`)와 네이버페이(`NAVERPAY`)를 지원합니다.
+
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['nice'].includes(name) END -->
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['kicc'].includes(name) START -->
+
+    KICC에서는 네이버페이(`NAVERPAY`)만 지원합니다.
+
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['kicc'].includes(name) END -->
+  - availablePayMethods?: string\[]
+
+    **노출을 허용할 결제 수단의 종류**
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['nice'].includes(name) START -->
+
+    나이스페이먼츠 네이버페이 빌링키 발급에서는 카드와 포인트 중 하나를 선택해야 합니다.
+
+    - `CARD`: 네이버페이 카드
+    - `CHARGE`: 네이버페이 포인트
+
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['nice'].includes(name) END -->
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['kicc'].includes(name) START -->
+
+    KICC 네이버페이 빌링키 발급에서는 반드시 입력해야 하며, 목록의 첫 번째 값만 사용됩니다.
+
+    - `CARD`: 네이버페이 카드
+    - `CHARGE`: 네이버페이 포인트·머니
+
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['kicc'].includes(name) END -->
+  - availableCards?: string\[]
+
+    **노출할 카드사 목록**
+
+    입력할 수 있는 카드사 코드는 결제 요청의 `card.cardCompany`와 같습니다.
 
 - issueId?: string
 
   **빌링 등록 주문 번호**
 
-  결제대행사에 주문 번호로 전달됩니다. 스마트로, 나이스정보통신, 웰컴페이먼츠는 필수입니다.
+  빌링키만 발급하는 경로에서 PG사에 주문 번호로 전달됩니다.
+  스마트로 V2, 나이스페이먼츠 V2, 웰컴페이먼츠는 필수입니다.
+  간편결제는 네이버페이, KG이니시스 V2, KICC V2도 필수입니다.
 
 - issueName?: string
 
   **빌링키 발급 주문명**
 
-  미입력 시 구독의 첫 회차 주문명을 사용합니다.
+  지정하지 않으면 구독의 첫 회차 주문명을 사용합니다.
 
 - redirectUrl?: string
 
-  **결과를 받을 주소**
+  **리디렉션 방식에서 결제 완료 후 이동할 URL**
 
-  결제대행사 페이지로 이동해 진행하는 리디렉션 방식에서 필수입니다. 대부분의 모바일 환경이 리디렉션 방식에 해당합니다.
+  결제사 페이지로 이동하여 진행하는 리디렉션 방식의 경우 필수로 설정해야 합니다. 대부분의 모바일 환경이 리디렉션 방식에 해당됩니다.
 
 - windowType?: object
 
-  **결제창 유형**
-
-  결제대행사에 따라 가능한 창 유형이 다릅니다. 미입력 시 결제대행사의 기본 창 방식을 따릅니다.
+  **환경 별 제공되는 결제/본인인증 창 유형**
+  - PG사에 따라 가능한 창 유형이 다릅니다.
+  - 전달되지 않았을 때 결정되는 기본 창이 다릅니다.
+  - 미입력 시, 해당 PG사의 기본 창 방식을 따릅니다.
 
 - locale?: string
 
-  **결제창 언어**
+  **UI 언어**
+
+  KG이니시스, NHN KCP, KICC, 스마트로, KSNET, 웰컴페이먼츠 (PC), 한국결제네트웍스, 엑심베이, Triple-A, 페이먼트월에서 설정 가능하며, PG마다 지원하는 언어 목록은 차이가 있습니다.
+  <!-- CONDITIONAL CONTENT pgName=(name) => ['kcp', 'kpn'].includes(name) START -->
+
+  지원하는 언어는 아래와 같습니다.
+
+  - 한국어: `KO_KR`
+  - 영어: `EN_US`
+
+  <!-- CONDITIONAL CONTENT pgName=(name) => ['kcp', 'kpn'].includes(name) END -->
+  <!-- CONDITIONAL CONTENT pgName=(name) => ['inicis'].includes(name) START -->
+
+  KG이니시스에서 지원하는 언어는 아래와 같습니다. 중국어(간체)는 PC 결제에서만 지원합니다.
+
+  - 한국어: `KO_KR`
+  - 영어: `EN_US`
+  - 중국어(간체): `ZH_CN`
+
+  <!-- CONDITIONAL CONTENT pgName=(name) => ['inicis'].includes(name) END -->
+  <!-- CONDITIONAL CONTENT pgName=(name) => ['kicc'].includes(name) START -->
+
+  KICC 국내 결제에서 지원하는 언어는 아래와 같습니다. 지원하지 않는 값을 입력하면 기본 언어로 결제창이 열립니다. 카드사, 간편결제사 또는 통신사의 결제창을 바로 호출하면 적용되지 않습니다.
+
+  - 한국어: `KO_KR`
+  - 영어: `EN_US`
+  - 일본어: `JA_JP`
+  - 중국어(중국 본토): `ZH_CN`
+  - 중국어(대만): `ZH_TW`
+
+  KICC 해외 결제에서 지원하는 언어는 아래와 같습니다. 기본값은 `ZH_CN`입니다.
+
+  - 중국어(중국 본토): `ZH_CN`
+  - 한국어: `KO_KR`
+  - 영어: `EN_US`
+  - 중국어(대만): `ZH_TW`
+
+  <!-- CONDITIONAL CONTENT pgName=(name) => ['kicc'].includes(name) END -->
+  <!-- CONDITIONAL CONTENT pgName=(name) => ['eximbay'].includes(name) START -->
+
+  엑심베이에서 지원하는 언어는 아래와 같습니다.
+
+  - 한국어: `KO_KR`
+  - 영어: `EN_US`
+  - 일본어: `JA_JP`
+  - 중국어(중국 본토): `ZH_CN`
+  - 중국어(대만): `ZH_TW`
+  - 태국어: `TH_TH`
+  - 베트남어: `VI_VN`
+
+  <!-- CONDITIONAL CONTENT pgName=(name) => ['eximbay'].includes(name) END -->
+  <!-- CONDITIONAL CONTENT pgName=(name) => ['paymentwall'].includes(name) START -->
+
+  페이먼트월에서 지원하는 언어는 아래와 같습니다.
+
+  - 한국어: `KO_KR`
+  - 영어: `EN_US`
+  - 일본어: `JA_JP`
+  - 중국어(중국 본토): `ZH_CN`
+  - 중국어(대만): `ZH_TW`
+  - 태국어: `TH_TH`
+  - 러시아어: `RU_RU`
+  - 베트남어: `VI_VN`
+  - 프랑스어: `FR_FR`
+  - 네덜란드어: `NL_NL`
+  - 스페인어: `ES_ES`
+  - 포르투갈어: `PT_PT`
+  - 독일어: `DE_DE`
+  - 이탈리아어: `IT_IT`
+  - 폴란드어: `PL_PL`
+  - 튀르키예어: `TR_TR`
+  - 스웨덴어: `SV_SE`
+  - 핀란드어: `FI_FI`
+  - 우크라이나어: `UK_UA`
+  - 그리스어: `EL_GR`
+  - 타갈로그어: `TL_PH`
+  - 힌디어: `HI_IN`
+  - 크로아티아어: `HR_HR`
+  - 리투아니아어: `LT_LT`
+  - 슬로베니아어: `SL_SI`
+  - 세르비아어: `SR_RS`
+  - 불가리아어: `BG_BG`
+  - 포르투갈어(브라질): `PT_BR`
+
+  <!-- CONDITIONAL CONTENT pgName=(name) => ['paymentwall'].includes(name) END -->
+  <!-- CONDITIONAL CONTENT pgName=(name) => ['triple_a'].includes(name) START -->
+
+  Triple-A에서 지원하는 언어는 아래와 같습니다.
+
+  - 영어: `EN_US`
+  - 중국어(중국 본토): `ZH_CN`
+  - 일본어: `JA_JP`
+  - 러시아어: `RU_RU`
+  - 베트남어: `VI_VN`
+  - 인도네시아어: `ID_ID`
+  - 프랑스어: `FR_FR`
+  - 네덜란드어: `NL_NL`
+  - 스페인어: `ES_ES`
+  - 포르투갈어: `PT_PT`
+  - 독일어: `DE_DE`
+  - 이탈리아어: `IT_IT`
+  - 폴란드어: `PL_PL`
+  - 현대 표준 아랍어: `AR_001`
+
+  <!-- CONDITIONAL CONTENT pgName=(name) => ['triple_a'].includes(name) END -->
 
 - productType?: string
 
@@ -276,14 +452,46 @@ await fetch("/api/subscription/complete", {
 
 ### 응답
 
-|필드                 |설명                                                                          |
-|---------------------|------------------------------------------------------------------------------|
-|`transactionType`    |항상 `SUBSCRIPTION_REGISTRATION`입니다.                                       |
-|`subscriptionId`     |구독 아이디입니다.                                                            |
-|`paymentId`          |첫 회차 결제의 결제 아이디입니다.                                             |
-|`billingKey`         |새로 발급된 빌링키입니다. 실패한 경우에도 빌링키 발급까지 끝났다면 전달됩니다.|
-|`code`, `message`    |실패한 경우에만 전달됩니다.                                                   |
-|`pgCode`, `pgMessage`|결제대행사가 오류 코드와 메시지를 내려준 경우 그대로 전달됩니다.              |
+`code`와 `message`는 구독 등록에 실패한 경우에만 전달됩니다.
+
+- transactionType: string
+
+  **트랜잭션 유형**
+
+  항상 `SUBSCRIPTION_REGISTRATION`입니다.
+- subscriptionId: string
+
+  **구독 ID**
+- paymentId?: string
+
+  **결제 ID**
+
+  첫 회차 결제의 결제 ID입니다.
+- billingKey?: string
+
+  **빌링키**
+
+  새로 발급된 빌링키입니다. 실패한 경우에도 빌링키 발급까지 완료되었다면 전달됩니다.
+- code?: string
+
+  **오류 코드**
+
+  실패한 경우 오류 코드입니다.
+- message?: string
+
+  **오류 메시지**
+
+  실패한 경우 오류 메시지입니다.
+- pgCode?: string
+
+  **PG 오류 코드**
+
+  실패한 경우 PG 오류 코드입니다. 결제대행사가 오류 코드를 내려준 경우 그대로 전달됩니다.
+- pgMessage?: string
+
+  **PG 오류 메시지**
+
+  실패한 경우 PG 오류 메시지입니다. 결제대행사가 오류 메시지를 내려준 경우 그대로 전달됩니다.
 
 리디렉션 방식에서는 위 응답 값이 `redirectUrl`에 쿼리 파라미터로 붙습니다.
 
@@ -459,21 +667,15 @@ await fetch(
 
 ## 지원 결제대행사
 
-구독 등록 SDK를 지원하는 결제대행사는 아래와 같습니다. 결제수단은 카드이며, 페이팔(RT)만 페이팔 계정을 등록합니다(`billingKeyMethod: "PAYPAL"`).
+구독 등록 SDK를 호출할 때 결제수단(`billingKeyMethod`)에 맞는 채널 키를 사용해 주세요.
 
-- 토스페이먼츠
-- 나이스정보통신
-- 스마트로
-- KG이니시스
-- NHN KCP
-- 한국결제네트웍스(KPN)
-- 웰컴페이먼츠
-- 갤럭시아머니트리
-- KG모빌리언스
-- KICC
-- 페이팔(RT)
-- 엑심베이
-- 페이레터 해외결제
+- 카드(`CARD`)는 토스페이먼츠, 나이스페이먼츠 V2, 스마트로, KG이니시스 V2, NHN KCP, 한국결제네트웍스(KPN),
+  웰컴페이먼츠, 갤럭시아머니트리, KG모빌리언스, KICC V2, 엑심베이, 페이레터 해외결제에서 지원합니다.
+
+- 간편결제(`EASY_PAY`)는 카카오페이, 네이버페이, 토스페이 V2, 토스 브랜드페이 채널에서 직접 등록할 수 있습니다.
+  나이스페이먼츠 V2, KG이니시스 V2, KICC V2 채널을 이용할 때는 `easyPay.easyPayProvider`로 간편결제사를 지정합니다.
+
+- 페이팔(`PAYPAL`)은 페이팔(RT) 채널에서 지원합니다.
 
 결제창에서 빌링키를 발급한 뒤 포트원이 그 빌링키로 첫 회차를 결제합니다(**등록 후 결제**).
 단, **엑심베이**와 **페이레터 해외결제**는 결제창 한 번으로 빌링키 발급과 첫 회차 결제를 함께 처리합니다(**등록과 함께 결제**).
@@ -486,4 +688,4 @@ await fetch(
 - 엑심베이, 페이레터 해외결제는 첫 회차 금액이 0원이면 사용할 수 없습니다.
 - 첫 회차 인보이스가 결제 실패(`FAILED`) 상태인 구독은 엑심베이, 페이레터 해외결제 채널로 다시 등록할 수 없습니다. 다른 채널로 다시 등록하거나 결제 재시도 API로 다시 결제해 주세요.
 - 엑심베이는 구독 결제 옵션의 언어(`paymentOptions.locale`)가 필수입니다. 사전 등록 때 넣지 않았다면 구독 등록 SDK를 호출하기 전에 구독 수정 API로 넣어 주세요.
-- 스마트로, 나이스정보통신, 웰컴페이먼츠는 `issueId`를 꼭 전달해 주세요.
+- 스마트로 V2, 나이스페이먼츠 V2, 웰컴페이먼츠에서는 `issueId`가 필수입니다. 간편결제로 등록할 때는 네이버페이, KG이니시스 V2, KICC V2에서도 필수입니다.

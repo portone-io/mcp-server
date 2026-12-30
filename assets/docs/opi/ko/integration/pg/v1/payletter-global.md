@@ -3,6 +3,7 @@ title: 페이레터 해외결제
 description: 페이레터 해외결제 연동 방법을 안내합니다.
 targetVersions:
   - v1
+targetPg: payletter_global
 ---
 
 ## 채널 설정하기
@@ -50,7 +51,7 @@ targetVersions:
 
 - name: string
 
-  **주문명**
+  주문명
 
 - amount: number
 
@@ -68,11 +69,11 @@ targetVersions:
 
 - buyer_name?: string
 
-  **구매자 이름**
+  구매자 이름
 
 - buyer_tel?: string
 
-  **구매자 연락처**
+  구매자 연락처
 
 - m_redirect_url?: string
 
@@ -80,13 +81,15 @@ targetVersions:
 
 - notice_url?: string | string\[]
 
-  **웹훅 수신 URL**
+  웹훅 URL
 
 - custom_data?: object
 
   **가맹점 커스텀 데이터**
 
 - bypass?: object
+
+  결제창 호출시, PG사로 bypass 하는 값
 
   - payletter_global?: object
 
@@ -142,7 +145,7 @@ targetVersions:
 
 - name: string
 
-  **주문명**
+  주문명
 
 - amount: number
 
@@ -164,11 +167,11 @@ targetVersions:
 
 - buyer_name?: string
 
-  **구매자 이름**
+  구매자 이름
 
 - buyer_tel?: string
 
-  **구매자 연락처**
+  구매자 연락처
 
 - m_redirect_url?: string
 
@@ -176,13 +179,15 @@ targetVersions:
 
 - notice_url?: string | string\[]
 
-  **웹훅 수신 URL**
+  웹훅 URL
 
 - custom_data?: object
 
   **가맹점 커스텀 데이터**
 
 - bypass?: object
+
+  빌링키 발급 및 결제 창 호출시, PG사로 bypass 하는 값
 
   - payletter_global?: object
 

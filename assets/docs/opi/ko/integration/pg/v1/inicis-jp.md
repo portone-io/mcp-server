@@ -3,6 +3,7 @@ title: KG이니시스 일본결제
 description: KG이니시스 일본결제 연동 방법을 안내합니다.
 targetVersions:
   - v1
+targetPg: inicis_jp
 ---
 
 ## 채널 설정하기
@@ -122,6 +123,8 @@ IMP.request_pay(
 **주요 파라미터 설명**
 
 - channelKey: string
+
+  V2 요청시의 Channel Key에 대응, 결제 채널 식별을 위한 값
 
 **채널키**
 
@@ -262,6 +265,8 @@ IMP.request_pay(
 
 - display?: object
 
+  **결제창 표시 옵션**
+
   - card_quota?: number\[]
 
     **카드 할부 개월수 리스트**
@@ -300,7 +305,7 @@ IMP.request_pay(
 
 - notice_url?: string | string\[]
 
-  **웹훅 수신 URL**
+  웹훅 URL
 
 - custom_data?: object
 
@@ -308,9 +313,15 @@ IMP.request_pay(
 
 - bypass?: object
 
+  결제창 호출시, PG사로 bypass 하는 값
+
   - inicis_jp?: object
 
+    이니시스 일본 bypass 파라미터
+
     - paymentUI?: object
+
+      결제창 UI 설정
 
       - colorTheme?: string
 
@@ -383,6 +394,8 @@ IMP.request_pay(
 
 - channelKey: string
 
+  V2 요청시의 Channel Key에 대응, 결제 채널 식별을 위한 값
+
 **채널키**
 
 결제를 진행할 채널을 지정합니다.
@@ -450,6 +463,8 @@ IMP.request_pay(
 
 - display?: object
 
+  **결제창 표시 옵션**
+
   - card_quota?: number\[]
 
     **카드 할부 개월수 리스트**
@@ -466,7 +481,7 @@ IMP.request_pay(
 
 - notice_url?: string | string\[]
 
-  **웹훅 수신 URL**
+  웹훅 URL
 
 - custom_data?: object
 
@@ -474,9 +489,15 @@ IMP.request_pay(
 
 - bypass?: object
 
+  결제창 호출시, PG사로 bypass 하는 값
+
   - inicis_jp?: object
 
+    이니시스 일본 bypass 파라미터
+
     - paymentUI?: object
+
+      결제창 UI 설정
 
       - colorTheme?: string
 

@@ -27,16 +27,12 @@ jobs:
         run: git clone --depth 1 https://github.com/portone-io/developers.portone.io.git "$RUNNER_TEMP/developers"
 
       - name: Clone help repo
-        shell: bash
-        run: |
-          auth="$(printf 'x-access-token:%s' "$HELP_REPO_PAT" | base64 -w0)"
-          printf '::add-mask::%s\n' "$auth"
-          GIT_AUTH_HEADER="Authorization: Basic $auth" \
-            git --config-env=http.https://github.com/.extraheader=GIT_AUTH_HEADER \
-            clone --depth 1 "https://github.com/${HELP_REPO}.git" "$RUNNER_TEMP/help"
-        env:
-          HELP_REPO: ${{ secrets.HELP_REPO }}
-          HELP_REPO_PAT: ${{ secrets.HELP_REPO_PAT }}
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: ${{ secrets.HELP_REPO }}
+          ssh-key: ${{ secrets.HELP_REPO_DEPLOY_KEY }}
+          path: .help
+          persist-credentials: false
 
       - name: Setup pnpm
         uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
@@ -53,7 +49,7 @@ jobs:
         run: pnpm update-docs
         env:
           DEVELOPERS_PORTONE_IO_PATH: ${{ runner.temp }}/developers
-          HELP_PORTONE_IO_PATH: ${{ runner.temp }}/help
+          HELP_PORTONE_IO_PATH: ${{ github.workspace }}/.help
 
       - name: Build
         run: pnpm build

@@ -11,7 +11,8 @@ versionVariants:
 
 <div class="hint" data-style="info">
 
-PG사 또는 결제수단에 따라서 반환되는 속성들이 상이합니다.
+`IMP.request_pay` 콜백에서 받는 필드는 PG사, 결제수단, 거래 유형과 처리 결과에 따라 다릅니다.
+`?`가 붙은 필드는 생략될 수 있습니다.
 
 </div>
 
@@ -28,7 +29,7 @@ PG사 또는 결제수단에 따라서 반환되는 속성들이 상이합니다
 
 </div>
 
-- success: boolean
+- success?: boolean
 
   **결제 성공여부**
 
@@ -40,29 +41,41 @@ PG사 또는 결제수단에 따라서 반환되는 속성들이 상이합니다
 
   </div>
 
-- error_code: string
+- imp_success?: boolean
+
+  **결제 성공 여부**
+
+  일부 PG사나 결제수단에서 `success` 대신 반환합니다.
+
+- error_code?: string
 
   **결제 실패코드**
 
   결제가 실패하는 경우 PG사 원천코드가 내려갑니다.
 
-- error_msg: string
+- error_msg?: string
 
   **결제 실패메세지**
 
   결제가 실패하는 경우 PG사 원천메세지가 내려갑니다.
 
-- imp_uid: string
+- imp_uid?: string | null
 
   **포트원 고유 결제번호**
 
   success가 false이고 사전 validation에 실패한 경우, imp_uid는 null일 수 있음
 
-- merchant_uid: string
+- merchant_uid?: string
 
   **주문번호**
 
-- pay_method: string
+- customer_uid?: string | null
+
+  **고객사가 지정한 빌링키**
+
+  빌링키 발급 결과에 포함될 수 있습니다.
+
+- pay_method?: string
 
   **결제수단 구분코드**
 
@@ -103,11 +116,17 @@ PG사 또는 결제수단에 따라서 반환되는 속성들이 상이합니다
 
   </details>
 
-- paid_amount: **number**
+- paid_amount?: number
 
   **결제금액**
 
-- status: string
+  통화에 따라 소수점이 포함될 수 있습니다.
+
+- currency?: string
+
+  **결제 통화**
+
+- status?: string
 
   **결제상태**
 
@@ -115,11 +134,11 @@ PG사 또는 결제수단에 따라서 반환되는 속성들이 상이합니다
   - `paid`(결제완료)
   - `failed`(신용카드 한도 초과, 체크카드 잔액 부족, 브라우저 창 종료 또는 취소 버튼 클릭 등 결제실패 상태)
 
-- name: string
+- name?: string
 
   **주문명**
 
-- pg_provider: string
+- pg_provider?: string
 
   **PG사 구분코드**
 
@@ -164,16 +183,18 @@ PG사 또는 결제수단에 따라서 반환되는 속성들이 상이합니다
 
   **간편결제 구분코드**
 
-  결제창에서 간편결제 호출시 결제 승인된 PG사 구분코드
+  PG사 결제창에서 선택한 간편결제사를 나타내는 코드입니다.
 
-  - [x] 일부 PG사 또는 간편결제로 결제가 발생되지 않은 경우 해당 파라미터는 생략됩니다.
+  `IMP.request_pay` 콜백에서는 이 값의 반환이 보장되지 않습니다.
+  간편결제사 정보가 필요하면 서버에서 [결제내역 단건조회 API](https://developers.portone.io/api/rest-v1/payment?v=v1#get%20%2Fpayments%2F%7Bimp_uid%7D)의
+  `emb_pg_provider`를 확인하세요. PG사나 결제수단에 따라 조회 결과에도 값이 없을 수 있습니다.
 
   <details>
 
   <summary>상세코드 확인하기</summary>
 
   - naverpay
-  - kakopay
+  - kakaopay
   - payco
   - samsungpay
   - ssgpay
@@ -186,39 +207,45 @@ PG사 또는 결제수단에 따라서 반환되는 속성들이 상이합니다
 
   </details>
 
-- pg_tid: string
+- pg_tid?: string
 
   **PG사 거래번호**
 
   PG사에서 거래당 고유하게 부여하는 거래번호입니다.
 
-- buyer_name: string
+- buyer_name?: string
 
   **주문자명**
 
-- buyer_email: string
+- buyer_email?: string
 
   **주문자 Email**
 
-- buyer_tel: string
+- buyer_tel?: string
 
   **주문자 연락처**
 
-- buyer_addr: string
+- buyer_addr?: string
 
   **주문자 주소**
 
-- buyer_postcode: string
+- buyer_postcode?: string
 
   **주문자 우편번호**
 
-- custom_data: string
+- custom_data?: JsonValue
 
-  **고객사 임의 지정 데이터**
+  **고객사가 지정한 부가 정보**
 
-- paid_at: string
+  `JsonValue`는 객체, 배열, 문자열, 숫자, 불리언 또는 `null`입니다.
+  예를 들어 요청에 `{ "orderId": 7 }`을 전달하면 콜백에서 객체로 받을 수 있습니다.
+  PG사와 결제 결과에 따라 이 필드가 생략되거나 값이 `null`일 수 있습니다.
 
-  **결제승인시각 (UNIX timestamp)**
+- paid_at?: number
+
+  **결제 승인 시각**
+
+  초 단위의 Unix 타임스탬프입니다. 승인 시각이 없으면 `0`이 반환될 수 있습니다.
 
   <div class="hint" data-style="info">
 

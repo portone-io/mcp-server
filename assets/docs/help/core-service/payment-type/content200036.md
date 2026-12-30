@@ -33,6 +33,6 @@ datetime: 2024-09-24T05:40:12.616Z
 추가 계약 요청 후 나이스정보통신 담당자가 계약절차 및 계약서류 안내드릴 예정입니다. (약 3영업일 소요)
 
 - [PG 제휴 간편결제 이용 방법 보러가기 ↗](https://help-center-portone.vercel.app/content/hub-service-fee)
-- [나이스정보통신\_간편결제 연동 방법 ↗](https://help.portone.io/content/nice-easypay-hub-fee)
+- [나이스정보통신_간편결제 연동 방법 ↗](https://help.portone.io/content/nice-easypay-hub-fee)
 
 <Callout title="참고사항" content="나이스정보통신는 일반결제와 제휴 간편결제용 MID가 별도 발급되므로, 추가 설정하시어 pg파라미터에 MID를 지정하여 요청하도록 구현 부탁 드립니다." />

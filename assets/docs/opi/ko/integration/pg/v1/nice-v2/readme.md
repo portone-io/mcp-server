@@ -3,6 +3,7 @@ title: 나이스정보통신 (신모듈)
 description: 나이스정보통신 연동 방법을 안내합니다.
 targetVersions:
   - v1
+targetPg: nice
 versionVariants:
   v2: /opi/ko/integration/pg/v2/nice-v2
 ---
@@ -186,11 +187,11 @@ IMP.request_pay(
 
 - buyer_name?: string
 
-  **구매자 이름**
+  구매자 이름
 
 - buyer_email?: string
 
-  **구매자 이메일**
+  구매자 이메일 주소
 
 - buyer_tel: string
 
@@ -198,19 +199,19 @@ IMP.request_pay(
 
 - buyer_addr?: string
 
-  **구매자 주소**
+  구매자 주소
 
 - buyer_postcode?: string
 
-  **구매자 우편번호**
+  구매자 우편번호
 
 - tax_free?: number
 
-  **면세금액**
+  면세 금액
 
 - vat_amount?: number
 
-  **부가세**
+  부가세
 
 - vbank_due: string
 
@@ -259,7 +260,7 @@ IMP.request_pay(
 
 - confirm_url?: string
 
-  **Confirm process URL**
+  Confirm URL
 
 - custom_data?: object
 
@@ -286,6 +287,8 @@ IMP.request_pay(
   **나이스정보통신(신모듈) 전용 파라미터**
 
   - nice_v2?: object
+
+    (신)나이스페이먼츠 bypass 파라미터
 
     - LogoImage?: string
 
@@ -477,11 +480,11 @@ JS SDK를 가장 최신 버전으로 업그레이드 후 `channelKey` 파라미�
 
 - buyer_name?: string
 
-  **구매자 이름**
+  구매자 이름
 
 - buyer_email?: string
 
-  **구매자 이메일**
+  구매자 이메일 주소
 
 - buyer_tel: string
 
@@ -489,11 +492,11 @@ JS SDK를 가장 최신 버전으로 업그레이드 후 `channelKey` 파라미�
 
 - buyer_addr?: string
 
-  **구매자 주소**
+  구매자 주소
 
 - buyer_postcode?: string
 
-  **구매자 우편번호**
+  구매자 우편번호
 
 - customer_uid: string
 
@@ -515,7 +518,7 @@ JS SDK를 가장 최신 버전으로 업그레이드 후 `channelKey` 파라미�
 
 - notice_url?: string | string\[]
 
-  **웹훅 수신 URL**
+  웹훅 URL
 
 - custom_data?: object
 

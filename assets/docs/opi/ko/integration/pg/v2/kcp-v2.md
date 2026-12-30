@@ -3,6 +3,7 @@ title: NHN KCP
 description: NHN KCP 연동 방법을 안내합니다.
 targetVersions:
   - v2
+targetPg: kcp
 versionVariants:
   v1: /opi/ko/integration/pg/v1/nhn-kcp/readme
 ---
@@ -103,136 +104,169 @@ function requestPayment() {
 
   **상점 아이디**
 
-  포트원 계정에 생성된 상점을 식별하는 고유한 값으로 관리자 콘솔에서 확인할 수 있습니다.
+  포트원 계정에 생성된 상점을 식별하는 고유한 값으로 [관리자 콘솔 > 연동 정보](https://admin.portone.io/integration-v2/manage/channel) 우측 상단에서 확인할 수 있습니다.
 
 - paymentId: string
 
-  **고객사 주문 고유 번호**
+  **결제 ID**
 
-  고객사에서 채번하는 주문 고유 번호로 매번 고유하게 채번되어야 합니다. 이미 승인 완료된 `paymentId`로 결제를 시도하는 경우 에러가 발생합니다.
-  KCP의 경우 최대 40자 까지 허용합니다.
+  고객사에서 결제마다 고유한 ID를 정합니다.
+
+  이미 결제 완료된 `paymentId`로 결제를 요청하는 경우 실패합니다.
+
+  KCP에서는 40자 이하의 영문 대소문자, 숫자를 사용할 수 있습니다.
 
 - orderName: string
 
   **주문명**
 
-  주문명으로 고객사에서 자유롭게 입력합니다.
-  KCP의 경우 최대 100Byte까지 허용합니다.
+  NHN KCP에서는 최대 100바이트까지 입력할 수 있습니다.
 
 - channelKey: string
 
   **채널 키**
 
-  포트원 콘솔 내 \[연동 관리] > \[연동 정보] > \[채널 관리] 화면에서 채널 추가 시 생성되는 값입니다. 결제 호출 시 채널을 지정할 때 사용됩니다.
+  포트원에 등록된 결제 채널 중 하나를 지정합니다.
+
+  [관리자 콘솔 > 연동 정보](https://admin.portone.io/integration-v2/manage/channel)에서 채널 연동 후 채널 키를 확인할 수 있습니다.
+
+  채널 키와 채널 그룹 ID 중 하나를 지정해야 합니다.
 
 - totalAmount: number
 
   **결제 금액**
 
-  결제 금액으로 결제를 원하는 통화(currency)별 scale factor(소수점 몇번째 자리까지 유효한지)를 고려한 number 형식만 허용됩니다.
+  결제 금액을 정수로 나타냅니다.
+
+  해외 통화의 경우 통화의 최소 단위(minor unit)를 기준으로 합니다. 예를 들어, USD의 최소 단위는 센트(0.01 USD)이므로, 6 USD의 경우 100배하여 600으로 입력합니다.
+
+  최소 단위는 [ISO 4217](https://www.iso.org/iso-4217-currency-codes.html)에 표준화된 것을 기준으로 합니다.
+  - KRW: 1배
+  - USD: 100배
+  - JPY: 1배
 
 - currency: string
 
   **결제 통화**
 
-  결제통화로 원화 결제 시 `KRW`로 입력해야 합니다.
+  원화 결제 시 `KRW`입니다.
+
+  NHN KCP는 `KRW`와 `USD`를 지원합니다. `USD`는 별도 계약이 필요합니다.
 
 - payMethod: string
 
   **결제수단 구분코드**
 
-  결제 호출 시 결제수단을 지정할 때 사용됩니다.
+  PG사별 지원되는 결제수단이 모두 상이합니다.
 
-  - 신용카드 : `CARD`
-  - 실시간 계좌이체 : `TRANSFER`
-  - 가상계좌 : `VIRTUAL_ACCOUNT`
-  - 휴대폰 소액결제 : `MOBILE`
-  - 간편 결제 : `EASY_PAY`
+  [각 PG사별 결제 연동 가이드](https://developers.portone.io/opi/ko/integration/pg/v2/readme?v=v2)를 참고하세요
+
+  지원하는 결제수단은 아래와 같습니다.
+  - 카드: `CARD`
+  - 실시간 계좌이체: `TRANSFER`
+  - 가상계좌: `VIRTUAL_ACCOUNT`
+  - 휴대폰 소액결제: `MOBILE`
+  - 상품권: `GIFT_CERTIFICATE`
+  - 간편결제: `EASY_PAY`
 
 - customer?: object
 
-  **고객 정보**
+  **구매자 정보**
 
   - fullName?: string
 
     **구매자 전체 이름**
 
+    `fullName`이 사용되는 PG에서 `fullName`이 없고 `firstName`과 `lastName`이 있는 경우 `{firstName} {lastName}`이 대신 사용됩니다.
+    `fullName`과 `firstName`, `lastName`을 모두 입력하면 `fullName`을 사용합니다.
+
+    NHN KCP에 전달됩니다. 최대 30자입니다. 모바일에서 카드사 UI를 직접 호출할 경우 필수입니다.
   - firstName?: string
 
-    **구매자 이름**
+    **구매자 성이 아닌 이름**
 
+    `fullName` 없이 `firstName`을 입력하는 경우 `lastName`도 함께 입력해야 합니다.
   - lastName?: string
 
     **구매자 성**
 
+    `fullName` 없이 `lastName`을 입력하는 경우 `firstName`도 함께 입력해야 합니다.
   - phoneNumber?: string
 
-    **구매자 연락처**
+    **구매자 휴대전화 번호**
 
+    NHN KCP에 전달됩니다.
   - email?: string
 
-    **구매자 이메일**
+    **구매자 이메일 주소**
+
+    올바른 형식의 이메일 주소여야 합니다.
+
+    NHN KCP에 전달됩니다. PC에서 카드사 UI를 직접 호출할 경우 필수입니다.
 
 - bypass?: oneof object
 
-  **PG사 결제창 호출 시 PG사로 그대로 bypass할 파라미터들의 모음**
+  **PG사 결제창 호출 시 PG사로 그대로 bypass할 값들의 모음**
 
   - kcp_v2?: object
 
-    **KCP에서 제공하는 파라미터 모음**
+    **NHN KCP bypass 파라미터**
 
     - site_logo?: string
 
-      **결제창에 삽입할 메인 로고 url**
+      **결제창 로고 URL**
 
-      - 결제창 왼쪽 상단에 표시됩니다.
-      - 이미지 사이즈는 150\*50 미만으로 설정해야 하며, GIF, JPG 파일만 지원됩니다.
-
+      결제창 좌측 상단에 표시됩니다. 이미지 크기는 가로 150px, 세로 50px 미만이어야 하며, GIF, JPG 파일만 지원합니다.
     - skin_indx?: integer
 
       **결제창 색상**
 
-      - PC로 결제창 호출 시 결제창 색상을 변경합니다.
-      - 1\~12까지 설정 가능합니다.
-
+      PC로 결제창을 호출할 때 결제창 색상을 변경합니다. `1`부터 `12`까지 설정할 수 있습니다.
+      - 1: 청색 (#207bba, 기본값)
+      - 2: 자주색 (#b52ecb)
+      - 3: 갈색 (#9a6d3f)
+      - 4: 분홍색 (#e41f7d)
+      - 5: 남색 (#284c8c)
+      - 6: 청록색 (#319cb9)
+      - 7: 황토색 (#a77f1d)
+      - 8: 주황색 (#b2b2b2)
+      - 9: 초록색 (#3cc871)
+      - 10: 다홍색 (#ee3b34)
+      - 11: 검은색 (#000000)
+      - 12: 은색 (#f4f4f4)
     - kcp_pay_title?: string
 
       **결제창 상단 문구**
 
-      - 결제창의 상단 문구를 변경합니다.
-
+      결제창의 상단에 `NHN KCP - 결제의 중심!` 대신 표시될 문구입니다.
     - shop_user_id?: string
 
-      **리스크 관리 조치를 위한 고객사 회원 ID**
+      **리스크 관리를 위한 고객사 회원 ID**
 
-      - KCP에서 부정거래를 신속하게 탐지하기 위한 파라미터입니다.
-      - 고객사에서 관리하는 구매자의 회원 ID를 입력합니다.
-      - 상품권, 휴대폰 결제 시 필수로 입력해야 합니다.
-
+      KCP에서 부정거래를 신속하게 탐지하기 위한 파라미터로, 고객사에서 관리하는 구매자의 회원 ID를 입력합니다. 상품권, 휴대폰 결제 시 필수입니다.
     - site_name?: string
 
-      **카드사 다이렉트 호출 시 결제창에 표기될 상호명**
+      **결제창에 표기될 상호명**
 
-      - PC의 경우 신한, 현대, 삼성, 농협, 하나, 외환, 롯데, 씨티, 우리카드사에 대해 다이렉트 호출 시 필수로 입력해야 합니다.
-      - 모바일의 경우 필수로 입력해야 합니다.
-
+      카드사 단독 노출(다이렉트 호출) 시 결제창에 표기됩니다.
+      - PC에서는 신한, 현대, 삼성, 농협, 하나, 외환, 롯데, 씨티, 우리카드를 단독 노출할 때 필수입니다.
+      - 모바일에서는 필수입니다.
     - disp_tax_yn?: string
 
-      **결제창 현금영수증 노출 여부**
+      **가상계좌 및 계좌이체 현금영수증 노출 여부**
 
-      - 결제창에서 현금영수증 노출 여부를 설정할 수 있습니다. 실시간 계좌이체 또는 가상계좌 결제 시 사용할 수 있습니다.
+      결제창에서 현금영수증 노출 여부를 설정합니다. 실시간 계좌이체 또는 가상계좌 결제 시 사용할 수 있습니다.
       - `Y`: 노출
       - `N`: 노출하지 않음
       - `R`: 소득공제로 노출
       - `E`: 지출증빙으로 노출
-
     - deli_term?: string
 
       **에스크로 결제 예상 배송 소요일**
 
-      - 에스크로 결제 시, 결제 상품의 예상 배송 소요일입니다. KCP측에서 에스크로 결제 사용 시 입력을 권장하고 있습니다.
-      - 미입력 시 '00'으로 입력됩니다.
-      - 입력 형식은 두 자리 수로 입력되어야 합니다. ex. 예상 배송 소요기간이 3일인 경우,`03`으로 입력
+      에스크로 결제 시 결제 상품의 예상 배송 소요일입니다. 에스크로 결제 시 입력을 권장합니다.
+      - 기본값은 `00`입니다.
+      - 항상 두 자리 수로 입력합니다. 예상 배송 소요기간이 3일이면 `03`으로 입력합니다.
 
 #### 예제
 
@@ -393,6 +427,7 @@ KCP의 경우 아래 간편결제 허브형을 지원합니다. `easyPay.easyPay
 - lpay: `LPAY`
 - 토스페이: `TOSSPAY`
 - 페이코: `PAYCO`
+- 로켓페이: `ROCKET_PAY`
 
 </details>
 
@@ -540,59 +575,106 @@ function requestIssueBillingKey() {
 
   **상점 아이디**
 
-  포트원 계정에 생성된 상점을 식별하는 고유한 값으로 관리자 콘솔에서 확인할 수 있습니다.
+  포트원 계정에 생성된 상점을 식별하는 고유한 값으로 [관리자 콘솔 > 연동 정보](https://admin.portone.io/integration-v2/manage/channel) 우측 상단에서 확인할 수 있습니다.
 
 - channelKey: string
 
   **채널 키**
 
-  포트원 콘솔 내 \[연동 관리] > \[연동 정보] > \[채널 관리] 화면에서 채널 추가 시 생성되는 값입니다. 결제 호출 시 채널을 지정할 때 사용됩니다.
+  포트원에 등록된 결제 채널 중 하나를 지정합니다.
+
+  [관리자 콘솔 > 연동 정보](https://admin.portone.io/integration-v2/manage/channel)에서 채널 연동 후 채널 키를 확인할 수 있습니다.
+
+  채널 키와 채널 그룹 ID 중 하나를 지정해야 합니다.
 
 - billingKeyMethod: string
 
-  **빌링키 발급수단**
+  **빌링키 발급 수단**
 
-  KCP는 빌링키 발급 수단으로 카드만을 지원하므로 해당 파라미터는 `CARD`로 고정해야 합니다.
+  갤럭시아머니트리, NHN KCP, 한국결제네트웍스, 페이레터, 스마트로, 웰컴페이먼츠는 카드(`CARD`)만 지원합니다.
 
 - issueId: string
 
   **빌링키 발급 건 고유 ID**
 
-  - 고객사에서 채번하여 사용해야 합니다.
+  고객사에서 채번하는 고유 번호입니다.
 
 - issueName: string
 
   **빌링키 발급 시 결제창에 표시되는 제목**
 
-  - 모바일 발급의 경우 필수 입력해야 합니다.
+  NHN KCP 모바일 빌링키 발급에서는 필수입니다.
 
 - customer?: object
 
-  **고객 정보**
+  **구매자 정보**
 
   - fullName?: string
 
     **구매자 전체 이름**
 
+    `fullName`이 사용되는 PG에서 `fullName`이 없고 `firstName`과 `lastName`이 있는 경우 `{firstName} {lastName}`이 대신 사용됩니다.
+    `fullName`과 `firstName`, `lastName`을 모두 입력하면 `fullName`을 사용합니다.
+
+    NHN KCP에 전달됩니다. 최대 30자입니다. 모바일에서 카드사 UI를 직접 호출할 경우 필수입니다.
   - firstName?: string
 
-    **구매자 이름**
+    **구매자 성이 아닌 이름**
 
+    `fullName` 없이 `firstName`을 입력하는 경우 `lastName`도 함께 입력해야 합니다.
   - lastName?: string
 
     **구매자 성**
 
+    `fullName` 없이 `lastName`을 입력하는 경우 `firstName`도 함께 입력해야 합니다.
   - phoneNumber?: string
 
-    **구매자 연락처**
+    **구매자 휴대전화 번호**
 
+    NHN KCP에 전달됩니다.
   - email?: string
 
-    **구매자 이메일**
+    **구매자 이메일 주소**
+
+    올바른 형식의 이메일 주소여야 합니다.
+
+    NHN KCP에 전달됩니다. PC에서 카드사 UI를 직접 호출할 경우 필수입니다.
 
 - offerPeriod?: object
 
-  **제공 기간**
+  **서비스 제공 기간**
+
+  range와 interval 중 하나를 입력해주세요.
+  - range: 제공 기간 범위
+  - interval: 제공 기간 주기
+
+  예1) 2023년 1월 1일 00시 00분 00초(KST) \~
+  ```js
+  range: {
+   from: '2023-01-01T00:00:00+09:00'
+  }
+  ```
+  예2) \~ 2023년 1월 1일 00시 00분 00초(KST)
+  ```js
+  range: {
+   to: '2023-01-01T00:00:00+09:00'
+  }
+  ```
+  예3) 2023년 1월 1일 00시 00분 00초(KST) \~ 2023년 12월 31일 23시 59분 59초(KST)
+  ```js
+  range: {
+   from: '2023-01-01T00:00:00+09:00',
+   to: '2023-12-31T23:59:59+09:00'
+  }
+  ```
+  예4) 30일 주기
+  `interval: '30d'`
+
+  예5) 6개월 주기
+  `interval: '6m'`
+
+  예6) 1년 주기
+  `interval: '1y'`
 
 - bypass?: oneof object
 
@@ -600,7 +682,7 @@ function requestIssueBillingKey() {
 
   - kcp_v2?: object
 
-    **KCP에서 제공하는 파라미터 모음**
+    **KCP bypass 파라미터**
 
     - batch_soc_choice?: 'percard' | 'cocard'
 
@@ -660,7 +742,7 @@ function requestSubscriptionRegistration() {
 
 ## API 수기(키인)결제 요청하기
 
-수기(키인) 결제 요청 시 `POST /payments/${PAYMENT_ID_HERE}/instant` API를 호출해야 합니다.
+수기(키인) 결제 요청 시 `POST /payments/{paymentId}/instant` API를 호출해야 합니다.
 
 KCP 기준으로 작성한 예시 코드는 아래와 같습니다.
 
@@ -671,7 +753,7 @@ KCP 기준으로 작성한 예시 코드는 아래와 같습니다.
 ```javascript
 // ... 수기(키인) 결제
 const issueResponse = await axios({
-  url: `https://api.portone.io/payments/${PAYMENT_ID_HERE}/instant`,
+  url: `https://api.portone.io/payments/${encodeURIComponent(PAYMENT_ID_HERE)}/instant`,
   method: "post",
   headers: { Authorization: `PortOne ${PORTONE_API_SECRET}` },
   data: {
@@ -710,7 +792,7 @@ const issueResponse = await axios({
 ```javascript
 // ... 수기(키인) 결제
 const issueResponse = await axios({
-  url: `https://api.portone.io/payments/${PAYMENT_ID_HERE}/instant`,
+  url: `https://api.portone.io/payments/${encodeURIComponent(PAYMENT_ID_HERE)}/instant`,
   method: "post",
   headers: { Authorization: `PortOne ${PORTONE_API_SECRET}` },
   data: {
@@ -1077,7 +1159,7 @@ const issueResponse = await axios({
 
 ## API 빌링키 단건 결제 요청하기
 
-발급된 빌링키로 단건 결제 요청 시 `POST /payments/${PAYMENT_ID_HERE}/billing-key` API를 호출해야 합니다.
+발급된 빌링키로 단건 결제 요청 시 `POST /payments/{paymentId}/billing-key` API를 호출해야 합니다.
 
 KCP 기준으로 작성한 예시 코드는 아래와 같습니다.
 
@@ -1087,7 +1169,7 @@ KCP 기준으로 작성한 예시 코드는 아래와 같습니다.
 
 ```ts
 const response = await axios({
-  url: `https://api.portone.io/payments/${PAYMENT_ID_HERE}/billing-key`,
+  url: `https://api.portone.io/payments/${encodeURIComponent(PAYMENT_ID_HERE)}/billing-key`,
   method: "post",
   headers: { Authorization: `PortOne ${PORTONE_API_SECRET}` },
   data: {
@@ -1189,7 +1271,7 @@ const response = await axios({
 
 ## API 빌링키 예약/반복 결제 요청하기
 
-예약 결제를 하기 위해서는 `POST /payments/${PAYMENT_ID_HERE}/schedule` 를 이용하여 결제를 예약합니다.
+예약 결제를 하기 위해서는 `POST /payments/{paymentId}/schedule` 를 이용하여 결제를 예약합니다.
 
 KCP 기준으로 작성한 예시 코드는 아래와 같습니다.
 
@@ -1199,7 +1281,7 @@ KCP 기준으로 작성한 예시 코드는 아래와 같습니다.
 
 ```ts
 const response = await axios({
-  url: `https://api.portone.io/payments/${PAYMENT_ID_HERE}/schedule`,
+  url: `https://api.portone.io/payments/${encodeURIComponent(PAYMENT_ID_HERE)}/schedule`,
   method: "post",
   headers: { Authorization: `PortOne ${PORTONE_API_SECRET}` },
   data: {

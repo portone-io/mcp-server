@@ -3,6 +3,7 @@ title: 나이스정보통신 (구모듈)
 description: 나이스정보통신 (구모듈) 결제창 연동 가이드를 안내합니다.
 targetVersions:
   - v1
+targetPg: nice
 ---
 
 <div class="hint" data-style="warning">
@@ -100,7 +101,7 @@ IMP.request_pay(
 
 - name: string
 
-  **주문명**
+  주문명
 
 - amount: number
 
@@ -110,31 +111,31 @@ IMP.request_pay(
 
 - buyer_name?: string
 
-  **구매자 이름**
+  구매자 이름
 
 - buyer_email?: string
 
-  **구매자 이메일**
+  구매자 이메일 주소
 
 - buyer_tel?: string
 
-  **구매자 연락처**
+  구매자 연락처
 
 - buyer_addr?: string
 
-  **구매자 주소**
+  구매자 주소
 
 - buyer_postcode?: string
 
-  **구매자 우편번호**
+  구매자 우편번호
 
 - tax_free?: number
 
-  **면세금액**
+  면세 금액
 
 - vat_amount?: number
 
-  **부가세**
+  부가세
 
 - vbank_due?: string
 
@@ -160,7 +161,7 @@ IMP.request_pay(
 
 - confirm_url?: string
 
-  **Confirm process URL**
+  Confirm URL
 
 - custom_data?: object
 
@@ -174,7 +175,7 @@ IMP.request_pay(
 
 - escrow?: boolean
 
-  **에스크로 설정여부**
+  에스크로 결제 여부
 
 - digital?: boolean
 

@@ -3,6 +3,7 @@ title: KCP 퀵페이 (자체 간편결제)
 description: NHN KCP 퀵페이 결제 연동 방법을 안내합니다.
 targetVersions:
   - v1
+targetPg: kcp
 ---
 
 ## 퀵페이 (자체 간편 결제)

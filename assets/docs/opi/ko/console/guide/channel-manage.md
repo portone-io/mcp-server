@@ -2,7 +2,7 @@
 title: 연동 정보
 description: >-
   포트원 결제 모듈을 사용하기 위한 연동 설정을 관리할 수 있습니다. 결제대행사 채널 관리, 식별코드 및 API Keys, 결제알림(웹훅)
-  관리, 추가 설정 관리 방법에 대해 안내합니다.
+  관리, 화이트리스트 관리, 본인인증 개인정보 보관기간 설정 방법에 대해 안내합니다.
 targetVersions:
   - v1
   - v2
@@ -15,23 +15,28 @@ targetVersions:
 
 ### 연동 방법
 
+관리자 콘솔의 \[결제 연동] → \[연동 정보] → [채널 관리](https://admin.portone.io/integration-v2/manage/channel)에서 \[채널 추가]를 클릭하세요.
+
+<div class="hint" data-style="info">
+
+채널은 대표 상점에서만 추가할 수 있습니다.
+하위 상점에서 사용할 채널은 \[설정] → [하위 상점 관리](https://admin.portone.io/merchant?tab=stores)에서 하위 상점을 추가하거나 수정할 때 할당하세요.
+
+</div>
+
 <div class="tabs-container">
 
 <div class="tabs-content" data-title="테스트 연동">
 
 #### 테스트 환경 채널 연동 방법
 
-(관련 이미지 첨부)
+1. `환경`을 `테스트`로 선택해 주세요.
 
-1. 연동 모드를 `테스트`로 변경해 주세요.
 2. 사용할 `결제대행사`를 선택해 주세요.
 
-(관련 이미지 첨부)
+3. 연동할 결제방식 및 결제수단에 따라 `결제 모듈`을 선택해 주세요.
 
-5. 연동할 결제방식 및 결제수단에 따라 `결제 모듈`을 선택해 주세요.
-6. `다음` 버튼을 클릭해 주세요.
-
-(관련 이미지 첨부)
+4. `다음` 버튼을 클릭해 주세요.
 
 5. `채널 이름`은 원하시는 이름으로 입력해 주세요. 채널 이름은 채널 목록에 표시되므로 사용자가 구분할 수 있는 값으로 입력하여 사용해 주세요. ex) KCP 정기결제용
    (공용 테스트 채널이 제공되는 결제대행사의 경우 MID 선택 시 자동으로 표시됩니다.)
@@ -44,9 +49,9 @@ targetVersions:
 
 9. `과세구분`을 선택해 주세요. 과세 혹은 면세 설정 시 \[결제사 정산] 메뉴에서 부가세 신고 참고 자료용 데이터에 적용됩니다.
 
-10. `저장`버튼을 눌러 채널을 추가를 완료합니다.
+10. `저장` 버튼을 눌러 채널 추가를 완료합니다.
 
-<div class="hint" data-Style="info">
+<div class="hint" data-style="info">
 
 채널 등록 시 결제대행사별 저장하는 파라미터가 다릅니다. 파라미터 정보 확인은 하단의 \[결제대행사 선택하여 연동하기]를 확인해주세요.
 
@@ -58,25 +63,17 @@ targetVersions:
 
 #### 운영 환경 채널 연동 방법
 
-(관련 이미지 첨부)
-
-1. 연동 모드를 `실연동`으로 변경해 주세요.
+1. `환경`을 `실연동`으로 선택해 주세요.
 2. 사용할 `결제대행사`를 선택해 주세요.
-
-(관련 이미지 첨부)
-
 3. 연동할 결제방식 및 결제수단에 따라 `결제 모듈`을 선택해 주세요.
 4. `다음` 버튼을 클릭해 주세요.
-
-(관련 이미지 첨부)
-
 5. `채널 이름`은 원하시는 이름으로 입력해 주세요. 채널 이름은 채널 목록에 표시되므로 사용자가 구분할 수 있는 값으로 입력하여 사용해 주세요. ex) KCP 정기결제용
 6. `채널 속성`을 선택해 주세요. 기본적으로 `결제`가 선택됩니다. 본인인증 용도로 채널을 연동하시는 경우 `본인인증`을 선택해 주세요.
 7. 결제대행사와 계약 후 발급 받은 `상점 아이디`와 추가 정보를 입력해 주세요.
 8. `과세구분`을 선택해 주세요. 과세 혹은 면세 설정 시 \[결제사 정산]메뉴에서 부가세 신고 참고 자료용 데이터에 적용됩니다.
-9. `저장`버튼을 눌러 채널을 추가를 완료합니다.
+9. `저장` 버튼을 눌러 채널 추가를 완료합니다.
 
-<div class="hint" data-Style="info">
+<div class="hint" data-style="info">
 
 채널 등록 시 결제대행사별 저장하는 파라미터가 다릅니다. 파라미터 정보 확인은 하단의 \[결제대행사 선택하여 연동하기]를 확인해주세요.
 
@@ -116,9 +113,7 @@ targetVersions:
 
 <!-- VERSION-SPECIFIC: V1 ONLY CONTENT START -->
 
-- 관리자 콘솔 화면에서 \[결제 연동] → \[연동 관리] → \[식별코드·API Keys] 메뉴에서 \[V1 API]를 선택하여 고객사 식별코드, REST API Key, REST API Secret을 확인할 수 있습니다.
-
-(관련 이미지 첨부)
+- 관리자 콘솔 화면에서 \[결제 연동] → \[연동 정보] → [식별코드 ・ API Keys](https://admin.portone.io/integration-v2/manage/api-keys) 메뉴에서 \[V1 API]를 선택하여 고객사 식별코드, REST API Key, REST API Secret을 확인할 수 있습니다.
 
 ### 고객사 식별코드
 
@@ -133,7 +128,7 @@ targetVersions:
 
 <div class="hint" data-style="danger">
 
-REST API Key, REST API Secret **결제 거래 건을 컨트롤할 수 있는 민감 정보**로 외부로 유출되지 않도록 주의가 필요합니다.
+REST API Key와 REST API Secret은 **결제 거래 건을 제어할 수 있는 민감 정보**이므로 외부로 유출되지 않도록 주의가 필요합니다.
 
 </div>
 
@@ -145,9 +140,7 @@ REST API Key, REST API Secret **결제 거래 건을 컨트롤할 수 있는 민
 
 포트원 V2 결제 모듈 연동 시 필요한 상점 아이디(Store ID)를 복사할 수 있습니다.
 
-(관련 이미지 첨부)
-
-- 관리자 콘솔 화면에서 \[결제 연동] → \[연동 관리] 화면에서 상점 아이디를 복사할 수 있습니다.
+- 관리자 콘솔 화면에서 \[결제 연동] → \[연동 정보] → [식별코드 ・ API Keys](https://admin.portone.io/integration-v2/manage/api-keys) 메뉴에서 \[V2 API]를 선택하면 `Store ID` 항목에서 상점 아이디를 복사할 수 있습니다.
 
 <div class="hint" data-style="info">
 
@@ -165,12 +158,9 @@ REST API Key, REST API Secret **결제 거래 건을 컨트롤할 수 있는 민
 V2 API를 연동하기 위해서는 V2 API Secret을 별도로 발급한 후 사용이 가능합니다.
 V2 API Secret 은 **Owner, Admin** 계정에서만 발급 및 삭제가 가능합니다.
 
-(관련 이미지 첨부)
-
-- 관리자 콘솔 화면에서 \[결제연동] → \[연동 관리] → \[식별코드·API Keys] 메뉴에서 \[V2 API]를 선택합니다.
-- `새로운 API Secret 발급`을 클릭합니다.
-- Secret 목록에 표시될 `Secret 이름`을 입력하고 `만료 기한`을 선택한 후 `생성`을 클릭합니다.
-- 생성된 Secret을 복사합니다. `API Secret을 확인했습니다`를 누른 후엔 Secret 값을 확인할 수 없으니 주의해 주세요.
+- 관리자 콘솔 화면에서 \[결제 연동] → \[연동 정보] → [식별코드 ・ API Keys](https://admin.portone.io/integration-v2/manage/api-keys) 메뉴에서 \[V2 API]를 선택합니다.
+- Secret 목록에 표시될 `V2 Secret 이름`을 입력하고 `만료 기한`을 선택한 후 `발급`을 클릭합니다.
+- 화면에 표시된 Secret을 복사합니다. `확인`을 누르거나 페이지를 벗어난 후에는 Secret 값을 다시 확인할 수 없으니 주의해 주세요.
 
 <div class="hint" data-style="danger">
 
@@ -227,15 +217,11 @@ URL은 관리자 콘솔에서 두 가지 형태로 지원하고 있습니다.
 
 웹훅을 통해 결제 정보를 통보받을 URL을 설정하는 과정은 다음과 같습니다.
 
-(관련 이미지 첨부)
+- 포트원 관리자 콘솔 내 \[결제 연동] → \[연동 정보] → [결제알림(Webhook) 관리](https://admin.portone.io/integration-v2/manage/webhook) 탭을 선택합니다.
 
-- 포트원 관리자 콘솔 내 \[결제 연동] → \[연동 관리] → **\[결제알림(Webhook) 관리]** 탭을 선택합니다.
+- 탭 상단에서 **\[V1 실연동]** 또는 **\[V1 테스트]** 를 선택합니다. (연동 환경에 따라 웹훅 URL을 각각 다르게 설정할 수 있습니다.)
 
-- \[웹훅 버전] 항목에서 **\[결제모듈 V1]** 을 선택합니다.
-
-- \[설정 모드] 항목에서 \[실연동] 또는 \[테스트]를 선택합니다. (연동 환경에 따라 웹훅 URL을 각각 다르게 설정할 수 있습니다.)
-
-- **Endpoint URL**에 웹훅 데이터를 수신할 URL을 입력합니다.
+- **웹훅 URL**에 웹훅 데이터를 수신할 URL을 입력합니다.
 
 - **Content Type**을 설정합니다. `Content Type`은 `application/json`
   또는 `application/x-www-form-urlencoded` 중 하나로 설정할 수 있습니다.
@@ -245,7 +231,7 @@ URL은 관리자 콘솔에서 두 가지 형태로 지원하고 있습니다.
 <div class="hint" data-style="info">
 
 `호출 테스트` 버튼을 클릭하면 저장된 URL로 테스트 웹훅이 발송됩니다. 이를 통해 올바른 URL과 Content-Type을 지정했는지 테스트할 수 있습니다.
-콘솔 내 화면에서 Endpoint URL 변경 후 저장하지 않은 채 호출테스트를 시도하시면 이전에 저장된 주소로 발송되오니 주의하시길 바랍니다.
+콘솔 내 화면에서 웹훅 URL 변경 후 저장하지 않은 채 호출테스트를 시도하시면 이전에 저장된 주소로 발송되오니 주의하시길 바랍니다.
 
 </div>
 
@@ -253,15 +239,11 @@ URL은 관리자 콘솔에서 두 가지 형태로 지원하고 있습니다.
 
 <!-- VERSION-SPECIFIC: V2 ONLY CONTENT START -->
 
-(관련 이미지 첨부)
+- 포트원 관리자 콘솔 내 \[결제 연동] → \[연동 정보] → [결제알림(Webhook) 관리](https://admin.portone.io/integration-v2/manage/webhook) 탭을 선택합니다.
 
-- 포트원 관리자 콘솔 내 \[결제 연동] → \[연동 관리] → **\[결제알림(Webhook) 관리]** 탭을 선택합니다.
+- 탭 상단에서 **\[V2 실연동]** 또는 **\[V2 테스트]** 를 선택합니다. (연동 환경에 따라 웹훅 URL을 각각 다르게 설정할 수 있습니다.)
 
-- \[웹훅 버전] 항목에서 **\[결제모듈 V2]** 를 선택합니다.
-
-- \[설정 모드] 항목에서 \[실연동] 또는 \[테스트]를 선택합니다. (연동 환경에 따라 웹훅 URL을 각각 다르게 설정할 수 있습니다.)
-
-- **Endpoint URL**에 웹훅 데이터를 수신할 URL을 입력합니다.
+- **웹훅 URL**에 웹훅 데이터를 수신할 URL을 입력합니다.
 
 - **Content Type**을 설정합니다. `Content Type`은 `application/json` 또는
   `application/x-www-form-urlencoded` 중 하나로 설정할 수 있습니다.
@@ -271,21 +253,20 @@ URL은 관리자 콘솔에서 두 가지 형태로 지원하고 있습니다.
 <div class="hint" data-style="info">
 
 `호출 테스트` 버튼을 클릭하면 저장된 URL로 테스트 웹훅이 발송됩니다. 이를 통해 올바른 URL과 Content-Type을 지정했는지 테스트할 수 있습니다.
-콘솔 내 화면에서 Endpoint URL 변경 후 저장하지 않은 채 호출테스트를 시도하시면 이전에 저장된 주소로 발송되오니 주의하시길 바랍니다.
+콘솔 내 화면에서 웹훅 URL 변경 후 저장하지 않은 채 호출테스트를 시도하시면 이전에 저장된 주소로 발송되오니 주의하시길 바랍니다.
 
 </div>
 
 <!-- VERSION-SPECIFIC: V2 ONLY CONTENT END -->
 
-## 추가 설정 관리
+## 화이트리스트
 
 <!-- VERSION-SPECIFIC: V1 ONLY CONTENT START -->
 
 ### 화이트리스트(whitelist) 관리
 
-(관련 이미지 첨부)
-
-- 결제 요청 시 허용할 IP대역대를 관리할 수 있습니다.
+- 관리자 콘솔의 \[결제 연동] → \[연동 정보] → [보안 설정](https://admin.portone.io/integration/manage?tab=security) 탭에서 결제 요청 시 허용할 IP 대역을 관리할 수 있습니다.
+  `화이트리스트 사용`을 켜고 허용할 규칙(IP/CIDR)을 추가하세요.
 
 - 포트원 관리자의 IP보안설정에 입력하는 값은 IP가 아닌 CIDR 블록방식 으로 입력하셔야 합니다.
   예를 들어 입력 하시고자 하는 IP가 `1.1.1.1` 이라고 가정 했을때 해당 IP 하나만 허용하고 싶으시다면
@@ -299,5 +280,35 @@ URL은 관리자 콘솔에서 두 가지 형태로 지원하고 있습니다.
 포트원 V2 결제 모듈에서는 화이트리스트 기능을 지원하지 않습니다.
 
 해당 기능을 필요로 하시는 경우 V2 기술지원 메일(<tech.support@portone.io>)로 문의 부탁드립니다.
+
+<!-- VERSION-SPECIFIC: V2 ONLY CONTENT END -->
+
+## 본인인증 개인정보 보관기간
+
+관리자 콘솔의 \[결제 연동] → \[연동 정보] → [보안 설정](https://admin.portone.io/integration/manage?tab=security) 탭에서 포트원에 저장된 본인인증 개인정보의 보관기간을 설정할 수 있습니다.
+
+- 인증 완료 후 보관기간이 지난 건의 개인정보는 순차적으로 자동 삭제됩니다.
+- `1일`, `7일`, `30일`, `90일`, `180일`, `365일` 중에서 선택할 수 있습니다. 기본값은 `미설정`이며, 이 경우 자동으로 삭제되지 않습니다.
+- 상점별로 설정하며, V1과 V2 본인인증 건에 함께 적용됩니다.
+
+<div class="hint" data-style="danger">
+
+보관기간은 **설정 전에 인증한 건에도 적용**되며, 삭제된 개인정보는 복구할 수 없습니다.
+
+</div>
+
+<!-- VERSION-SPECIFIC: V1 ONLY CONTENT START -->
+
+삭제된 건을 [조회](https://developers.portone.io/api/rest-v1/certification?v=v1#get%20%2Fcertifications%2F%7Bimp_uid%7D)하면 `name`, `phone`, `unique_key`, `unique_in_site`는 `[MASKED]`로, `birthday`는 빈 값으로 표시됩니다.
+
+특정 건을 바로 삭제하려면 [본인인증 정보삭제 API](https://developers.portone.io/api/rest-v1/certification?v=v1#delete%20%2Fcertifications%2F%7Bimp_uid%7D)를 이용해 주세요.
+
+<!-- VERSION-SPECIFIC: V1 ONLY CONTENT END -->
+
+<!-- VERSION-SPECIFIC: V2 ONLY CONTENT START -->
+
+삭제된 건을 [조회](https://developers.portone.io/api/rest-v2/identityVerification?v=v2#get%20%2Fidentity-verifications%2F%7BidentityVerificationId%7D)하면 `name`, `phoneNumber`, `ci`, `di`는 `[MASKED]`로 표시되고, `birthDate`, `gender`, `operator`, `isForeigner`는 응답에 포함되지 않습니다.
+
+특정 건을 바로 삭제하려면 [본인인증 삭제 API](https://developers.portone.io/api/rest-v2/identityVerification?v=v2#delete%20%2Fidentity-verifications%2F%7BidentityVerificationId%7D)를 이용해 주세요.
 
 <!-- VERSION-SPECIFIC: V2 ONLY CONTENT END -->

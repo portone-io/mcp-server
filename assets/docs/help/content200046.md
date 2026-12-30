@@ -59,23 +59,23 @@ datetime: 2025-02-13T06:02:32.259Z
 정산 상세 내역 다운로드 필드 추가
 
 - fields?:[\[PlatformTransferSheetField\[\]\]](https://developers.portone.io/api/rest-v2/type-def#PlatformTransferSheetField) 다운로드 할 시트 필드가 추가되었습니다.
-  - SETTLEMENT\_PAYMENT\_SUPPLY\_AMOUNT: 결제 공급가액
-    - 기존 SETTLEMENT\_SUPPLY\_AMOUNT를 대체하는 필드입니다. SETTLEMENT\_SUPPLY\_AMOUNT를 사용하고 계셨다면 SETTLEMENT\_PAYMENT\_SUPPLY\_AMOUNT를 대신 사용해 주세요
-  - SETTLEMENT\_PAYMENT\_TAX\_FREE\_AMOUNT: 결제 면세 금액
-    - 기존 SETTLEMENT\_TAX\_FREE\_AMOUNT를 대체하는 필드입니다. SETTLEMENT\_TAX\_FREE\_AMOUNT를 사용하고 계셨다면 SETTLEMENT\_PAYMENT\_TAX\_FREE\_AMOUNT를 대신 사용해 주세요
-  - SETTLEMENT\_ORDER\_TAX\_FREE\_AMOUNT: 면세 주문 금액
-  - SETTLEMENT\_DISCOUNT\_TAX\_FREE\_AMOUNT: 면세 할인 금액
-  - SETTLEMENT\_DISCOUNT\_SHARE\_TAX\_FREE\_AMOUNT: 면세 할인 분담 금액
+  - SETTLEMENT_PAYMENT_SUPPLY_AMOUNT: 결제 공급가액
+    - 기존 SETTLEMENT_SUPPLY_AMOUNT를 대체하는 필드입니다. SETTLEMENT_SUPPLY_AMOUNT를 사용하고 계셨다면 SETTLEMENT_PAYMENT_SUPPLY_AMOUNT를 대신 사용해 주세요
+  - SETTLEMENT_PAYMENT_TAX_FREE_AMOUNT: 결제 면세 금액
+    - 기존 SETTLEMENT_TAX_FREE_AMOUNT를 대체하는 필드입니다. SETTLEMENT_TAX_FREE_AMOUNT를 사용하고 계셨다면 SETTLEMENT_PAYMENT_TAX_FREE_AMOUNT를 대신 사용해 주세요
+  - SETTLEMENT_ORDER_TAX_FREE_AMOUNT: 면세 주문 금액
+  - SETTLEMENT_DISCOUNT_TAX_FREE_AMOUNT: 면세 할인 금액
+  - SETTLEMENT_DISCOUNT_SHARE_TAX_FREE_AMOUNT: 면세 할인 분담 금액
 
 주문 정산건 생성 응답 에러 타입 추가 & 변경
 
 - 에러 타입 추가
   - PlatformSettlementAmountExceededError: 정산 가능한 금액을 초과한 경우 에러 타입이 추가되었습니다.
     - type: AmountExceededType 필드로 요청받은 금액과 초과한 금액의 타입을 알 수 있습니다.
-      - DISCOUNT\_THAN\_ORDER: 할인금액이 주문금액을 초과
-      - DISCOUNT\_TAX\_FREE\_THAN\_DISCOUNT: 면세 할인금액이 할인금액을 초과
-      - DISCOUNT\_TAX\_FREE\_THAN\_ORDER\_TAX\_FREE: 면세 할인금액이 면세 주문금액을 초과
-      - PAYMENT\_TAX\_FREE\_THAN\_PAYMENT: 면세 결제금액이 결제금액을 초과
+      - DISCOUNT_THAN_ORDER: 할인금액이 주문금액을 초과
+      - DISCOUNT_TAX_FREE_THAN_DISCOUNT: 면세 할인금액이 할인금액을 초과
+      - DISCOUNT_TAX_FREE_THAN_ORDER_TAX_FREE: 면세 할인금액이 면세 주문금액을 초과
+      - PAYMENT_TAX_FREE_THAN_PAYMENT: 면세 결제금액이 결제금액을 초과
 - 에러 타입 변경
   - PlatformDiscountExceededOrderAmountError: 할인 금액이 주문 금액을 초과한 경우
   - PlatformTaxFreeAmountOverFlowError: 결제 면세 금액이 결제금액을 초과한 경우
@@ -86,10 +86,10 @@ datetime: 2025-02-13T06:02:32.259Z
 - 에러 타입 추가
   - PlatformSettlementAmountExceededError: 정산 가능한 금액을 초과한 경우 에러 타입이 추가되었습니다.
     - type: AmountExceededType 필드로 요청받은 금액과 초과한 금액의 타입을 알 수 있습니다.
-      - DISCOUNT\_THAN\_ORDER: 할인금액이 주문금액을 초과
-      - DISCOUNT\_TAX\_FREE\_THAN\_DISCOUNT: 면세 할인금액이 할인금액을 초과
-      - DISCOUNT\_TAX\_FREE\_THAN\_ORDER\_TAX\_FREE: 면세 할인금액이 면세 주문금액을 초과
-      - PAYMENT\_TAX\_FREE\_THAN\_PAYMENT: 면세 결제금액이 결제금액을 초과
+      - DISCOUNT_THAN_ORDER: 할인금액이 주문금액을 초과
+      - DISCOUNT_TAX_FREE_THAN_DISCOUNT: 면세 할인금액이 할인금액을 초과
+      - DISCOUNT_TAX_FREE_THAN_ORDER_TAX_FREE: 면세 할인금액이 면세 주문금액을 초과
+      - PAYMENT_TAX_FREE_THAN_PAYMENT: 면세 결제금액이 결제금액을 초과
 - 에러 타입 변경
   - PlatformDiscountCancelExceededOrderCancelAmountError: 취소 할인 금액이 취소 주문 금액을 초과한 경우
   - PlatformTaxFreeAmountOverFlowError: 결제 면세 금액이 결제금액을 초과한 경우

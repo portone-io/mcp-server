@@ -3,6 +3,7 @@ title: 스마트로
 description: 스마트로 결제 연동 방법을 안내합니다.
 targetVersions:
   - v2
+targetPg: smartro
 versionVariants:
   v1: /opi/ko/integration/pg/v1/smartro-v2/readme
 ---
@@ -103,93 +104,112 @@ function requestPayment() {
 
   **상점 아이디**
 
-  포트원 계정에 생성된 상점을 식별하는 고유한 값으로 관리자 콘솔에서 확인할 수 있습니다.
+  포트원 계정에 생성된 상점을 식별하는 고유한 값으로 [관리자 콘솔 > 연동 정보](https://admin.portone.io/integration-v2/manage/channel) 우측 상단에서 확인할 수 있습니다.
 
 - paymentId: string
 
-  **고객사 주문 고유 번호**
+  **결제 ID**
 
-  고객사에서 채번하는 주문 고유 번호로 매번 고유하게 채번되어야 합니다. 이미 승인 완료된 `paymentId`로 결제를 시도하는 경우 에러가 발생합니다.
+  고객사에서 결제마다 고유한 ID를 정합니다.
+
+  이미 결제 완료된 `paymentId`로 결제를 요청하는 경우 실패합니다.
+
+  스마트로에서는 40자 이하의 영문 대소문자, 숫자를 사용할 수 있습니다.
 
 - orderName: string
 
   **주문명**
 
-  주문명으로 고객사에서 자유롭게 입력합니다.
+  스마트로에서는 최대 40바이트까지 입력할 수 있습니다.
 
 - channelKey: string
 
   **채널 키**
 
-  포트원 콘솔 내 \[결제연동] > \[채널관리] 화면에서 채널 추가 시 생성되는 값입니다. 결제 호출 시 채널을 지정할 때 사용됩니다.
+  포트원에 등록된 결제 채널 중 하나를 지정합니다.
+
+  [관리자 콘솔 > 연동 정보](https://admin.portone.io/integration-v2/manage/channel)에서 채널 연동 후 채널 키를 확인할 수 있습니다.
+
+  채널 키와 채널 그룹 ID 중 하나를 지정해야 합니다.
 
 - totalAmount: number
 
   **결제 금액**
 
-  결제 금액으로 결제를 원하는 통화(currency)별 scale factor(소수점 몇번째 자리까지 유효한지)를 고려한 number 형식만 허용됩니다.
+  결제 금액을 정수로 나타냅니다.
+
+  해외 통화의 경우 통화의 최소 단위(minor unit)를 기준으로 합니다. 예를 들어, USD의 최소 단위는 센트(0.01 USD)이므로, 6 USD의 경우 100배하여 600으로 입력합니다.
+
+  최소 단위는 [ISO 4217](https://www.iso.org/iso-4217-currency-codes.html)에 표준화된 것을 기준으로 합니다.
+  - KRW: 1배
+  - USD: 100배
+  - JPY: 1배
 
 - currency: string
 
   **결제 통화**
 
-  결제통화로 원화 결제 시 `KRW`로 입력해야 합니다.
+  원화 결제 시 `KRW`입니다.
+
+  스마트로는 `KRW`와 `USD`를 지원합니다. 상점 아이디의 설정에 따라 결제 통화가 고정되어 `currency`와 일치하지 않을 수 있습니다.
 
 - payMethod: string
 
   **결제수단 구분코드**
 
-  결제 호출 시 결제수단을 지정할 때 사용됩니다.
+  PG사별 지원되는 결제수단이 모두 상이합니다.
 
-  - 신용카드 : `CARD`
-  - 실시간 계좌이체 : `TRANSFER`
-  - 가상계좌 : `VIRTUAL_ACCOUNT`
-  - 휴대폰 소액결제 : `MOBILE`
-  - 간편 결제 : `EASY_PAY`
+  [각 PG사별 결제 연동 가이드](https://developers.portone.io/opi/ko/integration/pg/v2/readme?v=v2)를 참고하세요
+
+  지원하는 결제수단은 아래와 같습니다.
+  - 카드: `CARD`
+  - 실시간 계좌이체: `TRANSFER`
+  - 가상계좌: `VIRTUAL_ACCOUNT`
+  - 휴대폰 소액결제: `MOBILE`
+  - 간편결제: `EASY_PAY`
 
 - customer?: object
 
-  **고객 정보**
+  **구매자 정보**
 
   - customerId?: string
 
-    **구매자 고유 ID**
+    **구매자 ID**
 
-    - 스마트로의 경우 간편결제로 결제 요청시 필수로 입력해야 합니다.
-    - 20자 이하로만 입력 가능합니다.
+    고객사에서 구매자를 식별하기 위해 정한 고유한 ID입니다.
 
+    스마트로에서는 20자 이내여야 합니다.
+
+    스마트로 간편결제에서 필수입니다. PINPAY 결제의 경우 고객별로 고유한 값이 필요합니다.
+
+    스마트로 빌링키 발급에서 필수입니다. 로마자, 숫자 사용 가능하며, 특수문자는 사용 불가능합니다.
   - phoneNumber?: string
 
-    **구매자 연락처**
+    **구매자 휴대전화 번호**
 
-    - 스마트로의 경우 결제창 호출 시 필수로 입력합니다.
+    스마트로에서는 결제창 호출 시 필수입니다.
 
 - bypass?: oneof object
 
-  **PG사 결제창 호출 시 PG사로 그대로 bypass할 파라미터들의 모음**
+  **PG사 결제창 호출 시 PG사로 그대로 bypass할 값들의 모음**
 
   - smartro_v2?: object
 
-    **스마트로에서 제공하는 파라미터 모음**
+    **스마트로 V2 bypass 파라미터**
 
     - GoodsCnt?: number
 
-      **결제 상품 품목 갯수**
-
+      **결제 상품 품목 개수**
     - SkinColor?: string
 
-      **UI 색상 스타일**
+      **결제창 색상**
 
-      - 미 설정시 기본으로 `RED`로 적용됩니다.
-      - `RED`, `GREEN`, `BLUE`, `PURPLE`를 선택할 수 있습니다.
-
+      `RED`, `GREEN`, `BLUE`, `PURPLE` 중 하나를 입력하며, 기본값은 `RED`입니다.
     - OpenType?: string
 
-      **해외 카드 사용 설정**
-
-      - 국내 카드: `KR`, 해외 카드: `EN`
-      - 미 설정시 기본으로 `KR`로 적용됩니다.
-      - `EN`으로 설정 시 해외 카드만 결제가 가능합니다.
+      **허용 카드 국가 설정**
+      - `KR`: 국내 카드만 허용 (기본값)
+      - `EN`: 해외 카드만 허용
 
 - 예시 코드
 
@@ -237,37 +257,47 @@ function requestIssueBillingKey() {
 
   **상점 아이디**
 
-  포트원 계정에 생성된 상점을 식별하는 고유한 값으로 관리자 콘솔에서 확인할 수 있습니다.
+  포트원 계정에 생성된 상점을 식별하는 고유한 값으로 [관리자 콘솔 > 연동 정보](https://admin.portone.io/integration-v2/manage/channel) 우측 상단에서 확인할 수 있습니다.
 
 - channelKey: string
 
   **채널 키**
 
-  포트원 콘솔 내 \[결제연동] > \[채널관리] 화면에서 채널 추가 시 생성되는 값입니다. 결제 호출 시 채널을 지정할 때 사용됩니다.
+  포트원에 등록된 결제 채널 중 하나를 지정합니다.
+
+  [관리자 콘솔 > 연동 정보](https://admin.portone.io/integration-v2/manage/channel)에서 채널 연동 후 채널 키를 확인할 수 있습니다.
+
+  채널 키와 채널 그룹 ID 중 하나를 지정해야 합니다.
 
 - billingKeyMethod: string
 
-  **빌링키 발급수단**
+  **빌링키 발급 수단**
 
-  스마트로는 카드 이외 발급 수단은 지원하지 않아 `CARD`로 설정해야 합니다.
+  갤럭시아머니트리, NHN KCP, 한국결제네트웍스, 페이레터, 스마트로, 웰컴페이먼츠는 카드(`CARD`)만 지원합니다.
 
 - issueId: string
 
   **빌링키 발급 건 고유 ID**
 
-  - 고객사에서 채번하여 사용해야 합니다.
-  - 스마트로의 경우 필수 입력해야 하며, 특수문자는 사용이 불가합니다.
+  고객사에서 채번하는 고유 번호입니다.
+
+  스마트로에서는 필수이며, 특수문자는 사용할 수 없습니다.
 
 - customer?: object
 
-  **고객 정보**
+  **구매자 정보**
 
   - customerId?: string
 
-    **구매자 고유 ID**
+    **구매자 ID**
 
-    - 스마트로의 경우 빌링키 발급 시 필수로 입력해야 합니다.
-    - 20자 이하로만 입력 가능합니다.
+    고객사에서 구매자를 식별하기 위해 정한 고유한 ID입니다.
+
+    스마트로에서는 20자 이내여야 합니다.
+
+    스마트로 간편결제에서 필수입니다. PINPAY 결제의 경우 고객별로 고유한 값이 필요합니다.
+
+    스마트로 빌링키 발급에서 필수입니다. 로마자, 숫자 사용 가능하며, 특수문자는 사용 불가능합니다.
 
 - bypass?: oneof object
 
@@ -275,21 +305,18 @@ function requestIssueBillingKey() {
 
   - smartro_v2?: object
 
-    **스마트로에서 제공하는 파라미터 모음**
+    **스마트로 bypass 파라미터**
 
     - SkinColor?: string
 
-      **UI 색상 스타일**
+      **결제창 색상**
 
-      - 미 설정시 기본으로 `RED`로 적용됩니다.
-      - `RED`, `GREEN`, `BLUE`, `PURPLE`를 선택할 수 있습니다.
-
+      `RED`, `GREEN`, `BLUE`, `PURPLE` 중 하나를 입력하며, 기본값은 `RED`입니다.
     - IsPwdPass?: string
 
-      **결제 비밀번호 등록 Skip 여부**
-
-      - 비밀번호 설정 미사용: `Y`, 비밀번호 설정 사용: `N`
-      - 미 설정시 기본으로 `N`으로 적용됩니다.
+      **결제 비밀번호 등록 생략 여부**
+      - `Y`: 비밀번호 설정 미사용
+      - `N`: 비밀번호 설정 사용 (기본값)
 
 ### SDK 연동 유의사항
 
@@ -563,7 +590,7 @@ PortOne.requestPayment({
 
 ### API 수기(키인)결제 요청하기
 
-수기(키인)로 결제하기 위해서는 `POST /payments/${PAYMENT_ID_HERE}/instant`를 이용하여 결제 요청을 해야합니다.
+수기(키인)로 결제하기 위해서는 `POST /payments/{paymentId}/instant`를 이용하여 결제 요청을 해야합니다.
 스마트로의 경우 결제수단은 가상계좌 발급만 가능하며, 예시코드는 아래와 같습니다.
 
 <div class="tabs-container">
@@ -573,7 +600,7 @@ PortOne.requestPayment({
 ```ts
 // ... 수기(키인) 결제
 const issueResponse = await axios({
-  url: `https://api.portone.io/payments/${PAYMENT_ID_HERE}/instant`,
+  url: `https://api.portone.io/payments/${encodeURIComponent(PAYMENT_ID_HERE)}/instant`,
   method: "post",
   headers: { Authorization: `PortOne ${PORTONE_API_SECRET}` },
   data: {
@@ -862,7 +889,7 @@ const issueResponse = await axios({
 
 ### API 빌링키 단건 결제 요청하기
 
-발급된 빌링키로 단건 결제를 하기 위해 `POST /payments/${PAYMENT_ID_HERE}/billing-key`를 이용하여 결제를 요청합니다.
+발급된 빌링키로 단건 결제를 하기 위해 `POST /payments/{paymentId}/billing-key`를 이용하여 결제를 요청합니다.
 
 예시코드
 
@@ -872,7 +899,7 @@ const issueResponse = await axios({
 
 ```ts
 const response = await axios({
-  url: `https://api.portone.io/payments/${PAYMENT_ID_HERE}/billing-key`,
+  url: `https://api.portone.io/payments/${encodeURIComponent(PAYMENT_ID_HERE)}/billing-key`,
   method: "post",
   headers: { Authorization: `PortOne ${PORTONE_API_SECRET}` },
   data: {
@@ -967,7 +994,7 @@ const response = await axios({
 
 ### API 빌링키 예약/반복 결제
 
-예약 결제를 하기위해서는 `POST /payments/${PAYMENT_ID_HERE}/schedule` 를 이용하여 결제를 예약합니다.
+예약 결제를 하기위해서는 `POST /payments/{paymentId}/schedule` 를 이용하여 결제를 예약합니다.
 
 예시코드
 
@@ -977,7 +1004,7 @@ const response = await axios({
 
 ```ts
 const response = await axios({
-  url: `https://api.portone.io/payments/${PAYMENT_ID_HERE}/schedule`,
+  url: `https://api.portone.io/payments/${encodeURIComponent(PAYMENT_ID_HERE)}/schedule`,
   method: "post",
   headers: { Authorization: `PortOne ${PORTONE_API_SECRET}` },
   data: {

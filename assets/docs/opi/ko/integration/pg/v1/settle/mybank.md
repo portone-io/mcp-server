@@ -3,6 +3,7 @@ title: 내통장결제
 description: 헥토파이낸셜에서 제공하는 오픈뱅킹 기반 계좌간편결제 연동 방법을 안내합니다.
 targetVersions:
   - v1
+targetPg: settle
 ---
 
 ## 1. 내통장결제 채널 설정하기
@@ -40,7 +41,7 @@ IMP.request_pay(
       settle: {
         addDeductionYn: "N", // 추가공제구분 (대중교통:Y, 도서,공연비:C, 추가공제없음:N)
         criPsblYn: "N", // 현금영수증 발행가능 여부 ( Y or N or ""빈문자열은 Y로인식)
-        custCi: "<회원 연계정보(Connecting Information)>", // 고객사가 보유한 회원 CI를 설정하면 내통장 결제에 등록한 CI와 비교하여 동일인인지 자동검증되며 일치하지 않은 경우 결제가 중단됩니다.
+        custCi: "<회원 연계정보(Connecting Information)>", // (필수) 고객사가 보유한 회원 CI를 설정하면 내통장 결제에 등록한 CI와 비교하여 동일인인지 자동검증되며 일치하지 않은 경우 결제가 중단됩니다.
       },
     },
   },
@@ -91,11 +92,11 @@ IMP.request_pay(
 
 - buyer_name?: string
 
-  **구매자 이름**
+  구매자 이름
 
 - buyer_email?: string
 
-  **구매자 이메일**
+  구매자 이메일 주소
 
 - buyer_tel: string
 
@@ -105,11 +106,11 @@ IMP.request_pay(
 
 - buyer_addr?: string
 
-  **구매자 주소**
+  구매자 주소
 
 - buyer_postcode?: string
 
-  **구매자 우편번호**
+  구매자 우편번호
 
 - amount: integer
 
@@ -117,11 +118,11 @@ IMP.request_pay(
 
 - tax_free?: number
 
-  **면세금액**
+  면세 금액
 
 - vat_amount?: number
 
-  **부가세**
+  부가세
 
 - m_redirect_url?: string
 
@@ -129,25 +130,27 @@ IMP.request_pay(
 
 - notice_url?: string | string\[]
 
-  **웹훅 수신 URL**
+  웹훅 URL
 
 - confirm_url?: string
 
-  **Confirm process URL**
+  Confirm URL
 
 - custom_data?: object
 
   **가맹점 커스텀 데이터**
 
-- bypass?: object
+- bypass: object
 
   **PG사 결제창 호출 시 PG사로 그대로 bypass할 값들의 모음**
 
-  - settle?: object
+  - settle: object
 
-    - custCi?: string
+    - custCi: string
 
       **주문자 CI**
+
+      (**2024.06월부터 필수파라미터**로 변경되어 결제 요청시 필수로 입력해야합니다.)
 
       고객사가 보유한 회원 CI를 설정하면 내통장 결제에 등록한 CI와 비교하여 동일인인지 자동검증되며 일치하지 않은 경우 결제가 중단됩니다.
 
@@ -225,7 +228,7 @@ IMP.request_pay(
       settle: {
         addDeductionYn: "N", // 추가공제구분 (대중교통:Y, 도서,공연비:C, 추가공제없음:N)
         criPsblYn: "N", // 현금영수증 발행가능 여부 ( Y or N or ""빈문자열은 Y로인식)
-        custCi: "<회원 연계정보(Connecting Information)>", // 고객사가 보유한 회원 CI를 설정하면 내통장 결제에 등록한 CI와 비교하여 동일인인지 자동검증되며 일치하지 않은 경우 결제가 중단됩니다.
+        custCi: "<회원 연계정보(Connecting Information)>", // (필수) 고객사가 보유한 회원 CI를 설정하면 내통장 결제에 등록한 CI와 비교하여 동일인인지 자동검증되며 일치하지 않은 경우 결제가 중단됩니다.
       },
     },
   },
@@ -294,15 +297,15 @@ IMP.request_pay(
 
 - buyer_name?: string
 
-  **구매자 이름**
+  구매자 이름
 
 - buyer_email?: string
 
-  **구매자 이메일**
+  구매자 이메일 주소
 
 - buyer_tel?: string
 
-  **구매자 연락처**
+  구매자 연락처
 
 - m_redirect_url?: string
 
@@ -310,21 +313,23 @@ IMP.request_pay(
 
 - notice_url?: string | string\[]
 
-  **웹훅 수신 URL**
+  웹훅 URL
 
 - custom_data?: object
 
   **가맹점 커스텀 데이터**
 
-- bypass?: object
+- bypass: object
 
   **PG사 결제창 호출 시 PG사로 그대로 bypass할 값들의 모음**
 
-  - settle?: object
+  - settle: object
 
-    - custCi?: string
+    - custCi: string
 
       **주문자 CI**
+
+      (**2024.06월부터 필수파라미터**로 변경되어 결제 요청시 필수로 입력해야합니다.)
 
       고객사가 보유한 회원 CI를 설정하면 내통장 결제에 등록한 CI와 비교하여 동일인인지 자동검증되며 일치하지 않은 경우 결제가 중단됩니다.
 

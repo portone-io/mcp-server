@@ -112,7 +112,7 @@
 - [퀵 가이드](https://developers.portone.io/opi/ko/quick-guide/payment): 결제연동 퀵 가이드
 - [상점 계정 관리](https://developers.portone.io/opi/ko/console/guide/account): 포트원 콘솔에서 하위 상점을 생성하여 상점별로 결제 거래 건을 분리하여 관리할 수 있으며, 해당 상점을 관리할 수 있는 계정을 별도로 생성하여 권한을 나눌 수 있습니다. 이에 대해 안내합니다.
 - [빌링결제 내역 조회](https://developers.portone.io/opi/ko/console/guide/billing-payments): 포트원을 통해 발생한 빌링키 결제 내역을 상태별로 조회하고 결제 예약일 변경, 예약 해지, 결제 재시도, 결제 재예약 기능을 이용하여 빌링 결제 건을 관리할 수 있으며, 결제 실패 건에 대한 일괄 재시도를 자동화해주는 리커버리 기능에 대해 안내합니다.
-- [연동 정보](https://developers.portone.io/opi/ko/console/guide/channel-manage): 포트원 결제 모듈을 사용하기 위한 연동 설정을 관리할 수 있습니다. 결제대행사 채널 관리, 식별코드 및 API Keys, 결제알림(웹훅) 관리, 추가 설정 관리 방법에 대해 안내합니다.
+- [연동 정보](https://developers.portone.io/opi/ko/console/guide/channel-manage): 포트원 결제 모듈을 사용하기 위한 연동 설정을 관리할 수 있습니다. 결제대행사 채널 관리, 식별코드 및 API Keys, 결제알림(웹훅) 관리, 화이트리스트 관리, 본인인증 개인정보 보관기간 설정 방법에 대해 안내합니다.
 - [홈](https://developers.portone.io/opi/ko/console/guide/home): 포트원 콘솔 홈화면에서는 결제 현황 대시보드, 공지사항, FAQ, 포트원 새소식, 포트원 서비스 가이드 링크를 제공하고 있으며, 이에 대해 안내합니다.
 - [연동 관리](https://developers.portone.io/opi/ko/console/guide/integration): 포트원 결제 모듈을 사용하기 위한 연동 설정을 관리할 수 있습니다. 결제대행사 채널 관리, 식별코드 및 API Keys, 결제알림(웹훅) 관리, 추가 설정 관리 방법에 대해 안내합니다. 
 - [결제](https://developers.portone.io/opi/ko/console/guide/pay): 포트원을 관리자콘솔을 통해 발생한 거래를 조회 및 관리하는 방법을 안내합니다.
@@ -135,6 +135,7 @@
 - [직접 문의하기](https://developers.portone.io/opi/ko/support/contact): 기술지원 문의를 위한 연락처 정보입니다.
 - [용어 사전](https://developers.portone.io/opi/ko/support/pg-terms): 온라인 결제 시스템에서 자주 사용되는 용어들을 설명합니다.
 - [TLS 지원 범위](https://developers.portone.io/opi/ko/support/tls-support): 포트원 v1 API의 TLS 지원 범위 및 설정 가이드를 확인할 수 있습니다.
+- [문제 해결](https://developers.portone.io/opi/ko/support/troubleshooting): 결제 및 본인인증 연동 중 발생하는 문제를 확인하고 해결하는 방법을 안내합니다.
 
 ### 파트너정산
 
@@ -244,6 +245,9 @@
 - [Solid로 간결하게 고성능 웹앱 만들기](https://developers.portone.io/blog/posts/2024-04/solid): 포트원에서 사용하는 프론트엔드 웹 프레임워크 중 하나인 Solid에 대해 소개하고, 포트원 내에서의 활용 사례를 다룹니다.
 - [포트원 V2 이야기 - Event Sourcing으로 결제 시스템 만들기 (기본편)](https://developers.portone.io/blog/posts/2024-07/v2-event-sourcing-basic): 포트원 V2 시스템의 근간을 이루고 있는 기술 중 하나인 Event Sourcing에 대해 소개합니다.
 - [포트원 AI 챗봇이 반복되는 기술 문의를 획기적으로 단축한 비결](https://developers.portone.io/blog/posts/2025-12/portone-chatbot): 잘 만든 AI 서비스 하나로 1000개의 기술 문의를 대신한 이야기
+- [무중단 DB 업그레이드 - 1. 설계](https://developers.portone.io/blog/posts/2026-12/zero-downtime-db-upgrade-1): DB Proxy 로 이전 DB 사용을 draining 하고 새 DB 로 Switchover 하는 무중단 DB 업그레이드 설계를 소개합니다.
+- [무중단 DB 업그레이드 - 2. MySQL](https://developers.portone.io/blog/posts/2026-12/zero-downtime-db-upgrade-2): ProxySQL 을 사용해 MySQL 5.5 를 8.0 으로 무중단 업그레이드한 과정을 소개합니다.
+- [무중단 DB 업그레이드 - 3. PostgreSQL](https://developers.portone.io/blog/posts/2026-12/zero-downtime-db-upgrade-3): Aurora logical replication 과 PgBouncer 를 사용해 PostgreSQL 을 무중단 업그레이드한 과정을 소개합니다.
 
 
 # https://developers.portone.io/opi/ko/console/guide/smartrouting
@@ -263,60 +267,21 @@ targetVersions:
 
 ## 스마트 라우팅 그룹 생성하기
 
-스마트 라우팅을 사용하기 위해서는 포트원 관리자콘솔 내 \[연동 관리] - \[스마트 라우팅]에서 그룹 설정이 필요합니다.
-
-1. (관련 이미지 첨부)
-
-   포트원 콘솔 내에서 \[연동 관리] - \[스마트 라우팅]을 클릭하세요.
-
-2. \[스마트 라우팅 그룹 생성하기]를 클릭하세요.
-
-3. (관련 이미지 첨부)
-
-   연동할 환경을 선택하세요. \[실연동], \[테스트] 선택 시 해당 환경으로 등록된 채널만 표시됩니다.
-   스마트 라우팅 그룹 내에 동일한 환경의 채널끼리만 설정이 가능합니다.
-
-4. \[그룹 이름]은 필수로 입력해야 합니다. 그룹 이름은 별칭과 같이 사용되므로 그룹의 특징을
-   잘 나타내는 이름으로 작성하시길 권장드립니다.
-
-5. \[그룹 아이디]의 경우 그룹 생성 후 자동으로 채번되며, 결제 요청 시 사용됩니다.
-
-6. \[+채널 추가]를 클릭하세요.
-
-7. (관련 이미지 첨부)
-
-   그룹에 사용할 채널을 선택하세요. [지원 PG사 확인 바로가기](https://developers.portone.io/opi/ko/extra/smart-routing/intro?v=v2)
-
-8. 채널은 최소 1개부터 최대 10개까지 설정이 가능합니다.
-
-9. 채널 추가 후 **비활성화** 하는 경우 해당 채널은 입력된 비율과 상관없이 라우팅 시 배제됩니다.
-
-10. 비율의 합은 100% 미만이거나 초과될 수 없습니다. 총 합이 100%여야만 합니다.
-
-11. 채널 설정을 완료하였으면 \[저장] 버튼을 클릭하여 그룹을 생성합니다.
+1. 관리자 콘솔에서 **결제 연동** > [스마트라우팅](https://admin.portone.io/integration-v2/smart-routing)을 열고 그룹을 만들 환경을 선택하세요. 같은 환경에 등록된 채널만 한 그룹에 추가할 수 있습니다.
+2. **그룹 추가**를 클릭한 후 그룹 이름을 입력하세요.
+3. **채널 추가**를 클릭하고 그룹에 포함할 채널을 선택하세요. 한 그룹에 채널을 1개 이상, 최대 10개까지 추가할 수 있습니다. [지원 PG사 확인 바로가기](https://developers.portone.io/opi/ko/extra/smart-routing/intro?v=v2)
+4. 각 채널의 활성 상태와 비율을 설정하세요. 비활성 채널은 설정한 비율과 관계없이 라우팅 대상에서 제외되며, 활성 채널의 비율 합계는 100%여야 합니다.
+5. **저장**을 클릭하세요. 생성된 그룹의 아이디는 자동으로 발급되며 결제 요청 시 사용합니다.
 
 ## 스마트 라우팅 그룹 수정하기
 
-1. (관련 이미지 첨부)
-
-   생성된 그룹은 위와 같이 표시됩니다.
-
-2. 그룹 설정을 변경하고 싶으신 경우 해당 그룹을 클릭하세요.
-
-3. (관련 이미지 첨부)
-
-   이미 생성된 그룹 내에서 결제대행사를 추가 혹은 삭제할 수 있습니다.
-
-4. 결제대행사별 비율을 변경할 수 있습니다.
-
-5. \[예약 시간 설정]을 체크한 후 시간을 설정하면 변경 시점을 예약할 수 있습니다. 예약 시간은 시간 단위로
-   선택 가능하며, 미래 시점으로만 예약할 수 있습니다.
-
-6. 즉시 적용을 원하시는 경우 \[예약 시간 설정]을 체크하지 않은 채 \[저장]을 클릭하세요.
+1. 스마트 라우팅 목록에서 수정할 그룹 카드를 클릭하세요.
+2. 현재 설정을 바꾸려면 채널을 추가 또는 삭제하거나 채널별 비율을 변경한 후 **저장**을 클릭하세요.
+3. 적용 시점을 예약하려면 **예약 적용**을 켜고, 미래 시각과 그때 적용할 채널 및 비율을 설정한 후 **저장**을 클릭하세요.
 
 ## 스마트 라우팅 그룹 삭제하기
 
-1. 수정 모드에서 \[그룹 삭제]를 클릭하세요.
+1. 그룹 카드를 열고 **삭제**를 클릭하세요.
 
 2. 삭제된 그룹은 복원되지 않으며, 결제 요청 파라미터 변경 없이 그룹을 삭제하는 경우 결제가
    원활하지 않을 수 있습니다. 삭제 시 신중히 진행하시길 권장드립니다.
@@ -892,6 +857,12 @@ app.post("/identity-verifications", async (req, res) => {
   }
 });
 ```
+
+<div class="hint" data-style="info">
+
+포트원에 저장된 개인정보를 일정 기간 후 자동으로 삭제하려면 [본인인증 개인정보 보관기간](https://developers.portone.io/opi/ko/console/guide/channel-manage?v=v2#본인인증-개인정보-보관기간)을 설정해 주세요.
+
+</div>
 
 
 # https://developers.portone.io/opi/ko/extra/manual-confirm/readme-v2
@@ -1875,7 +1846,7 @@ await fetch("/api/subscription/complete", {
 
   **상점 아이디**
 
-  포트원 계정에 생성된 상점을 식별하는 고유한 값으로 관리자 콘솔에서 확인할 수 있습니다.
+  포트원 계정에 생성된 상점을 식별하는 고유한 값으로 [관리자 콘솔 > 연동 정보](https://admin.portone.io/integration-v2/manage/channel) 우측 상단에서 확인할 수 있습니다.
 
 - channelKey: string
 
@@ -1886,49 +1857,225 @@ await fetch("/api/subscription/complete", {
 
 - subscriptionId: string
 
-  **구독 아이디**
+  **구독 ID**
 
-  구독 사전 등록 API로 만든 구독의 아이디입니다.
+  결제수단을 등록할 구독의 ID입니다. 구독 사전 등록 API로 만든 구독의 ID를 입력합니다.
 
 - registrationSecret: string
 
   **구독 등록 비밀값**
 
-  구독 사전 등록 API 응답의 `registrationSecret`입니다. 구독 아이디와 맞지 않으면 구독 등록 창이 열리지 않습니다.
+  구독 사전 등록 API 응답의 `registrationSecret`입니다.
+  구독 ID와 짝이 맞아야 결제창이 열립니다. URL에 넣지 말고 결제 페이지 응답 본문으로 전달해 주세요.
 
 - billingKeyMethod?: string
 
-  **결제수단**
+  **빌링키 발급 수단**
 
-  `CARD` 또는 `PAYPAL`입니다. 미입력 시 `CARD`입니다. `PAYPAL`은 페이팔(RT) 채널에서만 사용할 수 있습니다.
+  지정하지 않으면 `CARD`입니다. `PAYPAL`은 페이팔(RT) 채널에서만 사용할 수 있습니다.
+
+  간편결제로 등록하려면 `EASY_PAY`를 지정합니다. [결제수단별 지원 채널](#지원-결제대행사)을 확인해 주세요.
+
+- easyPay?: object
+
+  **간편결제 옵션**
+
+  `billingKeyMethod`가 `EASY_PAY`일 때만 사용합니다.
+  PG사 제휴로 간편결제를 이용하는 경우(나이스페이먼츠 V2, KG이니시스 V2, KICC V2) `easyPayProvider`는 필수입니다.
+  KICC V2는 `availablePayMethods`도 필수입니다.
+
+  예를 들어 KICC V2 채널에서 네이버페이 카드로 등록하려면 요청에 다음 값을 포함합니다.
+
+  ```json
+  {
+    "billingKeyMethod": "EASY_PAY",
+    "issueId": "issue-0193c1a2",
+    "easyPay": {
+      "easyPayProvider": "NAVERPAY",
+      "availablePayMethods": ["CARD"]
+    }
+  }
+  ```
+
+  - easyPayProvider?: string
+
+    **간편결제 수단**
+
+    PG 제휴 간편결제로 빌링키를 발급할 간편결제 서비스를 지정합니다.
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['inicis'].includes(name) START -->
+
+    KG이니시스에서는 카카오페이(`KAKAOPAY`)만 지원합니다.
+
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['inicis'].includes(name) END -->
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['nice'].includes(name) START -->
+
+    나이스페이먼츠에서는 카카오페이(`KAKAOPAY`)와 네이버페이(`NAVERPAY`)를 지원합니다.
+
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['nice'].includes(name) END -->
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['kicc'].includes(name) START -->
+
+    KICC에서는 네이버페이(`NAVERPAY`)만 지원합니다.
+
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['kicc'].includes(name) END -->
+  - availablePayMethods?: string\[]
+
+    **노출을 허용할 결제 수단의 종류**
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['nice'].includes(name) START -->
+
+    나이스페이먼츠 네이버페이 빌링키 발급에서는 카드와 포인트 중 하나를 선택해야 합니다.
+
+    - `CARD`: 네이버페이 카드
+    - `CHARGE`: 네이버페이 포인트
+
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['nice'].includes(name) END -->
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['kicc'].includes(name) START -->
+
+    KICC 네이버페이 빌링키 발급에서는 반드시 입력해야 하며, 목록의 첫 번째 값만 사용됩니다.
+
+    - `CARD`: 네이버페이 카드
+    - `CHARGE`: 네이버페이 포인트·머니
+
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['kicc'].includes(name) END -->
+  - availableCards?: string\[]
+
+    **노출할 카드사 목록**
+
+    입력할 수 있는 카드사 코드는 결제 요청의 `card.cardCompany`와 같습니다.
 
 - issueId?: string
 
   **빌링 등록 주문 번호**
 
-  결제대행사에 주문 번호로 전달됩니다. 스마트로, 나이스정보통신, 웰컴페이먼츠는 필수입니다.
+  빌링키만 발급하는 경로에서 PG사에 주문 번호로 전달됩니다.
+  스마트로 V2, 나이스페이먼츠 V2, 웰컴페이먼츠는 필수입니다.
+  간편결제는 네이버페이, KG이니시스 V2, KICC V2도 필수입니다.
 
 - issueName?: string
 
   **빌링키 발급 주문명**
 
-  미입력 시 구독의 첫 회차 주문명을 사용합니다.
+  지정하지 않으면 구독의 첫 회차 주문명을 사용합니다.
 
 - redirectUrl?: string
 
-  **결과를 받을 주소**
+  **리디렉션 방식에서 결제 완료 후 이동할 URL**
 
-  결제대행사 페이지로 이동해 진행하는 리디렉션 방식에서 필수입니다. 대부분의 모바일 환경이 리디렉션 방식에 해당합니다.
+  결제사 페이지로 이동하여 진행하는 리디렉션 방식의 경우 필수로 설정해야 합니다. 대부분의 모바일 환경이 리디렉션 방식에 해당됩니다.
 
 - windowType?: object
 
-  **결제창 유형**
-
-  결제대행사에 따라 가능한 창 유형이 다릅니다. 미입력 시 결제대행사의 기본 창 방식을 따릅니다.
+  **환경 별 제공되는 결제/본인인증 창 유형**
+  - PG사에 따라 가능한 창 유형이 다릅니다.
+  - 전달되지 않았을 때 결정되는 기본 창이 다릅니다.
+  - 미입력 시, 해당 PG사의 기본 창 방식을 따릅니다.
 
 - locale?: string
 
-  **결제창 언어**
+  **UI 언어**
+
+  KG이니시스, NHN KCP, KICC, 스마트로, KSNET, 웰컴페이먼츠 (PC), 한국결제네트웍스, 엑심베이, Triple-A, 페이먼트월에서 설정 가능하며, PG마다 지원하는 언어 목록은 차이가 있습니다.
+  <!-- CONDITIONAL CONTENT pgName=(name) => ['kcp', 'kpn'].includes(name) START -->
+
+  지원하는 언어는 아래와 같습니다.
+
+  - 한국어: `KO_KR`
+  - 영어: `EN_US`
+
+  <!-- CONDITIONAL CONTENT pgName=(name) => ['kcp', 'kpn'].includes(name) END -->
+  <!-- CONDITIONAL CONTENT pgName=(name) => ['inicis'].includes(name) START -->
+
+  KG이니시스에서 지원하는 언어는 아래와 같습니다. 중국어(간체)는 PC 결제에서만 지원합니다.
+
+  - 한국어: `KO_KR`
+  - 영어: `EN_US`
+  - 중국어(간체): `ZH_CN`
+
+  <!-- CONDITIONAL CONTENT pgName=(name) => ['inicis'].includes(name) END -->
+  <!-- CONDITIONAL CONTENT pgName=(name) => ['kicc'].includes(name) START -->
+
+  KICC 국내 결제에서 지원하는 언어는 아래와 같습니다. 지원하지 않는 값을 입력하면 기본 언어로 결제창이 열립니다. 카드사, 간편결제사 또는 통신사의 결제창을 바로 호출하면 적용되지 않습니다.
+
+  - 한국어: `KO_KR`
+  - 영어: `EN_US`
+  - 일본어: `JA_JP`
+  - 중국어(중국 본토): `ZH_CN`
+  - 중국어(대만): `ZH_TW`
+
+  KICC 해외 결제에서 지원하는 언어는 아래와 같습니다. 기본값은 `ZH_CN`입니다.
+
+  - 중국어(중국 본토): `ZH_CN`
+  - 한국어: `KO_KR`
+  - 영어: `EN_US`
+  - 중국어(대만): `ZH_TW`
+
+  <!-- CONDITIONAL CONTENT pgName=(name) => ['kicc'].includes(name) END -->
+  <!-- CONDITIONAL CONTENT pgName=(name) => ['eximbay'].includes(name) START -->
+
+  엑심베이에서 지원하는 언어는 아래와 같습니다.
+
+  - 한국어: `KO_KR`
+  - 영어: `EN_US`
+  - 일본어: `JA_JP`
+  - 중국어(중국 본토): `ZH_CN`
+  - 중국어(대만): `ZH_TW`
+  - 태국어: `TH_TH`
+  - 베트남어: `VI_VN`
+
+  <!-- CONDITIONAL CONTENT pgName=(name) => ['eximbay'].includes(name) END -->
+  <!-- CONDITIONAL CONTENT pgName=(name) => ['paymentwall'].includes(name) START -->
+
+  페이먼트월에서 지원하는 언어는 아래와 같습니다.
+
+  - 한국어: `KO_KR`
+  - 영어: `EN_US`
+  - 일본어: `JA_JP`
+  - 중국어(중국 본토): `ZH_CN`
+  - 중국어(대만): `ZH_TW`
+  - 태국어: `TH_TH`
+  - 러시아어: `RU_RU`
+  - 베트남어: `VI_VN`
+  - 프랑스어: `FR_FR`
+  - 네덜란드어: `NL_NL`
+  - 스페인어: `ES_ES`
+  - 포르투갈어: `PT_PT`
+  - 독일어: `DE_DE`
+  - 이탈리아어: `IT_IT`
+  - 폴란드어: `PL_PL`
+  - 튀르키예어: `TR_TR`
+  - 스웨덴어: `SV_SE`
+  - 핀란드어: `FI_FI`
+  - 우크라이나어: `UK_UA`
+  - 그리스어: `EL_GR`
+  - 타갈로그어: `TL_PH`
+  - 힌디어: `HI_IN`
+  - 크로아티아어: `HR_HR`
+  - 리투아니아어: `LT_LT`
+  - 슬로베니아어: `SL_SI`
+  - 세르비아어: `SR_RS`
+  - 불가리아어: `BG_BG`
+  - 포르투갈어(브라질): `PT_BR`
+
+  <!-- CONDITIONAL CONTENT pgName=(name) => ['paymentwall'].includes(name) END -->
+  <!-- CONDITIONAL CONTENT pgName=(name) => ['triple_a'].includes(name) START -->
+
+  Triple-A에서 지원하는 언어는 아래와 같습니다.
+
+  - 영어: `EN_US`
+  - 중국어(중국 본토): `ZH_CN`
+  - 일본어: `JA_JP`
+  - 러시아어: `RU_RU`
+  - 베트남어: `VI_VN`
+  - 인도네시아어: `ID_ID`
+  - 프랑스어: `FR_FR`
+  - 네덜란드어: `NL_NL`
+  - 스페인어: `ES_ES`
+  - 포르투갈어: `PT_PT`
+  - 독일어: `DE_DE`
+  - 이탈리아어: `IT_IT`
+  - 폴란드어: `PL_PL`
+  - 현대 표준 아랍어: `AR_001`
+
+  <!-- CONDITIONAL CONTENT pgName=(name) => ['triple_a'].includes(name) END -->
 
 - productType?: string
 
@@ -1944,14 +2091,46 @@ await fetch("/api/subscription/complete", {
 
 ### 응답
 
-|필드                 |설명                                                                          |
-|---------------------|------------------------------------------------------------------------------|
-|`transactionType`    |항상 `SUBSCRIPTION_REGISTRATION`입니다.                                       |
-|`subscriptionId`     |구독 아이디입니다.                                                            |
-|`paymentId`          |첫 회차 결제의 결제 아이디입니다.                                             |
-|`billingKey`         |새로 발급된 빌링키입니다. 실패한 경우에도 빌링키 발급까지 끝났다면 전달됩니다.|
-|`code`, `message`    |실패한 경우에만 전달됩니다.                                                   |
-|`pgCode`, `pgMessage`|결제대행사가 오류 코드와 메시지를 내려준 경우 그대로 전달됩니다.              |
+`code`와 `message`는 구독 등록에 실패한 경우에만 전달됩니다.
+
+- transactionType: string
+
+  **트랜잭션 유형**
+
+  항상 `SUBSCRIPTION_REGISTRATION`입니다.
+- subscriptionId: string
+
+  **구독 ID**
+- paymentId?: string
+
+  **결제 ID**
+
+  첫 회차 결제의 결제 ID입니다.
+- billingKey?: string
+
+  **빌링키**
+
+  새로 발급된 빌링키입니다. 실패한 경우에도 빌링키 발급까지 완료되었다면 전달됩니다.
+- code?: string
+
+  **오류 코드**
+
+  실패한 경우 오류 코드입니다.
+- message?: string
+
+  **오류 메시지**
+
+  실패한 경우 오류 메시지입니다.
+- pgCode?: string
+
+  **PG 오류 코드**
+
+  실패한 경우 PG 오류 코드입니다. 결제대행사가 오류 코드를 내려준 경우 그대로 전달됩니다.
+- pgMessage?: string
+
+  **PG 오류 메시지**
+
+  실패한 경우 PG 오류 메시지입니다. 결제대행사가 오류 메시지를 내려준 경우 그대로 전달됩니다.
 
 리디렉션 방식에서는 위 응답 값이 `redirectUrl`에 쿼리 파라미터로 붙습니다.
 
@@ -2127,21 +2306,15 @@ await fetch(
 
 ## 지원 결제대행사
 
-구독 등록 SDK를 지원하는 결제대행사는 아래와 같습니다. 결제수단은 카드이며, 페이팔(RT)만 페이팔 계정을 등록합니다(`billingKeyMethod: "PAYPAL"`).
+구독 등록 SDK를 호출할 때 결제수단(`billingKeyMethod`)에 맞는 채널 키를 사용해 주세요.
 
-- 토스페이먼츠
-- 나이스정보통신
-- 스마트로
-- KG이니시스
-- NHN KCP
-- 한국결제네트웍스(KPN)
-- 웰컴페이먼츠
-- 갤럭시아머니트리
-- KG모빌리언스
-- KICC
-- 페이팔(RT)
-- 엑심베이
-- 페이레터 해외결제
+- 카드(`CARD`)는 토스페이먼츠, 나이스페이먼츠 V2, 스마트로, KG이니시스 V2, NHN KCP, 한국결제네트웍스(KPN),
+  웰컴페이먼츠, 갤럭시아머니트리, KG모빌리언스, KICC V2, 엑심베이, 페이레터 해외결제에서 지원합니다.
+
+- 간편결제(`EASY_PAY`)는 카카오페이, 네이버페이, 토스페이 V2, 토스 브랜드페이 채널에서 직접 등록할 수 있습니다.
+  나이스페이먼츠 V2, KG이니시스 V2, KICC V2 채널을 이용할 때는 `easyPay.easyPayProvider`로 간편결제사를 지정합니다.
+
+- 페이팔(`PAYPAL`)은 페이팔(RT) 채널에서 지원합니다.
 
 결제창에서 빌링키를 발급한 뒤 포트원이 그 빌링키로 첫 회차를 결제합니다(**등록 후 결제**).
 단, **엑심베이**와 **페이레터 해외결제**는 결제창 한 번으로 빌링키 발급과 첫 회차 결제를 함께 처리합니다(**등록과 함께 결제**).
@@ -2154,7 +2327,7 @@ await fetch(
 - 엑심베이, 페이레터 해외결제는 첫 회차 금액이 0원이면 사용할 수 없습니다.
 - 첫 회차 인보이스가 결제 실패(`FAILED`) 상태인 구독은 엑심베이, 페이레터 해외결제 채널로 다시 등록할 수 없습니다. 다른 채널로 다시 등록하거나 결제 재시도 API로 다시 결제해 주세요.
 - 엑심베이는 구독 결제 옵션의 언어(`paymentOptions.locale`)가 필수입니다. 사전 등록 때 넣지 않았다면 구독 등록 SDK를 호출하기 전에 구독 수정 API로 넣어 주세요.
-- 스마트로, 나이스정보통신, 웰컴페이먼츠는 `issueId`를 꼭 전달해 주세요.
+- 스마트로 V2, 나이스페이먼츠 V2, 웰컴페이먼츠에서는 `issueId`가 필수입니다. 간편결제로 등록할 때는 네이버페이, KG이니시스 V2, KICC V2에서도 필수입니다.
 
 
 # https://developers.portone.io/opi/ko/extra/subscription/intro
@@ -2181,7 +2354,8 @@ targetVersions:
 
 <div class="hint" data-style="warning">
 
-구독 결제는 V2 연동에서만 사용할 수 있으며, 결제수단은 카드 빌링키와 페이팔 빌링키를 지원합니다.
+구독 결제는 V2 연동에서만 사용할 수 있으며, 카드·간편결제·페이팔 빌링키를 지원합니다.
+결제수단별로 [지원하는 결제대행사](https://developers.portone.io/opi/ko/extra/subscription/integration#지원-결제대행사)를 확인해 주세요.
 
 </div>
 
@@ -2942,6 +3116,7 @@ title: 엑심베이
 description: 엑심베이 결제 연동 방법을 안내합니다.
 targetVersions:
   - v2
+targetPg: eximbay
 ---
 
 ## 채널 설정하기
@@ -3000,136 +3175,158 @@ function requestPayment() {
 
 - storeId: string
 
-  **스토어 아이디**
+  **상점 아이디**
 
-  포트원 계정에 생성된 상점을 식별하는 고유한 값으로 관리자 콘솔에서 확인할 수 있습니다.
+  포트원 계정에 생성된 상점을 식별하는 고유한 값으로 [관리자 콘솔 > 연동 정보](https://admin.portone.io/integration-v2/manage/channel) 우측 상단에서 확인할 수 있습니다.
 
 - paymentId: string
 
-  **고객사 주문 고유 번호**
+  **결제 ID**
 
-  - 고객사가 채번하는 주문 고유 번호입니다.
-  - 이미 승인 완료 된 `paymentId`로 결제나 가상계좌 발급을 시도하는 경우 에러가 발생합니다.
+  고객사에서 결제마다 고유한 ID를 정합니다.
+
+  이미 결제 완료된 `paymentId`로 결제를 요청하는 경우 실패합니다.
 
 - orderName: string
 
   **주문명**
 
-  주문명으로 고객사에서 자유롭게 입력합니다.
-
 - channelKey: string
 
   **채널 키**
 
-  콘솔에서 채널 연동 시 생성된 채널 키입니다.
+  포트원에 등록된 결제 채널 중 하나를 지정합니다.
+
+  [관리자 콘솔 > 연동 정보](https://admin.portone.io/integration-v2/manage/channel)에서 채널 연동 후 채널 키를 확인할 수 있습니다.
+
+  채널 키와 채널 그룹 ID 중 하나를 지정해야 합니다.
 
 - totalAmount: number
 
   **결제 금액**
 
-  결제 금액(실제 결제 금액 X 10^ 해당 currency의 scale factor, 예: $1.50 -> 150)
+  결제 금액을 정수로 나타냅니다.
+
+  해외 통화의 경우 통화의 최소 단위(minor unit)를 기준으로 합니다. 예를 들어, USD의 최소 단위는 센트(0.01 USD)이므로, 6 USD의 경우 100배하여 600으로 입력합니다.
+
+  최소 단위는 [ISO 4217](https://www.iso.org/iso-4217-currency-codes.html)에 표준화된 것을 기준으로 합니다.
+  - KRW: 1배
+  - USD: 100배
+  - JPY: 1배
 
 - currency: string
 
-  **결제 통화 코드**
+  **결제 통화**
 
-  - ISO 4217 통화 코드
-  - [ISO 4217](https://en.wikipedia.org/wiki/ISO_4217)
+  원화 결제 시 `KRW`입니다.
 
 - locale?: Locale
 
-  **결제창 언어**
+  **UI 언어**
 
-  - `KO_KR`: 한국어
-  - `EN_US`: 영어
-  - `JA_JP`: 일본어
-  - `ZH_CN`: 중국어 (중국 본토)
-  - `ZH_TW`: 중국어 (대만)
-  - `TH_TH`: 타이어
-  - `VI_VN`: 베트남어
+  KG이니시스, NHN KCP, KICC, 스마트로, KSNET, 웰컴페이먼츠 (PC), 한국결제네트웍스, 엑심베이, Triple-A, 페이먼트월에서 설정 가능하며, PG마다 지원하는 언어 목록은 차이가 있습니다.
+
+  엑심베이에서 지원하는 언어는 아래와 같습니다.
+  - 한국어: `KO_KR`
+  - 영어: `EN_US`
+  - 일본어: `JA_JP`
+  - 중국어(중국 본토): `ZH_CN`
+  - 중국어(대만): `ZH_TW`
+  - 태국어: `TH_TH`
+  - 베트남어: `VI_VN`
 
 - customer?: object
 
-  **고객 정보**
+  **구매자 정보**
 
-  엑심베이의 경우 구매자 성명과 이메일은 필수 입력 항목입니다.
+  엑심베이에서는 구매자 이름과 이메일 주소가 필수입니다.
 
   - customerId?: string
 
-    **구매자 고유 ID**
+    **구매자 ID**
 
+    고객사에서 구매자를 식별하기 위해 정한 고유한 ID입니다.
   - fullName?: string
 
     **구매자 전체 이름**
 
-    `fullName`과 `firstName` / `lastName`이 모두 입력된 경우 `fullName`으로 기록됩니다.
-
+    `fullName`이 사용되는 PG에서 `fullName`이 없고 `firstName`과 `lastName`이 있는 경우 `{firstName} {lastName}`이 대신 사용됩니다.
+    `fullName`과 `firstName`, `lastName`을 모두 입력하면 `fullName`을 사용합니다.
   - firstName?: string
 
-    **구매자 이름**
+    **구매자 성이 아닌 이름**
 
-    `firstName`을 입력하는 경우 `lastName`도 필수로 입력해야 합니다. `fullName`이 없고,
-    `firstName`과 `lastName`이 존재하는 경우 `{firstName} {lastName}`으로 저장됩니다.
-
+    `fullName` 없이 `firstName`을 입력하는 경우 `lastName`도 함께 입력해야 합니다.
   - lastName?: string
 
     **구매자 성**
 
-    `lastName`을 입력하는 경우 `firstName`도 필수로 입력해야 합니다.
-
+    `fullName` 없이 `lastName`을 입력하는 경우 `firstName`도 함께 입력해야 합니다.
   - phoneNumber?: string
 
-    **구매자 연락처**
+    **구매자 휴대전화 번호**
 
+    엑심베이 일본 편의점 결제에서는 필수입니다.
   - email?: string
 
     **구매자 이메일 주소**
 
-    결제 완료 메일이 발송됩니다.
+    올바른 형식의 이메일 주소여야 합니다.
+
+    엑심베이에서는 필수입니다. 결제 완료 메일이 발송됩니다.
 
 - products?: object\[]
 
   **구매 상품 정보**
 
-  - 해외카드 결제를 제외하고 필수 입력입니다.
-  - 해외카드의 경우에도 위험 거래 관리가 필요한 경우 요구될 수 있습니다.
+  해외카드 결제를 제외하고 필수 입력입니다. 해외카드의 경우에도 위험 거래 관리가 필요한 경우 요구될 수 있습니다.
 
-  * id: string
+  - id: string
 
     **상품 ID**
 
-  * name: string
+    상품 정보의 각 항목을 고유하게 식별하는 값입니다.
+  - name: string
 
     **상품명**
-
-  * amount: number
+  - amount: number
 
     **상품 단위 가격**
 
-    결제 금액과 동일하게 scale factor가 적용된 값을 입력합니다.
+    상품의 단위당 가격을 정수로 나타냅니다.
 
-  * quantity: number
+    해외 통화의 경우 통화의 최소 단위(minor unit)를 기준으로 합니다. 예를 들어, USD의 최소 단위는 센트(0.01 USD)이므로, 6 USD의 경우 100배하여 600으로 입력합니다.
+
+    최소 단위는 [ISO 4217](https://www.iso.org/iso-4217-currency-codes.html)에 표준화된 것을 기준으로 합니다.
+    - KRW: 1배
+    - USD: 100배
+    - JPY: 1배
+  - quantity: number
 
     **상품 수량**
-
-  * link: string
+  - link: string
 
     **상품 판매 URL**
 
+    엑심베이에서 products 파라미터를 사용하는 경우 필수로 입력해야 합니다.
+
 - bypass?: oneof object
+
+  **PG사 결제창 호출 시 PG사로 그대로 bypass할 값들의 모음**
 
   - eximbay_v2?: object
 
-    **엑심베이 특수 파라미터**
+    **엑심베이 V2 bypass 파라미터**
 
     - payment?: object
+
+      결제 정보
 
       - payment_method?: string
 
         **결제수단 단독 노출**
 
         엑심베이의 결제수단 코드는 포트원 코드와 상이하므로, [EXIMBAY Docs](https://developer.eximbay.com/eximbay/api_sdk/code-organization.html#paymentCode)에서 확인 후 입력해야 합니다.
-
       - multi_payment_method?: string\[]
 
         **결제수단 노출 목록**
@@ -3138,82 +3335,71 @@ function requestPayment() {
 
     - merchant?: object
 
+      상점 정보
+
       - shop?: string
 
-        **상점명**
-
+        상점명
       - partner_code?: string
 
-        **파트너 코드**
+        파트너 코드
 
     - tax?: object
+
+      세금 정보
 
       - receipt_status?: string
 
         **현금영수증 발급 여부**
-
         - `Y`: 발급
         - `N`: 미발급
 
-        네이버페이 결제 시 필수 입력이며, 계좌이체 사용 시에는 반드시 `Y`로 입력해야 합니다.
+        네이버페이 결제 시 필수이며, 계좌이체 사용 시에는 반드시 `Y`로 입력해야 합니다.
 
     - surcharge?: object\[]
 
-      **최대 3개의 추가 비용 목록**
+      최대 3개의 추가 비용 목록
 
       - name?: string
 
-        **항목명**
-
+        항목명
       - quantity?: string
 
-        **수량**
-
+        수량
       - unit_price?: string
 
-        **단가 (음수 가능)**
+        단가 (음수 가능)
 
     - ship_to?: object
 
       **배송지 정보**
 
-      <div class="hint" data-style="warning">
-
       PayPal 실물 상품 결제, 혹은 디지털/실물 상품 혼합 결제 시 필수입니다.
-
-      </div>
 
       - city?: string
 
-        **배송지 도시**
-
+        배송지 도시
       - country?: string
 
-        **배송지 국가 (ISO 3166 두 자리 국가 코드)**
-
+        배송지 국가 (ISO 3166 두 자리 국가 코드)
       - first_name?: string
 
-        **수신인의 성을 제외한 이름**
-
+        수신인의 성을 제외한 이름
       - last_name?: string
 
-        **수신인의 성**
-
+        수신인의 성
       - phone_number?: string
 
-        **수신인 전화번호**
-
+        수신인 전화번호
       - postal_code?: string
 
-        **배송지 우편번호**
-
+        배송지 우편번호
       - state?: string
 
-        **배송지가 미국 혹은 캐나다인 경우, 배송지 주 정보**
-
+        배송지가 미국 혹은 캐나다인 경우, 배송지 주 정보
       - street1?: string
 
-        **배송지 상세 주소**
+        배송지 상세 주소
 
     - bill_to?: object
 
@@ -3223,39 +3409,32 @@ function requestPayment() {
 
       - city?: string
 
-        **청구지 도시**
-
+        청구지 도시
       - country?: string
 
-        **청구지 국가 (ISO 3166 두 자리 국가 코드)**
-
+        청구지 국가 (ISO 3166 두 자리 국가 코드)
       - first_name?: string
 
-        **청구 카드 명의자의 성을 제외한 이름**
-
+        청구 카드 명의자의 성을 제외한 이름
       - last_name?: string
 
-        **청구 카드 명의자의 성**
-
+        청구 카드 명의자의 성
       - phone_number?: string
 
-        **청구 카드 명의자의 전화번호**
-
+        청구 카드 명의자의 전화번호
       - postal_code?: string
 
-        **청구지 우편번호**
-
+        청구지 우편번호
       - state?: string
 
-        **청구지가 미국 혹은 캐나다인 경우, 청구지 주 정보**
-
+        청구지가 미국 혹은 캐나다인 경우, 청구지 주 정보
       - street1?: string
 
-        **청구지 상세 주소**
+        청구지 상세 주소
 
     - paypal?: object
 
-      **페이팔 정보**
+      페이팔 정보
 
       - ispp?: object
 
@@ -3266,32 +3445,26 @@ function requestPayment() {
 
         - sender_account_id?: string
 
-          **고객사의 구매자 고유 ID**
-
+          고객사의 구매자 고유 ID
         - sender_first_name?: string
 
-          **구매자 이름**
-
+          구매자 이름
         - sender_last_name?: string
 
-          **구매자 성**
-
+          구매자 성
         - sender_email?: string
 
-          **구매자 이메일**
-
+          구매자 이메일
         - sender_phone?: string
 
           **구매자 전화번호**
 
           [E.123 international format](https://www.itu.int/rec/t-rec-e.123/en) 형식입니다.
-
         - sender_country_code?: string
 
           **구매자 국가 코드**
 
           [ISO 3166-1 alpha-2](https://en.wikipedia.org/wiki/ISO_3166-1_alpha-2) 코드입니다.
-
         - sender_create_date?: string
 
           **구매자 계정 생성 일자**
@@ -3300,20 +3473,23 @@ function requestPayment() {
 
     - settings?: object
 
+      설정 정보
+
       - call_from_app?: string
 
-        **모바일 앱 내에서 결제를 연동할 경우 설정**
+        **인앱 웹뷰 여부**
 
+        모바일 앱 내에서 결제를 연동할 때 설정합니다.
         - `Y`: 모바일 앱 환경인 경우
         - `N`: 모바일 앱 환경이 아닌 경우
-
       - issuer_country?: string
 
-        **해외 결제 가맹점에서 국내 결제를 사용할 경우 `KR`**
+        **발급 국가**
 
+        해외 결제 가맹점에서 국내 결제를 사용할 경우 `KR`을 입력합니다.
       - virtualaccount_expiry_date?: string
 
-        **입금 만료 일자 (yyyyMMddHH)**
+        입금 만료 일자 (yyyyMMddHH)
 
 ## SDK 빌링키 발급 및 결제 요청하기
 
@@ -3352,136 +3528,156 @@ function issueBillingKeyAndPay() {
 
 - storeId: string
 
-  **스토어 아이디**
+  **상점 아이디**
 
-  포트원 계정에 생성된 상점을 식별하는 고유한 값으로 관리자 콘솔에서 확인할 수 있습니다.
+  포트원 계정에 생성된 상점을 식별하는 고유한 값으로 [관리자 콘솔 > 연동 정보](https://admin.portone.io/integration-v2/manage/channel) 우측 상단에서 확인할 수 있습니다.
 
 - paymentId: string
 
-  **고객사 주문 고유 번호**
+  **결제 ID**
 
-  - 고객사가 채번하는 주문 고유 번호입니다.
-  - 이미 승인 완료 된 `paymentId`로 결제나 가상계좌 발급을 시도하는 경우 에러가 발생합니다.
+  고객사에서 결제마다 고유한 ID를 정합니다.
+
+  이미 결제 완료된 `paymentId`로 결제를 요청하는 경우 실패합니다.
 
 - orderName: string
 
   **주문명**
 
-  주문명으로 고객사에서 자유롭게 입력합니다.
-
 - channelKey: string
 
   **채널 키**
 
-  콘솔에서 채널 연동 시 생성된 채널 키입니다.
+  포트원에 등록된 결제 채널 중 하나를 지정합니다.
+
+  [관리자 콘솔 > 연동 정보](https://admin.portone.io/integration-v2/manage/channel)에서 채널 연동 후 채널 키를 확인할 수 있습니다.
+
+  채널 키와 채널 그룹 ID 중 하나를 지정해야 합니다.
 
 - totalAmount: number
 
   **결제 금액**
 
-  결제 금액(실제 결제 금액 X 10^ 해당 currency의 scale factor, 예: $1.50 -> 150)
+  결제 금액을 정수로 나타냅니다.
+
+  해외 통화의 경우 통화의 최소 단위(minor unit)를 기준으로 합니다. 예를 들어, USD의 최소 단위는 센트(0.01 USD)이므로, 6 USD의 경우 100배하여 600으로 입력합니다.
+
+  최소 단위는 [ISO 4217](https://www.iso.org/iso-4217-currency-codes.html)에 표준화된 것을 기준으로 합니다.
+  - KRW: 1배
+  - USD: 100배
+  - JPY: 1배
 
 - currency: string
 
-  **결제 통화 코드**
+  **결제 통화**
 
-  - ISO 4217 통화 코드
-  - [ISO 4217](https://en.wikipedia.org/wiki/ISO_4217)
+  원화 결제 시 `KRW`입니다.
 
 - locale?: Locale
 
-  **결제창 언어**
+  **UI 언어**
 
-  - `KO_KR`: 한국어
-  - `EN_US`: 영어
-  - `JA_JP`: 일본어
-  - `ZH_CN`: 중국어 (중국 본토)
-  - `ZH_TW`: 중국어 (대만)
-  - `TH_TH`: 타이어
-  - `VI_VN`: 베트남어
+  KG이니시스, NHN KCP, KICC, 스마트로, KSNET, 웰컴페이먼츠 (PC), 한국결제네트웍스, 엑심베이, Triple-A, 페이먼트월에서 설정 가능하며, PG마다 지원하는 언어 목록은 차이가 있습니다.
+
+  엑심베이에서 지원하는 언어는 아래와 같습니다.
+  - 한국어: `KO_KR`
+  - 영어: `EN_US`
+  - 일본어: `JA_JP`
+  - 중국어(중국 본토): `ZH_CN`
+  - 중국어(대만): `ZH_TW`
+  - 태국어: `TH_TH`
+  - 베트남어: `VI_VN`
 
 - customer?: object
 
-  **고객 정보**
+  **구매자 정보**
 
-  엑심베이의 경우 구매자 성명과 이메일은 필수 입력 항목입니다.
+  엑심베이에서는 구매자 이름과 이메일 주소가 필수입니다.
 
   - customerId?: string
 
-    **구매자 고유 ID**
+    **구매자 ID**
 
+    고객사에서 구매자를 식별하기 위해 정한 고유한 ID입니다.
   - fullName?: string
 
     **구매자 전체 이름**
 
-    `fullName`과 `firstName` / `lastName`이 모두 입력된 경우 `fullName`으로 기록됩니다.
-
+    `fullName`이 사용되는 PG에서 `fullName`이 없고 `firstName`과 `lastName`이 있는 경우 `{firstName} {lastName}`이 대신 사용됩니다.
+    `fullName`과 `firstName`, `lastName`을 모두 입력하면 `fullName`을 사용합니다.
   - firstName?: string
 
-    **구매자 이름**
+    **구매자 성이 아닌 이름**
 
-    `firstName`을 입력하는 경우 `lastName`도 필수로 입력해야 합니다. `fullName`이 없고,
-    `firstName`과 `lastName`이 존재하는 경우 `{firstName} {lastName}`으로 저장됩니다.
-
+    `fullName` 없이 `firstName`을 입력하는 경우 `lastName`도 함께 입력해야 합니다.
   - lastName?: string
 
     **구매자 성**
 
-    `lastName`을 입력하는 경우 `firstName`도 필수로 입력해야 합니다.
-
+    `fullName` 없이 `lastName`을 입력하는 경우 `firstName`도 함께 입력해야 합니다.
   - phoneNumber?: string
 
-    **구매자 연락처**
+    **구매자 휴대전화 번호**
 
+    엑심베이 일본 편의점 결제에서는 필수입니다.
   - email?: string
 
     **구매자 이메일 주소**
 
-    결제 완료 메일이 발송됩니다.
+    올바른 형식의 이메일 주소여야 합니다.
+
+    엑심베이에서는 필수입니다. 결제 완료 메일이 발송됩니다.
 
 - products?: object\[]
 
   **구매 상품 정보**
 
-  - 해외카드 결제를 제외하고 필수 입력입니다.
-  - 해외카드의 경우에도 위험 거래 관리가 필요한 경우 요구될 수 있습니다.
+  해외카드 결제를 제외하고 필수 입력입니다. 해외카드의 경우에도 위험 거래 관리가 필요한 경우 요구될 수 있습니다.
 
-  * id: string
+  - id: string
 
     **상품 ID**
 
-  * name: string
+    상품 정보의 각 항목을 고유하게 식별하는 값입니다.
+  - name: string
 
     **상품명**
-
-  * amount: number
+  - amount: number
 
     **상품 단위 가격**
 
-    결제 금액과 동일하게 scale factor가 적용된 값을 입력합니다.
+    상품의 단위당 가격을 정수로 나타냅니다.
 
-  * quantity: number
+    해외 통화의 경우 통화의 최소 단위(minor unit)를 기준으로 합니다. 예를 들어, USD의 최소 단위는 센트(0.01 USD)이므로, 6 USD의 경우 100배하여 600으로 입력합니다.
+
+    최소 단위는 [ISO 4217](https://www.iso.org/iso-4217-currency-codes.html)에 표준화된 것을 기준으로 합니다.
+    - KRW: 1배
+    - USD: 100배
+    - JPY: 1배
+  - quantity: number
 
     **상품 수량**
-
-  * link: string
+  - link: string
 
     **상품 판매 URL**
+
+    엑심베이에서 products 파라미터를 사용하는 경우 필수로 입력해야 합니다.
 
 - bypass?: oneof object
 
   - eximbay_v2?: object
 
-    **엑심베이 특수 파라미터**
+    **엑심베이 bypass 파라미터**
 
     - payment?: object
+
+      결제 정보
 
       - payment_method?: string
 
         **결제수단 단독 노출**
 
         엑심베이의 결제수단 코드는 포트원 코드와 상이하므로, [EXIMBAY Docs](https://developer.eximbay.com/eximbay/api_sdk/code-organization.html#paymentCode)에서 확인 후 입력해야 합니다.
-
       - multi_payment_method?: string\[]
 
         **결제수단 노출 목록**
@@ -3501,11 +3697,9 @@ function issueBillingKeyAndPay() {
       - name?: string
 
         **항목명**
-
       - quantity?: string
 
         **수량**
-
       - unit_price?: string
 
         **단가 (음수 가능)**
@@ -3622,7 +3816,7 @@ function requestSubscriptionRegistration() {
 
 ```ts
 const response = await axios({
-  url: `https://api.portone.io/payments/${paymentId}/billing-key`,
+  url: `https://api.portone.io/payments/${encodeURIComponent(paymentId)}/billing-key`,
   method: "post",
   headers: { Authorization: `PortOne ${PORTONE_API_SECRET}` },
   data: {
@@ -3854,7 +4048,7 @@ const response = await axios({
 
 ```ts
 const response = await axios({
-  url: `https://api.portone.io/payments/${paymentId}/schedule`,
+  url: `https://api.portone.io/payments/${encodeURIComponent(paymentId)}/schedule`,
   method: "post",
   headers: { Authorization: `PortOne ${PORTONE_API_SECRET}` },
   data: {
@@ -4118,6 +4312,7 @@ title: 갤럭시아머니트리
 description: 갤럭시아머니트리 결제 연동 방법을 안내합니다.
 targetVersions:
   - v2
+targetPg: galaxia
 versionVariants:
   v1: /opi/ko/integration/pg/v1/galaxia
 ---
@@ -4150,6 +4345,14 @@ versionVariants:
   `billingKeyAndPayMethod` 파라미터를 결제 수단에 따라 아래와 같이 설정해야 합니다.
 
   - 휴대폰: `MOBILE`
+
+- **API 빌링키 발급**
+
+  `method` 파라미터를 결제 수단에 따라 아래와 같이 설정해야 합니다.
+
+  - 카드: `card`로 설정하여 카드 관련 파라미터 입력
+
+  자세한 파라미터 구성은 [REST API Docs](https://developers.portone.io/api/rest-v2/billingKey#post%20%2Fbilling-keys)를 참고해주시기 바랍니다.
 
 ## SDK 결제 요청하기
 
@@ -4193,206 +4396,304 @@ function requestPayment() {
 
   **상점 아이디**
 
-  포트원 계정에 생성된 상점을 식별하는 고유한 값으로 관리자 콘솔에서 확인할 수 있습니다.
+  포트원 계정에 생성된 상점을 식별하는 고유한 값으로 [관리자 콘솔 > 연동 정보](https://admin.portone.io/integration-v2/manage/channel) 우측 상단에서 확인할 수 있습니다.
 
 - paymentId: string
 
-  **고객사 주문 고유 번호**
+  **결제 ID**
 
-  고객사에서 채번하는 주문 고유 번호로 매번 고유하게 채번되어야 합니다. (최대 64자)
+  고객사에서 결제마다 고유한 ID를 정합니다.
+
+  이미 결제 완료된 `paymentId`로 결제를 요청하는 경우 실패합니다.
+
+  갤럭시아머니트리에서는 최대 64자까지 입력할 수 있습니다.
 
 - orderName: string
 
   **주문명**
 
-  주문명으로 고객사에서 자유롭게 입력합니다. 갤럭시아머니트리의 경우 필수로 입력해야 합니다.
-
 - channelKey: string
 
   **채널 키**
 
-  포트원 콘솔 내 \[연동 관리] > \[연동 정보] > \[채널 관리] 화면에서 채널 추가 시 생성되는 값입니다. 결제 호출 시 채널을 지정할 때 사용됩니다.
+  포트원에 등록된 결제 채널 중 하나를 지정합니다.
+
+  [관리자 콘솔 > 연동 정보](https://admin.portone.io/integration-v2/manage/channel)에서 채널 연동 후 채널 키를 확인할 수 있습니다.
+
+  채널 키와 채널 그룹 ID 중 하나를 지정해야 합니다.
 
 - totalAmount: number
 
   **결제 금액**
 
-  결제 금액으로 결제를 원하는 통화(currency)별 scale factor(소수점 몇번째 자리까지 유효한지)를 고려한 number 형식만 허용됩니다.
+  결제 금액을 정수로 나타냅니다.
+
+  해외 통화의 경우 통화의 최소 단위(minor unit)를 기준으로 합니다. 예를 들어, USD의 최소 단위는 센트(0.01 USD)이므로, 6 USD의 경우 100배하여 600으로 입력합니다.
+
+  최소 단위는 [ISO 4217](https://www.iso.org/iso-4217-currency-codes.html)에 표준화된 것을 기준으로 합니다.
+  - KRW: 1배
+  - USD: 100배
+  - JPY: 1배
 
 - currency: string
 
   **결제 통화**
 
-  결제통화로 원화 결제 시 `KRW`로 입력해야 합니다. 갤럭시아머니트리의 경우 `KRW`만 지원됩니다.
+  원화 결제 시 `KRW`입니다.
+
+  갤럭시아머니트리는 `KRW`만 지원합니다.
 
 - payMethod: string
 
   **결제수단 구분코드**
 
-  결제 호출 시 결제수단을 지정할 때 사용됩니다.
+  PG사별 지원되는 결제수단이 모두 상이합니다.
 
-  - 신용카드 : `CARD`
-  - 실시간 계좌이체 : `TRANSFER`
-  - 가상계좌 : `VIRTUAL_ACCOUNT`
-  - 휴대폰 소액결제 : `MOBILE`
-  - 상품권 : `GIFT_CERTIFICATE`
-  - 간편 결제 : `EASY_PAY`
+  [각 PG사별 결제 연동 가이드](https://developers.portone.io/opi/ko/integration/pg/v2/readme?v=v2)를 참고하세요
+
+  지원하는 결제수단은 아래와 같습니다.
+  - 카드: `CARD`
+  - 실시간 계좌이체: `TRANSFER`
+  - 가상계좌: `VIRTUAL_ACCOUNT`
+  - 휴대폰 소액결제: `MOBILE`
+  - 상품권: `GIFT_CERTIFICATE`
+  - 간편결제: `EASY_PAY`
 
 - taxFreeAmount?: number
 
-  **면세 금액** (기본값: 0)
+  **면세 금액**
+
+  결제 금액 중 면세 금액에 해당하는 금액입니다. 결제 금액과 같이 통화의 최소 단위를 기준으로 입력합니다.
+
+  미입력 시 0으로 취급됩니다.
 
 - vatAmount?: number
 
   **부가세 금액**
 
-  미 입력시 과세 금액의 1/11로 자동 계산됩니다.
+  결제 금액과 같이 통화의 최소 단위를 기준으로 입력합니다.
+
+  미입력 시 과세 금액의 1/11로 자동 계산됩니다.
 
 - customer: object
 
-  **고객 정보**
+  **구매자 정보**
 
   - customerId: string
 
-    **구매자 고유 ID**
+    **구매자 ID**
 
-    고객사가 구매자를 특정하기 위해 채번한 고유 번호입니다. 갤럭시아머니트리의 경우 필수 입력이며 최대 20자까지 허용됩니다.
+    고객사에서 구매자를 식별하기 위해 정한 고유한 ID입니다.
 
+    갤럭시아머니트리에서는 필수입니다. 최대 50바이트(한글은 글자당 2바이트)입니다.
   - fullName?: string
 
     **구매자 전체 이름**
 
+    `fullName`이 사용되는 PG에서 `fullName`이 없고 `firstName`과 `lastName`이 있는 경우 `{firstName} {lastName}`이 대신 사용됩니다.
+    `fullName`과 `firstName`, `lastName`을 모두 입력하면 `fullName`을 사용합니다.
   - firstName?: string
 
-    **구매자 이름**
+    **구매자 성이 아닌 이름**
 
+    `fullName` 없이 `firstName`을 입력하는 경우 `lastName`도 함께 입력해야 합니다.
   - lastName?: string
 
     **구매자 성**
 
+    `fullName` 없이 `lastName`을 입력하는 경우 `firstName`도 함께 입력해야 합니다.
   - phoneNumber?: string
 
-    **구매자 연락처**
+    **구매자 휴대전화 번호**
 
-    계좌이체 결제 시 필수 입력입니다.
-
+    갤럭시아머니트리 계좌이체 결제에서는 필수입니다.
   - email?: string
 
-    **구매자 이메일**
+    **구매자 이메일 주소**
+
+    올바른 형식의 이메일 주소여야 합니다.
 
 - redirectUrl?: string
 
-  **모바일 환경에서 트랜잭션 종료 후 302 리디렉션 될 URL**
+  **리디렉션 방식에서 결제 완료 후 이동할 URL**
 
-  갤럭시아머니트리의 경우 **모바일 환경에서 필수 입력**입니다.
+  결제사 페이지로 이동하여 진행하는 리디렉션 방식의 경우 필수로 설정해야 합니다. 대부분의 모바일 환경이 리디렉션 방식에 해당됩니다.
 
 - noticeUrls?: string\[]
 
-  **트랜잭션 종료 후 웹훅이 발송 될 고객사 서버 URL**
+  **웹훅 수신 URL**
 
-  설정시 콘솔에 설정된 웹훅 URL은 override 되며 해당 주소로만 웹훅이 발송됩니다.
+  포트원 관리자 콘솔에 설정한 웹훅 URL 대신 사용할 웹훅 URL을 결제시마다 설정할 수 있습니다.
+
+  설정하면 관리자 콘솔에 설정한 웹훅 URL로는 웹훅이 발송되지 않습니다.
+
+  올바른 HTTP(S) URL이어야 합니다.
 
 - appScheme?: string
 
-  **IOS 앱에서 결제시 카드/은행 앱에서 인증 후 복귀 될 고객사 커스텀 앱 URL Scheme**
+  **모바일 결제 후 고객사 앱으로 복귀를 위한 URL scheme**
+  - WebView 환경 결제시 필수설정 항목 입니다.
+  - ISP/앱카드 앱에서 결제정보인증 후 기존 앱으로 복귀할 때 사용합니다.
 
-  - 예: `portone://`
-  - 주의: **IOS 앱 결제시 필수** 입력이며 **앱이 아닌 모바일 웹 결제시에는 입력하지 마세요.**
+  갤럭시아머니트리에서는 iOS 앱 결제 시 필수입니다. 앱이 아닌 모바일 웹 결제에서는 입력하지 않습니다.
 
 - isEscrow?: boolean
 
-  **에스크로 결제 여부** (기본값: false)
+  **에스크로 결제 여부**
 
-  갤럭시아머니트리의 경우, 계좌이체/가상계좌 결제시 에스크로 결제가 허용됩니다.
+  미입력 시 기본값: `false`
+  - 에스크로 설정은 PG사와 협의 이후 진행되어야 합니다.
+
+  갤럭시아머니트리에서는 계좌이체와 가상계좌 결제에서만 에스크로를 사용할 수 있습니다.
 
 - virtualAccount?: object
 
-  **가상계좌 결제 관련 설정**
+  **가상계좌 결제 설정**
+
+  `payMethod`가 `VIRTUAL_ACCOUNT`일 때 사용합니다.
 
   - accountExpiry?: object
 
-    **입금 만료 기한**
+    **가상계좌 입금 만료 기한**
 
-    갤럭시아머니트리의 경우 가상계좌 결제시 **필수 입력**입니다.
+    토스페이먼츠, KG이니시스, NHN KCP에서 지원합니다.
+
+    `validHours`와 `dueDate` 중 하나만 지정합니다.
+
+    나이스페이먼츠, 갤럭시아머니트리, KICC 가상계좌 결제에서 필수입니다.
 
     - validHours?: integer
 
       **유효 시간**
 
+      입금 기한을 시간 단위로 지정합니다. 예를 들어 `3`을 전달하면 지금으로부터 3시간 후가 입금 기한으로 지정됩니다.
     - dueDate?: string
 
-      **만료 시점**
+      **만료 시각**
 
-      시간은 RFC 3339 date-time 형식으로 입력해야 합니다.
+      RFC 3339 date-time 형식(예: `2025-01-01T23:59:59+09:00`)으로 입력하며, 시간대를 반드시 포함해야 합니다. 미래 시각만 허용됩니다.
 
 - card?: object
 
-  **카드 결제 관련 설정**
+  **카드 결제 설정**
 
   - cardCompany?: string
 
-    **카드사 다이렉트 호출 시 카드사 코드**
+    **카드사 다이렉트 호출 시 필요한 카드사 식별 값**
 
-    [카드사 코드](https://developers.portone.io/opi/ko/support/code-info/card-code) 참조
+    구매자가 카드사를 선택하지 않고 지정한 카드사의 결제창으로 바로 이동합니다.
 
   - installment?: object
 
     **할부 설정**
 
-    - monthOption?: object
+    신용카드 결제 시 할부 관련 설정을 제어합니다.
 
-      **할부 개월 수 옵션**
+    **사용 예시**
+
+    **3개월 고정 할부**
+
+    ```typescript
+    installment: {
+      monthOption: {
+        fixedMonth: 3
+      }
+    }
+    ```
+
+    **2\~6개월 할부 선택**
+
+    ```typescript
+    installment: {
+      monthOption: {
+        availableMonthList: [2, 3, 4, 5, 6]
+      }
+    }
+    ```
+
+    **무이자 할부 설정 (삼성카드 2,3개월)**
+
+    ```typescript
+    installment: {
+      freeInstallmentPlans: [{
+        cardCompany: 'SAMSUNG_CARD',
+        months: [2, 3]
+      }]
+    }
+    ```
+
+    **주의사항**
+
+    - 일반적으로 5만원 이상부터 할부가 가능합니다
+    - 1개월 할부는 일시불과 동일하게 처리됩니다
+    - 카드 다이렉트 호출 시 고정 할부만 가능한 PG사가 있습니다
+    - 무이자 할부는 가맹점이 수수료를 부담하는 방식입니다
+
+    * monthOption?: object
+
+      **할부 개월 수 설정**
+
+      `fixedMonth`와 `availableMonthList` 중 하나만 입력합니다.
 
       - fixedMonth?: number
 
-        **고정 할부 개월 수**
+        **구매자가 선택할 수 없도록 고정된 할부 개월수**
 
-        일시불일 시 0으로 설정합니다.
+        구매자가 할부 개월 수를 선택할 수 있도록 하려면 `availableMonthList`를 사용해주세요.
 
+        일시불은 `0`으로 설정합니다.
       - availableMonthList?: number\[]
 
-        **선택 가능한 할부 개월 수 목록**
+        **구매자가 선택할 수 있는 할부 개월수 리스트**
 
-        예시: `[0, 2, 3, 4, 5, 6]` - 일시불을 포함한 2, 3, 4, 5, 6개월까지 할부개월 선택 가능
+        구매자가 할부 개월 수를 선택할 수 없도록 하려면 `fixedMonth`를 사용해주세요.
+
+        목록에 `0`을 포함하면 일시불도 선택할 수 있습니다. 예를 들어 `[0, 2, 3, 4, 5, 6]`이면 일시불과 2\~6개월 할부를 선택할 수 있습니다.
 
 - mobile?: object
 
-  **휴대폰 결제 관련 설정**
+  **휴대전화 결제 설정**
+
+  `payMethod`가 `MOBILE`일 때 사용합니다.
 
   - carrier?: string
 
-    **휴대폰 통신사 코드**
+    **휴대폰 소액결제 통신사 바로 호출을 위한 통신사 구분 값**
 
-    `SKT`, `KT`, `LGU`, `HELLO`, `KCT`, `SK7`
+    구매자가 통신사를 선택하지 않고 지정한 통신사가 자동 선택되도록 합니다.
 
 - giftCertificate?: object
 
-  **상품권 결제 관련 설정**
+  **상품권 결제 설정**
+
+  `payMethod`가 `GIFT_CERTIFICATE`일 때 사용합니다.
 
   - giftCertificateType?: string
 
-    **상품권 종류**
-
-    - 컬쳐랜드: `CULTURELAND`
-    - 스마트문상: `SMART_MUNSANG`
-    - 도서문화상품권: `BOOKNLIFE`
-    - 해피머니: `HAPPYMONEY`
+    갤럭시아머니트리에서 지원하는 상품권은 아래와 같습니다.
+    - `CULTURELAND` (컬쳐랜드 문화상품권)
+    - `SMART_MUNSANG` (스마트문상, (구)게임문화상품권)
+    - `BOOKNLIFE` (도서문화상품권)
 
 - easyPay?: object
 
-  **간편결제 관련 설정**
+  **간편결제 설정**
+
+  `payMethod`가 `EASY_PAY`일 때 사용합니다.
 
   - easyPayProvider?: string
 
-    **간편결제사 코드**
+    **간편결제 UI 직접 호출**
 
-    - 카카오페이: `KAKAOPAY`
-    - 네이버페이: `NAVERPAY`
-    - 토스페이: `TOSSPAY`
-    - 삼성페이: `SAMSUNGPAY`
-    - 애플페이: `APPLEPAY`
-    - 페이코: `PAYCO`
-    - 머니트리: `MONEYTREE`
+    PG 제휴 간편결제의 UI를 직접 호출하기 위해, 간편결제 서비스를 지정합니다.
+
+    갤럭시아머니트리에서 지원하는 간편결제는 아래와 같습니다.
+    - `KAKAOPAY` (카카오페이)
+    - `NAVERPAY` (네이버페이)
+    - `TOSSPAY` (토스페이)
+    - `SAMSUNGPAY` (삼성페이)
+    - `APPLEPAY` (애플페이)
+    - `PAYCO` (페이코)
 
 ### 유의사항
 
@@ -4412,7 +4713,6 @@ function requestPayment() {
   - CULTURELAND (컬쳐랜드)
   - SMART_MUNSANG (스마트문상)
   - BOOKNLIFE (도서문화상품권)
-  - HAPPYMONEY (해피머니)
 
 - EASY_PAY (간편결제)
   - KAKAOPAY (카카오페이)
@@ -4421,7 +4721,6 @@ function requestPayment() {
   - SAMSUNGPAY (삼성페이)
   - APPLEPAY (애플페이)
   - PAYCO (페이코)
-  - MONEYTREE (머니트리)
 
 </details>
 
@@ -4476,79 +4775,93 @@ function requestIssueBillingKey() {
 
   **상점 아이디**
 
-  포트원 계정에 생성된 상점을 식별하는 고유한 값으로 관리자 콘솔에서 확인할 수 있습니다.
+  포트원 계정에 생성된 상점을 식별하는 고유한 값으로 [관리자 콘솔 > 연동 정보](https://admin.portone.io/integration-v2/manage/channel) 우측 상단에서 확인할 수 있습니다.
 
 - channelKey: string
 
   **채널 키**
 
-  포트원 콘솔 내 \[연동 관리] > \[연동 정보] > \[채널 관리] 화면에서 채널 추가 시 생성되는 값입니다. 결제 호출 시 채널을 지정할 때 사용됩니다.
+  포트원에 등록된 결제 채널 중 하나를 지정합니다.
+
+  [관리자 콘솔 > 연동 정보](https://admin.portone.io/integration-v2/manage/channel)에서 채널 연동 후 채널 키를 확인할 수 있습니다.
+
+  채널 키와 채널 그룹 ID 중 하나를 지정해야 합니다.
 
 - billingKeyMethod: string
 
-  **빌링키 발급수단**
+  **빌링키 발급 수단**
 
-  갤럭시아머니트리는 빌링키 발급 수단으로 카드만을 지원하므로 해당 파라미터는 `CARD`로 고정해야 합니다.
+  갤럭시아머니트리, NHN KCP, 한국결제네트웍스, 페이레터, 스마트로, 웰컴페이먼츠는 카드(`CARD`)만 지원합니다.
 
 - issueId: string
 
   **빌링키 발급 건 고유 ID**
 
-  고객사에서 채번하여 사용해야 합니다.
+  고객사에서 채번하는 고유 번호입니다.
 
 - issueName: string
 
   **빌링키 발급 시 결제창에 표시되는 제목**
 
-  갤럭시아머니트리의 경우 필수로 입력해야 합니다.
+  갤럭시아머니트리, KG이니시스, 나이스페이먼츠, 웰컴페이먼츠에서는 필수입니다.
 
 - displayAmount?: number
 
-  **결제창에 표시될 금액**
+  **결제창에 표시할 금액**
 
-  빌링키 발급 시 amount가 0이거나 미입력시 1000원으로 노출됩니다. (결제 발생하지 않음)
+  빌링키 발급 창에 표시하는 금액입니다. 빌링키 발급 시 실제 결제는 일어나지 않습니다.
+
+  갤럭시아머니트리에서는 값이 0이거나 없으면 1,000원으로 표시됩니다.
 
 - currency?: string
 
-  **결제 통화**
+  **`displayAmount`의 통화**
 
-  갤럭시아머니트리의 경우 `KRW`만 지원됩니다.
+  갤럭시아머니트리는 `KRW`만 지원합니다.
 
 - customer: object
 
-  **고객 정보**
+  **구매자 정보**
 
   - customerId: string
 
-    **구매자 고유 ID**
+    **구매자 ID**
 
-    고객사가 구매자를 특정하기 위해 채번한 고유 번호입니다. 갤럭시아머니트리의 경우 필수 입력입니다.
+    고객사에서 구매자를 식별하기 위해 정한 고유한 ID입니다.
 
+    갤럭시아머니트리에서는 필수입니다. 최대 50바이트(한글은 글자당 2바이트)입니다.
   - fullName?: string
 
     **구매자 전체 이름**
 
+    `fullName`이 사용되는 PG에서 `fullName`이 없고 `firstName`과 `lastName`이 있는 경우 `{firstName} {lastName}`이 대신 사용됩니다.
+    `fullName`과 `firstName`, `lastName`을 모두 입력하면 `fullName`을 사용합니다.
   - firstName?: string
 
-    **구매자 이름**
+    **구매자 성이 아닌 이름**
 
+    `fullName` 없이 `firstName`을 입력하는 경우 `lastName`도 함께 입력해야 합니다.
   - lastName?: string
 
     **구매자 성**
 
+    `fullName` 없이 `lastName`을 입력하는 경우 `firstName`도 함께 입력해야 합니다.
   - phoneNumber?: string
 
-    **구매자 연락처**
+    **구매자 휴대전화 번호**
 
+    갤럭시아머니트리 계좌이체 결제에서는 필수입니다.
   - email?: string
 
-    **구매자 이메일**
+    **구매자 이메일 주소**
+
+    올바른 형식의 이메일 주소여야 합니다.
 
 - redirectUrl?: string
 
-  **모바일 환경에서 트랜잭션 종료 후 302 리디렉션 될 URL**
+  **리디렉션 방식에서 결제 완료 후 이동할 URL**
 
-  갤럭시아머니트리의 경우 **모바일 환경에서 필수 입력**입니다.
+  결제사 페이지로 이동하여 진행하는 리디렉션 방식의 경우 필수로 설정해야 합니다. 대부분의 모바일 환경이 리디렉션 방식에 해당됩니다.
 
 <details>
 
@@ -4629,89 +4942,114 @@ function requestIssueBillingKeyAndPay() {
 
   **상점 아이디**
 
-  포트원 계정에 생성된 상점을 식별하는 고유한 값으로 관리자 콘솔에서 확인할 수 있습니다.
+  포트원 계정에 생성된 상점을 식별하는 고유한 값으로 [관리자 콘솔 > 연동 정보](https://admin.portone.io/integration-v2/manage/channel) 우측 상단에서 확인할 수 있습니다.
 
 - channelKey: string
 
   **채널 키**
 
-  포트원 콘솔 내 \[연동 관리] > \[연동 정보] > \[채널 관리] 화면에서 채널 추가 시 생성되는 값입니다. 결제 호출 시 채널을 지정할 때 사용됩니다.
+  포트원에 등록된 결제 채널 중 하나를 지정합니다.
+
+  [관리자 콘솔 > 연동 정보](https://admin.portone.io/integration-v2/manage/channel)에서 채널 연동 후 채널 키를 확인할 수 있습니다.
+
+  채널 키와 채널 그룹 ID 중 하나를 지정해야 합니다.
 
 - billingKeyAndPayMethod: string
 
-  **빌링키 발급 및 결제수단**
+  **빌링키 발급 및 결제 수단**
 
-  갤럭시아머니트리의 경우, 빌링키 발급과 동시에 결제 수단은 `MOBILE`만 허용되며 **반드시 `MOBILE`을 필수로 입력해주셔야** 합니다.
+  휴대폰 소액결제(`MOBILE`)만 지원합니다.
 
 - paymentId: string
 
-  **주문 번호**
+  **결제 ID**
 
-  매번 고유하게 채번되어야 합니다.
+  고객사에서 결제마다 고유한 ID를 정합니다.
+
+  이미 결제 완료된 `paymentId`로 결제를 요청하는 경우 실패합니다.
+
+  갤럭시아머니트리에서는 최대 64자까지 입력할 수 있습니다.
 
 - orderName: string
 
   **주문명**
 
-  갤럭시아머니트리의 경우 필수로 입력해야 합니다.
-
 - totalAmount: number
 
   **결제 금액**
 
-  **string** 이 아닌 점에 유의하세요. 전달한 금액 만큼 실제로 승인이 됩니다.
+  결제 금액을 정수로 나타냅니다.
+
+  해외 통화의 경우 통화의 최소 단위(minor unit)를 기준으로 합니다. 예를 들어, USD의 최소 단위는 센트(0.01 USD)이므로, 6 USD의 경우 100배하여 600으로 입력합니다.
+
+  최소 단위는 [ISO 4217](https://www.iso.org/iso-4217-currency-codes.html)에 표준화된 것을 기준으로 합니다.
+  - KRW: 1배
+  - USD: 100배
+  - JPY: 1배
 
 - currency?: string
 
   **결제 통화**
 
-  갤럭시아머니트리의 경우 `KRW`만 지원됩니다.
+  원화 결제 시 `KRW`입니다.
+
+  갤럭시아머니트리는 `KRW`만 지원합니다.
 
 - customer: object
 
-  **고객 정보**
+  **구매자 정보**
 
   - customerId: string
 
-    **구매자 고유 ID**
+    **구매자 ID**
 
-    고객사가 구매자를 특정하기 위해 채번한 고유 번호입니다. 갤럭시아머니트리의 경우 필수 입력이며 최대 20자까지 허용됩니다.
+    고객사에서 구매자를 식별하기 위해 정한 고유한 ID입니다.
 
+    갤럭시아머니트리에서는 필수입니다. 최대 50바이트(한글은 글자당 2바이트)입니다.
   - fullName?: string
 
     **구매자 전체 이름**
 
+    `fullName`이 사용되는 PG에서 `fullName`이 없고 `firstName`과 `lastName`이 있는 경우 `{firstName} {lastName}`이 대신 사용됩니다.
+    `fullName`과 `firstName`, `lastName`을 모두 입력하면 `fullName`을 사용합니다.
   - firstName?: string
 
-    **구매자 이름**
+    **구매자 성이 아닌 이름**
 
+    `fullName` 없이 `firstName`을 입력하는 경우 `lastName`도 함께 입력해야 합니다.
   - lastName?: string
 
     **구매자 성**
 
+    `fullName` 없이 `lastName`을 입력하는 경우 `firstName`도 함께 입력해야 합니다.
   - phoneNumber?: string
 
-    **구매자 연락처**
+    **구매자 휴대전화 번호**
 
+    갤럭시아머니트리 계좌이체 결제에서는 필수입니다.
   - email?: string
 
-    **구매자 이메일**
+    **구매자 이메일 주소**
+
+    올바른 형식의 이메일 주소여야 합니다.
 
 - redirectUrl?: string
 
-  **모바일 환경에서 트랜잭션 종료 후 302 리디렉션 될 URL**
+  **리디렉션 방식에서 결제 완료 후 이동할 URL**
 
-  갤럭시아머니트리의 경우 **모바일 환경에서 필수 입력**입니다.
+  결제사 페이지로 이동하여 진행하는 리디렉션 방식의 경우 필수로 설정해야 합니다. 대부분의 모바일 환경이 리디렉션 방식에 해당됩니다.
 
 - mobile?: object
 
-  **휴대폰 결제 관련 설정**
+  **휴대전화 결제 설정**
+
+  `billingKeyAndPayMethod`가 `MOBILE`일 때 사용합니다.
 
   - carrier?: string
 
-    **휴대폰 통신사 코드**
+    **통신사**
 
-    `SKT`, `KT`, `LGU`, `HELLO`, `KCT`, `SK7`
+    구매자가 통신사를 선택하지 않고 지정한 통신사가 자동 선택되도록 합니다.
 
 <details>
 
@@ -4721,13 +5059,121 @@ function requestIssueBillingKeyAndPay() {
 
 </details>
 
+## API 빌링키 발급 요청하기
+
+카드정보로 빌링키를 발급하려면 `POST /billing-keys`를 호출합니다.
+월자동결제를 계약한 채널에서만 사용할 수 있습니다.
+
+갤럭시아머니트리 기준으로 작성한 예시 코드는 아래와 같습니다.
+
+<div class="tabs-container">
+
+<div class="tabs-content" data-title="API 빌링키 발급 요청">
+
+```javascript
+const issueResponse = await axios({
+  url: "https://api.portone.io/billing-keys",
+  method: "post",
+  headers: { Authorization: `PortOne ${PORTONE_API_SECRET}` },
+  data: {
+    channelKey: "channel-key-9987cb87-****-****-****-********896d", // 콘솔 결제 연동 화면에서 채널 연동 시 생성된 채널 키를 입력해주세요.
+    customer: {
+      id: "customer-1234", // 고객사에서 관리하는 고객 고유번호
+    },
+    method: {
+      card: {
+        credential: {
+          number: "1111111111111111",
+          expiryMonth: "01",
+          expiryYear: "30",
+          birthOrBusinessRegistrationNumber: "900101",
+          passwordTwoDigits: "00",
+        },
+      },
+    },
+  },
+});
+```
+
+</div>
+
+</div>
+
+### 주요 파라미터
+
+- channelKey: string
+
+  **채널 키**
+
+  포트원 콘솔 내 \[연동 관리] > \[연동 정보] > \[채널 관리] 화면에서 채널 추가 시 생성되는 값입니다. 결제 호출 시 채널을 지정할 때 사용됩니다.
+
+- method: object
+
+  **결제수단 정보**
+
+  - card: object
+
+    - credential: object
+
+      **인증 관련 정보**
+
+      - number: string
+
+        **카드 번호**
+
+        숫자 15\~16자리입니다.
+
+      - expiryYear: string
+
+        **유효기간 만료 연도 (YY 형식 ex. 30)**
+
+      - expiryMonth: string
+
+        **유효기간 만료 월 (MM 형식 ex. 05)**
+
+      - birthOrBusinessRegistrationNumber?: string
+
+        **생년월일 또는 사업자 등록 번호**
+
+        생년월일 6자리(YYMMDD) 또는 사업자등록번호 10자리입니다.
+
+      - passwordTwoDigits?: string
+
+        **비밀번호 앞 두자리**
+
+        입력하려면 `birthOrBusinessRegistrationNumber`도 함께 입력해야 합니다.
+
+- customer?: object
+
+  **고객 정보**
+
+  - id?: string
+
+    **고객 고유번호**
+
+    갤럭시아머니트리의 경우 최대 50바이트(한글은 글자당 2바이트)까지 허용됩니다.
+
+  - name?: object
+
+    **고객 이름**
+
+    갤럭시아머니트리의 경우 최대 50바이트까지 허용됩니다.
+
+### 카드 인증 방식
+
+인증 방식은 입력한 카드정보 조합으로 정해집니다. 채널이 계약하지 않은 방식으로 요청하면 발급이 거절됩니다.
+
+- 카드 번호, 유효기간
+- 카드 번호, 유효기간, 생년월일 또는 사업자등록번호
+- 카드 번호, 유효기간, 생년월일 또는 사업자등록번호, 비밀번호 앞 두자리
+
 ## 연동 유의사항
 
 ### 갤럭시아머니트리 필수 파라미터
 
 갤럭시아머니트리 연동 시 아래 파라미터는 필수로 입력해야 합니다.
 
-- `customer.customerId`: 고객사가 구매자에게 부여한 고유 ID (최대 20자)
+- `customer.customerId`: 고객사가 구매자에게 부여한 고유 ID (최대 50바이트)
 - `orderName`: 주문명
 
 ### 모바일 결제 시 필수 파라미터
@@ -4742,6 +5188,7 @@ function requestIssueBillingKeyAndPay() {
 
 - **결제창 빌링키 발급**: 카드(`CARD`)만 지원
 - **결제창 빌링키 발급과 동시에 결제**: 휴대폰(`MOBILE`)만 지원
+- **API 빌링키 발급**: 카드(`card`)만 지원 (월자동결제 계약 필요)
 
 ### 지원 통화
 
@@ -4755,6 +5202,7 @@ title: 헥토파이낸셜 해외결제
 description: 헥토파이낸셜 해외결제 결제 연동 방법을 안내합니다.
 targetVersions:
   - v2
+targetPg: hecto_global
 ---
 
 ## 채널 설정하기
@@ -4815,26 +5263,31 @@ function requestPayment() {
 
   **상점 아이디**
 
-  포트원 계정에 생성된 상점을 식별하는 고유한 값으로 관리자 콘솔에서 확인할 수 있습니다.
+  포트원 계정에 생성된 상점을 식별하는 고유한 값으로 [관리자 콘솔 > 연동 정보](https://admin.portone.io/integration-v2/manage/channel) 우측 상단에서 확인할 수 있습니다.
 
 - paymentId: string
 
-  **고객사 주문 고유 번호**
+  **결제 ID**
 
-  고객사에서 채번하는 주문 고유 번호로 매번 고유하게 채번되어야 합니다.
+  고객사에서 결제마다 고유한 ID를 정합니다.
+
+  이미 결제 완료된 `paymentId`로 결제를 요청하는 경우 실패합니다.
 
 - orderName: string
 
   **주문명**
 
-  주문명으로 고객사에서 자유롭게 입력합니다.
-  UTF-8 기준 최대 128Byte까지 허용합니다.
+  헥토파이낸셜 해외결제에서는 UTF-8 기준 최대 128바이트까지 입력할 수 있습니다.
 
 - channelKey: string
 
   **채널 키**
 
-  포트원 콘솔 내 \[연동 관리] > \[연동 정보] > \[채널 관리] 화면에서 채널 추가 시 생성되는 값입니다. 결제 호출 시 채널을 지정할 때 사용됩니다.
+  포트원에 등록된 결제 채널 중 하나를 지정합니다.
+
+  [관리자 콘솔 > 연동 정보](https://admin.portone.io/integration-v2/manage/channel)에서 채널 연동 후 채널 키를 확인할 수 있습니다.
+
+  채널 키와 채널 그룹 ID 중 하나를 지정해야 합니다.
 
 - totalAmount: number
 
@@ -4845,76 +5298,84 @@ function requestPayment() {
   해외 통화의 경우 통화의 최소 단위(minor unit)를 기준으로 합니다. 예를 들어, USD의 최소 단위는 센트(0.01 USD)이므로, 6 USD의 경우 100배하여 600으로 입력합니다.
 
   최소 단위는 [ISO 4217](https://www.iso.org/iso-4217-currency-codes.html)에 표준화된 것을 기준으로 합니다.
-
   - KRW: 1배
   - USD: 100배
   - JPY: 1배
 
 - currency: string
 
-  **결제 통화 코드**
+  **결제 통화**
 
-  헥토파이낸셜에서 발급받은 상점 아이디에 설정된 통화 코드를 입력합니다.
+  원화 결제 시 `KRW`입니다.
 
-  - ISO 4217 통화 코드
-  - [ISO 4217](https://en.wikipedia.org/wiki/ISO_4217)
+  헥토파이낸셜 해외결제에서는 발급받은 상점 아이디에 설정된 통화를 입력합니다.
 
 - payMethod: string
 
   **결제수단 구분코드**
 
-  결제 호출 시 결제수단을 지정할 때 사용됩니다.
+  PG사별 지원되는 결제수단이 모두 상이합니다.
 
-  - 신용카드 : `CARD`
-  - 간편 결제 : `EASY_PAY`
+  [각 PG사별 결제 연동 가이드](https://developers.portone.io/opi/ko/integration/pg/v2/readme?v=v2)를 참고하세요
+
+  헥토파이낸셜 해외결제에서 지원하는 결제수단은 아래와 같습니다.
+  - 카드: `CARD`
+  - 간편결제: `EASY_PAY`
 
 - easyPay?: object
 
-  **간편 결제 시 파라미터**
+  **간편결제 설정**
+
+  `payMethod`가 `EASY_PAY`일 때 사용합니다.
 
   - easyPayProvider: string
 
-    **간편 결제 수단**
+    **간편결제 UI 직접 호출**
 
-    - auPAY : `AUPAY`
-    - PayPay : `PAYPAY`
-    - 라쿠텐페이 : `RAKUTENPAY`
-    - Merpay : `MERPAY`
-    - 애플페이 : `APPLEPAY`
-    - 구글페이 : `GOOGLE_PAY`
+    PG 제휴 간편결제의 UI를 직접 호출하기 위해, 간편결제 서비스를 지정합니다.
+
+    헥토파이낸셜 해외결제에서 지원하는 간편결제는 아래와 같습니다.
+    - `AUPAY` (auPAY)
+    - `PAYPAY` (PayPay)
+    - `RAKUTENPAY` (라쿠텐페이)
+    - `MERPAY` (Merpay)
+    - `APPLEPAY` (애플페이)
+    - `GOOGLE_PAY` (구글페이)
 
 - customer: object
 
-  **고객 정보**
+  **구매자 정보**
 
-  구매자 고유 ID는 필수 입력 항목입니다.
+  헥토파이낸셜 해외결제에서는 구매자 ID가 필수입니다.
 
   - customerId: string
 
-    **구매자 고유 ID**
+    **구매자 ID**
 
-    고객사가 구매자를 특정하기 위해 채번한 고유 번호입니다.
-    UTF-8 기준 최대 50Byte까지 허용합니다.
+    고객사에서 구매자를 식별하기 위해 정한 고유한 ID입니다.
 
+    헥토파이낸셜 해외결제에서는 필수입니다. UTF-8 기준 최대 50바이트입니다.
   - email?: string
 
-    **구매자 이메일**
+    **구매자 이메일 주소**
 
-    UTF-8 기준 최대 60Byte까지 허용합니다.
+    올바른 형식의 이메일 주소여야 합니다.
 
+    헥토파이낸셜 해외결제에서는 UTF-8 기준 최대 60바이트입니다.
   - firstName?: string
 
-    **구매자 이름**
+    **구매자 성이 아닌 이름**
 
-    구매자 이메일을 입력하는 경우 필수 항목입니다.
-    UTF-8 기준 최대 32Byte까지 허용합니다.
+    `fullName` 없이 `firstName`을 입력하는 경우 `lastName`도 함께 입력해야 합니다.
 
+    헥토파이낸셜 해외결제에서는 구매자 이메일 주소를 입력하는 경우 필수입니다. UTF-8 기준 최대 32바이트입니다.
   - lastName?: string
 
     **구매자 성**
 
-    구매자 이메일을 입력하는 경우 필수 항목입니다.
-    UTF-8 기준 최대 32Byte까지 허용합니다.
+    `fullName` 없이 `lastName`을 입력하는 경우 `firstName`도 함께 입력해야 합니다.
+
+    헥토파이낸셜 해외결제에서는 구매자 이메일 주소를 입력하는 경우 필수입니다. UTF-8 기준 최대 32바이트입니다.
 
 - storeDetails: object
 
@@ -4924,14 +5385,13 @@ function requestPayment() {
 
     **사업자명 (상호)**
 
-    헥토파이낸셜에 상점명으로 전달됩니다.
-    UTF-8 기준 최대 100Byte까지 허용합니다.
+    헥토파이낸셜 해외결제에서 상점 이름으로 전달됩니다. UTF-8 기준 최대 100바이트까지 허용합니다.
 
 - merpayCategoryId?: string
 
   **Merpay 상품 카테고리 ID**
 
-  Merpay 결제 시 필수 항목입니다.
+  Merpay 결제 시 필수입니다.
 
   상품 카테고리 ID는 [GMO Payment Gateway 문서](https://docs.gmo-pg.com/mulpay/docs/payment-method/wallet/merpay/itemcategoryid)에서 `プロトコルタイプ・リンクタイプ Plus` 탭을 참고하시면 됩니다.
 
@@ -4949,6 +5409,7 @@ title: KG이니시스 일본결제
 description: KG이니시스 일본결제 연동 방법을 안내합니다.
 targetVersions:
   - v2
+targetPg: inicis_jp
 ---
 
 ## 가능한 결제 수단
@@ -5017,218 +5478,253 @@ function requestPayment() {
 
   **상점 아이디**
 
-  포트원 계정에 생성된 상점을 식별하는 고유한 값으로 관리자 콘솔에서 확인할 수 있습니다.
+  포트원 계정에 생성된 상점을 식별하는 고유한 값으로 [관리자 콘솔 > 연동 정보](https://admin.portone.io/integration-v2/manage/channel) 우측 상단에서 확인할 수 있습니다.
 
 - paymentId: string
 
-  **고객사 주문 고유 번호**
+  **결제 ID**
 
-  고객사에서 채번하는 주문 고유 번호로 매번 고유하게 채번되어야 합니다. 이미 승인 완료된 `paymentId`로 결제를 시도하는 경우 에러가 발생합니다.
+  고객사에서 결제마다 고유한 ID를 정합니다.
+
+  이미 결제 완료된 `paymentId`로 결제를 요청하는 경우 실패합니다.
 
 - orderName: string
 
   **주문명**
 
-  주문명으로 고객사에서 자유롭게 입력합니다.
-
 - channelKey: string
 
   **채널 키**
 
-  포트원 콘솔 내 \[결제연동] > \[채널관리] 화면에서 채널 추가 시 생성되는 값입니다. 결제 호출 시 채널을 지정할 때 사용됩니다.
+  포트원에 등록된 결제 채널 중 하나를 지정합니다.
+
+  [관리자 콘솔 > 연동 정보](https://admin.portone.io/integration-v2/manage/channel)에서 채널 연동 후 채널 키를 확인할 수 있습니다.
+
+  채널 키와 채널 그룹 ID 중 하나를 지정해야 합니다.
 
 - totalAmount: number
 
   **결제 금액**
 
-  결제 금액으로 결제를 원하는 통화(currency)별 scale factor(소수점 몇번째 자리까지 유효한지)를 고려한 number 형식만 허용됩니다.
+  결제 금액을 정수로 나타냅니다.
+
+  해외 통화의 경우 통화의 최소 단위(minor unit)를 기준으로 합니다. 예를 들어, USD의 최소 단위는 센트(0.01 USD)이므로, 6 USD의 경우 100배하여 600으로 입력합니다.
+
+  최소 단위는 [ISO 4217](https://www.iso.org/iso-4217-currency-codes.html)에 표준화된 것을 기준으로 합니다.
+  - KRW: 1배
+  - USD: 100배
+  - JPY: 1배
 
 - currency: string
 
   **결제 통화**
 
-  결제통화로 엔화 결제만 허용하며 `CURRENCY_JPY`로 입력해야 합니다.
+  원화 결제 시 `KRW`입니다.
+
+  KG이니시스 일본결제는 `JPY`만 지원합니다.
 
 - payMethod: string
 
   **결제수단 구분코드**
 
-  결제 호출 시 결제수단을 지정할 때 사용됩니다.
+  PG사별 지원되는 결제수단이 모두 상이합니다.
 
-  - 신용카드 : `CARD`
-  - 편의점 결제 : `CONVENIENCE_STORE`
-  - 간편 결제 : `EASY_PAY`
+  [각 PG사별 결제 연동 가이드](https://developers.portone.io/opi/ko/integration/pg/v2/readme?v=v2)를 참고하세요
+
+  KG이니시스 일본결제에서 지원하는 결제수단은 아래와 같습니다.
+  - 카드: `CARD`
+  - 편의점 결제: `CONVENIENCE_STORE`
+  - 간편결제: `EASY_PAY`
 
 - card?: object
 
-  **카드 결제 시 파라미터**
+  **카드 결제 설정**
 
   - installment?: object
 
-    **할부 개월 수 설정**
+    **할부 설정**
+
+    KG이니시스 일본결제는 3, 5, 6, 10, 12개월 할부만 지원합니다.
+    예를 들어 구매자가 3개월과 6개월 중 선택하도록 하려면 `monthOption`에 `{ availableMonthList: [3, 6] }`을 지정합니다.
 
     - monthOption?: object
 
       **할부 개월 수 설정**
 
+      `fixedMonth`와 `availableMonthList` 중 하나만 입력합니다.
+
       - fixedMonth?: integer
 
-        **고정 할부 개월 수**
+        **구매자가 선택할 수 없도록 고정된 할부 개월수**
 
-        0을 입력한 경우 일시불만 표시됩니다.
+        구매자가 할부 개월 수를 선택할 수 있도록 하려면 `availableMonthList`를 사용해주세요.
 
+        일시불은 `0`으로 설정합니다.
       - availableMonthList?: integer\[]
 
-        **렌더링을 허용 할 할부 개월 수 리스트**
+        **구매자가 선택할 수 있는 할부 개월수 리스트**
 
-        목록에 0이 포함되어 있는 경우 일시불도 표시됩니다.
-        목록에 0만 있는 경우 일시불만 표시됩니다.
+        구매자가 할부 개월 수를 선택할 수 없도록 하려면 `fixedMonth`를 사용해주세요.
+
+        목록에 `0`을 포함하면 일시불도 선택할 수 있습니다. 예를 들어 `[0, 2, 3, 4, 5, 6]`이면 일시불과 2\~6개월 할부를 선택할 수 있습니다.
 
 - convenienceStore?: object
 
-  **편의점 결제 시 파라미터**
+  **편의점 결제 설정**
+
+  `payMethod`가 `CONVENIENCE_STORE`일 때 사용합니다.
 
   - paymentDeadline: object
 
-    **지불 기한**
+    **편의점결제 지불기한**
 
     - validHours?: integer
 
-      **유효 시간**
-
+      **유효 시간 (단위: 시간)**
     - dueDate?: string
 
-      **만료 시점**
+      **만료 시각**
 
-      시간은 ISO8601 형식으로 입력해야 합니다.
+      RFC 3339 date-time 형식(예: `2025-01-01T23:59:59+09:00`)으로 입력하며, 시간대를 반드시 포함해야 합니다. 미래 시각만 허용됩니다.
 
 - easyPay?: object
 
-  **간편 결제 시 파라미터**
+  **간편결제 설정**
+
+  `payMethod`가 `EASY_PAY`일 때 사용합니다.
 
   - easyPayProvider: string
 
-    **간편 결제 수단**
+    **간편결제 UI 직접 호출**
+
+    PG 제휴 간편결제의 UI를 직접 호출하기 위해, 간편결제 서비스를 지정합니다.
 
 - customer?: object
 
-  **고객 정보**
+  **구매자 정보**
 
   - customerId?: string
 
     **구매자 ID**
 
-    CBT 유형이 SBPS인 경우 필수 입력이며 최대 30자로 설정해야합니다.
+    고객사에서 구매자를 식별하기 위해 정한 고유한 ID입니다.
 
+    KG이니시스 SBPS 일본결제에서 필수입니다. 이 경우 30자 이내여야 합니다.
   - fullName?: string
 
     **구매자 전체 이름**
 
-    - 이니시스 일본결제의 경우 fullName 혹은 (firstName + lastName)을 필수로 입력해야 합니다.
+    `fullName`이 사용되는 PG에서 `fullName`이 없고 `firstName`과 `lastName`이 있는 경우 `{firstName} {lastName}`이 대신 사용됩니다.
+    `fullName`과 `firstName`, `lastName`을 모두 입력하면 `fullName`을 사용합니다.
 
+    KG이니시스 일본결제에서는 `fullName` 또는 `firstName`과 `lastName`이 필수입니다. `fullName`이 없으면 `{lastName}{firstName}`을 사용합니다.
   - firstName?: string
 
-    **구매자 이름**
+    **구매자 성이 아닌 이름**
 
-    - 이니시스 일본결제의 경우 fullName 혹은 (firstName + lastName)을 필수로 입력해야 합니다.
+    `fullName` 없이 `firstName`을 입력하는 경우 `lastName`도 함께 입력해야 합니다.
 
+    `fullName`을 입력하지 않는 경우 `firstName`과 `lastName`이 필수입니다.
   - lastName?: string
 
     **구매자 성**
 
-    - 이니시스 일본결제의 경우 fullName 혹은 (firstName + lastName)을 필수로 입력해야 합니다.
+    `fullName` 없이 `lastName`을 입력하는 경우 `firstName`도 함께 입력해야 합니다.
 
+    `fullName`을 입력하지 않는 경우 `firstName`과 `lastName`이 필수입니다.
   - firstNameKana?: string
 
-    **구매자 이름 (후리가나)**
+    **구매자 일본어 성이 아닌 이름 후리가나(읽는 법)**
 
-    - 편의점 결제의 경우 firstNameKana + lastNameKana를 필수로 입력해야 합니다.
-
+    KG이니시스 JPPG 일본 편의점 결제에서 필수입니다. 최대 20바이트입니다.
   - lastNameKana?: string
 
-    **구매자 성 (후리가나)**
+    **구매자 일본어 성 후리가나(읽는 법)**
 
-    - 편의점 결제의 경우 firstNameKana + lastNameKana를 필수로 입력해야 합니다.
-
+    KG이니시스 JPPG 일본 편의점 결제에서 필수입니다. 최대 20바이트입니다.
   - phoneNumber?: string
 
-    **구매자 연락처**
-
+    **구매자 휴대전화 번호**
   - email?: string
 
-    **구매자 이메일**
+    **구매자 이메일 주소**
+
+    올바른 형식의 이메일 주소여야 합니다.
 
 - storeDetails?: object
 
-  **상점 정보(가맹점 정보)**
+  **상점 정보**
+
+  KG이니시스 일본결제에서는 JPPG(gmoPayment) 결제의 상점 정보로 사용되거나, 편의점 결제 시 영수증 표시 정보로 사용됩니다.
 
   - storeName?: string
 
     **상점명**
 
-    CBT 유형이 JPPG인 경우 필수 입력입니다.
+    KG이니시스 일본결제에서 CBT 유형이 JPPG인 경우 필수입니다.
 
   - storeNameKana?: string
 
     **상점명 (후리가나)**
 
-    CBT 유형이 JPPG인 경우 필수 입력입니다.
-
     가타카나만 허용합니다.
+
+    KG이니시스 일본결제에서 CBT 유형이 JPPG인 경우 필수입니다.
 
   - storeNameEn?: string
 
     **상점명 (영문)**
 
-    CBT 유형이 JPPG인 경우 필수 입력입니다.
-
     알파벳만 허용합니다.
+
+    KG이니시스 일본결제에서 CBT 유형이 JPPG인 경우 필수입니다.
 
   - storeNameShort?: string
 
     **상점명 (약어)**
 
-    CBT 유형이 JPPG인 경우 필수 입력입니다.
+    KG이니시스 일본결제에서 CBT 유형이 JPPG인 경우 필수입니다.
 
   - contactName?: string
 
     **상점 연락처 정보 이름**
 
-    CBT 유형이 JPPG인 경우 필수 입력입니다.
+    ex: 문의창구, 연락처, 지원창구
+
+    KG이니시스 일본결제에서 CBT 유형이 JPPG인 경우 필수입니다.
 
   - email?: string
 
-    **상점 이메일**
+    **이메일**
 
-    CBT 유형이 JPPG인 경우 필수 입력입니다.
+    KG이니시스 일본결제에서 CBT 유형이 JPPG인 경우 필수입니다.
 
   - phoneNumber?: string
 
-    **상점 연락처**
+    **전화번호**
 
-    CBT 유형이 JPPG인 경우 필수 입력입니다.
+    KG이니시스 일본결제에서 CBT 유형이 JPPG인 경우 필수입니다.
 
   - openingHours?: object
 
     **상점 영업시간**
 
-    CBT 유형이 JPPG인 경우 필수 입력입니다.
+    KG이니시스 일본결제에서 CBT 유형이 JPPG인 경우 필수입니다.
 
     - open?: string
 
       **영업 시작 시간**
 
-      HH:mm 포맷으로 입력해야하며 00:00\~23:59 범위의 값만 허용합니다.
-
+      `HH:mm` 형식으로 `00:00`부터 `23:59`까지의 값만 허용합니다.
     - close?: string
 
       **영업 종료 시간**
 
-      HH:mm 포맷으로 입력해야하며 00:00\~23:59 범위의 값만 허용합니다.
+      `HH:mm` 형식으로 `00:00`부터 `23:59`까지의 값만 허용합니다.
 
 - bypass?: oneof object
 
-  **PG사 결제창 호출 시 PG사로 그대로 bypass할 파라미터들의 모음**
+  **PG사 결제창 호출 시 PG사로 그대로 bypass할 값들의 모음**
 
   - inicis_jp?: InicisJp
 
@@ -5430,6 +5926,7 @@ title: KG이니시스
 description: KG이니시스 결제 연동 방법을 안내합니다.
 targetVersions:
   - v2
+targetPg: inicis
 versionVariants:
   v1: /opi/ko/integration/pg/v1/inicis
 ---
@@ -5538,112 +6035,157 @@ function requestPayment() {
 
   **상점 아이디**
 
-  포트원 계정에 생성된 상점을 식별하는 고유한 값으로 관리자 콘솔에서 확인할 수 있습니다.
+  포트원 계정에 생성된 상점을 식별하는 고유한 값으로 [관리자 콘솔 > 연동 정보](https://admin.portone.io/integration-v2/manage/channel) 우측 상단에서 확인할 수 있습니다.
 
 - paymentId: string
 
-  **고객사 주문 고유 번호**
+  **결제 ID**
 
-  고객사에서 채번하는 주문 고유 번호로 매번 고유하게 채번되어야 합니다. 이미 승인 완료된 `paymentId`로 결제를 시도하는 경우 에러가 발생합니다.
+  고객사에서 결제마다 고유한 ID를 정합니다.
+
+  이미 결제 완료된 `paymentId`로 결제를 요청하는 경우 실패합니다.
+
+  KG이니시스에서는 40자 이하의 ASCII 문자를 사용할 수 있습니다.
 
 - orderName: string
 
   **주문명**
 
-  주문명으로 고객사에서 자유롭게 입력합니다.
+  KG이니시스에서는 최대 40바이트까지 입력할 수 있으며, 40바이트 초과시 37바이트에서 잘리고 "..."가 추가됩니다.
 
 - channelKey: string
 
   **채널 키**
 
-  포트원 콘솔 내 \[결제연동] > \[채널관리] 화면에서 채널 추가 시 생성되는 값입니다. 결제 호출 시 채널을 지정할 때 사용됩니다.
+  포트원에 등록된 결제 채널 중 하나를 지정합니다.
+
+  [관리자 콘솔 > 연동 정보](https://admin.portone.io/integration-v2/manage/channel)에서 채널 연동 후 채널 키를 확인할 수 있습니다.
+
+  채널 키와 채널 그룹 ID 중 하나를 지정해야 합니다.
 
 - totalAmount: number
 
   **결제 금액**
 
-  결제 금액으로 결제를 원하는 통화(currency)별 scale factor(소수점 몇번째 자리까지 유효한지)를 고려한 number 형식만 허용됩니다.
+  결제 금액을 정수로 나타냅니다.
+
+  해외 통화의 경우 통화의 최소 단위(minor unit)를 기준으로 합니다. 예를 들어, USD의 최소 단위는 센트(0.01 USD)이므로, 6 USD의 경우 100배하여 600으로 입력합니다.
+
+  최소 단위는 [ISO 4217](https://www.iso.org/iso-4217-currency-codes.html)에 표준화된 것을 기준으로 합니다.
+  - KRW: 1배
+  - USD: 100배
+  - JPY: 1배
 
 - currency: string
 
   **결제 통화**
 
-  결제통화로 원화 결제 시 `KRW`로 입력해야 합니다.
+  원화 결제 시 `KRW`입니다.
+
+  KG이니시스 카드 결제는 `KRW`와 `USD`를 지원합니다. 그 외 결제수단은 `KRW`만 지원합니다.
 
 - payMethod: string
 
   **결제수단 구분코드**
 
-  결제 호출 시 결제수단을 지정할 때 사용됩니다.
+  PG사별 지원되는 결제수단이 모두 상이합니다.
 
-  - 신용카드 : `CARD`
-  - 실시간 계좌이체 : `TRANSFER`
-  - 가상계좌 : `VIRTUAL_ACCOUNT`
-  - 휴대폰 소액결제 : `MOBILE`
-  - 간편 결제 : `EASY_PAY`
+  [각 PG사별 결제 연동 가이드](https://developers.portone.io/opi/ko/integration/pg/v2/readme?v=v2)를 참고하세요
+
+  지원하는 결제수단은 아래와 같습니다.
+  - 카드: `CARD`
+  - 실시간 계좌이체: `TRANSFER`
+  - 가상계좌: `VIRTUAL_ACCOUNT`
+  - 휴대폰 소액결제: `MOBILE`
+  - 상품권: `GIFT_CERTIFICATE`
+  - 간편결제: `EASY_PAY`
 
 - customer?: object
 
-  **고객 정보**
+  **구매자 정보**
 
   - fullName?: string
 
     **구매자 전체 이름**
 
-    - KG이니시스의 경우 fullName 혹은 (firstName + lastName)을 필수로 입력해야 합니다.
+    `fullName`이 사용되는 PG에서 `fullName`이 없고 `firstName`과 `lastName`이 있는 경우 `{firstName} {lastName}`이 대신 사용됩니다.
+    `fullName`과 `firstName`, `lastName`을 모두 입력하면 `fullName`을 사용합니다.
 
+    KG이니시스, 웰컴페이먼츠에서는 `fullName` 또는 `firstName`과 `lastName`이 필수입니다. 최대 30바이트입니다.
   - firstName?: string
 
-    **구매자 이름**
+    **구매자 성이 아닌 이름**
 
-    - KG이니시스의 경우 fullName 혹은 (firstName + lastName)을 필수로 입력해야 합니다.
+    `fullName` 없이 `firstName`을 입력하는 경우 `lastName`도 함께 입력해야 합니다.
 
+    `fullName`을 입력하지 않는 경우 `firstName`과 `lastName`이 필수입니다.
   - lastName?: string
 
     **구매자 성**
 
-    - KG이니시스의 경우 fullName 혹은 (firstName + lastName)을 필수로 입력해야 합니다.
+    `fullName` 없이 `lastName`을 입력하는 경우 `firstName`도 함께 입력해야 합니다.
 
+    `fullName`을 입력하지 않는 경우 `firstName`과 `lastName`이 필수입니다.
   - phoneNumber?: string
 
-    **구매자 연락처**
+    **구매자 휴대전화 번호**
 
-    - KG이니시스의 PC 결제의 경우 필수로 입력해야 합니다. (모바일인 경우에는 optional)
-
+    KG이니시스, 웰컴페이먼츠에서는 PC 결제, PC 빌링키 발급, 빌링키 발급 및 결제에서 필수입니다. 모바일 결제와 모바일 빌링키 발급에서는 선택입니다.
   - email?: string
 
-    **구매자 이메일**
+    **구매자 이메일 주소**
 
-    - KG이니시스의 PC 결제의 경우 필수로 입력해야 합니다. (모바일인 경우에는 optional)
+    올바른 형식의 이메일 주소여야 합니다.
+
+    KG이니시스, 웰컴페이먼츠에서는 PC 결제, PC 빌링키 발급, 빌링키 발급 및 결제에서 필수입니다. 모바일 결제와 모바일 빌링키 발급에서는 선택입니다.
+
+    KG이니시스에서는 특수문자 `@`, `.`만 사용할 수 있습니다.
+
+- card?: object
+
+  **카드 결제 설정**
+
+  - useCardPointOnly?: boolean
+
+    **카드 포인트 전용 결제창 호출 여부**
+
+    `true`로 설정하면 KG이니시스의 카드통합포인트 결제창을 바로 호출합니다. 자세한 내용은 아래 유의사항을 참고해주세요.
 
 - bypass?: oneof object
 
-  **PG사 결제창 호출 시 PG사로 그대로 bypass할 파라미터들의 모음**
+  **PG사 결제창 호출 시 PG사로 그대로 bypass할 값들의 모음**
 
   - inicis_v2?: InicisV2BypassOnPc & InicisV2BypassOnMobile
 
-    **이니시스 bypass 파라미터**
+    **KG이니시스 bypass 파라미터**
 
     KG이니시스는 PC 결제 모듈과 모바일 결제 모듈이 분리되어 있기 때문에 bypass 파라미터 또한 PC용과 모바일용이 분리되어 있습니다.
 
-    - **bypass 예시 코드**
+    예시:
 
-      ```json
-      {
-        "bypass": {
-          "inicis_v2": {
-            "logo_url": "https://portone.io/assets/portone.87061e94.avif",
-            "logo_2nd": "https://admin.portone.io/assets/img/auth/lock.png",
-            "parentemail": "parentemail",
-            "Ini_SSGPAY_MDN": "01012341234",
-            "acceptmethod": ["SKIN(#C1272C)", "below1000", "ocb"],
-            "P_CARD_OPTION": "selcode=14",
-            "P_MNAME": "포트원",
-            "P_RESERVED": ["below1000=Y", "noeasypay=Y"]
-          }
+    ```json
+    {
+      "bypass": {
+        "inicis_v2": {
+          "logo_url": "https://portone.io/assets/portone.87061e94.avif",
+          "logo_2nd": "https://admin.portone.io/assets/img/auth/lock.png",
+          "parentemail": "parentemail",
+          "Ini_SSGPAY_MDN": "01012341234",
+          "acceptmethod": [
+            "SKIN(#C1272C)",
+            "below1000",
+            "ocb"
+          ],
+          "P_CARD_OPTION": "selcode=14",
+          "P_MNAME": "포트원",
+          "P_RESERVED": [
+            "below1000=Y",
+            "noeasypay=Y"
+          ]
         }
       }
-      ```
+    }
+    ```
 
     - InicisV2BypassOnPc
 
@@ -5862,6 +6404,30 @@ KG이니시스의 경우 **포트원에서 관리하는 카드사 중 토스뱅�
 
 <details>
 
+<summary>카드통합포인트 결제창을 바로 호출할 수 있습니다.</summary>
+
+KG이니시스의 카드통합포인트는 구매자가 여러 카드사의 포인트로 결제하는 서비스입니다. 카드 결제창에서 구매자가 직접 선택할 수 있으며,
+`card.useCardPointOnly` 파라미터를 `true`로 설정하면 카드통합포인트 결제창을 바로 호출할 수 있습니다.
+
+```javascript
+PortOne.requestPayment({
+  // ... 생략
+  payMethod: "CARD",
+  card: {
+    useCardPointOnly: true,
+  },
+});
+```
+
+- `payMethod`가 `CARD`인 경우에만 적용됩니다.
+- 카드 결제 중에 포인트를 함께 사용하도록 하는 `card.useCardPoint`와는 다른 파라미터입니다.
+- 카드통합포인트로 결제한 건은 카드 결제로 처리되며, 결제 조회 시 카드번호, 카드사, 할부 개월 수, 승인번호 등 카드 상세 정보가 포함되지 않습니다.
+- KG이니시스의 카드통합포인트 서비스를 이용할 수 있는 상점에서만 사용할 수 있습니다.
+
+</details>
+
+<details>
+
 <summary>이니시스에서 지원하지 않는 카드 관련 파라미터</summary>
 
 KG이니시스의 경우 아래 파라미터들을 지원하지 않으며, 해당 파라미터들을 설정하더라도 결제 동작에 아무런 영향을 주지 않습니다.
@@ -6019,85 +6585,130 @@ function requestIssueBillingKey() {
 
   **상점 아이디**
 
-  포트원 계정에 생성된 상점을 식별하는 고유한 값으로 관리자 콘솔에서 확인할 수 있습니다.
+  포트원 계정에 생성된 상점을 식별하는 고유한 값으로 [관리자 콘솔 > 연동 정보](https://admin.portone.io/integration-v2/manage/channel) 우측 상단에서 확인할 수 있습니다.
 
 - channelKey: string
 
   **채널 키**
 
-  포트원 콘솔 내 \[결제연동] > \[채널관리] 화면에서 채널 추가 시 생성되는 값입니다. 결제 호출 시 채널을 지정할 때 사용됩니다.
+  포트원에 등록된 결제 채널 중 하나를 지정합니다.
+
+  [관리자 콘솔 > 연동 정보](https://admin.portone.io/integration-v2/manage/channel)에서 채널 연동 후 채널 키를 확인할 수 있습니다.
+
+  채널 키와 채널 그룹 ID 중 하나를 지정해야 합니다.
 
 - billingKeyMethod: string
 
-  **빌링키 발급수단**
+  **빌링키 발급 수단**
 
-  카드 빌링키 발급 시에는 `CARD`로 설정해야 합니다.
+  KG이니시스 카드 빌링키 발급은 `CARD`, 카카오페이 빌링키 발급은 `EASY_PAY`로 설정합니다.
 
 - issueId: string
 
   **빌링키 발급 건 고유 ID**
 
-  - 고객사에서 채번하여 사용해야 합니다.
-  - KG이니시스의 경우 필수 입력해야 합니다.
+  고객사에서 채번하는 고유 번호입니다.
+
+  KG이니시스, 웰컴페이먼츠, 페이레터에서는 필수입니다.
 
 - issueName: string
 
   **빌링키 발급 시 결제창에 표시되는 제목**
 
-  - KG이니시스의 경우 필수 입력해야 합니다.
+  갤럭시아머니트리, KG이니시스, 나이스페이먼츠, 웰컴페이먼츠에서는 필수입니다.
 
 - displayAmount?: number
 
-  **빌링키 발급 시 결제창에 표시되는 금액**
+  **결제창에 표시할 금액**
 
-  - 화면 표시용 금액이며, 빌링키 발급 시 실제 결제는 일어나지 않습니다.
-  - PC에서 공동인증서를 이용하지 않는 신규 결제창을 사용하려면 `currency`와 함께 입력해야 합니다.
+  빌링키 발급 창에 표시하는 금액입니다. 빌링키 발급 시 실제 결제는 일어나지 않습니다.
+
+  KG이니시스 PC에서 공동인증서를 이용하지 않는 신규 결제창을 사용하려면 `currency`와 함께 입력해야 합니다.
 
 - currency?: string
 
-  **displayAmount의 통화**
+  **`displayAmount`의 통화**
 
-  - PC에서 공동인증서를 이용하지 않는 신규 결제창을 사용하려면 `displayAmount`와 함께 입력해야 합니다.
+  KG이니시스 PC에서 공동인증서를 이용하지 않는 신규 결제창을 사용하려면 `displayAmount`와 함께 입력해야 합니다. `KRW`만 지원합니다.
 
 - customer?: object
 
-  **고객 정보**
+  **구매자 정보**
 
   - fullName?: string
 
     **구매자 전체 이름**
 
-    - KG이니시스의 경우 fullName 혹은 (firstName + lastName)을 필수로 입력해야 합니다.
+    `fullName`이 사용되는 PG에서 `fullName`이 없고 `firstName`과 `lastName`이 있는 경우 `{firstName} {lastName}`이 대신 사용됩니다.
+    `fullName`과 `firstName`, `lastName`을 모두 입력하면 `fullName`을 사용합니다.
 
+    KG이니시스, 웰컴페이먼츠에서는 `fullName` 또는 `firstName`과 `lastName`이 필수입니다. 최대 30바이트입니다.
   - firstName?: string
 
-    **구매자 이름**
+    **구매자 성이 아닌 이름**
 
-    - KG이니시스의 경우 fullName 혹은 (firstName + lastName)을 필수로 입력해야 합니다.
+    `fullName` 없이 `firstName`을 입력하는 경우 `lastName`도 함께 입력해야 합니다.
 
+    `fullName`을 입력하지 않는 경우 `firstName`과 `lastName`이 필수입니다.
   - lastName?: string
 
     **구매자 성**
 
-    - KG이니시스의 경우 fullName 혹은 (firstName + lastName)을 필수로 입력해야 합니다.
+    `fullName` 없이 `lastName`을 입력하는 경우 `firstName`도 함께 입력해야 합니다.
 
+    `fullName`을 입력하지 않는 경우 `firstName`과 `lastName`이 필수입니다.
   - phoneNumber?: string
 
-    **구매자 연락처**
+    **구매자 휴대전화 번호**
 
-    - KG이니시스의 PC 빌링키 발급의 경우 필수로 입력해야 합니다. (모바일인 경우에는 optional)
-
+    KG이니시스, 웰컴페이먼츠에서는 PC 결제, PC 빌링키 발급, 빌링키 발급 및 결제에서 필수입니다. 모바일 결제와 모바일 빌링키 발급에서는 선택입니다.
   - email?: string
 
-    **구매자 이메일**
+    **구매자 이메일 주소**
 
-    - KG이니시스의 PC 빌링키 발급의 경우 필수로 입력해야 합니다. (모바일인 경우에는 optional)
+    올바른 형식의 이메일 주소여야 합니다.
+
+    KG이니시스, 웰컴페이먼츠에서는 PC 결제, PC 빌링키 발급, 빌링키 발급 및 결제에서 필수입니다. 모바일 결제와 모바일 빌링키 발급에서는 선택입니다.
+
+    KG이니시스에서는 특수문자 `@`, `.`만 사용할 수 있습니다.
 
 - offerPeriod?: object
 
-  **제공 기간**
+  **서비스 제공 기간**
 
-  - KG이니시스 모바일 빌링키 발급의 경우 필수로 입력해야 합니다. (PC인 경우에는 optional)
+  range와 interval 중 하나를 입력해주세요.
+  - range: 제공 기간 범위
+  - interval: 제공 기간 주기
+
+  예1) 2023년 1월 1일 00시 00분 00초(KST) \~
+  ```js
+  range: {
+   from: '2023-01-01T00:00:00+09:00'
+  }
+  ```
+  예2) \~ 2023년 1월 1일 00시 00분 00초(KST)
+  ```js
+  range: {
+   to: '2023-01-01T00:00:00+09:00'
+  }
+  ```
+  예3) 2023년 1월 1일 00시 00분 00초(KST) \~ 2023년 12월 31일 23시 59분 59초(KST)
+  ```js
+  range: {
+   from: '2023-01-01T00:00:00+09:00',
+   to: '2023-12-31T23:59:59+09:00'
+  }
+  ```
+  예4) 30일 주기
+  `interval: '30d'`
+
+  예5) 6개월 주기
+  `interval: '6m'`
+
+  예6) 1년 주기
+  `interval: '1y'`
+
+  KG이니시스, 웰컴페이먼츠의 모바일 빌링키 발급, 모바일 빌링키 발급 및 결제에서는 필수입니다. PC에서는 선택입니다.
 
 - bypass?: oneof object
 
@@ -6105,7 +6716,7 @@ function requestIssueBillingKey() {
 
   - inicis_v2?: object
 
-    **이니시스에서 제공하는 파라미터 모음**
+    **KG이니시스 bypass 파라미터**
 
     - carduse?: 'percard' | 'cocard'
 
@@ -6234,79 +6845,106 @@ function requestIssueBillingKey() {
 
   **상점 아이디**
 
-  포트원 계정에 생성된 상점을 식별하는 고유한 값으로 관리자 콘솔에서 확인할 수 있습니다.
+  포트원 계정에 생성된 상점을 식별하는 고유한 값으로 [관리자 콘솔 > 연동 정보](https://admin.portone.io/integration-v2/manage/channel) 우측 상단에서 확인할 수 있습니다.
 
 - channelKey: string
 
   **채널 키**
 
-  포트원 콘솔 내 \[결제연동] > \[채널관리] 화면에서 채널 추가 시 생성되는 값입니다. 결제 호출 시 채널을 지정할 때 사용됩니다.
+  포트원에 등록된 결제 채널 중 하나를 지정합니다.
+
+  [관리자 콘솔 > 연동 정보](https://admin.portone.io/integration-v2/manage/channel)에서 채널 연동 후 채널 키를 확인할 수 있습니다.
+
+  채널 키와 채널 그룹 ID 중 하나를 지정해야 합니다.
 
 - billingKeyMethod: string
 
-  **빌링키 발급수단**
+  **빌링키 발급 수단**
 
-  카카오페이 빌링키 발급 시에는 `EASY_PAY`로 설정해야 합니다.
+  KG이니시스 카드 빌링키 발급은 `CARD`, 카카오페이 빌링키 발급은 `EASY_PAY`로 설정합니다.
 
 - issueId: string
 
   **빌링키 발급 건 고유 ID**
 
-  - 고객사에서 채번하여 사용해야 합니다.
+  고객사에서 채번하는 고유 번호입니다.
+
+  KG이니시스, 웰컴페이먼츠, 페이레터에서는 필수입니다.
 
 - issueName: string
 
   **빌링키 발급 시 결제창에 표시되는 제목**
 
+  갤럭시아머니트리, KG이니시스, 나이스페이먼츠, 웰컴페이먼츠에서는 필수입니다.
+
 - displayAmount: number
 
-  **빌링키 발급 시 결제창에 표시되는 금액**
+  **결제창에 표시할 금액**
 
-  - 화면 표시용 금액이며, 빌링키 발급 시 실제 결제는 일어나지 않습니다.
+  빌링키 발급 창에 표시하는 금액입니다. 빌링키 발급 시 실제 결제는 일어나지 않습니다.
+
+  KG이니시스 PC에서 공동인증서를 이용하지 않는 신규 결제창을 사용하려면 `currency`와 함께 입력해야 합니다.
 
 - currency: string
 
-  **displayAmount의 통화**
+  **`displayAmount`의 통화**
 
-  - `KRW`로 입력해야 합니다.
+  KG이니시스 PC에서 공동인증서를 이용하지 않는 신규 결제창을 사용하려면 `displayAmount`와 함께 입력해야 합니다. `KRW`만 지원합니다.
 
 - customer: object
 
-  **고객 정보**
+  **구매자 정보**
 
   - fullName?: string
 
     **구매자 전체 이름**
 
-    - fullName 혹은 (firstName + lastName)을 필수로 입력해야 합니다.
+    `fullName`이 사용되는 PG에서 `fullName`이 없고 `firstName`과 `lastName`이 있는 경우 `{firstName} {lastName}`이 대신 사용됩니다.
+    `fullName`과 `firstName`, `lastName`을 모두 입력하면 `fullName`을 사용합니다.
 
+    KG이니시스, 웰컴페이먼츠에서는 `fullName` 또는 `firstName`과 `lastName`이 필수입니다. 최대 30바이트입니다.
   - firstName?: string
 
-    **구매자 이름**
+    **구매자 성이 아닌 이름**
 
-    - fullName 혹은 (firstName + lastName)을 필수로 입력해야 합니다.
+    `fullName` 없이 `firstName`을 입력하는 경우 `lastName`도 함께 입력해야 합니다.
 
+    `fullName`을 입력하지 않는 경우 `firstName`과 `lastName`이 필수입니다.
   - lastName?: string
 
     **구매자 성**
 
-    - fullName 혹은 (firstName + lastName)을 필수로 입력해야 합니다.
+    `fullName` 없이 `lastName`을 입력하는 경우 `firstName`도 함께 입력해야 합니다.
 
+    `fullName`을 입력하지 않는 경우 `firstName`과 `lastName`이 필수입니다.
   - phoneNumber: string
 
-    **구매자 연락처**
+    **구매자 휴대전화 번호**
 
+    KG이니시스, 웰컴페이먼츠에서는 PC 결제, PC 빌링키 발급, 빌링키 발급 및 결제에서 필수입니다. 모바일 결제와 모바일 빌링키 발급에서는 선택입니다.
   - email: string
 
-    **구매자 이메일**
+    **구매자 이메일 주소**
+
+    올바른 형식의 이메일 주소여야 합니다.
+
+    KG이니시스, 웰컴페이먼츠에서는 PC 결제, PC 빌링키 발급, 빌링키 발급 및 결제에서 필수입니다. 모바일 결제와 모바일 빌링키 발급에서는 선택입니다.
+
+    KG이니시스에서는 특수문자 `@`, `.`만 사용할 수 있습니다.
 
 - easyPay: object
 
+  **간편결제 설정**
+
+  `billingKeyMethod`가 `EASY_PAY`일 때 사용합니다.
+
   - easyPayProvider: string
 
-    **간편 결제 수단**
+    **간편결제 수단**
 
-    - 카카오페이: `KAKAOPAY`
+    PG 제휴 간편결제로 빌링키를 발급할 간편결제 서비스를 지정합니다.
+
+    KG이니시스에서는 카카오페이(`KAKAOPAY`)만 지원합니다.
 
 ## SDK 구독 등록 요청하기
 
@@ -6380,72 +7018,118 @@ function requestIssueBillingKeyAndPay() {
 
   **상점 아이디**
 
-  포트원 계정에 생성된 상점을 식별하는 고유한 값으로 관리자 콘솔에서 확인할 수 있습니다.
+  포트원 계정에 생성된 상점을 식별하는 고유한 값으로 [관리자 콘솔 > 연동 정보](https://admin.portone.io/integration-v2/manage/channel) 우측 상단에서 확인할 수 있습니다.
 
 - channelKey: string
 
   **채널 키**
 
-  포트원 콘솔 내 \[결제연동] > \[채널관리] 화면에서 채널 추가 시 생성되는 값입니다. 결제 호출 시 채널을 지정할 때 사용됩니다.
+  포트원에 등록된 결제 채널 중 하나를 지정합니다.
+
+  [관리자 콘솔 > 연동 정보](https://admin.portone.io/integration-v2/manage/channel)에서 채널 연동 후 채널 키를 확인할 수 있습니다.
+
+  채널 키와 채널 그룹 ID 중 하나를 지정해야 합니다.
 
 - billingKeyAndPayMethod: string
 
-  **빌링키 발급 및 결제수단**
+  **빌링키 발급 및 결제 수단**
 
-  KG이니시스는 빌링키 발급 및 결제 수단으로 휴대폰 소액 결제만을 지원하므로 해당 파라미터는 `PHONE`로 고정해야 합니다.
+  휴대폰 소액결제(`MOBILE`)만 지원합니다.
 
 - paymentId: string
 
-  **빌링키 발급 및 결제 건 고유 ID**
+  **결제 ID**
 
-  - 고객사에서 채번하여 사용해야 합니다.
-  - KG이니시스의 경우 필수 입력해야 합니다.
+  고객사에서 결제마다 고유한 ID를 정합니다.
+
+  이미 결제 완료된 `paymentId`로 결제를 요청하는 경우 실패합니다.
+
+  KG이니시스에서는 40자 이하의 ASCII 문자를 사용할 수 있습니다.
 
 - orderName: string
 
-  **빌링키 발급 및 결제 시 결제창에 표시되는 제목**
+  **주문명**
 
-  - KG이니시스의 경우 필수 입력해야 합니다.
+  KG이니시스에서는 최대 40바이트까지 입력할 수 있으며, 40바이트 초과시 37바이트에서 잘리고 "..."가 추가됩니다.
 
 - customer?: object
 
-  **고객 정보**
+  **구매자 정보**
 
   - fullName?: string
 
     **구매자 전체 이름**
 
-    - KG이니시스의 경우 fullName 혹은 (firstName + lastName)을 필수로 입력해야 합니다.
+    `fullName`이 사용되는 PG에서 `fullName`이 없고 `firstName`과 `lastName`이 있는 경우 `{firstName} {lastName}`이 대신 사용됩니다.
+    `fullName`과 `firstName`, `lastName`을 모두 입력하면 `fullName`을 사용합니다.
 
+    KG이니시스, 웰컴페이먼츠에서는 `fullName` 또는 `firstName`과 `lastName`이 필수입니다. 최대 30바이트입니다.
   - firstName?: string
 
-    **구매자 이름**
+    **구매자 성이 아닌 이름**
 
-    - KG이니시스의 경우 fullName 혹은 (firstName + lastName)을 필수로 입력해야 합니다.
+    `fullName` 없이 `firstName`을 입력하는 경우 `lastName`도 함께 입력해야 합니다.
 
+    `fullName`을 입력하지 않는 경우 `firstName`과 `lastName`이 필수입니다.
   - lastName?: string
 
     **구매자 성**
 
-    - KG이니시스의 경우 fullName 혹은 (firstName + lastName)을 필수로 입력해야 합니다.
+    `fullName` 없이 `lastName`을 입력하는 경우 `firstName`도 함께 입력해야 합니다.
 
+    `fullName`을 입력하지 않는 경우 `firstName`과 `lastName`이 필수입니다.
   - phoneNumber?: string
 
-    **구매자 연락처**
+    **구매자 휴대전화 번호**
 
-    - KG이니시스의 경우 필수 입력해야 합니다.
-
+    KG이니시스, 웰컴페이먼츠에서는 PC 결제, PC 빌링키 발급, 빌링키 발급 및 결제에서 필수입니다. 모바일 결제와 모바일 빌링키 발급에서는 선택입니다.
   - email?: string
 
-    **구매자 이메일**
+    **구매자 이메일 주소**
 
-    - KG이니시스의 경우 필수 입력해야 합니다.
+    올바른 형식의 이메일 주소여야 합니다.
+
+    KG이니시스, 웰컴페이먼츠에서는 PC 결제, PC 빌링키 발급, 빌링키 발급 및 결제에서 필수입니다. 모바일 결제와 모바일 빌링키 발급에서는 선택입니다.
+
+    KG이니시스에서는 특수문자 `@`, `.`만 사용할 수 있습니다.
 
 - offerPeriod?: object
 
-  **제공 기간**
+  **서비스 제공 기간**
 
-  - KG이니시스 모바일 빌링키 발급 및 결제의 경우 필수로 입력해야 합니다. (PC인 경우에는 optional)
+  range와 interval 중 하나를 입력해주세요.
+  - range: 제공 기간 범위
+  - interval: 제공 기간 주기
+
+  예1) 2023년 1월 1일 00시 00분 00초(KST) \~
+  ```js
+  range: {
+   from: '2023-01-01T00:00:00+09:00'
+  }
+  ```
+  예2) \~ 2023년 1월 1일 00시 00분 00초(KST)
+  ```js
+  range: {
+   to: '2023-01-01T00:00:00+09:00'
+  }
+  ```
+  예3) 2023년 1월 1일 00시 00분 00초(KST) \~ 2023년 12월 31일 23시 59분 59초(KST)
+  ```js
+  range: {
+   from: '2023-01-01T00:00:00+09:00',
+   to: '2023-12-31T23:59:59+09:00'
+  }
+  ```
+  예4) 30일 주기
+  `interval: '30d'`
+
+  예5) 6개월 주기
+  `interval: '6m'`
+
+  예6) 1년 주기
+  `interval: '1y'`
+
+  KG이니시스, 웰컴페이먼츠의 모바일 빌링키 발급, 모바일 빌링키 발급 및 결제에서는 필수입니다. PC에서는 선택입니다.
 
 ### 유의사항
 
@@ -6517,7 +7201,7 @@ SDK를 통한 빌링키 발급 및 결제 요청 파라미터에는 totalAmount�
 
 ## API 수기(키인)결제 요청하기
 
-수기(키인)로 결제하기 위해서는 `POST /payments/${PAYMENT_ID_HERE}/instant`를 이용하여 결제 요청을 해야합니다.
+수기(키인)로 결제하기 위해서는 `POST /payments/{paymentId}/instant`를 이용하여 결제 요청을 해야합니다.
 
 <div class="tabs-container">
 
@@ -6526,7 +7210,7 @@ SDK를 통한 빌링키 발급 및 결제 요청 파라미터에는 totalAmount�
 ```javascript
 // ... 수기(키인) 결제
 const issueResponse = await axios({
-  url: `https://api.portone.io/payments/${PAYMENT_ID_HERE}/instant`,
+  url: `https://api.portone.io/payments/${encodeURIComponent(PAYMENT_ID_HERE)}/instant`,
   method: "post",
   headers: { Authorization: `PortOne ${PORTONE_API_SECRET}` },
   data: {
@@ -6871,7 +7555,7 @@ const issueResponse = await axios({
 
 ## API 빌링키 단건 결제 요청하기
 
-발급된 빌링키로 단건 결제를 하기 위해 `POST /payments/${PAYMENT_ID_HERE}/billing-key`를 이용하여 결제를 요청합니다.
+발급된 빌링키로 단건 결제를 하기 위해 `POST /payments/{paymentId}/billing-key`를 이용하여 결제를 요청합니다.
 
 KG이니시스 기준으로 작성한 예시 코드는 아래와 같습니다.
 
@@ -6881,7 +7565,7 @@ KG이니시스 기준으로 작성한 예시 코드는 아래와 같습니다.
 
 ```ts
 const response = await axios({
-  url: `https://api.portone.io/payments/${PAYMENT_ID_HERE}/billing-key`,
+  url: `https://api.portone.io/payments/${encodeURIComponent(PAYMENT_ID_HERE)}/billing-key`,
   method: "post",
   headers: { Authorization: `PortOne ${PORTONE_API_SECRET}` },
   data: {
@@ -6988,7 +7672,7 @@ const response = await axios({
 
 ## API 빌링키 예약/반복 결제 요청하기
 
-예약 결제를 하기 위해서는 `POST /payments/${PAYMENT_ID_HERE}/schedule` 를 이용하여 결제를 예약합니다.
+예약 결제를 하기 위해서는 `POST /payments/{paymentId}/schedule` 를 이용하여 결제를 예약합니다.
 
 KG이니시스 기준으로 작성한 예시 코드는 아래와 같습니다.
 
@@ -6998,7 +7682,7 @@ KG이니시스 기준으로 작성한 예시 코드는 아래와 같습니다.
 
 ```ts
 const response = await axios({
-  url: `https://api.portone.io/payments/${PAYMENT_ID_HERE}/schedule`,
+  url: `https://api.portone.io/payments/${encodeURIComponent(PAYMENT_ID_HERE)}/schedule`,
   method: "post",
   headers: { Authorization: `PortOne ${PORTONE_API_SECRET}` },
   data: {
@@ -7378,6 +8062,7 @@ title: NHN KCP
 description: NHN KCP 연동 방법을 안내합니다.
 targetVersions:
   - v2
+targetPg: kcp
 versionVariants:
   v1: /opi/ko/integration/pg/v1/nhn-kcp/readme
 ---
@@ -7478,136 +8163,169 @@ function requestPayment() {
 
   **상점 아이디**
 
-  포트원 계정에 생성된 상점을 식별하는 고유한 값으로 관리자 콘솔에서 확인할 수 있습니다.
+  포트원 계정에 생성된 상점을 식별하는 고유한 값으로 [관리자 콘솔 > 연동 정보](https://admin.portone.io/integration-v2/manage/channel) 우측 상단에서 확인할 수 있습니다.
 
 - paymentId: string
 
-  **고객사 주문 고유 번호**
+  **결제 ID**
 
-  고객사에서 채번하는 주문 고유 번호로 매번 고유하게 채번되어야 합니다. 이미 승인 완료된 `paymentId`로 결제를 시도하는 경우 에러가 발생합니다.
-  KCP의 경우 최대 40자 까지 허용합니다.
+  고객사에서 결제마다 고유한 ID를 정합니다.
+
+  이미 결제 완료된 `paymentId`로 결제를 요청하는 경우 실패합니다.
+
+  KCP에서는 40자 이하의 영문 대소문자, 숫자를 사용할 수 있습니다.
 
 - orderName: string
 
   **주문명**
 
-  주문명으로 고객사에서 자유롭게 입력합니다.
-  KCP의 경우 최대 100Byte까지 허용합니다.
+  NHN KCP에서는 최대 100바이트까지 입력할 수 있습니다.
 
 - channelKey: string
 
   **채널 키**
 
-  포트원 콘솔 내 \[연동 관리] > \[연동 정보] > \[채널 관리] 화면에서 채널 추가 시 생성되는 값입니다. 결제 호출 시 채널을 지정할 때 사용됩니다.
+  포트원에 등록된 결제 채널 중 하나를 지정합니다.
+
+  [관리자 콘솔 > 연동 정보](https://admin.portone.io/integration-v2/manage/channel)에서 채널 연동 후 채널 키를 확인할 수 있습니다.
+
+  채널 키와 채널 그룹 ID 중 하나를 지정해야 합니다.
 
 - totalAmount: number
 
   **결제 금액**
 
-  결제 금액으로 결제를 원하는 통화(currency)별 scale factor(소수점 몇번째 자리까지 유효한지)를 고려한 number 형식만 허용됩니다.
+  결제 금액을 정수로 나타냅니다.
+
+  해외 통화의 경우 통화의 최소 단위(minor unit)를 기준으로 합니다. 예를 들어, USD의 최소 단위는 센트(0.01 USD)이므로, 6 USD의 경우 100배하여 600으로 입력합니다.
+
+  최소 단위는 [ISO 4217](https://www.iso.org/iso-4217-currency-codes.html)에 표준화된 것을 기준으로 합니다.
+  - KRW: 1배
+  - USD: 100배
+  - JPY: 1배
 
 - currency: string
 
   **결제 통화**
 
-  결제통화로 원화 결제 시 `KRW`로 입력해야 합니다.
+  원화 결제 시 `KRW`입니다.
+
+  NHN KCP는 `KRW`와 `USD`를 지원합니다. `USD`는 별도 계약이 필요합니다.
 
 - payMethod: string
 
   **결제수단 구분코드**
 
-  결제 호출 시 결제수단을 지정할 때 사용됩니다.
+  PG사별 지원되는 결제수단이 모두 상이합니다.
 
-  - 신용카드 : `CARD`
-  - 실시간 계좌이체 : `TRANSFER`
-  - 가상계좌 : `VIRTUAL_ACCOUNT`
-  - 휴대폰 소액결제 : `MOBILE`
-  - 간편 결제 : `EASY_PAY`
+  [각 PG사별 결제 연동 가이드](https://developers.portone.io/opi/ko/integration/pg/v2/readme?v=v2)를 참고하세요
+
+  지원하는 결제수단은 아래와 같습니다.
+  - 카드: `CARD`
+  - 실시간 계좌이체: `TRANSFER`
+  - 가상계좌: `VIRTUAL_ACCOUNT`
+  - 휴대폰 소액결제: `MOBILE`
+  - 상품권: `GIFT_CERTIFICATE`
+  - 간편결제: `EASY_PAY`
 
 - customer?: object
 
-  **고객 정보**
+  **구매자 정보**
 
   - fullName?: string
 
     **구매자 전체 이름**
 
+    `fullName`이 사용되는 PG에서 `fullName`이 없고 `firstName`과 `lastName`이 있는 경우 `{firstName} {lastName}`이 대신 사용됩니다.
+    `fullName`과 `firstName`, `lastName`을 모두 입력하면 `fullName`을 사용합니다.
+
+    NHN KCP에 전달됩니다. 최대 30자입니다. 모바일에서 카드사 UI를 직접 호출할 경우 필수입니다.
   - firstName?: string
 
-    **구매자 이름**
+    **구매자 성이 아닌 이름**
 
+    `fullName` 없이 `firstName`을 입력하는 경우 `lastName`도 함께 입력해야 합니다.
   - lastName?: string
 
     **구매자 성**
 
+    `fullName` 없이 `lastName`을 입력하는 경우 `firstName`도 함께 입력해야 합니다.
   - phoneNumber?: string
 
-    **구매자 연락처**
+    **구매자 휴대전화 번호**
 
+    NHN KCP에 전달됩니다.
   - email?: string
 
-    **구매자 이메일**
+    **구매자 이메일 주소**
+
+    올바른 형식의 이메일 주소여야 합니다.
+
+    NHN KCP에 전달됩니다. PC에서 카드사 UI를 직접 호출할 경우 필수입니다.
 
 - bypass?: oneof object
 
-  **PG사 결제창 호출 시 PG사로 그대로 bypass할 파라미터들의 모음**
+  **PG사 결제창 호출 시 PG사로 그대로 bypass할 값들의 모음**
 
   - kcp_v2?: object
 
-    **KCP에서 제공하는 파라미터 모음**
+    **NHN KCP bypass 파라미터**
 
     - site_logo?: string
 
-      **결제창에 삽입할 메인 로고 url**
+      **결제창 로고 URL**
 
-      - 결제창 왼쪽 상단에 표시됩니다.
-      - 이미지 사이즈는 150\*50 미만으로 설정해야 하며, GIF, JPG 파일만 지원됩니다.
-
+      결제창 좌측 상단에 표시됩니다. 이미지 크기는 가로 150px, 세로 50px 미만이어야 하며, GIF, JPG 파일만 지원합니다.
     - skin_indx?: integer
 
       **결제창 색상**
 
-      - PC로 결제창 호출 시 결제창 색상을 변경합니다.
-      - 1\~12까지 설정 가능합니다.
-
+      PC로 결제창을 호출할 때 결제창 색상을 변경합니다. `1`부터 `12`까지 설정할 수 있습니다.
+      - 1: 청색 (#207bba, 기본값)
+      - 2: 자주색 (#b52ecb)
+      - 3: 갈색 (#9a6d3f)
+      - 4: 분홍색 (#e41f7d)
+      - 5: 남색 (#284c8c)
+      - 6: 청록색 (#319cb9)
+      - 7: 황토색 (#a77f1d)
+      - 8: 주황색 (#b2b2b2)
+      - 9: 초록색 (#3cc871)
+      - 10: 다홍색 (#ee3b34)
+      - 11: 검은색 (#000000)
+      - 12: 은색 (#f4f4f4)
     - kcp_pay_title?: string
 
       **결제창 상단 문구**
 
-      - 결제창의 상단 문구를 변경합니다.
-
+      결제창의 상단에 `NHN KCP - 결제의 중심!` 대신 표시될 문구입니다.
     - shop_user_id?: string
 
-      **리스크 관리 조치를 위한 고객사 회원 ID**
+      **리스크 관리를 위한 고객사 회원 ID**
 
-      - KCP에서 부정거래를 신속하게 탐지하기 위한 파라미터입니다.
-      - 고객사에서 관리하는 구매자의 회원 ID를 입력합니다.
-      - 상품권, 휴대폰 결제 시 필수로 입력해야 합니다.
-
+      KCP에서 부정거래를 신속하게 탐지하기 위한 파라미터로, 고객사에서 관리하는 구매자의 회원 ID를 입력합니다. 상품권, 휴대폰 결제 시 필수입니다.
     - site_name?: string
 
-      **카드사 다이렉트 호출 시 결제창에 표기될 상호명**
+      **결제창에 표기될 상호명**
 
-      - PC의 경우 신한, 현대, 삼성, 농협, 하나, 외환, 롯데, 씨티, 우리카드사에 대해 다이렉트 호출 시 필수로 입력해야 합니다.
-      - 모바일의 경우 필수로 입력해야 합니다.
-
+      카드사 단독 노출(다이렉트 호출) 시 결제창에 표기됩니다.
+      - PC에서는 신한, 현대, 삼성, 농협, 하나, 외환, 롯데, 씨티, 우리카드를 단독 노출할 때 필수입니다.
+      - 모바일에서는 필수입니다.
     - disp_tax_yn?: string
 
-      **결제창 현금영수증 노출 여부**
+      **가상계좌 및 계좌이체 현금영수증 노출 여부**
 
-      - 결제창에서 현금영수증 노출 여부를 설정할 수 있습니다. 실시간 계좌이체 또는 가상계좌 결제 시 사용할 수 있습니다.
+      결제창에서 현금영수증 노출 여부를 설정합니다. 실시간 계좌이체 또는 가상계좌 결제 시 사용할 수 있습니다.
       - `Y`: 노출
       - `N`: 노출하지 않음
       - `R`: 소득공제로 노출
       - `E`: 지출증빙으로 노출
-
     - deli_term?: string
 
       **에스크로 결제 예상 배송 소요일**
 
-      - 에스크로 결제 시, 결제 상품의 예상 배송 소요일입니다. KCP측에서 에스크로 결제 사용 시 입력을 권장하고 있습니다.
-      - 미입력 시 '00'으로 입력됩니다.
-      - 입력 형식은 두 자리 수로 입력되어야 합니다. ex. 예상 배송 소요기간이 3일인 경우,`03`으로 입력
+      에스크로 결제 시 결제 상품의 예상 배송 소요일입니다. 에스크로 결제 시 입력을 권장합니다.
+      - 기본값은 `00`입니다.
+      - 항상 두 자리 수로 입력합니다. 예상 배송 소요기간이 3일이면 `03`으로 입력합니다.
 
 #### 예제
 
@@ -7768,6 +8486,7 @@ KCP의 경우 아래 간편결제 허브형을 지원합니다. `easyPay.easyPay
 - lpay: `LPAY`
 - 토스페이: `TOSSPAY`
 - 페이코: `PAYCO`
+- 로켓페이: `ROCKET_PAY`
 
 </details>
 
@@ -7915,59 +8634,106 @@ function requestIssueBillingKey() {
 
   **상점 아이디**
 
-  포트원 계정에 생성된 상점을 식별하는 고유한 값으로 관리자 콘솔에서 확인할 수 있습니다.
+  포트원 계정에 생성된 상점을 식별하는 고유한 값으로 [관리자 콘솔 > 연동 정보](https://admin.portone.io/integration-v2/manage/channel) 우측 상단에서 확인할 수 있습니다.
 
 - channelKey: string
 
   **채널 키**
 
-  포트원 콘솔 내 \[연동 관리] > \[연동 정보] > \[채널 관리] 화면에서 채널 추가 시 생성되는 값입니다. 결제 호출 시 채널을 지정할 때 사용됩니다.
+  포트원에 등록된 결제 채널 중 하나를 지정합니다.
+
+  [관리자 콘솔 > 연동 정보](https://admin.portone.io/integration-v2/manage/channel)에서 채널 연동 후 채널 키를 확인할 수 있습니다.
+
+  채널 키와 채널 그룹 ID 중 하나를 지정해야 합니다.
 
 - billingKeyMethod: string
 
-  **빌링키 발급수단**
+  **빌링키 발급 수단**
 
-  KCP는 빌링키 발급 수단으로 카드만을 지원하므로 해당 파라미터는 `CARD`로 고정해야 합니다.
+  갤럭시아머니트리, NHN KCP, 한국결제네트웍스, 페이레터, 스마트로, 웰컴페이먼츠는 카드(`CARD`)만 지원합니다.
 
 - issueId: string
 
   **빌링키 발급 건 고유 ID**
 
-  - 고객사에서 채번하여 사용해야 합니다.
+  고객사에서 채번하는 고유 번호입니다.
 
 - issueName: string
 
   **빌링키 발급 시 결제창에 표시되는 제목**
 
-  - 모바일 발급의 경우 필수 입력해야 합니다.
+  NHN KCP 모바일 빌링키 발급에서는 필수입니다.
 
 - customer?: object
 
-  **고객 정보**
+  **구매자 정보**
 
   - fullName?: string
 
     **구매자 전체 이름**
 
+    `fullName`이 사용되는 PG에서 `fullName`이 없고 `firstName`과 `lastName`이 있는 경우 `{firstName} {lastName}`이 대신 사용됩니다.
+    `fullName`과 `firstName`, `lastName`을 모두 입력하면 `fullName`을 사용합니다.
+
+    NHN KCP에 전달됩니다. 최대 30자입니다. 모바일에서 카드사 UI를 직접 호출할 경우 필수입니다.
   - firstName?: string
 
-    **구매자 이름**
+    **구매자 성이 아닌 이름**
 
+    `fullName` 없이 `firstName`을 입력하는 경우 `lastName`도 함께 입력해야 합니다.
   - lastName?: string
 
     **구매자 성**
 
+    `fullName` 없이 `lastName`을 입력하는 경우 `firstName`도 함께 입력해야 합니다.
   - phoneNumber?: string
 
-    **구매자 연락처**
+    **구매자 휴대전화 번호**
 
+    NHN KCP에 전달됩니다.
   - email?: string
 
-    **구매자 이메일**
+    **구매자 이메일 주소**
+
+    올바른 형식의 이메일 주소여야 합니다.
+
+    NHN KCP에 전달됩니다. PC에서 카드사 UI를 직접 호출할 경우 필수입니다.
 
 - offerPeriod?: object
 
-  **제공 기간**
+  **서비스 제공 기간**
+
+  range와 interval 중 하나를 입력해주세요.
+  - range: 제공 기간 범위
+  - interval: 제공 기간 주기
+
+  예1) 2023년 1월 1일 00시 00분 00초(KST) \~
+  ```js
+  range: {
+   from: '2023-01-01T00:00:00+09:00'
+  }
+  ```
+  예2) \~ 2023년 1월 1일 00시 00분 00초(KST)
+  ```js
+  range: {
+   to: '2023-01-01T00:00:00+09:00'
+  }
+  ```
+  예3) 2023년 1월 1일 00시 00분 00초(KST) \~ 2023년 12월 31일 23시 59분 59초(KST)
+  ```js
+  range: {
+   from: '2023-01-01T00:00:00+09:00',
+   to: '2023-12-31T23:59:59+09:00'
+  }
+  ```
+  예4) 30일 주기
+  `interval: '30d'`
+
+  예5) 6개월 주기
+  `interval: '6m'`
+
+  예6) 1년 주기
+  `interval: '1y'`
 
 - bypass?: oneof object
 
@@ -7975,7 +8741,7 @@ function requestIssueBillingKey() {
 
   - kcp_v2?: object
 
-    **KCP에서 제공하는 파라미터 모음**
+    **KCP bypass 파라미터**
 
     - batch_soc_choice?: 'percard' | 'cocard'
 
@@ -8035,7 +8801,7 @@ function requestSubscriptionRegistration() {
 
 ## API 수기(키인)결제 요청하기
 
-수기(키인) 결제 요청 시 `POST /payments/${PAYMENT_ID_HERE}/instant` API를 호출해야 합니다.
+수기(키인) 결제 요청 시 `POST /payments/{paymentId}/instant` API를 호출해야 합니다.
 
 KCP 기준으로 작성한 예시 코드는 아래와 같습니다.
 
@@ -8046,7 +8812,7 @@ KCP 기준으로 작성한 예시 코드는 아래와 같습니다.
 ```javascript
 // ... 수기(키인) 결제
 const issueResponse = await axios({
-  url: `https://api.portone.io/payments/${PAYMENT_ID_HERE}/instant`,
+  url: `https://api.portone.io/payments/${encodeURIComponent(PAYMENT_ID_HERE)}/instant`,
   method: "post",
   headers: { Authorization: `PortOne ${PORTONE_API_SECRET}` },
   data: {
@@ -8085,7 +8851,7 @@ const issueResponse = await axios({
 ```javascript
 // ... 수기(키인) 결제
 const issueResponse = await axios({
-  url: `https://api.portone.io/payments/${PAYMENT_ID_HERE}/instant`,
+  url: `https://api.portone.io/payments/${encodeURIComponent(PAYMENT_ID_HERE)}/instant`,
   method: "post",
   headers: { Authorization: `PortOne ${PORTONE_API_SECRET}` },
   data: {
@@ -8452,7 +9218,7 @@ const issueResponse = await axios({
 
 ## API 빌링키 단건 결제 요청하기
 
-발급된 빌링키로 단건 결제 요청 시 `POST /payments/${PAYMENT_ID_HERE}/billing-key` API를 호출해야 합니다.
+발급된 빌링키로 단건 결제 요청 시 `POST /payments/{paymentId}/billing-key` API를 호출해야 합니다.
 
 KCP 기준으로 작성한 예시 코드는 아래와 같습니다.
 
@@ -8462,7 +9228,7 @@ KCP 기준으로 작성한 예시 코드는 아래와 같습니다.
 
 ```ts
 const response = await axios({
-  url: `https://api.portone.io/payments/${PAYMENT_ID_HERE}/billing-key`,
+  url: `https://api.portone.io/payments/${encodeURIComponent(PAYMENT_ID_HERE)}/billing-key`,
   method: "post",
   headers: { Authorization: `PortOne ${PORTONE_API_SECRET}` },
   data: {
@@ -8564,7 +9330,7 @@ const response = await axios({
 
 ## API 빌링키 예약/반복 결제 요청하기
 
-예약 결제를 하기 위해서는 `POST /payments/${PAYMENT_ID_HERE}/schedule` 를 이용하여 결제를 예약합니다.
+예약 결제를 하기 위해서는 `POST /payments/{paymentId}/schedule` 를 이용하여 결제를 예약합니다.
 
 KCP 기준으로 작성한 예시 코드는 아래와 같습니다.
 
@@ -8574,7 +9340,7 @@ KCP 기준으로 작성한 예시 코드는 아래와 같습니다.
 
 ```ts
 const response = await axios({
-  url: `https://api.portone.io/payments/${PAYMENT_ID_HERE}/schedule`,
+  url: `https://api.portone.io/payments/${encodeURIComponent(PAYMENT_ID_HERE)}/schedule`,
   method: "post",
   headers: { Authorization: `PortOne ${PORTONE_API_SECRET}` },
   data: {
@@ -8685,6 +9451,9 @@ title: 이지페이(KICC) 국내결제
 description: 이지페이(KICC) 국내결제 연동 방법을 안내합니다.
 targetVersions:
   - v2
+targetPg: kicc
+versionVariants:
+  v1: /opi/ko/integration/pg/v1/kicc
 ---
 
 ## 채널 설정하기
@@ -8737,46 +9506,65 @@ function requestPayment() {
 
   **상점 아이디**
 
-  포트원 계정에 생성된 상점을 식별하는 고유 값입니다. 관리자 콘솔에서 확인할 수 있습니다.
+  포트원 계정에 생성된 상점을 식별하는 고유한 값으로 [관리자 콘솔 > 연동 정보](https://admin.portone.io/integration-v2/manage/channel) 우측 상단에서 확인할 수 있습니다.
 
 - channelKey: string
 
   **채널 키**
 
-  콘솔에서 채널을 연동할 때 생성된 키로 결제에 사용할 채널을 지정합니다.
+  포트원에 등록된 결제 채널 중 하나를 지정합니다.
+
+  [관리자 콘솔 > 연동 정보](https://admin.portone.io/integration-v2/manage/channel)에서 채널 연동 후 채널 키를 확인할 수 있습니다.
+
+  채널 키와 채널 그룹 ID 중 하나를 지정해야 합니다.
 
 - paymentId: string
 
-  **고객사 주문 고유 번호**
+  **결제 ID**
 
-  결제 건마다 고유하게 생성해야 합니다. 영문 대소문자, 숫자, 하이픈(`-`), 밑줄(`_`)만 사용하여
-  **40자 이내**로 입력해 주세요.
+  고객사에서 결제마다 고유한 ID를 정합니다.
+
+  이미 결제 완료된 `paymentId`로 결제를 요청하는 경우 실패합니다.
+
+  KICC에서는 40자 이하의 영문 대소문자, 숫자, 특수문자 `-`, `_`를 사용할 수 있습니다.
 
 - orderName: string
 
   **주문명**
 
-  **50바이트**까지만 전달됩니다.
+  KICC에는 50바이트까지만 전달됩니다. 해외 결제의 위챗페이, 알리페이 플러스에서는 영문만 사용하는 것을 권장합니다.
 
 - totalAmount: number
 
   **결제 금액**
 
-  결제 통화(`currency`)의 scale factor를 반영한 정수로 입력합니다.
+  결제 금액을 정수로 나타냅니다.
+
+  해외 통화의 경우 통화의 최소 단위(minor unit)를 기준으로 합니다. 예를 들어, USD의 최소 단위는 센트(0.01 USD)이므로, 6 USD의 경우 100배하여 600으로 입력합니다.
+
+  최소 단위는 [ISO 4217](https://www.iso.org/iso-4217-currency-codes.html)에 표준화된 것을 기준으로 합니다.
+  - KRW: 1배
+  - USD: 100배
+  - JPY: 1배
 
 - currency: string
 
   **결제 통화**
 
-  국내 결제는 원화만 지원하므로 `KRW`로 입력해야 합니다.
+  원화 결제 시 `KRW`입니다.
+
+  KICC 국내 결제는 `KRW`만 지원합니다. 해외 결제는 `KRW`와 `USD`를 지원합니다.
 
 - payMethod: string
 
-  **결제수단**
+  **결제수단 구분코드**
 
-  결제에 사용할 수단을 지정합니다.
+  PG사별 지원되는 결제수단이 모두 상이합니다.
 
-  - 신용카드: `CARD`
+  [각 PG사별 결제 연동 가이드](https://developers.portone.io/opi/ko/integration/pg/v2/readme?v=v2)를 참고하세요
+
+  KICC 국내 결제에서 지원하는 결제수단은 아래와 같습니다.
+  - 카드: `CARD`
   - 실시간 계좌이체: `TRANSFER`
   - 가상계좌: `VIRTUAL_ACCOUNT`
   - 휴대폰 소액결제: `MOBILE`
@@ -8784,102 +9572,111 @@ function requestPayment() {
 
 - customer?: object
 
-  **고객 정보**
+  **구매자 정보**
 
   - fullName?: string
 
     **구매자 전체 이름**
 
-    20바이트까지만 전달됩니다.
+    `fullName`이 사용되는 PG에서 `fullName`이 없고 `firstName`과 `lastName`이 있는 경우 `{firstName} {lastName}`이 대신 사용됩니다.
+    `fullName`과 `firstName`, `lastName`을 모두 입력하면 `fullName`을 사용합니다.
+
+    KICC에는 20바이트까지만 전달됩니다.
 
   - firstName?: string
 
-    **구매자 이름**
+    **구매자 성이 아닌 이름**
 
-    `lastName`과 함께 입력해야 합니다. `fullName` 없이 두 값을 입력하면
-    `{firstName} {lastName}`이 구매자 이름으로 전달됩니다.
+    `fullName` 없이 `firstName`을 입력하는 경우 `lastName`도 함께 입력해야 합니다.
 
   - lastName?: string
 
     **구매자 성**
 
-    `firstName`과 함께 입력해야 합니다.
+    `fullName` 없이 `lastName`을 입력하는 경우 `firstName`도 함께 입력해야 합니다.
 
   - phoneNumber?: string
 
-    **구매자 연락처**
+    **구매자 휴대전화 번호**
 
-    11자 이내로 입력해야 합니다.
+    KICC에서는 하이픈(`-`) 없이 11자 이내로 입력해야 합니다.
 
   - email?: string
 
-    **구매자 이메일**
+    **구매자 이메일 주소**
 
-    이메일 주소를 50자 이내로 입력해야 합니다.
+    올바른 형식의 이메일 주소여야 합니다.
+
+    KICC에서는 50자 이내로 입력해야 합니다.
 
   - address?: object
 
     **구매자 주소**
 
-    200바이트까지만 전달됩니다.
+    KICC에는 200바이트까지만 전달됩니다.
 
     - addressLine1: string
 
       **주소 첫째 줄**
-
     - addressLine2: string
 
       **주소 둘째 줄**
-
     - city?: string
 
       **도시**
-
     - province?: string
 
-      **주/도/시**
+      **주, 도, 시**
 
   - zipcode?: string
 
     **구매자 우편번호**
 
-    에스크로 결제에서 수취인의 우편번호로 전달됩니다. 숫자만 사용해 6자 이내로 입력해야 합니다.
-    그 외 결제에서는 이지페이(KICC)로 전달되지 않습니다.
+    KICC에서는 에스크로 결제의 수취인 우편번호로만 전달됩니다. 숫자만 사용해 6자 이내로 입력해야 합니다.
 
 - taxFreeAmount?: number
 
   **면세 금액**
 
+  결제 금액 중 면세 금액에 해당하는 금액입니다. 결제 금액과 같이 통화의 최소 단위를 기준으로 입력합니다.
+
+  미입력 시 0으로 취급됩니다.
+
 - vatAmount?: number
 
   **부가세 금액**
+
+  결제 금액과 같이 통화의 최소 단위를 기준으로 입력합니다.
 
   미입력 시 과세 금액의 1/11로 자동 계산됩니다.
 
 - locale?: string
 
-  **결제창 언어**
+  **UI 언어**
 
-  지원하는 언어는 다음과 같습니다. 지원하지 않는 값을 입력하면 기본 언어로 결제창이 열립니다.
-  카드사, 간편결제사 또는 통신사의 결제창을 바로 호출하면 `locale` 설정이 적용되지 않습니다.
+  KG이니시스, NHN KCP, KICC, 스마트로, KSNET, 웰컴페이먼츠 (PC), 한국결제네트웍스, 엑심베이, Triple-A, 페이먼트월에서 설정 가능하며, PG마다 지원하는 언어 목록은 차이가 있습니다.
 
+  KICC 국내 결제에서 지원하는 언어는 아래와 같습니다. 지원하지 않는 값을 입력하면 기본 언어로 결제창이 열립니다. 카드사, 간편결제사 또는 통신사의 결제창을 바로 호출하면 적용되지 않습니다.
   - 한국어: `KO_KR`
   - 영어: `EN_US`
   - 일본어: `JA_JP`
-  - 중국어: `ZH_CN` 또는 `ZH_TW`
+  - 중국어(중국 본토): `ZH_CN`
+  - 중국어(대만): `ZH_TW`
+
+  KICC 해외 결제에서 지원하는 언어는 아래와 같습니다. 기본값은 `ZH_CN`입니다.
+  - 중국어(중국 본토): `ZH_CN`
+  - 한국어: `KO_KR`
+  - 영어: `EN_US`
+  - 중국어(대만): `ZH_TW`
 
 - isEscrow?: boolean
 
-  **에스크로 사용 여부**
+  **에스크로 결제 여부**
 
-  실시간 계좌이체와 가상계좌 결제에서만 사용할 수 있습니다.
+  미입력 시 기본값: `false`
+  - 에스크로 설정은 PG사와 협의 이후 진행되어야 합니다.
 
-  `true`로 설정하면 다음 정보를 모두 입력해야 합니다.
-
-  - 구매자 이름: `customer.fullName` 또는 `customer.firstName`과 `customer.lastName`
-  - 구매자 연락처: `customer.phoneNumber`
-  - 구매자 이메일: `customer.email`
-  - 상품 정보: `products`
+  KICC에서는 실시간 계좌이체와 가상계좌 결제에서만 사용할 수 있습니다. `true`로 설정하면 구매자 이름(`customer.fullName` 또는 `customer.firstName`과 `customer.lastName`), 구매자 연락처(`customer.phoneNumber`), 구매자 이메일(`customer.email`), 상품 정보(`products`)를 모두 입력해야 합니다.
 
 - card?: object
 
@@ -8887,72 +9684,144 @@ function requestPayment() {
 
   - cardCompany?: string
 
-    **카드사**
+    **카드사 다이렉트 호출 시 필요한 카드사 식별 값**
 
-    지정한 카드사의 결제창을 바로 엽니다.
+    구매자가 카드사를 선택하지 않고 지정한 카드사의 결제창으로 바로 이동합니다.
 
-    - 신한카드: `SHINHAN_CARD`
-    - 삼성카드: `SAMSUNG_CARD`
-    - 현대카드: `HYUNDAI_CARD`
-    - 국민카드: `KOOKMIN_CARD`
-    - 롯데카드: `LOTTE_CARD`
-    - 하나카드: `HANA_CARD`
-    - 우리카드: `WOORI_CARD`
-    - BC카드: `BC_CARD`
-    - NH 농협카드: `NH_CARD`
-    - 씨티카드: `CITI_CARD`
-    - 수협카드: `SUHYUP_CARD`
-    - 광주카드: `GWANGJU_CARD`
-    - 전북카드: `JEONBUK_CARD`
-    - 제주카드: `JEJU_CARD`
-    - KDB산업은행 카드: `KOREA_DEVELOPMENT_BANK`
-    - 새마을금고 카드: `KFCC`
-    - 신협 카드: `SHINHYUP`
-    - 우체국 카드: `EPOST`
-    - 저축은행 카드: `SAVINGS_BANK_KOREA`
-    - 카카오뱅크 카드: `KAKAO_BANK`
-    - K뱅크 카드: `K_BANK`
-    - 토스뱅크 카드: `TOSS_BANK`
+    지원하는 카드사는 아래와 같습니다.
+    - `KOREA_DEVELOPMENT_BANK` (KDB산업은행 카드)
+    - `KFCC` (새마을금고 카드)
+    - `SHINHYUP` (신협 카드)
+    - `EPOST` (우체국 카드)
+    - `SAVINGS_BANK_KOREA` (저축은행 카드)
+    - `KAKAO_BANK` (카카오뱅크 카드)
+    - `WOORI_CARD` (우리카드)
+    - `BC_CARD` (BC카드)
+    - `GWANGJU_CARD` (광주카드)
+    - `SAMSUNG_CARD` (삼성카드)
+    - `SHINHAN_CARD` (신한카드)
+    - `HYUNDAI_CARD` (현대카드)
+    - `LOTTE_CARD` (롯데카드)
+    - `SUHYUP_CARD` (수협카드)
+    - `CITI_CARD` (씨티카드)
+    - `NH_CARD` (NH농협카드)
+    - `JEONBUK_CARD` (전북카드)
+    - `JEJU_CARD` (제주카드)
+    - `HANA_CARD` (하나카드)
+    - `KOOKMIN_CARD` (국민카드)
+    - `K_BANK` (케이뱅크 카드)
+    - `TOSS_BANK` (토스뱅크 카드)
 
   - availableCards?: string\[]
 
-    **노출할 카드사 목록**
+    **일부 카드사만 노출 설정**
+
+    일부 카드사만을 선택 가능하게 하고 싶은 경우 사용하는 옵션입니다.
 
     입력할 수 있는 카드사 코드는 `cardCompany`와 같습니다.
-    `cardCompany`를 입력하면 `availableCards`는 무시되고 지정한 카드사만 사용됩니다.
+
+    KICC에서는 `cardCompany`를 입력하면 `availableCards`는 무시되고 지정한 카드사만 사용됩니다.
 
   - useCardPoint?: boolean
 
-    **카드사 포인트 사용 여부**
+    **카드 포인트 사용 설정**
 
-    `true`로 설정하면 결제창에서 카드사 포인트 사용 여부를 선택할 수 있습니다.
+    KICC에서는 `true`로 설정하면 결제창에서 카드사 포인트 사용 여부를 선택할 수 있습니다.
 
   - installment?: object
 
     **할부 설정**
 
-    - monthOption?: object
+    신용카드 결제 시 할부 관련 설정을 제어합니다.
+
+    **사용 예시**
+
+    **3개월 고정 할부**
+
+    ```typescript
+    installment: {
+      monthOption: {
+        fixedMonth: 3
+      }
+    }
+    ```
+
+    **2\~6개월 할부 선택**
+
+    ```typescript
+    installment: {
+      monthOption: {
+        availableMonthList: [2, 3, 4, 5, 6]
+      }
+    }
+    ```
+
+    **무이자 할부 설정 (삼성카드 2,3개월)**
+
+    ```typescript
+    installment: {
+      freeInstallmentPlans: [{
+        cardCompany: 'SAMSUNG_CARD',
+        months: [2, 3]
+      }]
+    }
+    ```
+
+    **주의사항**
+
+    - 일반적으로 5만원 이상부터 할부가 가능합니다
+    - 1개월 할부는 일시불과 동일하게 처리됩니다
+    - 카드 다이렉트 호출 시 고정 할부만 가능한 PG사가 있습니다
+    - 무이자 할부는 가맹점이 수수료를 부담하는 방식입니다
+
+    * monthOption?: object
 
       **할부 개월 수 설정**
 
       `fixedMonth`와 `availableMonthList` 중 하나만 입력합니다.
 
+      카드사를 직접 호출할 때 3개월 할부로 고정하려면 `{ fixedMonth: 3 }`을 입력합니다.
+      구매자가 2\~6개월 중 선택하도록 하려면 카드사를 직접 호출하지 않고 `{ availableMonthList: [2, 3, 4, 5, 6] }`을 입력합니다.
+
       - fixedMonth?: number
 
-        **고정 할부 개월 수**
+        **구매자가 선택할 수 없도록 고정된 할부 개월수**
 
+        구매자가 할부 개월 수를 선택할 수 있도록 하려면 `availableMonthList`를 사용해주세요.
+
+        일시불은 `0`으로 설정합니다.
       - availableMonthList?: number\[]
 
-        **구매자가 선택할 수 있는 할부 개월 수 목록**
+        **구매자가 선택할 수 있는 할부 개월수 리스트**
 
-    - freeInstallmentPlans?: object\[]
+        구매자가 할부 개월 수를 선택할 수 없도록 하려면 `fixedMonth`를 사용해주세요.
+
+        목록에 `0`을 포함하면 일시불도 선택할 수 있습니다. 예를 들어 `[0, 2, 3, 4, 5, 6]`이면 일시불과 2\~6개월 할부를 선택할 수 있습니다.
+
+    * freeInstallmentPlans?: object\[]
 
       **무이자 할부 설정**
+
+      상점 부담 무이자 할부를 이용하려면 PG사와 사전 협의가 필요합니다.
+      요청에 상점 부담 무이자 필드를 직접 설정해야 하는지 PG사에 확인해 주세요.
+
+      예를 들어 삼성카드에 2개월과 3개월, 신한카드에 2\~6개월 무이자 할부를 제공하려면 `card`를 다음과 같이 설정합니다.
+
+      ```json
+      {
+        "availableCards": ["SAMSUNG_CARD", "SHINHAN_CARD"],
+        "installment": {
+          "freeInstallmentPlans": [
+            { "cardCompany": "SAMSUNG_CARD", "months": [2, 3] },
+            { "cardCompany": "SHINHAN_CARD", "months": [2, 3, 4, 5, 6] }
+          ]
+        }
+      }
+      ```
 
       - cardCompany: string
 
         **무이자 할부를 제공하는 카드사**
-
       - months: number\[]
 
         **무이자 할부를 제공하는 개월 수**
@@ -8961,118 +9830,173 @@ function requestPayment() {
 
   **간편결제 설정**
 
+  `payMethod`가 `EASY_PAY`일 때 사용합니다.
+
   - easyPayProvider?: string
 
-    **간편결제사**
+    **간편결제 UI 직접 호출**
 
-    간편결제 시 필수이며, 지정한 간편결제사의 결제창을 엽니다.
+    PG 제휴 간편결제의 UI를 직접 호출하기 위해, 간편결제 서비스를 지정합니다.
 
-    - 카카오페이: `KAKAOPAY`
-    - 네이버페이: `NAVERPAY`
-    - 토스페이: `TOSSPAY`
-    - 삼성페이: `SAMSUNGPAY`
-    - 애플페이: `APPLEPAY`
-    - 페이코: `PAYCO`
-
+    KICC 국내 결제에서는 간편결제 시 필수이며, 지정한 간편결제사의 결제창을 엽니다. 지원하는 간편결제는 아래와 같습니다.
+    - `KAKAOPAY` (카카오페이)
+    - `NAVERPAY` (네이버페이)
+    - `TOSSPAY` (토스페이)
+    - `SAMSUNGPAY` (삼성페이)
+    - `APPLEPAY` (애플페이)
+    - `PAYCO` (페이코)
   - availableCards?: string\[]
 
-    **노출할 카드사 목록**
+    **일부 카드사만 노출 설정**
+
+    일부 카드사만을 선택 가능하게 하고 싶은 경우 사용하는 옵션입니다.
 
     입력할 수 있는 카드사 코드는 `card.cardCompany`와 같습니다.
-    카드사 1곳만 입력할 수 있습니다.
 
+    KICC에서는 카드사 1곳만 입력할 수 있습니다.
   - availablePayMethods?: string\[]
 
-    **노출할 결제수단**
+    **표시할 간편결제 수단 목록**
 
-    네이버페이 결제 시 다음 값을 입력할 수 있습니다.
+    나이스페이먼츠, NHN KCP, KSNET에서 일부 간편결제의 UI를 직접 호출할 때 사용합니다.
 
-    - 네이버페이 카드: `CARD`
-    - 네이버페이 포인트/머니: `CHARGE`
+    PG 제휴를 통해 간편결제를 이용할 때에는 복합결제가 불가능한 경우가 많습니다. 즉, 전액 카드 결제나 전액 포인트 결제 등만 가능합니다.
+    보통 UI 안에서 결제 수단을 선택하게 되나, 일부 PG에서는 UI를 호출할 때 수단 중 하나를 지정할 수 있는 기능을 제공하기도 합니다.
+    이때 `availablePayMethods`가 사용됩니다.
 
+    단, 나이스페이먼츠를 통해 네이버페이 UI를 직접 호출할 때에는 **필수**임에 유의합니다.
+
+    KICC에서는 네이버페이 결제 시 사용합니다.
+    - `CARD`: 네이버페이 카드
+    - `CHARGE`: 네이버페이 포인트·머니
   - cashReceiptType?: string
 
-    **현금영수증 발급 유형**
+    **현금영수증 유형**
 
-    `customerIdentifier`와 함께 입력해야 합니다.
+    나이스페이먼츠, 토스페이먼츠 브랜드페이에서 사용합니다.
 
-    - 소득공제용: `PERSONAL`
-    - 지출증빙용: `CORPORATE`
-
+    KICC에서는 `customerIdentifier`와 함께 입력해야 하며, 소득공제용(`PERSONAL`)과 지출증빙용(`CORPORATE`)을 지원합니다.
   - customerIdentifier?: string
 
-    **현금영수증 발행 대상 식별 정보**
+    **현금영수증 구매자 번호**
 
-    카드번호, 사업자번호, 휴대폰번호 중 하나입니다.
-    하이픈 없이 숫자만 입력합니다.
+    카드일련번호, 주민등록번호, 사업자등록번호, 휴대전화번호 중 하나입니다.
 
+    `cashReceiptType`이 있고 `ANONYMOUS`가 아닐 때 필수입니다.
+
+    KICC에서는 카드번호, 사업자번호, 휴대폰번호 중 하나를 하이픈 없이 숫자만 입력합니다.
   - installment?: object
 
     **할부 설정**
 
-    `card.installment`와 동일한 형식입니다.
+    신용카드 결제 시 할부 관련 설정을 제어합니다.
+
+    **사용 예시**
+
+    **3개월 고정 할부**
+    ```typescript
+    installment: {
+      monthOption: {
+        fixedMonth: 3
+      }
+    }
+    ```
+    **2\~6개월 할부 선택**
+    ```typescript
+    installment: {
+      monthOption: {
+        availableMonthList: [2, 3, 4, 5, 6]
+      }
+    }
+    ```
+    **무이자 할부 설정 (삼성카드 2,3개월)**
+    ```typescript
+    installment: {
+      freeInstallmentPlans: [{
+        cardCompany: 'SAMSUNG_CARD',
+        months: [2, 3]
+      }]
+    }
+    ```
+    **주의사항**
+    - 일반적으로 5만원 이상부터 할부가 가능합니다
+    - 1개월 할부는 일시불과 동일하게 처리됩니다
+    - 카드 다이렉트 호출 시 고정 할부만 가능한 PG사가 있습니다
+    - 무이자 할부는 가맹점이 수수료를 부담하는 방식입니다
 
 - virtualAccount?: object
 
   **가상계좌 결제 설정**
 
+  `payMethod`가 `VIRTUAL_ACCOUNT`일 때 사용합니다.
+
   - accountExpiry: object
 
-    **입금 기한**
+    **가상계좌 입금 만료 기한**
 
-    가상계좌 결제에서는 반드시 입력해야 합니다. `validHours`와 `dueDate` 중 하나만 입력합니다.
-    입력한 값을 KST 기준 날짜(`YYYYMMDD`)와 시각(`HHmmss`)으로 변환해 전달합니다.
+    토스페이먼츠, KG이니시스, NHN KCP에서 지원합니다.
+
+    `validHours`와 `dueDate` 중 하나만 지정합니다.
+
+    나이스페이먼츠, 갤럭시아머니트리, KICC 가상계좌 결제에서 필수입니다.
+
+    KICC, 페이레터에서는 입력한 값을 KST 기준 날짜와 시각으로 변환해 전달합니다.
 
     - validHours?: number
 
       **유효 시간**
 
-      예를 들어 `3`을 입력하면 지금부터 3시간 후가 입금 기한으로 지정됩니다.
-
+      입금 기한을 시간 단위로 지정합니다. 예를 들어 `3`을 전달하면 지금으로부터 3시간 후가 입금 기한으로 지정됩니다.
     - dueDate?: string
 
       **만료 시각**
 
-      RFC 3339의 date-time 형식으로 입력해야 합니다.
+      RFC 3339 date-time 형식(예: `2025-01-01T23:59:59+09:00`)으로 입력하며, 시간대를 반드시 포함해야 합니다. 미래 시각만 허용됩니다.
 
 - mobile?: object
 
-  **휴대폰 소액결제 설정**
+  **휴대전화 결제 설정**
+
+  `payMethod`가 `MOBILE`일 때 사용합니다.
 
   - carrier?: string
 
-    **통신사**
+    **휴대폰 소액결제 통신사 바로 호출을 위한 통신사 구분 값**
 
-    지정한 통신사의 결제창을 바로 엽니다.
+    구매자가 통신사를 선택하지 않고 지정한 통신사가 자동 선택되도록 합니다.
 
-    - `SKT` (SK텔레콤)
-    - `KT` (KT)
-    - `LGU` (LG U+)
-    - `SK7` (SK 세븐모바일)
+    KICC에서는 `SKT`, `KT`, `LGU`, `SK7`을 지원합니다.
 
 - products?: object\[]
 
-  **상품 정보**
+  **구매 상품 정보**
 
-  에스크로 결제에서는 상품 정보를 1개 이상 20개 이하로 입력해야 합니다.
-  각 상품의 단가(`amount`)와 수량(`quantity`)을 곱한 금액의 합계가 `totalAmount`와 같아야 합니다.
+  KICC 에스크로 결제에서는 상품 정보를 1개 이상 20개 이하로 입력해야 합니다. 각 상품의 단가(`amount`)와 수량(`quantity`)을 곱한 금액의 합계가 `totalAmount`와 같아야 합니다.
 
   - id: string
 
     **상품 ID**
 
-    40바이트 이내로 입력해야 합니다.
+    상품 정보의 각 항목을 고유하게 식별하는 값입니다.
 
+    KICC에서는 40바이트 이내로 입력해야 합니다.
   - name: string
 
     **상품명**
 
-    50바이트까지만 전달됩니다.
-
+    KICC에는 50바이트까지만 전달됩니다.
   - amount: number
 
     **상품 단위 가격**
 
+    상품의 단위당 가격을 정수로 나타냅니다.
+
+    해외 통화의 경우 통화의 최소 단위(minor unit)를 기준으로 합니다. 예를 들어, USD의 최소 단위는 센트(0.01 USD)이므로, 6 USD의 경우 100배하여 600으로 입력합니다.
+
+    최소 단위는 [ISO 4217](https://www.iso.org/iso-4217-currency-codes.html)에 표준화된 것을 기준으로 합니다.
+    - KRW: 1배
+    - USD: 100배
+    - JPY: 1배
   - quantity: number
 
     **상품 수량**
@@ -9162,20 +10086,21 @@ function requestIssueBillingKey() {
 
   **빌링키 발급 수단**
 
-  - 카드: `CARD`
-  - 네이버페이: `EASY_PAY`
+  KICC는 카드(`CARD`)와 네이버페이(`EASY_PAY`)를 지원합니다.
 
 - issueId: string
 
   **빌링키 발급 건 고유 ID**
 
-  **필수 입력**이며, 1바이트 이상 40바이트 이하로 입력해야 합니다.
+  고객사에서 채번하는 고유 번호입니다.
+
+  KICC에서는 필수이며, 1바이트 이상 40바이트 이하로 입력합니다.
 
 - issueName: string
 
   **빌링키 발급 시 결제창에 표시되는 제목**
 
-  **필수 입력**이며, 1바이트 이상 50바이트 이하로 입력해야 합니다.
+  KICC에서는 필수이며, 1바이트 이상 50바이트 이하로 입력합니다.
 
 - customer?: object
 
@@ -9188,46 +10113,58 @@ function requestIssueBillingKey() {
 
     **구매자 전체 이름**
 
+    `fullName`이 사용되는 PG에서 `fullName`이 없고 `firstName`과 `lastName`이 있는 경우 `{firstName} {lastName}`이 대신 사용됩니다.
+    `fullName`과 `firstName`, `lastName`을 모두 입력하면 `fullName`을 사용합니다.
+
+    KICC에는 20바이트까지만 전달됩니다.
   - firstName?: string
 
-    **구매자 이름**
+    **구매자 성이 아닌 이름**
 
+    `fullName` 없이 `firstName`을 입력하는 경우 `lastName`도 함께 입력해야 합니다.
   - lastName?: string
 
     **구매자 성**
 
+    `fullName` 없이 `lastName`을 입력하는 경우 `firstName`도 함께 입력해야 합니다.
   - phoneNumber?: string
 
-    **구매자 연락처**
+    **구매자 휴대전화 번호**
 
+    KICC에서는 하이픈(`-`) 없이 11자 이내로 입력해야 합니다.
   - email?: string
 
-    **구매자 이메일**
+    **구매자 이메일 주소**
+
+    올바른 형식의 이메일 주소여야 합니다.
+
+    KICC에서는 50자 이내로 입력해야 합니다.
 
 - easyPay?: object
 
   **간편결제 설정**
 
+  `billingKeyMethod`가 `EASY_PAY`일 때 사용합니다.
+
   - easyPayProvider: string
 
-    **간편결제수단**
+    **간편결제 수단**
 
-    네이버페이(`NAVERPAY`)만 지원합니다.
+    PG 제휴 간편결제로 빌링키를 발급할 간편결제 서비스를 지정합니다.
 
+    KICC에서는 네이버페이(`NAVERPAY`)만 지원합니다.
   - availablePayMethods: string\[]
 
-    **노출할 결제수단**
+    **노출을 허용할 결제 수단의 종류**
 
-    네이버페이 빌링키를 발급할 때 **반드시 입력해야 합니다**. 목록의 첫 번째 값만 사용됩니다.
-
-    - 네이버페이 카드: `CARD`
-    - 네이버페이 포인트/머니: `CHARGE`
-
+    KICC 네이버페이 빌링키 발급에서는 반드시 입력해야 하며, 목록의 첫 번째 값만 사용됩니다.
+    - `CARD`: 네이버페이 카드
+    - `CHARGE`: 네이버페이 포인트·머니
   - availableCards?: string\[]
 
     **노출할 카드사 목록**
 
-    입력할 수 있는 카드사 코드는 SDK 결제 요청의 `card.cardCompany`와 같습니다.
+    입력할 수 있는 카드사 코드는 결제 요청의 `card.cardCompany`와 같습니다.
 
 - locale?: string
 
@@ -9246,7 +10183,7 @@ function requestIssueBillingKey() {
 
 ```ts
 const response = await axios({
-  url: `https://api.portone.io/payments/${PAYMENT_ID_HERE}/billing-key`,
+  url: `https://api.portone.io/payments/${encodeURIComponent(PAYMENT_ID_HERE)}/billing-key`,
   method: "post",
   headers: { Authorization: `PortOne ${PORTONE_API_SECRET}` },
   data: {
@@ -9459,6 +10396,9 @@ title: 이지페이(KICC) 해외결제
 description: 이지페이(KICC) 해외결제 연동 방법을 안내합니다.
 targetVersions:
   - v2
+targetPg: kicc
+versionVariants:
+  v1: /opi/ko/integration/pg/v1/kicc-v2
 ---
 
 ## 채널 설정하기
@@ -9510,85 +10450,110 @@ function requestPayment() {
 
 - storeId: string
 
-  **스토어 아이디**
+  **상점 아이디**
 
-  포트원 계정에 생성된 상점을 식별하는 고유한 값으로 관리자 콘솔에서 확인할 수 있습니다.
+  포트원 계정에 생성된 상점을 식별하는 고유한 값으로 [관리자 콘솔 > 연동 정보](https://admin.portone.io/integration-v2/manage/channel) 우측 상단에서 확인할 수 있습니다.
 
 - paymentId: string
 
-  **고객사 주문 고유 번호**
+  **결제 ID**
 
-  - 고객사가 채번하는 주문 고유 번호입니다.
-  - 이미 승인 완료 된 `paymentId`로 결제를 시도하는 경우 에러가 발생합니다.
+  고객사에서 결제마다 고유한 ID를 정합니다.
+
+  이미 결제 완료된 `paymentId`로 결제를 요청하는 경우 실패합니다.
+
+  KICC에서는 40자 이하의 영문 대소문자, 숫자, 특수문자 `-`, `_`를 사용할 수 있습니다.
 
 - orderName: string
 
   **주문명**
 
-  주문명으로 고객사에서 자유롭게 입력합니다.
-
-  KICC와 위챗페이에서는 영문만 사용하는 것을 권장합니다.
+  KICC에는 50바이트까지만 전달됩니다. 해외 결제의 위챗페이, 알리페이 플러스에서는 영문만 사용하는 것을 권장합니다.
 
 - channelKey: string
 
   **채널 키**
 
-  콘솔에서 채널 연동 시 생성된 채널 키입니다.
+  포트원에 등록된 결제 채널 중 하나를 지정합니다.
+
+  [관리자 콘솔 > 연동 정보](https://admin.portone.io/integration-v2/manage/channel)에서 채널 연동 후 채널 키를 확인할 수 있습니다.
+
+  채널 키와 채널 그룹 ID 중 하나를 지정해야 합니다.
 
 - totalAmount: number
 
   **결제 금액**
 
-  결제 금액(실제 결제 금액 X 10^ 해당 currency의 scale factor, 예: $1.50 -> 150)
+  결제 금액을 정수로 나타냅니다.
+
+  해외 통화의 경우 통화의 최소 단위(minor unit)를 기준으로 합니다. 예를 들어, USD의 최소 단위는 센트(0.01 USD)이므로, 6 USD의 경우 100배하여 600으로 입력합니다.
+
+  최소 단위는 [ISO 4217](https://www.iso.org/iso-4217-currency-codes.html)에 표준화된 것을 기준으로 합니다.
+  - KRW: 1배
+  - USD: 100배
+  - JPY: 1배
 
 - currency: string
 
-  **결제 통화 코드**
+  **결제 통화**
 
-  [ISO 4217](https://en.wikipedia.org/wiki/ISO_4217) 통화 코드
+  원화 결제 시 `KRW`입니다.
 
-  - `KRW`: 한국 원
-  - `USD`: 미국 달러
+  KICC 국내 결제는 `KRW`만 지원합니다. 해외 결제는 `KRW`와 `USD`를 지원합니다.
 
 - locale?: Locale
 
-  **결제창 언어**
+  **UI 언어**
 
-  - `ZH_CN`: 중국어 (중국 본토) (기본값)
-  - `KO_KR`: 한국어
-  - `EN_US`: 영어
-  - `ZH_TW`: 중국어 (대만)
+  KG이니시스, NHN KCP, KICC, 스마트로, KSNET, 웰컴페이먼츠 (PC), 한국결제네트웍스, 엑심베이, Triple-A, 페이먼트월에서 설정 가능하며, PG마다 지원하는 언어 목록은 차이가 있습니다.
+
+  KICC 국내 결제에서 지원하는 언어는 아래와 같습니다. 지원하지 않는 값을 입력하면 기본 언어로 결제창이 열립니다. 카드사, 간편결제사 또는 통신사의 결제창을 바로 호출하면 적용되지 않습니다.
+  - 한국어: `KO_KR`
+  - 영어: `EN_US`
+  - 일본어: `JA_JP`
+  - 중국어(중국 본토): `ZH_CN`
+  - 중국어(대만): `ZH_TW`
+
+  KICC 해외 결제에서 지원하는 언어는 아래와 같습니다. 기본값은 `ZH_CN`입니다.
+  - 중국어(중국 본토): `ZH_CN`
+  - 한국어: `KO_KR`
+  - 영어: `EN_US`
+  - 중국어(대만): `ZH_TW`
 
 - customer?: object
 
-  **고객 정보**
+  **구매자 정보**
 
   - fullName?: string
 
     **구매자 전체 이름**
 
-    `fullName`과 `firstName` / `lastName`이 모두 입력된 경우 `fullName`으로 기록됩니다.
+    `fullName`이 사용되는 PG에서 `fullName`이 없고 `firstName`과 `lastName`이 있는 경우 `{firstName} {lastName}`이 대신 사용됩니다.
+    `fullName`과 `firstName`, `lastName`을 모두 입력하면 `fullName`을 사용합니다.
 
+    KICC에는 20바이트까지만 전달됩니다.
   - firstName?: string
 
-    **구매자 이름**
+    **구매자 성이 아닌 이름**
 
-    `firstName`을 입력하는 경우 `lastName`도 필수로 입력해야 합니다. `fullName`이 없고,
-    `firstName`과 `lastName`이 존재하는 경우 `{firstName} {lastName}`으로 저장됩니다.
-
+    `fullName` 없이 `firstName`을 입력하는 경우 `lastName`도 함께 입력해야 합니다.
   - lastName?: string
 
     **구매자 성**
 
-    `lastName`을 입력하는 경우 `firstName`도 필수로 입력해야 합니다.
-
+    `fullName` 없이 `lastName`을 입력하는 경우 `firstName`도 함께 입력해야 합니다.
   - phoneNumber?: string
 
-    **구매자 연락처**
+    **구매자 휴대전화 번호**
 
+    KICC에서는 하이픈(`-`) 없이 11자 이내로 입력해야 합니다.
   - email?: string
 
     **구매자 이메일 주소**
+
+    올바른 형식의 이메일 주소여야 합니다.
+
+    KICC에서는 50자 이내로 입력해야 합니다.
 
 </div>
 
@@ -9621,24 +10586,25 @@ function requestPayment() {
 
 - storeId: string
 
-  **스토어 아이디**
+  **상점 아이디**
 
-  포트원 계정에 생성된 상점을 식별하는 고유한 값으로 관리자 콘솔에서 확인할 수 있습니다.
+  포트원 계정에 생성된 상점을 식별하는 고유한 값으로 [관리자 콘솔 > 연동 정보](https://admin.portone.io/integration-v2/manage/channel) 우측 상단에서 확인할 수 있습니다.
 
 - paymentId: string
 
-  **고객사 주문 고유 번호**
+  **결제 ID**
 
-  - 고객사가 채번하는 주문 고유 번호입니다.
-  - 이미 승인 완료 된 `paymentId`로 결제를 시도하는 경우 에러가 발생합니다.
+  고객사에서 결제마다 고유한 ID를 정합니다.
+
+  이미 결제 완료된 `paymentId`로 결제를 요청하는 경우 실패합니다.
+
+  KICC에서는 40자 이하의 영문 대소문자, 숫자, 특수문자 `-`, `_`를 사용할 수 있습니다.
 
 - orderName: string
 
   **주문명**
 
-  주문명으로 고객사에서 자유롭게 입력합니다.
-
-  KICC와 알리페이 플러스에서는 영문만 사용하는 것을 권장합니다.
+  KICC에는 50바이트까지만 전달됩니다. 해외 결제의 위챗페이, 알리페이 플러스에서는 영문만 사용하는 것을 권장합니다.
 
 - orderDescription: string
 
@@ -9652,73 +10618,92 @@ function requestPayment() {
 
   **채널 키**
 
-  콘솔에서 채널 연동 시 생성된 채널 키입니다.
+  포트원에 등록된 결제 채널 중 하나를 지정합니다.
+
+  [관리자 콘솔 > 연동 정보](https://admin.portone.io/integration-v2/manage/channel)에서 채널 연동 후 채널 키를 확인할 수 있습니다.
+
+  채널 키와 채널 그룹 ID 중 하나를 지정해야 합니다.
 
 - totalAmount: number
 
   **결제 금액**
 
-  결제 금액(실제 결제 금액 X 10^ 해당 currency의 scale factor, 예: $1.50 -> 150)
+  결제 금액을 정수로 나타냅니다.
+
+  해외 통화의 경우 통화의 최소 단위(minor unit)를 기준으로 합니다. 예를 들어, USD의 최소 단위는 센트(0.01 USD)이므로, 6 USD의 경우 100배하여 600으로 입력합니다.
+
+  최소 단위는 [ISO 4217](https://www.iso.org/iso-4217-currency-codes.html)에 표준화된 것을 기준으로 합니다.
+  - KRW: 1배
+  - USD: 100배
+  - JPY: 1배
 
 - currency: string
 
-  **결제 통화 코드**
+  **결제 통화**
 
-  [ISO 4217](https://en.wikipedia.org/wiki/ISO_4217) 통화 코드
+  원화 결제 시 `KRW`입니다.
 
-  - `KRW`: 한국 원
-  - `USD`: 미국 달러
+  KICC 국내 결제는 `KRW`만 지원합니다. 해외 결제는 `KRW`와 `USD`를 지원합니다.
 
 - alipayPlus: object
 
-  **알리페이 플러스 정보**
+  **알리페이 플러스 결제 설정**
+
+  `payMethod`가 `ALIPAY_PLUS`일 때 사용합니다.
 
   - easyPayProvider?: string
 
-    **알리페이 플러스를 통해 이용할 간편결제**
+    **간편결제 UI 직접 호출**
 
-    미입력 시 이용 가능한 간편결제 수단이 모두 노출되는 알리페이 플러스 통합 월렛 화면이 표기됩니다.
+    알리페이 플러스에서 제공하는 간편결제의 UI를 직접 호출하기 위해, 간편결제 서비스를 지정합니다.
 
-    - `ALIPAY`: Alipay (알리페이)
-    - `TRUE_MONEY`: TrueMoney (트루머니)
-    - `ALIPAY_HK`: AlipayHK (알리페이 홍콩)
-    - `TOUCH_N_GO`: Touch 'n Go (터치앤고)
-    - `G_CASH`: GCash (지캐시)
-    - `DANA`: DANA (다나)
-    - `RABBIT_LINE_PAY`: Rabbit LINE Pay (래빗 라인페이)
-    - `BPI`: BPI - Bank of the Philippine Islands (필리핀 제도 은행)
-    - `BOOST`: Boost (부스트)
-    - `BILL_EASE`: BillEase (빌이즈)
-    - `TINABA`: Tinaba (티나바)
-    - `MPAY`: MPay (엠페이)
-    - `KREDIVO`: Kredivo (크레디보)
+    지정하지 않을 경우 이용 가능한 모든 간편결제 수단이 노출되는 통합 결제 페이지로 연결됩니다.
+
+    지원하는 간편결제는 아래와 같습니다.
+    - `ALIPAY` (Alipay)
+    - `TRUE_MONEY` (TrueMoney)
+    - `ALIPAY_HK` (AlipayHK)
+    - `TOUCH_N_GO` (Touch 'n Go)
+    - `GCASH` (GCash)
+    - `DANA` (DANA)
+    - `RABBIT_LINE_PAY` (Rabbit LINE Pay)
+    - `BPI` (BPI)
+    - `BOOST` (Boost)
+    - `BILL_EASE` (BillEase)
+    - `TINABA` (Tinaba)
+    - `MPAY` (MPay)
+    - `KREDIVO` (Kredivo)
 
 - customer?: object
 
-  **고객 정보**
+  **구매자 정보**
 
   - fullName?: string
 
     **구매자 전체 이름**
 
-    `fullName`과 `firstName` / `lastName`이 모두 입력된 경우 `fullName`으로 기록됩니다.
+    `fullName`이 사용되는 PG에서 `fullName`이 없고 `firstName`과 `lastName`이 있는 경우 `{firstName} {lastName}`이 대신 사용됩니다.
+    `fullName`과 `firstName`, `lastName`을 모두 입력하면 `fullName`을 사용합니다.
+
+    KICC에는 20바이트까지만 전달됩니다.
 
   - firstName?: string
 
-    **구매자 이름**
+    **구매자 성이 아닌 이름**
 
-    `firstName`을 입력하는 경우 `lastName`도 필수로 입력해야 합니다. `fullName`이 없고,
-    `firstName`과 `lastName`이 존재하는 경우 `{firstName} {lastName}`으로 저장됩니다.
+    `fullName` 없이 `firstName`을 입력하는 경우 `lastName`도 함께 입력해야 합니다.
 
   - lastName?: string
 
     **구매자 성**
 
-    `lastName`을 입력하는 경우 `firstName`도 필수로 입력해야 합니다.
+    `fullName` 없이 `lastName`을 입력하는 경우 `firstName`도 함께 입력해야 합니다.
 
   - phoneNumber?: string
 
-    **구매자 연락처**
+    **구매자 휴대전화 번호**
+
+    KICC에서는 하이픈(`-`) 없이 11자 이내로 입력해야 합니다.
 
   - email?: string
 
@@ -9756,44 +10741,56 @@ function requestPayment() {
 
 - storeId: string
 
-  **스토어 아이디**
+  **상점 아이디**
 
-  포트원 계정에 생성된 상점을 식별하는 고유한 값으로 관리자 콘솔에서 확인할 수 있습니다.
+  포트원 계정에 생성된 상점을 식별하는 고유한 값으로 [관리자 콘솔 > 연동 정보](https://admin.portone.io/integration-v2/manage/channel) 우측 상단에서 확인할 수 있습니다.
 
 - paymentId: string
 
-  **고객사 주문 고유 번호**
+  **결제 ID**
 
-  - 고객사가 채번하는 주문 고유 번호입니다.
-  - 40Byte 이내로 입력해야 합니다.
-  - 이미 승인 완료 된 `paymentId`로 결제를 시도하는 경우 에러가 발생합니다.
+  고객사에서 결제마다 고유한 ID를 정합니다.
+
+  이미 결제 완료된 `paymentId`로 결제를 요청하는 경우 실패합니다.
+
+  KICC에서는 40자 이하의 영문 대소문자, 숫자, 특수문자 `-`, `_`를 사용할 수 있습니다.
 
 - orderName: string
 
   **주문명**
 
-  주문명으로 고객사에서 50Byte 이내로 자유롭게 입력합니다.
+  KICC에는 50바이트까지만 전달됩니다. 해외 결제의 위챗페이, 알리페이 플러스에서는 영문만 사용하는 것을 권장합니다.
 
 - channelKey: string
 
   **채널 키**
 
-  콘솔에서 채널 연동 시 생성된 채널 키입니다.
+  포트원에 등록된 결제 채널 중 하나를 지정합니다.
+
+  [관리자 콘솔 > 연동 정보](https://admin.portone.io/integration-v2/manage/channel)에서 채널 연동 후 채널 키를 확인할 수 있습니다.
+
+  채널 키와 채널 그룹 ID 중 하나를 지정해야 합니다.
 
 - totalAmount: number
 
   **결제 금액**
 
-  결제 금액(실제 결제 금액 X 10^ 해당 currency의 scale factor, 예: $1.50 -> 150)
+  결제 금액을 정수로 나타냅니다.
+
+  해외 통화의 경우 통화의 최소 단위(minor unit)를 기준으로 합니다. 예를 들어, USD의 최소 단위는 센트(0.01 USD)이므로, 6 USD의 경우 100배하여 600으로 입력합니다.
+
+  최소 단위는 [ISO 4217](https://www.iso.org/iso-4217-currency-codes.html)에 표준화된 것을 기준으로 합니다.
+  - KRW: 1배
+  - USD: 100배
+  - JPY: 1배
 
 - currency: string
 
-  **결제 통화 코드**
+  **결제 통화**
 
-  [ISO 4217](https://en.wikipedia.org/wiki/ISO_4217) 통화 코드
+  원화 결제 시 `KRW`입니다.
 
-  - `KRW`: 한국 원
-  - `USD`: 미국 달러
+  KICC 국내 결제는 `KRW`만 지원합니다. 해외 결제는 `KRW`와 `USD`를 지원합니다.
 
 - payMethod: string
 
@@ -9803,7 +10800,9 @@ function requestPayment() {
 
 - easyPay: object
 
-  **간편결제 정보**
+  **간편결제 설정**
+
+  `payMethod`가 `EASY_PAY`일 때 사용합니다.
 
   - easyPayProvider: string
 
@@ -9813,40 +10812,38 @@ function requestPayment() {
 
 - customer?: object
 
-  **고객 정보**
+  **구매자 정보**
 
   - fullName?: string
 
     **구매자 전체 이름**
 
-    20Byte 이내로 입력해야 합니다.
+    `fullName`이 사용되는 PG에서 `fullName`이 없고 `firstName`과 `lastName`이 있는 경우 `{firstName} {lastName}`이 대신 사용됩니다.
+    `fullName`과 `firstName`, `lastName`을 모두 입력하면 `fullName`을 사용합니다.
 
-    `fullName`과 `firstName` / `lastName`이 모두 입력된 경우 `fullName`으로 기록됩니다.
-
+    KICC에는 20바이트까지만 전달됩니다.
   - firstName?: string
 
-    **구매자 이름**
+    **구매자 성이 아닌 이름**
 
-    `firstName`을 입력하는 경우 `lastName`도 필수로 입력해야 합니다. `fullName`이 없고,
-    `firstName`과 `lastName`이 존재하는 경우 `{firstName} {lastName}`으로 저장됩니다.
-
+    `fullName` 없이 `firstName`을 입력하는 경우 `lastName`도 함께 입력해야 합니다.
   - lastName?: string
 
     **구매자 성**
 
-    `lastName`을 입력하는 경우 `firstName`도 필수로 입력해야 합니다.
-
+    `fullName` 없이 `lastName`을 입력하는 경우 `firstName`도 함께 입력해야 합니다.
   - phoneNumber?: string
 
-    **구매자 연락처**
+    **구매자 휴대전화 번호**
 
-    하이픈(`-`)을 제외한 11Byte 이내로 입력해야 합니다.
-
+    KICC에서는 하이픈(`-`) 없이 11자 이내로 입력해야 합니다.
   - email?: string
 
     **구매자 이메일 주소**
 
-    50Byte 이내로 입력해야 합니다.
+    올바른 형식의 이메일 주소여야 합니다.
+
+    KICC에서는 50자 이내로 입력해야 합니다.
 
 </div>
 
@@ -9918,6 +10915,7 @@ title: 한국결제네트웍스(KPN)
 description: 한국결제네트웍스(KPN) 결제 연동 방법을 안내합니다.
 targetVersions:
   - v2
+targetPg: kpn
 ---
 
 ## 채널 설정하기
@@ -10004,67 +11002,87 @@ function requestPayment() {
 
   **상점 아이디**
 
-  포트원 계정에 생성된 상점을 식별하는 고유한 값으로 관리자 콘솔에서 확인할 수 있습니다.
+  포트원 계정에 생성된 상점을 식별하는 고유한 값으로 [관리자 콘솔 > 연동 정보](https://admin.portone.io/integration-v2/manage/channel) 우측 상단에서 확인할 수 있습니다.
 
 - paymentId: string
 
-  **고객사 주문 고유 번호**
+  **결제 ID**
 
-  고객사에서 채번하는 주문 고유 번호로 매번 고유하게 채번되어야 합니다. 이미 승인 완료된 `paymentId`로 결제를 시도하는 경우 에러가 발생합니다.
+  고객사에서 결제마다 고유한 ID를 정합니다.
+
+  이미 결제 완료된 `paymentId`로 결제를 요청하는 경우 실패합니다.
+
+  한국결제네트웍스에서는 32자 이하의 영문 대소문자, 숫자를 사용할 수 있습니다.
 
 - orderName: string
 
   **주문명**
 
-  주문명으로 고객사에서 자유롭게 입력합니다.
+  한국결제네트웍스에서는 최대 256바이트까지 입력할 수 있습니다.
 
 - channelKey: string
 
   **채널 키**
 
-  포트원 콘솔 내 \[결제연동] > \[채널관리] 화면에서 채널 추가 시 생성되는 값입니다. 결제 호출 시 채널을 지정할 때 사용됩니다.
+  포트원에 등록된 결제 채널 중 하나를 지정합니다.
+
+  [관리자 콘솔 > 연동 정보](https://admin.portone.io/integration-v2/manage/channel)에서 채널 연동 후 채널 키를 확인할 수 있습니다.
+
+  채널 키와 채널 그룹 ID 중 하나를 지정해야 합니다.
 
 - totalAmount: number
 
   **결제 금액**
 
-  결제 금액으로 결제를 원하는 통화(currency)별 scale factor(소수점 몇번째 자리까지 유효한지)를 고려한 number 형식만 허용됩니다.
+  결제 금액을 정수로 나타냅니다.
+
+  해외 통화의 경우 통화의 최소 단위(minor unit)를 기준으로 합니다. 예를 들어, USD의 최소 단위는 센트(0.01 USD)이므로, 6 USD의 경우 100배하여 600으로 입력합니다.
+
+  최소 단위는 [ISO 4217](https://www.iso.org/iso-4217-currency-codes.html)에 표준화된 것을 기준으로 합니다.
+  - KRW: 1배
+  - USD: 100배
+  - JPY: 1배
 
 - currency: string
 
   **결제 통화**
 
-  결제통화로 원화 결제 시 `KRW`로 입력해야 합니다.
+  원화 결제 시 `KRW`입니다.
+
+  한국결제네트웍스는 `KRW`와 `USD`를 지원합니다.
 
 - payMethod: string
 
   **결제수단 구분코드**
 
-  결제 호출 시 결제수단을 지정할 때 사용됩니다.
+  PG사별 지원되는 결제수단이 모두 상이합니다.
 
-  - 신용카드 : `CARD`
-  - 실시간 계좌이체 : `TRANSFER`
-  - 가상계좌 : `VIRTUAL_ACCOUNT`
-  - 휴대폰 소액결제 : `MOBILE`
-  - 간편 결제 : `EASY_PAY`
+  [각 PG사별 결제 연동 가이드](https://developers.portone.io/opi/ko/integration/pg/v2/readme?v=v2)를 참고하세요
+
+  지원하는 결제수단은 아래와 같습니다.
+  - 카드: `CARD`
+  - 실시간 계좌이체: `TRANSFER`
+  - 가상계좌: `VIRTUAL_ACCOUNT`
+  - 휴대폰 소액결제: `MOBILE`
+  - 간편결제: `EASY_PAY`
 
 - bypass?: object
 
-  **PG사 결제창 호출 시 PG사로 그대로 bypass할 파라미터들의 모음**
+  **PG사 결제창 호출 시 PG사로 그대로 bypass할 값들의 모음**
 
   - kpn?: object
 
-    **한국결제네트웍스(KPN)에서 제공하는 파라미터**
+    **KPN bypass 파라미터**
 
     - CardSelect?: enum\[]
 
-      **일부 렌더링할 결제방식 목록**
+      **카드 결제 특수 결제방식 노출**
 
-      특정 카드사로 구별되지 않는 결제수단을 지정할 때 사용합니다.
-
-      - 해외카드 (VISA + MASTER + JCB) : `GLOBAL`
-      - 구인증 : `LEGACY_AUTH`
-      - 키인 : `KEY_IN`
+      카드 결제 시 특정 카드사에 해당하지 않는 특수 결제방식을 노출합니다.
+      - `GLOBAL`: 해외 카드(Visa, Mastercard, JCB)
+      - `11PAY`: 11Pay(SK Pay)
+      - `LEGACY_AUTH`: 구 인증 결제
+      - `KEY_IN`: 키인 결제
 
 ### 유의사항
 
@@ -10367,23 +11385,27 @@ function requestIssueBillingKey() {
 
   **상점 아이디**
 
-  포트원 계정에 생성된 상점을 식별하는 고유한 값으로 관리자 콘솔에서 확인할 수 있습니다.
+  포트원 계정에 생성된 상점을 식별하는 고유한 값으로 [관리자 콘솔 > 연동 정보](https://admin.portone.io/integration-v2/manage/channel) 우측 상단에서 확인할 수 있습니다.
 
 - channelKey: string
 
   **채널 키**
 
-  포트원 콘솔 내 \[결제연동] > \[채널관리] 화면에서 채널 추가 시 생성되는 값입니다. 결제 호출 시 채널을 지정할 때 사용됩니다.
+  포트원에 등록된 결제 채널 중 하나를 지정합니다.
+
+  [관리자 콘솔 > 연동 정보](https://admin.portone.io/integration-v2/manage/channel)에서 채널 연동 후 채널 키를 확인할 수 있습니다.
+
+  채널 키와 채널 그룹 ID 중 하나를 지정해야 합니다.
 
 - billingKeyMethod: string
 
-  **빌링키 발급수단**
+  **빌링키 발급 수단**
 
-  한국결제네트웍스(KPN)는 빌링키 발급 수단으로 카드만을 지원하므로 해당 파라미터는 `CARD`로 고정해야 합니다.
+  갤럭시아머니트리, NHN KCP, 한국결제네트웍스, 페이레터, 스마트로, 웰컴페이먼츠는 카드(`CARD`)만 지원합니다.
 
 - customer?: object
 
-  **고객 정보**
+  **구매자 정보**
 
   - customerId?: string
 
@@ -10395,21 +11417,31 @@ function requestIssueBillingKey() {
 
     **구매자 전체 이름**
 
-    - 한국결제네트웍스(KPN)의 경우 `fullName` 혹은 (`firstName` + `lastName`)을 필수로 입력해야 합니다.
+    `fullName`이 사용되는 PG에서 `fullName`이 없고 `firstName`과 `lastName`이 있는 경우 `{firstName} {lastName}`이 대신 사용됩니다.
+    `fullName`과 `firstName`, `lastName`을 모두 입력하면 `fullName`을 사용합니다.
+
+    한국결제네트웍스에 전달됩니다. `fullName` 또는 `firstName`과 `lastName`이 필수입니다. 최대 100자입니다.
 
   - firstName?: string
 
-    **구매자 이름**
+    **구매자 성이 아닌 이름**
 
-    - 한국결제네트웍스(KPN)의 경우 `fullName` 혹은 (`firstName` + `lastName`)을 필수로 입력해야 합니다.
+    `fullName` 없이 `firstName`을 입력하는 경우 `lastName`도 함께 입력해야 합니다.
+
+    `fullName`을 입력하지 않는 경우 `firstName`과 `lastName`이 필수입니다.
 
   - lastName?: string
 
     **구매자 성**
 
-    - 한국결제네트웍스(KPN)의 경우 `fullName` 혹은 (`firstName` + `lastName`)을 필수로 입력해야 합니다.
+    `fullName` 없이 `lastName`을 입력하는 경우 `firstName`도 함께 입력해야 합니다.
+
+    `fullName`을 입력하지 않는 경우 `firstName`과 `lastName`이 필수입니다.
 
 ### 유의사항
+
+PC에서 휴대폰 인증 팝업이 열리지 않거나, 인증을 마쳐도 카드 입력 단계로 넘어가지 않으면
+[문제 해결](https://developers.portone.io/opi/ko/support/troubleshooting)에서 팝업 허용 여부와 가맹점 페이지의 응답 헤더를 확인해 주세요.
 
 <details>
 
@@ -10474,12 +11506,12 @@ function requestSubscriptionRegistration() {
 
 ## API 수기(키인) 결제 요청하기
 
-수기(키인)로 결제하기 위해서는 `POST /payments/${PAYMENT_ID_HERE}/instant` API를 통해 결제를 요청해야 합니다.
+수기(키인)로 결제하기 위해서는 `POST /payments/{paymentId}/instant` API를 통해 결제를 요청해야 합니다.
 
 ```typescript title="API 수기(키인) 결제 요청"
 // ... 수기(키인) 결제
 const issueResponse = await axios({
-  url: `https://api.portone.io/payments/${PAYMENT_ID_HERE}/instant`,
+  url: `https://api.portone.io/payments/${encodeURIComponent(PAYMENT_ID_HERE)}/instant`,
   method: "post",
   headers: { Authorization: `PortOne ${PORTONE_API_SECRET}` },
   data: {
@@ -10837,13 +11869,13 @@ const issueResponse = await axios({
 
 ## API 빌링키 단건 결제 요청하기
 
-발급된 빌링키로 단건 결제를 진행하려면 `POST /payments/${PAYMENT_ID_HERE}/billing-key` API를 이용하여 결제를 요청하실 수 있습니다.
+발급된 빌링키로 단건 결제를 진행하려면 `POST /payments/{paymentId}/billing-key` API를 이용하여 결제를 요청하실 수 있습니다.
 
 한국결제네트웍스(KPN) 기준으로 작성한 예시 코드는 아래와 같습니다.
 
 ```typescript title="API 빌링키 단건 결제"
 const response = await axios({
-  url: `https://api.portone.io/payments/${PAYMENT_ID_HERE}/billing-key`,
+  url: `https://api.portone.io/payments/${encodeURIComponent(PAYMENT_ID_HERE)}/billing-key`,
   method: "post",
   headers: { Authorization: `PortOne ${PORTONE_API_SECRET}` },
   data: {
@@ -10936,13 +11968,13 @@ const response = await axios({
 
 ## API 빌링키 예약/반복 결제 요청하기
 
-예약 결제를 진행하려면 `POST /payments/${PAYMENT_ID_HERE}/schedule` API를 이용하여 결제를 예약하실 수 있습니다.
+예약 결제를 진행하려면 `POST /payments/{paymentId}/schedule` API를 이용하여 결제를 예약하실 수 있습니다.
 
 한국결제네트웍스(KPN) 기준으로 작성한 예시 코드는 아래와 같습니다.
 
 ```typescript title="API 예약/반복 결제"
 const response = await axios({
-  url: `https://api.portone.io/payments/${PAYMENT_ID_HERE}/schedule`,
+  url: `https://api.portone.io/payments/${encodeURIComponent(PAYMENT_ID_HERE)}/schedule`,
   method: "post",
   headers: { Authorization: `PortOne ${PORTONE_API_SECRET}` },
   data: {
@@ -11084,6 +12116,7 @@ title: KSNET
 description: KSNET 결제 연동 방법을 안내합니다.
 targetVersions:
   - v2
+targetPg: ksnet
 versionVariants:
   v1: /opi/ko/integration/pg/v1/ksnet/readme
 ---
@@ -11149,9 +12182,9 @@ function requestPayment() {
 
 ## API 수기(키인)결제 및 빌링키 발급 및 예약/반복 결제 요청하기
 
-수기(키인)로 결제하기 위해서는 `POST /payments/${PAYMENT_ID_HERE}/instant/pay`를 이용하여 결제
+수기(키인)로 결제하기 위해서는 `POST /payments/{paymentId}/instant`를 이용하여 결제
 요청을 해야합니다. 그리고 빌링키를 발급하기 위해서는 `POST /billing-keys`를 이용하여 빌링키 발급
-요청을 해야합니다. 이후 발급된 빌링키로 예약/반복 결제를 하기위해 `POST /schedules` 를 이용하여
+요청을 해야합니다. 이후 발급된 빌링키로 예약/반복 결제를 하기위해 `POST /payments/{paymentId}/schedule` 를 이용하여
 결제를 예약합니다.
 
 <div class="tabs-container">
@@ -11263,32 +12296,69 @@ async function schedulePayment() {
 
 - storeId: string
 
-  고객사의 상점을 식별하는 고유한 값입니다.
+  **상점 아이디**
+
+  포트원 계정에 생성된 상점을 식별하는 고유한 값으로 [관리자 콘솔 > 연동 정보](https://admin.portone.io/integration-v2/manage/channel) 우측 상단에서 확인할 수 있습니다.
 
 - paymentId: string
 
-  고객사가 채번하는 주문 고유 번호로 매번 고유하게 채번되어야 합니다.
+  **결제 ID**
+
+  고객사에서 결제마다 고유한 ID를 정합니다.
+
+  이미 결제 완료된 `paymentId`로 결제를 요청하는 경우 실패합니다.
 
 - orderName: string
 
-  주문명으로 고객사에서 자유롭게 입력합니다.
+  **주문명**
+
+  KSNET에서는 EUC-KR 기준 최대 50바이트까지 입력할 수 있습니다.
 
 - channelKey: string
 
-  콘솔 결제 연동 화면에서 채널 연동 시 생성된 채널 키로 호출하고자 하는 채널을 지정합니다.
+  **채널 키**
+
+  포트원에 등록된 결제 채널 중 하나를 지정합니다.
+
+  [관리자 콘솔 > 연동 정보](https://admin.portone.io/integration-v2/manage/channel)에서 채널 연동 후 채널 키를 확인할 수 있습니다.
+
+  채널 키와 채널 그룹 ID 중 하나를 지정해야 합니다.
 
 - totalAmount: number
 
-  결제 금액으로 결제를 원하는 통화(currency)별 scale factor(소수점 몇번째 자리까지 유효한지)를
-  고려한 number 형식만 허용됩니다.
+  **결제 금액**
+
+  결제 금액을 정수로 나타냅니다.
+
+  해외 통화의 경우 통화의 최소 단위(minor unit)를 기준으로 합니다. 예를 들어, USD의 최소 단위는 센트(0.01 USD)이므로, 6 USD의 경우 100배하여 600으로 입력합니다.
+
+  최소 단위는 [ISO 4217](https://www.iso.org/iso-4217-currency-codes.html)에 표준화된 것을 기준으로 합니다.
+  - KRW: 1배
+  - USD: 100배
+  - JPY: 1배
 
 - currency: string
 
-  결제통화로 원화 결제를 원할 시 `KRW`로 입력해야 합니다. KSNET의 경우 `KRW`와 `USD`를 지원합니다.
+  **결제 통화**
+
+  원화 결제 시 `KRW`입니다.
+
+  KSNET은 `KRW`와 `USD`를 지원합니다.
 
 - payMethod: string
 
-  결제수단을 구분하는 코드로 원하는 결제수단 값을 입력해야 합니다.
+  **결제수단 구분코드**
+
+  PG사별 지원되는 결제수단이 모두 상이합니다.
+
+  [각 PG사별 결제 연동 가이드](https://developers.portone.io/opi/ko/integration/pg/v2/readme?v=v2)를 참고하세요
+
+  지원하는 결제수단은 아래와 같습니다.
+  - 카드: `CARD`
+  - 실시간 계좌이체: `TRANSFER`
+  - 가상계좌: `VIRTUAL_ACCOUNT`
+  - 휴대폰 소액결제: `MOBILE`
+  - 간편결제: `EASY_PAY`
 
 - customer.fullName: string
 
@@ -11296,9 +12366,13 @@ async function schedulePayment() {
 
 - taxFreeAmount?: number
 
-  면세 금액으로 KSNET과 상점아이디 계약시 복합과세로 계약한 경우 면세 처리를 위해 면세금액을
-  반드시 입력해야 합니다. 면세금액 미 입력 시 면세금액은 0원으로 자동 처리되며, 결제 요청 금액은
-  모두 과세 처리 되오니 이 점 유의하시기 바랍니다.
+  **면세 금액**
+
+  결제 금액 중 면세 금액에 해당하는 금액입니다. 결제 금액과 같이 통화의 최소 단위를 기준으로 입력합니다.
+
+  미입력 시 0으로 취급됩니다.
+
+  KSNET과 복합과세로 계약한 경우 면세 처리를 위해 반드시 입력해야 합니다. 입력하지 않으면 결제 금액이 모두 과세 처리됩니다.
 
 - card.cardCompany: string
 
@@ -11343,46 +12417,63 @@ async function schedulePayment() {
 
 - productType?: string
 
-  휴대폰 결제인 경우 필수로 입력해야 하며, KSNET의 상점아이디에 설정된 상품 유형과 일치해야합니다.
-  디지털 상품유형으로 설정된 경우 항상 `PRODUCT_TYPE_DIGITAL`로 입력해야 합니다.
+  **상품 유형**
 
-  - `PRODUCT_TYPE_REAL`: 실물 상품
-  - `PRODUCT_TYPE_DIGITAL` : 디지털 상품
+  휴대폰 소액결제 시 필수입니다. 상점에 설정된 상품 유형과 입력한 상품 유형이 다르면 결제가 실패합니다.
+
+  KSNET 상점 아이디에 디지털 상품 유형으로 설정된 경우 항상 `PRODUCT_TYPE_DIGITAL`로 입력해야 합니다.
 
 - bypass?: object
 
+  **PG사 결제창 호출 시 PG사로 그대로 bypass할 값들의 모음**
+
   - ksnet?: object
+
+    KSNET bypass 파라미터
 
     - sndQpayType?: string
 
-      카드 결제 시 결제창에 간편 결제 수단 표시 여부를 설정할 수 있습니다.
+      **간편결제 표시 구분**
 
-      - `0` : 간편결제 수단 표시 하지 않음
-      - `1` : 간편결제 수단 표시함
+      카드 결제 시 결제창에 간편결제 수단을 표시할지 설정합니다.
+      - `0`: 표시하지 않음
+      - `1`: 표시
 
     - sndKakaopayType?: string
 
-      카카오페이 결제시 허용할 결제수단
-
+      **카카오페이 결제 시 허용할 결제수단**
       - `CARD`: 카드 결제만 허용
       - `MONEY`: 카카오머니 결제만 허용
-      - 미입력시 모든 결제수단 허용
+
+      입력하지 않으면 모든 결제수단을 허용합니다.
 
 ### 카드 다이렉트 호출
 
 - customer?: object
 
+  **구매자 정보**
+
   - fullName?: string
 
-    - KSNET을 통한 카드사 다이렉트 호출 시, 구매자명 파라미터는 필수 입력입니다.
+    **구매자 전체 이름**
 
+    `fullName`이 사용되는 PG에서 `fullName`이 없고 `firstName`과 `lastName`이 있는 경우 `{firstName} {lastName}`이 대신 사용됩니다.
+    `fullName`과 `firstName`, `lastName`을 모두 입력하면 `fullName`을 사용합니다.
+
+    KSNET에서는 필수입니다. 최대 50바이트입니다.
   - phoneNumber?: string
 
-    - 모바일 환경에서 **BC카드, 수협카드, 전북카드, 광주카드, 카카오뱅크카드** 를 다이렉트 호출하는 경우, 필수 입력입니다.
+    **구매자 휴대전화 번호**
+
+    KSNET 모바일 결제에서 BC카드, 수협카드, 전북카드, 광주카드, 카카오뱅크카드를 다이렉트 호출하는 경우 필수입니다.
 
 - bypass?: object
 
+  **PG사 결제창 호출 시 PG사로 그대로 bypass할 값들의 모음**
+
   - ksnet?: object
+
+    KSNET bypass 파라미터
 
     - tcode?: string
 
@@ -11395,13 +12486,20 @@ async function schedulePayment() {
 
 - storeDetails?: object
 
+  **상점 정보**
+
+  KSNET 카카오페이 UI를 직접 호출할 때 `ceoFullName`, `address`, `phoneNumber`가 필수입니다.
+
   - businessName?: string
 
-    - **국민카드, 우리카드, 하나카드, 농협카드, 삼성카드, 현대카드, 롯데카드, 신한카드, 씨티카드** 를 다이렉트 호출하는 경우, 필수 입력입니다.
+    **사업자명 (상호)**
 
+    KSNET에서 국민카드, 우리카드, 하나카드, 농협카드, 삼성카드, 현대카드, 롯데카드, 신한카드, 씨티카드를 다이렉트 호출하는 경우 필수입니다.
   - businessRegistrationNumber?: string
 
-    - **국민카드, 우리카드, 하나카드, 농협카드, 삼성카드, 현대카드, 롯데카드, 신한카드, 씨티카드** 를 다이렉트 호출하는 경우, 필수 입력입니다.
+    **사업자 등록 번호**
+
+    KSNET에서 국민카드, 우리카드, 하나카드, 농협카드, 삼성카드, 현대카드, 롯데카드, 신한카드, 씨티카드를 다이렉트 호출하는 경우 필수입니다.
 
 - installments?: object
 
@@ -11572,7 +12670,7 @@ async function schedulePayment() {
   거래 후 30분\~ 1시간 뒤 확인이 가능합니다. 에스크로 정보 수정의 경우도 등록이 완료된 이후부터
   가능하오니 유의해서 사용이 필요합니다.
 
-- 에스크로 배송정보 등록/변경 API (POST `/payments/${PAYMENT_ID_HERE}/escrow/logis`)에 사용되는
+- 에스크로 배송정보 등록/변경 API (POST/PATCH `/payments/{paymentId}/escrow/logistics`)에 사용되는
   배송정보 발송일시 `logistics_form.send_at` 파라미터는 ISO8601 형식으로 입력해야 합니다.
 
 <details>
@@ -11812,6 +12910,7 @@ title: 나이스정보통신
 description: 나이스정보통신 결제 연동 방법을 안내합니다.
 targetVersions:
   - v2
+targetPg: nice
 versionVariants:
   v1: /opi/ko/integration/pg/v1/nice-v2/readme
 ---
@@ -11875,43 +12974,76 @@ function requestPayment() {
 
 - storeId: string
 
-  포트원 계정에 생성된 상점을 식별하는 고유한 값으로 관리자 콘솔에서 확인할 수 있습니다.
+  **상점 아이디**
 
+  포트원 계정에 생성된 상점을 식별하는 고유한 값으로 [관리자 콘솔 > 연동 정보](https://admin.portone.io/integration-v2/manage/channel) 우측 상단에서 확인할 수 있습니다.
 - paymentId: string
 
-  고객사에서 채번하는 주문 고유 번호로 매번 고유하게 채번되어야 합니다.
+  **결제 ID**
 
+  고객사에서 결제마다 고유한 ID를 정합니다.
+
+  이미 결제 완료된 `paymentId`로 결제를 요청하는 경우 실패합니다.
 - orderName: string
 
-  주문명으로 고객사에서 **40Byte** 이내로 자유롭게 입력합니다.
+  **주문명**
 
-  **특수문자 유의사항**
-
-  - 사용 가능 : **\_**
-  - 사용 불가 : **% & | $ - + = \[ ]**
-  - 사용 가능하나 권장하지 않음 : **( )**
-
+  나이스페이먼츠의 경우 최대 40바이트까지 입력할 수 있으며, 사용 가능한 특수문자는 아래와 같습니다.
+  - 사용 가능: `_`
+  - 사용 불가: `% & | $ - + = [ ]`
+  - 사용 가능하나 권장하지 않음: `( )`
 - channelKey: string
 
-  콘솔 결제 연동 화면에서 채널 연동 시 생성된 채널 키로 호출하고자 하는 채널을 지정합니다.
+  **채널 키**
 
+  포트원에 등록된 결제 채널 중 하나를 지정합니다.
+
+  [관리자 콘솔 > 연동 정보](https://admin.portone.io/integration-v2/manage/channel)에서 채널 연동 후 채널 키를 확인할 수 있습니다.
+
+  채널 키와 채널 그룹 ID 중 하나를 지정해야 합니다.
 - totalAmount: number
 
-  결제 금액으로 결제를 원하는 통화(currency)별 scale factor(소수점 몇번째 자리까지 유효한지)를 고려한 number 형식만 허용됩니다.
+  **결제 금액**
 
+  결제 금액을 정수로 나타냅니다.
+
+  해외 통화의 경우 통화의 최소 단위(minor unit)를 기준으로 합니다. 예를 들어, USD의 최소 단위는 센트(0.01 USD)이므로, 6 USD의 경우 100배하여 600으로 입력합니다.
+
+  최소 단위는 [ISO 4217](https://www.iso.org/iso-4217-currency-codes.html)에 표준화된 것을 기준으로 합니다.
+  - KRW: 1배
+  - USD: 100배
+  - JPY: 1배
 - currency: string
 
-  결제통화로 원화 결제 시 `KRW`로 입력해야 합니다. 나이스정보통신의 경우 `KRW`와 `USD`를 지원합니다.
+  **결제 통화**
 
+  원화 결제 시 `KRW`입니다.
+
+  나이스페이먼츠는 `KRW`와 `USD`를 지원합니다.
 - payMethod: string
 
-  결제수단으로 결제하고자 하는 결제수단의 값을 입력해야 합니다.
+  **결제수단 구분코드**
 
+  PG사별 지원되는 결제수단이 모두 상이합니다.
+
+  [각 PG사별 결제 연동 가이드](https://developers.portone.io/opi/ko/integration/pg/v2/readme?v=v2)를 참고하세요
+
+  지원하는 결제수단은 아래와 같습니다.
+  - 카드: `CARD`
+  - 실시간 계좌이체: `TRANSFER`
+  - 가상계좌: `VIRTUAL_ACCOUNT`
+  - 휴대폰 소액결제: `MOBILE`
+  - 상품권: `GIFT_CERTIFICATE`
+  - 간편결제: `EASY_PAY`
 - taxFreeAmount?: number
 
-  면세금액으로 나이스정보통신와 상점아이디 계약시 지정금액 혹은 복합과세 방식으로 계약한 경우 면세 처리를 위해 면세금액을 반드시 입력해야 합니다.
+  **면세 금액**
 
-  면세금액 미 입력 시 면세금액은 0원으로 자동 처리되며, 결제 요청 금액은 모두 과세 처리 되오니 이 점 유의하시기 바랍니다.
+  결제 금액 중 면세 금액에 해당하는 금액입니다. 결제 금액과 같이 통화의 최소 단위를 기준으로 입력합니다.
+
+  미입력 시 0으로 취급됩니다.
+
+  나이스페이먼츠와 지정금액 또는 복합과세 방식으로 계약한 경우 면세 처리를 위해 반드시 입력해야 합니다. 입력하지 않으면 결제 금액이 모두 과세 처리됩니다.
 
 ### 유의할 파라미터
 
@@ -11995,77 +13127,95 @@ function requestIssueBillingKey() {
 
 - storeId: string
 
-  **스토어 아이디**
+  **상점 아이디**
 
-  포트원 계정에 생성된 상점을 식별하는 고유한 값으로 관리자 콘솔에서 확인할 수 있습니다.
+  포트원 계정에 생성된 상점을 식별하는 고유한 값으로 [관리자 콘솔 > 연동 정보](https://admin.portone.io/integration-v2/manage/channel) 우측 상단에서 확인할 수 있습니다.
 
 - channelKey: string
 
   **채널 키**
 
-  포트원 콘솔 내 \[연동 관리] > \[연동 정보] > \[채널 관리] 화면에서 채널 추가 시 생성되는 값입니다. 결제 호출 시 채널을 지정할 때 사용됩니다.
+  포트원에 등록된 결제 채널 중 하나를 지정합니다.
+
+  [관리자 콘솔 > 연동 정보](https://admin.portone.io/integration-v2/manage/channel)에서 채널 연동 후 채널 키를 확인할 수 있습니다.
+
+  채널 키와 채널 그룹 ID 중 하나를 지정해야 합니다.
 
 - billingKeyMethod: string
 
-  **빌링키 발급수단**
+  **빌링키 발급 수단**
 
-  나이스정보통신은 결제창 방식으로 빌링키 발급 시 간편결제(네이버페이 / 카카오페이)만을 지원하므로 `EASY_PAY`로 설정해야 합니다.
+  나이스페이먼츠는 결제창 방식으로 빌링키를 발급할 때 간편결제(네이버페이, 카카오페이)만 지원하므로 `EASY_PAY`로 설정합니다.
 
 - issueId: string
 
   **빌링키 발급 건 고유 ID**
 
-  - 고객사에서 채번하여 사용해야 합니다.
-  - 나이스정보통신의 경우 필수 입력해야 합니다.
-  - 영문 대소문자와 숫자만 사용하여 40자 이내로 입력합니다.
+  고객사에서 채번하는 고유 번호입니다.
+
+  나이스페이먼츠에서는 필수입니다. 영문 대소문자와 숫자만 사용하여 40자 이내로 입력합니다.
 
 - issueName: string
 
   **빌링키 발급 시 결제창에 표시되는 제목**
 
-  - 나이스정보통신의 경우 필수 입력해야 합니다.
+  갤럭시아머니트리, KG이니시스, 나이스페이먼츠, 웰컴페이먼츠에서는 필수입니다.
 
 - customer?: object
 
-  **고객 정보**
+  **구매자 정보**
 
   - fullName?: string
 
     **구매자 전체 이름**
 
+    `fullName`이 사용되는 PG에서 `fullName`이 없고 `firstName`과 `lastName`이 있는 경우 `{firstName} {lastName}`이 대신 사용됩니다.
+    `fullName`과 `firstName`, `lastName`을 모두 입력하면 `fullName`을 사용합니다.
+
+    NICE페이먼츠에 전달됩니다. 최대 30바이트입니다. 알리페이 결제의 경우 필수입니다.
   - firstName?: string
 
-    **구매자 이름**
+    **구매자 성이 아닌 이름**
 
+    `fullName` 없이 `firstName`을 입력하는 경우 `lastName`도 함께 입력해야 합니다.
   - lastName?: string
 
     **구매자 성**
 
+    `fullName` 없이 `lastName`을 입력하는 경우 `firstName`도 함께 입력해야 합니다.
   - phoneNumber?: string
 
-    **구매자 연락처**
+    **구매자 휴대전화 번호**
 
+    NICE페이먼츠에 전달됩니다.
   - email?: string
 
-    **구매자 이메일**
+    **구매자 이메일 주소**
+
+    올바른 형식의 이메일 주소여야 합니다.
+
+    NICE페이먼츠에 전달됩니다.
 
 - easyPay: object
 
+  **간편결제 설정**
+
+  `billingKeyMethod`가 `EASY_PAY`일 때 사용합니다.
+
   - easyPayProvider: string
 
-    **간편 결제 수단**
+    **간편결제 수단**
 
-    - 카카오페이: `KAKAOPAY`
-    - 네이버페이: `NAVERPAY`
+    PG 제휴 간편결제로 빌링키를 발급할 간편결제 서비스를 지정합니다.
 
+    나이스페이먼츠에서는 카카오페이(`KAKAOPAY`)와 네이버페이(`NAVERPAY`)를 지원합니다.
   - availablePayMethods?: string\[]
 
     **노출을 허용할 결제 수단의 종류**
 
-    네이버페이의 경우 카드와 포인트 중 하나를 선택해야 합니다.
-
-    - 네이버페이 카드: `CARD`
-    - 네이버페이 포인트: `CHARGE`
+    나이스페이먼츠 네이버페이 빌링키 발급에서는 카드와 포인트 중 하나를 선택해야 합니다.
+    - `CARD`: 네이버페이 카드
+    - `CHARGE`: 네이버페이 포인트
 
 ## SDK 구독 등록 요청하기
 
@@ -12101,7 +13251,7 @@ function requestSubscriptionRegistration() {
 
 ## API 수기(키인)결제 요청하기
 
-수기(키인)로 결제하기 위해서는 `POST /payments/${PAYMENT_ID_HERE}/instant`를 이용하여 결제 요청을 해야합니다.
+수기(키인)로 결제하기 위해서는 `POST /payments/{paymentId}/instant`를 이용하여 결제 요청을 해야합니다.
 
 <div class="tabs-container">
 
@@ -12110,7 +13260,7 @@ function requestSubscriptionRegistration() {
 ```ts
 // ... 수기(키인) 결제
 const issueResponse = await axios({
-  url: `https://api.portone.io/payments/${PAYMENT_ID_HERE}/instant`,
+  url: `https://api.portone.io/payments/${encodeURIComponent(PAYMENT_ID_HERE)}/instant`,
   method: "post",
   headers: { Authorization: `PortOne ${PORTONE_API_SECRET}` },
   data: {
@@ -12238,7 +13388,7 @@ const issueResponse = await axios({
 ## API 빌링키 발급 및 예약/반복 결제 요청하기
 
 빌링키를 발급하기 위해서는 `POST /billing-keys`를 이용하여 빌링키 발급 요청을 해야합니다. 이후
-발급된 빌링키로 예약/반복 결제를 하기위해 `POST /payments/${PAYMENT_ID_HERE}/schedule` 를 이용하여
+발급된 빌링키로 예약/반복 결제를 하기위해 `POST /payments/{paymentId}/schedule` 를 이용하여
 결제를 예약합니다.
 
 <div class="tabs-container">
@@ -12276,7 +13426,7 @@ const issueResponse = await axios({
 
 ```ts
 const response = await axios({
-  url: `https://api.portone.io/payments/${PAYMENT_ID_HERE}/schedule`,
+  url: `https://api.portone.io/payments/${encodeURIComponent(PAYMENT_ID_HERE)}/schedule`,
   method: "post",
   headers: { Authorization: `PortOne ${PORTONE_API_SECRET}` },
   data: {
@@ -12828,6 +13978,7 @@ title: 페이레터
 description: 페이레터 국내결제 연동 방법을 안내합니다.
 targetVersions:
   - v2
+targetPg: payletter
 ---
 
 ## 채널 설정하기
@@ -12978,44 +14129,64 @@ function requestPayment() {
 
   **상점 아이디**
 
-  포트원 계정에 생성된 상점을 식별하는 고유 값입니다. 관리자 콘솔에서 확인할 수 있습니다.
+  포트원 계정에 생성된 상점을 식별하는 고유한 값으로 [관리자 콘솔 > 연동 정보](https://admin.portone.io/integration-v2/manage/channel) 우측 상단에서 확인할 수 있습니다.
 
 - channelKey: string
 
   **채널 키**
 
-  콘솔에서 채널을 연동할 때 생성된 키로 결제에 사용할 채널을 지정합니다.
+  포트원에 등록된 결제 채널 중 하나를 지정합니다.
+
+  [관리자 콘솔 > 연동 정보](https://admin.portone.io/integration-v2/manage/channel)에서 채널 연동 후 채널 키를 확인할 수 있습니다.
+
+  채널 키와 채널 그룹 ID 중 하나를 지정해야 합니다.
 
 - paymentId: string
 
-  **고객사 주문 고유 번호**
+  **결제 ID**
 
-  결제 건마다 고유하게 생성해야 합니다. **영문 대소문자와 숫자만** 사용하여 **50자 이내**로 입력해 주세요.
+  고객사에서 결제마다 고유한 ID를 정합니다.
+
+  이미 결제 완료된 `paymentId`로 결제를 요청하는 경우 실패합니다.
+
+  페이레터에서는 50자 이하의 영문 대소문자, 숫자를 사용할 수 있습니다.
 
 - orderName: string
 
   **주문명**
 
-  100자 이내로 입력해야 합니다. `<`, `>` 와 제어 문자는 사용할 수 없습니다.
+  페이레터에서는 최대 100자까지 입력할 수 있습니다. `<`, `>`와 제어 문자는 사용할 수 없습니다.
 
 - totalAmount: number
 
   **결제 금액**
 
-  결제 통화(`currency`)의 scale factor를 반영한 정수로 입력합니다.
+  결제 금액을 정수로 나타냅니다.
+
+  해외 통화의 경우 통화의 최소 단위(minor unit)를 기준으로 합니다. 예를 들어, USD의 최소 단위는 센트(0.01 USD)이므로, 6 USD의 경우 100배하여 600으로 입력합니다.
+
+  최소 단위는 [ISO 4217](https://www.iso.org/iso-4217-currency-codes.html)에 표준화된 것을 기준으로 합니다.
+  - KRW: 1배
+  - USD: 100배
+  - JPY: 1배
 
 - currency: string
 
   **결제 통화**
 
-  국내 결제는 원화만 지원하므로 `KRW`로 입력해야 합니다.
+  원화 결제 시 `KRW`입니다.
+
+  페이레터 국내 결제는 `KRW`만 지원합니다.
 
 - payMethod: string
 
-  **결제수단**
+  **결제수단 구분코드**
 
-  결제에 사용할 수단을 반드시 지정해야 합니다.
+  PG사별 지원되는 결제수단이 모두 상이합니다.
 
+  [각 PG사별 결제 연동 가이드](https://developers.portone.io/opi/ko/integration/pg/v2/readme?v=v2)를 참고하세요
+
+  지원하는 결제수단은 아래와 같습니다.
   - 카드: `CARD`
   - 실시간 계좌이체: `TRANSFER`
   - 가상계좌: `VIRTUAL_ACCOUNT`
@@ -13025,29 +14196,39 @@ function requestPayment() {
 
 - customer: object
 
-  **고객 정보**
+  **구매자 정보**
 
   - customerId: string
 
-    **구매자 고유 ID**
+    **구매자 ID**
 
-    **필수 입력**이며 50자 이내로 입력해야 합니다. 도서문화상품권으로 결제할 때는 **30자 이내**로 입력해야 합니다.
+    고객사에서 구매자를 식별하기 위해 정한 고유한 ID입니다.
 
+    페이레터에서는 필수입니다. 최대 50자이며, 도서문화상품권 결제에서는 최대 30자입니다.
   - fullName?: string
 
-    **구매자 이름**
+    **구매자 전체 이름**
 
-    20자 이내로 입력해야 합니다.
+    `fullName`이 사용되는 PG에서 `fullName`이 없고 `firstName`과 `lastName`이 있는 경우 `{firstName} {lastName}`이 대신 사용됩니다.
+    `fullName`과 `firstName`, `lastName`을 모두 입력하면 `fullName`을 사용합니다.
+
+    페이레터에서는 최대 20자입니다.
 
 - taxFreeAmount?: number
 
   **면세 금액**
 
+  결제 금액 중 면세 금액에 해당하는 금액입니다. 결제 금액과 같이 통화의 최소 단위를 기준으로 입력합니다.
+
+  미입력 시 0으로 취급됩니다.
+
 - vatAmount?: number
 
   **부가세 금액**
 
-  미입력 시 면세 금액을 제외한 금액의 1/11로 자동 계산됩니다.
+  결제 금액과 같이 통화의 최소 단위를 기준으로 입력합니다.
+
+  미입력 시 과세 금액의 1/11로 자동 계산됩니다.
 
 - storeDetails?: object
 
@@ -13057,9 +14238,7 @@ function requestPayment() {
 
     **상점명**
 
-    페이레터에 결제 서비스명으로 전달됩니다. EUC-KR 기준 20바이트(한글 10자, 영문 20자) 이내로 입력해야 합니다.
-
-    **삼성페이와 토스페이 결제 시 필수 입력**입니다.
+    페이레터에 결제 서비스명으로 전달됩니다. EUC-KR 기준 20바이트(한글 10자, 영문 20자) 이내로 입력해야 하며, 삼성페이와 토스페이 결제 시 필수입니다.
 
 - card?: object
 
@@ -13067,91 +14246,104 @@ function requestPayment() {
 
   - useFreeInterestFromMall?: boolean
 
-    **상점부담 무이자 활성화 여부**
+    **상점분담 무이자 활성화 여부**
 
-    `true`로 입력하면 페이레터에 설정된 상점부담 무이자 할부개월이 결제창에 노출됩니다.
-    페이레터와 상점부담 무이자 계약이 되어 있어야 합니다.
+    페이레터에서는 `true`로 입력하면 페이레터에 설정된 상점 분담 무이자 할부 개월이 결제창에 표시됩니다. 페이레터와 상점 분담 무이자 계약이 필요합니다.
 
 - easyPay?: object
 
   **간편결제 설정**
 
+  `payMethod`가 `EASY_PAY`일 때 사용합니다.
+
   - easyPayProvider: string
 
-    **간편결제사**
+    **간편결제 UI 직접 호출**
 
-    간편결제 시 필수이며, 지정한 간편결제사의 결제창을 엽니다.
+    PG 제휴 간편결제의 UI를 직접 호출하기 위해, 간편결제 서비스를 지정합니다.
 
-    - 카카오페이: `KAKAOPAY`
-    - 네이버페이: `NAVERPAY`
-    - 토스페이: `TOSSPAY`
-    - 페이코: `PAYCO`
-    - 삼성페이: `SAMSUNGPAY`
+    페이레터에서는 간편결제 시 필수이며, 지정한 간편결제사의 결제창을 엽니다. 지원하는 간편결제는 아래와 같습니다.
+    - `KAKAOPAY` (카카오페이)
+    - `NAVERPAY` (네이버페이)
+    - `TOSSPAY` (토스페이)
+    - `PAYCO` (페이코)
+    - `SAMSUNGPAY` (삼성페이)
 
 - giftCertificate?: object
 
-  **상품권 설정**
+  **상품권 결제 설정**
+
+  `payMethod`가 `GIFT_CERTIFICATE`일 때 사용합니다.
 
   - giftCertificateType: string
 
-    **상품권 종류**
-
-    상품권 결제 시 필수입니다.
-
-    - 도서문화상품권: `BOOKNLIFE`
-    - 스마트문상: `SMART_MUNSANG`
-    - 컬쳐랜드상품권: `CULTURELAND`
+    페이레터에서는 상품권 결제 시 필수이며, 지원하는 상품권은 아래와 같습니다.
+    - `BOOKNLIFE` (도서문화상품권)
+    - `SMART_MUNSANG` (스마트문상, (구)게임문화상품권)
+    - `CULTURELAND` (컬쳐랜드 문화상품권)
 
 - virtualAccount?: object
 
   **가상계좌 결제 설정**
 
+  `payMethod`가 `VIRTUAL_ACCOUNT`일 때 사용합니다.
+
   - accountExpiry?: object
 
-    **입금 기한**
+    **가상계좌 입금 만료 기한**
 
-    `validHours`와 `dueDate` 중 하나만 입력합니다. 입력한 값을 KST 기준 날짜와 시각으로 변환해 전달합니다.
+    토스페이먼츠, KG이니시스, NHN KCP에서 지원합니다.
+
+    `validHours`와 `dueDate` 중 하나만 지정합니다.
+
+    KICC, 페이레터에서는 입력한 값을 KST 기준 날짜와 시각으로 변환해 전달합니다.
 
     - validHours?: number
 
       **유효 시간**
 
-      예를 들어 `3`을 입력하면 지금부터 3시간 후가 입금 기한으로 지정됩니다.
-
+      입금 기한을 시간 단위로 지정합니다. 예를 들어 `3`을 전달하면 지금으로부터 3시간 후가 입금 기한으로 지정됩니다.
     - dueDate?: string
 
       **만료 시각**
 
-      RFC 3339의 date-time 형식으로 입력해야 합니다.
+      RFC 3339 date-time 형식(예: `2025-01-01T23:59:59+09:00`)으로 입력하며, 시간대를 반드시 포함해야 합니다. 미래 시각만 허용됩니다.
 
   - cashReceiptType?: string
 
-    **현금영수증 발급 유형**
+    **현금영수증 유형**
 
-    입력하면 결제창에 현금영수증 발급 창이 노출됩니다. 발급 유형과 식별 번호는 구매자가 결제창에서 직접 입력하므로,
-    이 값과 `customerIdentifier`는 페이레터로 전달되지 않습니다.
+    토스페이먼츠, KG이니시스, 스마트로, 웰컴페이먼츠, 한국결제네트웍스에서 지원합니다. 동작은 PG에 따라 다릅니다.
+
+    페이레터에서는 입력하면 결제창에 현금영수증 발급 창이 표시됩니다. 발급 유형과 식별 번호는 구매자가 결제창에서 직접 입력하므로, 이 값과 `customerIdentifier`는 페이레터로 전달되지 않습니다.
 
 - transfer?: object
 
-  **실시간 계좌이체 설정**
+  **계좌이체 결제 설정**
+
+  `payMethod`가 `TRANSFER`일 때 사용합니다.
 
   - cashReceiptType?: string
 
-    **현금영수증 발급 유형**
+    **현금영수증 유형**
 
-    가상계좌의 `cashReceiptType`과 같이 현금영수증 발급 창의 노출 여부만 결정합니다.
+    토스페이먼츠, NICE페이먼츠, KG이니시스, 스마트로, KSNET, 웰컴페이먼츠, 한국결제네트웍스에서 지원합니다. 동작은 PG에 따라 다릅니다.
+
+    페이레터에서는 가상계좌의 `cashReceiptType`과 같이 결제창에 현금영수증 발급 창을 표시할지만 결정합니다.
 
 - appScheme?: string
 
-  **모바일 앱 스킴**
-
-  모바일 앱 안에서 결제할 때, 외부 앱 인증을 마친 뒤 돌아올 앱의 스킴을 입력합니다.
+  **모바일 결제 후 고객사 앱으로 복귀를 위한 URL scheme**
+  - WebView 환경 결제시 필수설정 항목 입니다.
+  - ISP/앱카드 앱에서 결제정보인증 후 기존 앱으로 복귀할 때 사용합니다.
 
 - bypass?: object
 
-  **PG사 전용 파라미터**
+  **PG사 결제창 호출 시 PG사로 그대로 bypass할 값들의 모음**
 
   - payletter?: object
+
+    페이레터 국내결제 bypass 파라미터
 
     - keyin_flag?: string
 
@@ -13159,6 +14351,8 @@ function requestPayment() {
 
       `Y`로 설정하면 카드사 선택 없이 결제창에서 카드번호를 직접 입력받는 키인 결제창을 엽니다.
       카드 결제(`payMethod: CARD`)에서만 사용할 수 있으며, 페이레터와 키인 결제 계약이 되어 있어야 합니다.
+      - 키인 결제창 사용 : `Y`
+      - 일반 결제창 : `N`
 
 ### 결제수단별 유의사항
 
@@ -13236,35 +14430,41 @@ function requestIssueBillingKey() {
 
   **빌링키 발급 수단**
 
-  카드(`CARD`)만 지원합니다.
+  갤럭시아머니트리, NHN KCP, 한국결제네트웍스, 페이레터, 스마트로, 웰컴페이먼츠는 카드(`CARD`)만 지원합니다.
 
 - issueId: string
 
   **빌링키 발급 건 고유 ID**
 
-  **필수 입력**입니다.
+  고객사에서 채번하는 고유 번호입니다.
+
+  KG이니시스, 웰컴페이먼츠, 페이레터에서는 필수입니다.
 
 - issueName?: string
 
   **빌링키 발급 시 결제창에 표시되는 제목**
 
-  100자 이내로 입력해야 합니다. 미입력 시 `빌링키 발급`으로 표시됩니다.
+  페이레터에서는 100자 이내로 입력합니다. 입력하지 않으면 `빌링키 발급`으로 표시됩니다.
 
 - customer: object
 
-  **고객 정보**
+  **구매자 정보**
 
   - customerId: string
 
-    **구매자 고유 ID**
+    **구매자 ID**
 
-    **필수 입력**이며 50자 이내로 입력해야 합니다.
+    고객사에서 구매자를 식별하기 위해 정한 고유한 ID입니다.
 
+    페이레터에서는 필수입니다. 최대 50자이며, 도서문화상품권 결제에서는 최대 30자입니다.
   - fullName?: string
 
-    **구매자 이름**
+    **구매자 전체 이름**
 
-    20자 이내로 입력해야 합니다.
+    `fullName`이 사용되는 PG에서 `fullName`이 없고 `firstName`과 `lastName`이 있는 경우 `{firstName} {lastName}`이 대신 사용됩니다.
+    `fullName`과 `firstName`, `lastName`을 모두 입력하면 `fullName`을 사용합니다.
+
+    페이레터에서는 최대 20자입니다.
 
 ## API 빌링키 결제 요청하기
 
@@ -13279,7 +14479,7 @@ function requestIssueBillingKey() {
 
 ```ts
 const response = await axios({
-  url: `https://api.portone.io/payments/${PAYMENT_ID_HERE}/billing-key`,
+  url: `https://api.portone.io/payments/${encodeURIComponent(PAYMENT_ID_HERE)}/billing-key`,
   method: "post",
   headers: { Authorization: `PortOne ${PORTONE_API_SECRET}` },
   data: {
@@ -13386,6 +14586,7 @@ title: 페이먼트월
 description: 페이먼트월 결제 연동 방법을 안내합니다.
 targetVersions:
   - v2
+targetPg: paymentwall
 ---
 
 ## 채널 설정하기
@@ -13438,108 +14639,124 @@ function requestPayment() {
 
   **상점 아이디**
 
-  포트원 계정에 생성된 상점을 식별하는 고유한 값으로 관리자 콘솔에서 확인할 수 있습니다.
+  포트원 계정에 생성된 상점을 식별하는 고유한 값으로 [관리자 콘솔 > 연동 정보](https://admin.portone.io/integration-v2/manage/channel) 우측 상단에서 확인할 수 있습니다.
 
 - paymentId: string
 
-  **고객사 주문 고유 번호**
+  **결제 ID**
 
-  고객사에서 채번하는 주문 고유 번호로 매번 고유하게 채번되어야 합니다.
+  고객사에서 결제마다 고유한 ID를 정합니다.
+
+  이미 결제 완료된 `paymentId`로 결제를 요청하는 경우 실패합니다.
 
 - orderName: string
 
   **주문명**
 
-  주문명으로 고객사에서 자유롭게 입력합니다.
-
 - channelKey: string
 
   **채널 키**
 
-  포트원 콘솔 내 \[연동 관리] > \[연동 정보] > \[채널 관리] 화면에서 채널 추가 시 생성되는 값입니다. 결제 호출 시 채널을 지정할 때 사용됩니다.
+  포트원에 등록된 결제 채널 중 하나를 지정합니다.
+
+  [관리자 콘솔 > 연동 정보](https://admin.portone.io/integration-v2/manage/channel)에서 채널 연동 후 채널 키를 확인할 수 있습니다.
+
+  채널 키와 채널 그룹 ID 중 하나를 지정해야 합니다.
 
 - totalAmount: number
 
   **결제 금액**
 
-  결제 금액(실제 결제 금액 X 10^ 해당 currency의 scale factor, 예: $1.50 -> 150)
+  결제 금액을 정수로 나타냅니다.
+
+  해외 통화의 경우 통화의 최소 단위(minor unit)를 기준으로 합니다. 예를 들어, USD의 최소 단위는 센트(0.01 USD)이므로, 6 USD의 경우 100배하여 600으로 입력합니다.
+
+  최소 단위는 [ISO 4217](https://www.iso.org/iso-4217-currency-codes.html)에 표준화된 것을 기준으로 합니다.
+  - KRW: 1배
+  - USD: 100배
+  - JPY: 1배
 
 - currency: string
 
-  **결제 통화 코드**
+  **결제 통화**
 
-  - ISO 4217 통화 코드
-  - [ISO 4217](https://en.wikipedia.org/wiki/ISO_4217)
+  원화 결제 시 `KRW`입니다.
 
 - locale?: Locale
 
-  **결제창 언어**
+  **UI 언어**
 
-  - `KO_KR`: 한국어
-  - `EN_US`: 영어
-  - `JA_JP`: 일본어
-  - `ZH_CN`: 중국어 (중국 본토)
-  - `ZH_TW`: 중국어 (대만)
-  - `TH_TH`: 타이어
-  - `RU_RU`: 러시아어
-  - `VI_VN`: 베트남어
-  - `FR_FR`: 프랑스어
-  - `NL_NL`: 네덜란드어
-  - `ES_ES`: 에스파냐어
-  - `PT_PT`: 포르투갈어
-  - `DE_DE`: 독일어
-  - `IT_IT`: 이탈리아어
-  - `PL_PL`: 폴란드어
-  - `TR_TR`: 터키어
-  - `SV_SE`: 스웨덴어
-  - `FI_FI`: 핀란드어
-  - `UK_UA`: 우크라이나어
-  - `EL_GR`: 그리스어
-  - `TL_PH`: 타갈로그어
-  - `HI_IN`: 힌디어
-  - `HR_HR`: 크로아티아어
-  - `LT_LT`: 리투아니아어
-  - `SL_SI`: 슬로베니아어
-  - `SR_RS`: 세르비아어
-  - `BG_BG`: 불가리아어
-  - `PT_BR`: 포르투갈어 (브라질)
+  KG이니시스, NHN KCP, KICC, 스마트로, KSNET, 웰컴페이먼츠 (PC), 한국결제네트웍스, 엑심베이, Triple-A, 페이먼트월에서 설정 가능하며, PG마다 지원하는 언어 목록은 차이가 있습니다.
+
+  페이먼트월에서 지원하는 언어는 아래와 같습니다.
+  - 한국어: `KO_KR`
+  - 영어: `EN_US`
+  - 일본어: `JA_JP`
+  - 중국어(중국 본토): `ZH_CN`
+  - 중국어(대만): `ZH_TW`
+  - 태국어: `TH_TH`
+  - 러시아어: `RU_RU`
+  - 베트남어: `VI_VN`
+  - 프랑스어: `FR_FR`
+  - 네덜란드어: `NL_NL`
+  - 스페인어: `ES_ES`
+  - 포르투갈어: `PT_PT`
+  - 독일어: `DE_DE`
+  - 이탈리아어: `IT_IT`
+  - 폴란드어: `PL_PL`
+  - 튀르키예어: `TR_TR`
+  - 스웨덴어: `SV_SE`
+  - 핀란드어: `FI_FI`
+  - 우크라이나어: `UK_UA`
+  - 그리스어: `EL_GR`
+  - 타갈로그어: `TL_PH`
+  - 힌디어: `HI_IN`
+  - 크로아티아어: `HR_HR`
+  - 리투아니아어: `LT_LT`
+  - 슬로베니아어: `SL_SI`
+  - 세르비아어: `SR_RS`
+  - 불가리아어: `BG_BG`
+  - 포르투갈어(브라질): `PT_BR`
 
 - customer: object
 
-  **고객 정보**
+  **구매자 정보**
 
-  페이먼트월의 경우 구매자 고유 ID와 이메일은 필수 입력 항목입니다.
+  페이먼트월에서는 구매자 ID와 이메일 주소가 필수입니다.
 
   - customerId: string
 
-    **구매자 고유 ID**
+    **구매자 ID**
 
-    고객사가 구매자를 특정하기 위해 채번한 고유 번호입니다.
+    고객사에서 구매자를 식별하기 위해 정한 고유한 ID입니다.
 
+    페이먼트월에서는 필수입니다.
   - email: string
 
-    **구매자 이메일**
+    **구매자 이메일 주소**
+
+    올바른 형식의 이메일 주소여야 합니다.
+
+    페이먼트월에서는 필수입니다.
 
 - bypass?: oneof object
 
-  **PG사 결제창 호출 시 PG사로 그대로 bypass할 파라미터들의 모음**
+  **PG사 결제창 호출 시 PG사로 그대로 bypass할 값들의 모음**
 
   - paymentwall?: object
 
-    **페이먼트월 특수 파라미터**
+    **Paymentwall bypass 파라미터**
 
     - widget?: string
 
       **위젯 코드**
 
       `pw_1`과 `t3_1`만 입력 가능하며, 미설정시 기본(`pw_1`) 결제창이 활성화됩니다.
-
     - ps?: string
 
       **결제수단 단독 노출**
 
       페이먼트월 결제수단 코드는 포트원 코드와 상이하므로, [PAYMENTWALL Docs](https://docs.paymentwall.com/reference/payment-system-shortcodes)에서 `Payment System short code`를 확인 후 입력해야 합니다.
-
     - country_code?: string
 
       **국가 코드**
@@ -13561,6 +14778,7 @@ title: 페이팔
 description: 페이팔 결제 연동 방법을 안내합니다.
 targetVersions:
   - v2
+targetPg: paypal
 versionVariants:
   v1: /opi/ko/integration/pg/v1/spb/readme
 ---
@@ -14300,19 +15518,21 @@ _({
   - name: string
 
     **상품명**
-
   - amount: number
 
     **상품 단위 가격**
 
-    - 결제를 원하는 통화(currency)별 scale factor(소수점 몇번째 자리까지 유효한지)를 고려한 number 형식만 허용됩니다.
-    - 1000 만큼 원화(KRW) 결제를 하는 경우, scale factor가 0이기 때문에 **1000 \* (10의 0승) = 1000**을 전달해야 합니다.
-    - 1.50 만큼 달러(USD) 결제를 하는 경우, scale factor가 2이기 때문에 **1.50 \* (10의 2승) = 150**을 전달해야 합니다.
-    - 이렇게 전달 된 값은 실제로 PG사에 결제를 요청할때 currency에 따라 올바른 값으로 변환되기 때문에 반드시 currency값을 필수로 입력해야 합니다.
+    상품의 단위당 가격을 정수로 나타냅니다.
 
+    해외 통화의 경우 통화의 최소 단위(minor unit)를 기준으로 합니다. 예를 들어, USD의 최소 단위는 센트(0.01 USD)이므로, 6 USD의 경우 100배하여 600으로 입력합니다.
+
+    최소 단위는 [ISO 4217](https://www.iso.org/iso-4217-currency-codes.html)에 표준화된 것을 기준으로 합니다.
+    - KRW: 1배
+    - USD: 100배
+    - JPY: 1배
   - quantity: number
 
-    상품 수량
+    **상품 수량**
 
 - currency: string
 
@@ -14335,19 +15555,22 @@ _({
 
     **구매자 전체 이름**
 
-    `fullName`과 `firstName` / `lastName`이 모두 입력된 경우 `fullName`으로 기록됩니다.
-
+    `fullName`이 사용되는 PG에서 `fullName`이 없고 `firstName`과 `lastName`이 있는 경우 `{firstName} {lastName}`이 대신 사용됩니다.
+    `fullName`과 `firstName`, `lastName`을 모두 입력하면 `fullName`을 사용합니다.
   - firstName?: string
 
-    **구매자 이름**
+    **구매자 성이 아닌 이름**
 
-    `firstName`을 입력하는 경우 `lastName`도 필수로 입력해야 합니다. `fullName`이 없고, `firstName`과 `lastName`을 입력한 경우 `{firstName} {lastName}`으로 저장됩니다.
+    `fullName` 없이 `firstName`을 입력하는 경우 `lastName`도 함께 입력해야 합니다.
 
+    페이팔에서 구매자 페이팔 계정 소유자의 이름을 지정합니다.
   - lastName?: string
 
     **구매자 성**
 
-    `lastName`을 입력하는 경우 `firstName`도 필수로 입력해야 합니다.
+    `fullName` 없이 `lastName`을 입력하는 경우 `firstName`도 함께 입력해야 합니다.
+
+    페이팔에서 구매자 페이팔 계정 소유자의 성을 지정합니다.
 
 - bypass?: oneof object
 
@@ -14355,13 +15578,13 @@ _({
 
   - paypal_v2?: object
 
-    **페이팔에서 제공하는 파라미터 모음**
+    **Paypal bypass 파라미터**
 
     - style?: object
 
-      **페이팔 버튼 커스텀마이징**
+      **페이팔 버튼 커스터마이징**
 
-      페이팔 결제 버튼을 커스텀마이징 할 경우 자세한 내용은 페이팔에서 제공하는 문서([https://developer.paypal.com/sdk/js/reference/#link-style](http://developer.paypal.com/sdk/js/reference/#link-style))를 참고하세요.
+      페이팔 결제 버튼을 커스터마이징 할 경우 자세한 내용은 페이팔에서 제공하는 문서(<https://developer.paypal.com/sdk/js/reference/#link-style>)를 참고하세요.
 
       - layout?: string
 
@@ -14393,7 +15616,6 @@ _({
       - color?: string
 
         **페이팔 버튼 색상**
-
         - `gold`, `blue`, `silver`, `white`, `black` 중 선택할 수 있습니다.
         - 기본적으로는 `gold`로 표시됩니다.
 
@@ -14412,7 +15634,6 @@ _({
       - label?: string
 
         **페이팔 버튼 라벨**
-
         - `paypal`, `checkout`, `buynow`, `pay`, `installment` 중 선택할 수 있습니다.
         - 기본적으로 `paypal`로 표시됩니다.
         - `installment`는 결제 국가가 `MX`혹은 `BR`인 경우에만 유효합니다.
@@ -14546,27 +15767,25 @@ _({
 
             **도로명 주소, ex) `200 N Spring St`**
 
+            입력하지 않으면 구매자가 입력한 주소를 덮어쓰지 않습니다.
           - address_line_2?: string
 
             **번지 혹은 건물 호수, ex) `Los Angeles City Hall 1`**
-
           - admin_area_1?: string
 
             **주와 같은 큰 단위의 주소, ex) `CA`, `NY`**
-
             - country(UK)
             - state(US)
             - province(Canada)
             - 특별시/광역시/도(Korea)
-
           - admin_area_2?: string
 
             **도시, 마을 등 중간 단위의 주소, ex) `Los Angeles`**
 
+            필수입니다. 입력하지 않으면 주문 생성에 실패합니다.
           - postal_code?: string
 
             **우편 번호**
-
           - country_code: string
 
             **국가 코드, ex) `KR`**
@@ -14583,19 +15802,17 @@ _({
 
           **구매자 세금 ID**
 
+          브라질 구매자는 필수로 입력해야 합니다.
         - tax_id_type?: string
 
           **구매자 세금 유형**
 
           브라질(에서 접속한 또는 브라질 계정으로 로그인 한) 구매자인 경우 `bypass.paypal_v2.payer.tax_info` 정보를 필수로 입력해야 합니다.
-
-          ```ts title="예시 코드"
-          _({
-            tax_info: {
-              tax_id: "examplestring",
-              tax_id_type: "BR_CPF",
-            },
-          });
+          ```ts
+          tax_info: {
+            tax_id: "examplestring",
+            tax_id_type: "BR_CPF",
+          }
           ```
 
       - address?: object
@@ -14767,28 +15984,22 @@ _({
         - address_line_1?: string
 
           **도로명 주소, ex) `200 N Spring St`**
-
         - address_line_2?: string
 
           **번지 혹은 건물 호수, ex) `Los Angeles City Hall 1`**
-
         - admin_area_1?: string
 
           **주와 같은 큰 단위의 주소, ex) `CA`, `NY`**
-
           - country(UK)
           - state(US)
           - province(Canada)
           - 특별시/광역시/도(Korea)
-
         - admin_area_2?: string
 
           **도시, 마을 등 중간 단위의 주소, ex) `Los Angeles`**
-
         - postal_code?: string
 
-          **우편 번호**
-
+          우편번호
         - country_code: string
 
           **국가 코드, ex) `KR`**
@@ -15732,6 +16943,7 @@ title: 스마트로
 description: 스마트로 결제 연동 방법을 안내합니다.
 targetVersions:
   - v2
+targetPg: smartro
 versionVariants:
   v1: /opi/ko/integration/pg/v1/smartro-v2/readme
 ---
@@ -15832,93 +17044,112 @@ function requestPayment() {
 
   **상점 아이디**
 
-  포트원 계정에 생성된 상점을 식별하는 고유한 값으로 관리자 콘솔에서 확인할 수 있습니다.
+  포트원 계정에 생성된 상점을 식별하는 고유한 값으로 [관리자 콘솔 > 연동 정보](https://admin.portone.io/integration-v2/manage/channel) 우측 상단에서 확인할 수 있습니다.
 
 - paymentId: string
 
-  **고객사 주문 고유 번호**
+  **결제 ID**
 
-  고객사에서 채번하는 주문 고유 번호로 매번 고유하게 채번되어야 합니다. 이미 승인 완료된 `paymentId`로 결제를 시도하는 경우 에러가 발생합니다.
+  고객사에서 결제마다 고유한 ID를 정합니다.
+
+  이미 결제 완료된 `paymentId`로 결제를 요청하는 경우 실패합니다.
+
+  스마트로에서는 40자 이하의 영문 대소문자, 숫자를 사용할 수 있습니다.
 
 - orderName: string
 
   **주문명**
 
-  주문명으로 고객사에서 자유롭게 입력합니다.
+  스마트로에서는 최대 40바이트까지 입력할 수 있습니다.
 
 - channelKey: string
 
   **채널 키**
 
-  포트원 콘솔 내 \[결제연동] > \[채널관리] 화면에서 채널 추가 시 생성되는 값입니다. 결제 호출 시 채널을 지정할 때 사용됩니다.
+  포트원에 등록된 결제 채널 중 하나를 지정합니다.
+
+  [관리자 콘솔 > 연동 정보](https://admin.portone.io/integration-v2/manage/channel)에서 채널 연동 후 채널 키를 확인할 수 있습니다.
+
+  채널 키와 채널 그룹 ID 중 하나를 지정해야 합니다.
 
 - totalAmount: number
 
   **결제 금액**
 
-  결제 금액으로 결제를 원하는 통화(currency)별 scale factor(소수점 몇번째 자리까지 유효한지)를 고려한 number 형식만 허용됩니다.
+  결제 금액을 정수로 나타냅니다.
+
+  해외 통화의 경우 통화의 최소 단위(minor unit)를 기준으로 합니다. 예를 들어, USD의 최소 단위는 센트(0.01 USD)이므로, 6 USD의 경우 100배하여 600으로 입력합니다.
+
+  최소 단위는 [ISO 4217](https://www.iso.org/iso-4217-currency-codes.html)에 표준화된 것을 기준으로 합니다.
+  - KRW: 1배
+  - USD: 100배
+  - JPY: 1배
 
 - currency: string
 
   **결제 통화**
 
-  결제통화로 원화 결제 시 `KRW`로 입력해야 합니다.
+  원화 결제 시 `KRW`입니다.
+
+  스마트로는 `KRW`와 `USD`를 지원합니다. 상점 아이디의 설정에 따라 결제 통화가 고정되어 `currency`와 일치하지 않을 수 있습니다.
 
 - payMethod: string
 
   **결제수단 구분코드**
 
-  결제 호출 시 결제수단을 지정할 때 사용됩니다.
+  PG사별 지원되는 결제수단이 모두 상이합니다.
 
-  - 신용카드 : `CARD`
-  - 실시간 계좌이체 : `TRANSFER`
-  - 가상계좌 : `VIRTUAL_ACCOUNT`
-  - 휴대폰 소액결제 : `MOBILE`
-  - 간편 결제 : `EASY_PAY`
+  [각 PG사별 결제 연동 가이드](https://developers.portone.io/opi/ko/integration/pg/v2/readme?v=v2)를 참고하세요
+
+  지원하는 결제수단은 아래와 같습니다.
+  - 카드: `CARD`
+  - 실시간 계좌이체: `TRANSFER`
+  - 가상계좌: `VIRTUAL_ACCOUNT`
+  - 휴대폰 소액결제: `MOBILE`
+  - 간편결제: `EASY_PAY`
 
 - customer?: object
 
-  **고객 정보**
+  **구매자 정보**
 
   - customerId?: string
 
-    **구매자 고유 ID**
+    **구매자 ID**
 
-    - 스마트로의 경우 간편결제로 결제 요청시 필수로 입력해야 합니다.
-    - 20자 이하로만 입력 가능합니다.
+    고객사에서 구매자를 식별하기 위해 정한 고유한 ID입니다.
 
+    스마트로에서는 20자 이내여야 합니다.
+
+    스마트로 간편결제에서 필수입니다. PINPAY 결제의 경우 고객별로 고유한 값이 필요합니다.
+
+    스마트로 빌링키 발급에서 필수입니다. 로마자, 숫자 사용 가능하며, 특수문자는 사용 불가능합니다.
   - phoneNumber?: string
 
-    **구매자 연락처**
+    **구매자 휴대전화 번호**
 
-    - 스마트로의 경우 결제창 호출 시 필수로 입력합니다.
+    스마트로에서는 결제창 호출 시 필수입니다.
 
 - bypass?: oneof object
 
-  **PG사 결제창 호출 시 PG사로 그대로 bypass할 파라미터들의 모음**
+  **PG사 결제창 호출 시 PG사로 그대로 bypass할 값들의 모음**
 
   - smartro_v2?: object
 
-    **스마트로에서 제공하는 파라미터 모음**
+    **스마트로 V2 bypass 파라미터**
 
     - GoodsCnt?: number
 
-      **결제 상품 품목 갯수**
-
+      **결제 상품 품목 개수**
     - SkinColor?: string
 
-      **UI 색상 스타일**
+      **결제창 색상**
 
-      - 미 설정시 기본으로 `RED`로 적용됩니다.
-      - `RED`, `GREEN`, `BLUE`, `PURPLE`를 선택할 수 있습니다.
-
+      `RED`, `GREEN`, `BLUE`, `PURPLE` 중 하나를 입력하며, 기본값은 `RED`입니다.
     - OpenType?: string
 
-      **해외 카드 사용 설정**
-
-      - 국내 카드: `KR`, 해외 카드: `EN`
-      - 미 설정시 기본으로 `KR`로 적용됩니다.
-      - `EN`으로 설정 시 해외 카드만 결제가 가능합니다.
+      **허용 카드 국가 설정**
+      - `KR`: 국내 카드만 허용 (기본값)
+      - `EN`: 해외 카드만 허용
 
 - 예시 코드
 
@@ -15966,37 +17197,47 @@ function requestIssueBillingKey() {
 
   **상점 아이디**
 
-  포트원 계정에 생성된 상점을 식별하는 고유한 값으로 관리자 콘솔에서 확인할 수 있습니다.
+  포트원 계정에 생성된 상점을 식별하는 고유한 값으로 [관리자 콘솔 > 연동 정보](https://admin.portone.io/integration-v2/manage/channel) 우측 상단에서 확인할 수 있습니다.
 
 - channelKey: string
 
   **채널 키**
 
-  포트원 콘솔 내 \[결제연동] > \[채널관리] 화면에서 채널 추가 시 생성되는 값입니다. 결제 호출 시 채널을 지정할 때 사용됩니다.
+  포트원에 등록된 결제 채널 중 하나를 지정합니다.
+
+  [관리자 콘솔 > 연동 정보](https://admin.portone.io/integration-v2/manage/channel)에서 채널 연동 후 채널 키를 확인할 수 있습니다.
+
+  채널 키와 채널 그룹 ID 중 하나를 지정해야 합니다.
 
 - billingKeyMethod: string
 
-  **빌링키 발급수단**
+  **빌링키 발급 수단**
 
-  스마트로는 카드 이외 발급 수단은 지원하지 않아 `CARD`로 설정해야 합니다.
+  갤럭시아머니트리, NHN KCP, 한국결제네트웍스, 페이레터, 스마트로, 웰컴페이먼츠는 카드(`CARD`)만 지원합니다.
 
 - issueId: string
 
   **빌링키 발급 건 고유 ID**
 
-  - 고객사에서 채번하여 사용해야 합니다.
-  - 스마트로의 경우 필수 입력해야 하며, 특수문자는 사용이 불가합니다.
+  고객사에서 채번하는 고유 번호입니다.
+
+  스마트로에서는 필수이며, 특수문자는 사용할 수 없습니다.
 
 - customer?: object
 
-  **고객 정보**
+  **구매자 정보**
 
   - customerId?: string
 
-    **구매자 고유 ID**
+    **구매자 ID**
 
-    - 스마트로의 경우 빌링키 발급 시 필수로 입력해야 합니다.
-    - 20자 이하로만 입력 가능합니다.
+    고객사에서 구매자를 식별하기 위해 정한 고유한 ID입니다.
+
+    스마트로에서는 20자 이내여야 합니다.
+
+    스마트로 간편결제에서 필수입니다. PINPAY 결제의 경우 고객별로 고유한 값이 필요합니다.
+
+    스마트로 빌링키 발급에서 필수입니다. 로마자, 숫자 사용 가능하며, 특수문자는 사용 불가능합니다.
 
 - bypass?: oneof object
 
@@ -16004,21 +17245,18 @@ function requestIssueBillingKey() {
 
   - smartro_v2?: object
 
-    **스마트로에서 제공하는 파라미터 모음**
+    **스마트로 bypass 파라미터**
 
     - SkinColor?: string
 
-      **UI 색상 스타일**
+      **결제창 색상**
 
-      - 미 설정시 기본으로 `RED`로 적용됩니다.
-      - `RED`, `GREEN`, `BLUE`, `PURPLE`를 선택할 수 있습니다.
-
+      `RED`, `GREEN`, `BLUE`, `PURPLE` 중 하나를 입력하며, 기본값은 `RED`입니다.
     - IsPwdPass?: string
 
-      **결제 비밀번호 등록 Skip 여부**
-
-      - 비밀번호 설정 미사용: `Y`, 비밀번호 설정 사용: `N`
-      - 미 설정시 기본으로 `N`으로 적용됩니다.
+      **결제 비밀번호 등록 생략 여부**
+      - `Y`: 비밀번호 설정 미사용
+      - `N`: 비밀번호 설정 사용 (기본값)
 
 ### SDK 연동 유의사항
 
@@ -16292,7 +17530,7 @@ PortOne.requestPayment({
 
 ### API 수기(키인)결제 요청하기
 
-수기(키인)로 결제하기 위해서는 `POST /payments/${PAYMENT_ID_HERE}/instant`를 이용하여 결제 요청을 해야합니다.
+수기(키인)로 결제하기 위해서는 `POST /payments/{paymentId}/instant`를 이용하여 결제 요청을 해야합니다.
 스마트로의 경우 결제수단은 가상계좌 발급만 가능하며, 예시코드는 아래와 같습니다.
 
 <div class="tabs-container">
@@ -16302,7 +17540,7 @@ PortOne.requestPayment({
 ```ts
 // ... 수기(키인) 결제
 const issueResponse = await axios({
-  url: `https://api.portone.io/payments/${PAYMENT_ID_HERE}/instant`,
+  url: `https://api.portone.io/payments/${encodeURIComponent(PAYMENT_ID_HERE)}/instant`,
   method: "post",
   headers: { Authorization: `PortOne ${PORTONE_API_SECRET}` },
   data: {
@@ -16591,7 +17829,7 @@ const issueResponse = await axios({
 
 ### API 빌링키 단건 결제 요청하기
 
-발급된 빌링키로 단건 결제를 하기 위해 `POST /payments/${PAYMENT_ID_HERE}/billing-key`를 이용하여 결제를 요청합니다.
+발급된 빌링키로 단건 결제를 하기 위해 `POST /payments/{paymentId}/billing-key`를 이용하여 결제를 요청합니다.
 
 예시코드
 
@@ -16601,7 +17839,7 @@ const issueResponse = await axios({
 
 ```ts
 const response = await axios({
-  url: `https://api.portone.io/payments/${PAYMENT_ID_HERE}/billing-key`,
+  url: `https://api.portone.io/payments/${encodeURIComponent(PAYMENT_ID_HERE)}/billing-key`,
   method: "post",
   headers: { Authorization: `PortOne ${PORTONE_API_SECRET}` },
   data: {
@@ -16696,7 +17934,7 @@ const response = await axios({
 
 ### API 빌링키 예약/반복 결제
 
-예약 결제를 하기위해서는 `POST /payments/${PAYMENT_ID_HERE}/schedule` 를 이용하여 결제를 예약합니다.
+예약 결제를 하기위해서는 `POST /payments/{paymentId}/schedule` 를 이용하여 결제를 예약합니다.
 
 예시코드
 
@@ -16706,7 +17944,7 @@ const response = await axios({
 
 ```ts
 const response = await axios({
-  url: `https://api.portone.io/payments/${PAYMENT_ID_HERE}/schedule`,
+  url: `https://api.portone.io/payments/${encodeURIComponent(PAYMENT_ID_HERE)}/schedule`,
   method: "post",
   headers: { Authorization: `PortOne ${PORTONE_API_SECRET}` },
   data: {
@@ -16811,6 +18049,7 @@ title: 토스페이
 description: 토스페이 간편결제 연동 방법을 안내합니다.
 targetVersions:
   - v2
+targetPg: tosspay
 versionVariants:
   v1: /opi/ko/integration/pg/v1/tosspay-v2/readme
 ---
@@ -16861,69 +18100,82 @@ function requestPayment() {
 
   **상점 아이디**
 
-  포트원 계정에 생성된 상점을 식별하는 고유한 값으로 관리자 콘솔에서 확인할 수 있습니다.
+  포트원 계정에 생성된 상점을 식별하는 고유한 값으로 [관리자 콘솔 > 연동 정보](https://admin.portone.io/integration-v2/manage/channel) 우측 상단에서 확인할 수 있습니다.
 
 - channelKey: string
 
   **채널 키**
 
-  포트원 콘솔 내 \[연동 관리] > \[연동 정보] > \[채널 관리] 화면에서 채널 추가 시 생성되는 값입니다. 결제 호출 시 채널을 지정할 때 사용됩니다.
+  포트원에 등록된 결제 채널 중 하나를 지정합니다.
+
+  [관리자 콘솔 > 연동 정보](https://admin.portone.io/integration-v2/manage/channel)에서 채널 연동 후 채널 키를 확인할 수 있습니다.
+
+  채널 키와 채널 그룹 ID 중 하나를 지정해야 합니다.
 
 - paymentId: string
 
-  **고객사 주문 고유 번호**
+  **결제 ID**
 
-  고객사에서 채번하는 주문 고유 번호로 매번 고유하게 채번되어야 합니다. 이미 승인 완료된 `paymentId`로 결제를 시도하는 경우 에러가 발생합니다.
+  고객사에서 결제마다 고유한 ID를 정합니다.
+
+  이미 결제 완료된 `paymentId`로 결제를 요청하는 경우 실패합니다.
 
 - orderName: string
 
   **주문명**
 
-  주문명으로 고객사에서 자유롭게 입력합니다.
+  토스페이에서는 최대 255자까지 입력할 수 있습니다. 공백으로만 설정할 수 없고, `\`와 `,`를 포함할 수 없습니다.
 
 - totalAmount: number
 
   **결제 금액**
 
-  결제 금액으로 결제를 원하는 통화(currency)별 scale factor(소수점 몇번째 자리까지 유효한지)를 고려한 number 형식만 허용됩니다.
+  결제 금액을 정수로 나타냅니다.
+
+  해외 통화의 경우 통화의 최소 단위(minor unit)를 기준으로 합니다. 예를 들어, USD의 최소 단위는 센트(0.01 USD)이므로, 6 USD의 경우 100배하여 600으로 입력합니다.
+
+  최소 단위는 [ISO 4217](https://www.iso.org/iso-4217-currency-codes.html)에 표준화된 것을 기준으로 합니다.
+  - KRW: 1배
+  - USD: 100배
+  - JPY: 1배
 
 - currency: string
 
   **결제 통화**
 
-  결제통화로 원화 결제 시 `KRW`로 입력해야 합니다.
+  원화 결제 시 `KRW`입니다.
+
+  토스페이는 `KRW`만 지원합니다.
 
 - payMethod: string
 
   **결제수단 구분코드**
 
-  결제 호출 시 결제수단을 지정할 때 사용됩니다.
+  PG사별 지원되는 결제수단이 모두 상이합니다.
 
-  간편 결제의 경우 `EASY_PAY`로 입력해야 합니다.
+  [각 PG사별 결제 연동 가이드](https://developers.portone.io/opi/ko/integration/pg/v2/readme?v=v2)를 참고하세요
+
+  간편결제(`EASY_PAY`)만 지원합니다.
 
 - bypass?: object
 
-  **PG사 결제창 호출 시 PG사로 그대로 bypass할 파라미터들의 모음**
+  **PG사 결제창 호출 시 PG사로 그대로 bypass할 값들의 모음**
 
   - tosspay_v2?: object
 
-    **토스페이에서 제공하는 파라미터**
+    **토스페이 bypass 파라미터**
 
     - expiredTime?: string
 
       **결제 만료 기한**
 
-      `yyyy-MM-dd HH:mm:ss` 의 형식으로 입력해야 합니다.
-
-      입력하지 않을 경우, 기본값인 15분으로 설정됩니다. 최대 60분까지 설정할 수 있습니다.
-
+      `yyyy-MM-dd HH:mm:ss` 형식으로 입력합니다. 입력하지 않으면 15분으로 설정되며, 최대 60분까지 설정할 수 있습니다.
     - cashReceiptTradeOption?: string
 
       **현금영수증 발급 대상 타입**
-
-      전달하지 않을경우, 기본값은 GENERAL 입니다.
-
-      일반 (default) : `GENERAL` / 문화비 : `CULTURE` / 교통비 : `PUBLIC_TP`
+      - `GENERAL`: 일반 (기본값)
+      - `CULTURE`: 문화비
+      - `PUBLIC_TP`: 교통비
 
 ### 유의사항
 
@@ -16977,35 +18229,41 @@ function requestIssueBillingKey() {
 
   **상점 아이디**
 
-  포트원 계정에 생성된 상점을 식별하는 고유한 값으로 관리자 콘솔에서 확인할 수 있습니다.
+  포트원 계정에 생성된 상점을 식별하는 고유한 값으로 [관리자 콘솔 > 연동 정보](https://admin.portone.io/integration-v2/manage/channel) 우측 상단에서 확인할 수 있습니다.
 
 - channelKey: string
 
   **채널 키**
 
-  포트원 콘솔 내 \[연동 관리] > \[연동 정보] > \[채널 관리] 화면에서 채널 추가 시 생성되는 값입니다. 결제 호출 시 채널을 지정할 때 사용됩니다.
+  포트원에 등록된 결제 채널 중 하나를 지정합니다.
+
+  [관리자 콘솔 > 연동 정보](https://admin.portone.io/integration-v2/manage/channel)에서 채널 연동 후 채널 키를 확인할 수 있습니다.
+
+  채널 키와 채널 그룹 ID 중 하나를 지정해야 합니다.
 
 - billingKeyMethod: string
 
-  **빌링키 발급수단**
+  **빌링키 발급 수단**
 
-  토스페이는 빌링키 발급 수단으로 간편결제(토스페이)만을 지원하므로 해당 파라미터는 `EASY_PAY`로 고정해야 합니다.
+  토스페이는 간편결제(`EASY_PAY`)만 지원합니다.
 
 - customer?: object
 
-  **고객 정보**
+  **구매자 정보**
 
   - customerId?: string
 
-    **구매자 고유 ID**
+    **구매자 ID**
 
-    - 토스페이의 경우 구매자 ID를 필수로 입력해야 합니다.
+    고객사에서 구매자를 식별하기 위해 정한 고유한 ID입니다.
+
+    토스페이 빌링키 발급에서는 필수입니다.
 
 - redirectUrl: string
 
-  **빌링키 발급 후 이동할 URL**
+  **리디렉션 방식에서 결제 완료 후 이동할 URL**
 
-  모바일 환경의 경우, 필수 입력입니다.
+  결제사 페이지로 이동하여 진행하는 리디렉션 방식의 경우 필수로 설정해야 합니다. 대부분의 모바일 환경이 리디렉션 방식에 해당됩니다.
 
 ### 유의사항
 
@@ -17039,7 +18297,7 @@ function requestIssueBillingKey() {
 
 ## API 빌링키 단건 결제 요청하기
 
-발급된 빌링키로 단건 결제를 진행하려면 `POST /payments/${PAYMENT_ID_HERE}/billing-key` API를 이용하여 결제를 요청하실 수 있습니다.
+발급된 빌링키로 단건 결제를 진행하려면 `POST /payments/{paymentId}/billing-key` API를 이용하여 결제를 요청하실 수 있습니다.
 
 토스페이 기준으로 작성한 예시 코드는 아래와 같습니다.
 
@@ -17132,13 +18390,13 @@ const response = await axios({
 
 ## API 빌링키 예약/반복 결제 요청하기
 
-예약 결제를 진행하려면 `POST /payments/${PAYMENT_ID_HERE}/schedule` API를 이용하여 결제를 예약하실 수 있습니다.
+예약 결제를 진행하려면 `POST /payments/{paymentId}/schedule` API를 이용하여 결제를 예약하실 수 있습니다.
 
 토스페이 기준으로 작성한 예시 코드는 아래와 같습니다.
 
 ```typescript title="API 예약/반복 결제"
 const response = await axios({
-  url: `https://api.portone.io/payments/${PAYMENT_ID_HERE}/schedule`,
+  url: `https://api.portone.io/payments/${encodeURIComponent(PAYMENT_ID_HERE)}/schedule`,
   method: "post",
   headers: { Authorization: `PortOne ${PORTONE_API_SECRET}` },
   data: {
@@ -17248,6 +18506,7 @@ title: 토스페이먼츠
 description: 토스페이먼츠 결제 연동 방법을 안내합니다.
 targetVersions:
   - v2
+targetPg: toss
 versionVariants:
   v1: /opi/ko/integration/pg/v1/newtoss/readme
 ---
@@ -17353,7 +18612,7 @@ function requestSubscriptionRegistration() {
 ## API 빌링키 발급 및 예약/반복 결제 요청하기
 
 빌링키를 발급하기 위해서는 `POST /billing-keys`를 이용하여 빌링키 발급 요청을 해야합니다. 이후
-발급된 빌링키로 예약/반복 결제를 하기위해 `POST /payments/${PAYMENT_ID_HERE}/schedules` 를 이용하여
+발급된 빌링키로 예약/반복 결제를 하기위해 `POST /payments/{paymentId}/schedule` 를 이용하여
 결제를 예약합니다.
 
 <div class="tabs-container">
@@ -17394,7 +18653,7 @@ const issueResponse = await axios({
 async function schedulePayment() {
   // 포트원 결제 예약 API 호출
   const response = await axios({
-    url: `https://api.portone.io/payments/${encodeURIComponent(PAYMENT_ID_HERE)}/schedules`,
+    url: `https://api.portone.io/payments/${encodeURIComponent(PAYMENT_ID_HERE)}/schedule`,
     method: "post",
     headers: { Authorization: `PortOne ${PORTONE_API_SECRET}` },
     data: {
@@ -17425,45 +18684,66 @@ async function schedulePayment() {
 
 - storeId: string
 
-  **상점 ID**
+  **상점 아이디**
 
-  고객사의 상점을 식별하는 고유한 값입니다.
-
+  포트원 계정에 생성된 상점을 식별하는 고유한 값으로 [관리자 콘솔 > 연동 정보](https://admin.portone.io/integration-v2/manage/channel) 우측 상단에서 확인할 수 있습니다.
 - paymentId: string
 
   **결제 ID**
 
-  고객사가 채번하는 주문 고유 번호로 매번 고유하게 채번되어야 합니다.
+  고객사에서 결제마다 고유한 ID를 정합니다.
 
+  이미 결제 완료된 `paymentId`로 결제를 요청하는 경우 실패합니다.
+
+  토스페이먼츠에서는 6\~64자의 영문 대소문자, 숫자, 특수문자 `-`, `_`, `=`를 사용할 수 있습니다.
 - orderName: string
 
   **주문명**
 
-  고객사에서 자유롭게 입력합니다.
-
+  토스페이먼츠에서는 최대 100자까지 입력할 수 있습니다.
 - channelKey: string
 
   **채널 키**
 
-  콘솔의 결제 연동 메뉴에 표시되는 채널 키를 입력해야 합니다.
+  포트원에 등록된 결제 채널 중 하나를 지정합니다.
 
+  [관리자 콘솔 > 연동 정보](https://admin.portone.io/integration-v2/manage/channel)에서 채널 연동 후 채널 키를 확인할 수 있습니다.
+
+  채널 키와 채널 그룹 ID 중 하나를 지정해야 합니다.
 - totalAmount: number
 
   **결제 금액**
 
-  결제를 원하는 통화(`currency`)별 scale factor(소수점 몇 번째 자리까지 유효한지)를 고려한 정수로 입력합니다.
+  결제 금액을 정수로 나타냅니다.
 
+  해외 통화의 경우 통화의 최소 단위(minor unit)를 기준으로 합니다. 예를 들어, USD의 최소 단위는 센트(0.01 USD)이므로, 6 USD의 경우 100배하여 600으로 입력합니다.
+
+  최소 단위는 [ISO 4217](https://www.iso.org/iso-4217-currency-codes.html)에 표준화된 것을 기준으로 합니다.
+  - KRW: 1배
+  - USD: 100배
+  - JPY: 1배
 - currency: string
 
   **결제 통화**
 
-  원화 결제를 원할 시 `KRW`로 입력합니다.
+  원화 결제 시 `KRW`입니다.
 
+  토스페이먼츠는 `KRW`만 지원합니다. 페이팔 결제에서는 `USD`만 지원합니다.
 - payMethod: string
 
-  **결제수단 코드**
+  **결제수단 구분코드**
 
-  결제수단을 구분하는 코드입니다. 원하는 결제수단 값을 입력해야 합니다.
+  PG사별 지원되는 결제수단이 모두 상이합니다.
+
+  [각 PG사별 결제 연동 가이드](https://developers.portone.io/opi/ko/integration/pg/v2/readme?v=v2)를 참고하세요
+
+  토스페이먼츠에서 지원하는 결제수단은 아래와 같습니다. 휴대폰 소액결제, 간편결제, 상품권 결제는 별도 계약이 필요합니다.
+  - 카드: `CARD`
+  - 실시간 계좌이체: `TRANSFER`
+  - 가상계좌: `VIRTUAL_ACCOUNT`
+  - 휴대폰 소액결제: `MOBILE`
+  - 상품권: `GIFT_CERTIFICATE`
+  - 간편결제: `EASY_PAY`
 
 ## 유의할 파라미터 - SDK
 
@@ -17498,150 +18778,231 @@ async function schedulePayment() {
 
 - easyPay?: object
 
-  **간편결제 파라미터**
+  **간편결제 설정**
+
+  `payMethod`가 `EASY_PAY`일 때 사용합니다.
 
   - easyPayProvider?: string
 
-    **간편결제사**
+    **간편결제 UI 직접 호출**
 
-    간편결제 결제 요청 시, 사용하고자 하는 간편 결제사에 따라 아래 값 중 하나를 입력합니다.
+    PG 제휴 간편결제의 UI를 직접 호출하기 위해, 간편결제 서비스를 지정합니다.
 
-    - 페이코 : `PAYCO`
-    - 삼성페이 : `SAMSUNGPAY`
-    - SSG페이 : `SSGPAY`
-    - 카카오페이 : `KAKAOPAY`
-    - 네이버페이 : `NAVERPAY`
-    - L페이 : `LPAY`
-    - 토스페이 : `TOSSPAY`
-    - 애플페이 : `APPLEPAY`
-    - 페이팔 : `PAYPAL`
+    토스페이먼츠에서 지원하는 간편결제는 아래와 같습니다.
+    - `PAYCO` (페이코)
+    - `SAMSUNGPAY` (삼성페이)
+    - `APPLEPAY` (애플페이)
+    - `SSGPAY` (SSG페이)
+    - `KAKAOPAY` (카카오페이)
+    - `NAVERPAY` (네이버페이)
+    - `LPAY` (L페이)
+    - `TOSSPAY` (토스페이)
+    - `PAYPAL` (페이팔)
 
 - giftCertificate?: object
 
-  **상품권 결제 파라미터**
+  **상품권 결제 설정**
+
+  `payMethod`가 `GIFT_CERTIFICATE`일 때 사용합니다.
 
   - giftCertificateType?: string
 
-    **상품권 종류**
-
-    상품권 결제 요청 시, 사용하고자 하는 상품권 종류에 따라 아래 값 중 하나를 입력합니다.
-
-    - 도서문화상품권 : `BOOKNLIFE`
-    - 스마트문상 ((구)게임문화상품권) : `SMART_MUNSANG`
-    - 컬쳐랜드 문화상품권 : `CULTURELAND`
+    토스페이먼츠, KG이니시스에서 지원하는 상품권은 아래와 같습니다. 토스페이먼츠에서는 필수이며, KG이니시스에서는 모바일 환경에서 필수입니다.
+    - `BOOKNLIFE` (도서문화상품권)
+    - `SMART_MUNSANG` (스마트문상, (구)게임문화상품권)
+    - `CULTURELAND` (컬쳐랜드 문화상품권)
 
 - paymentId: string
 
   **결제 ID**
 
-  토스페이먼츠를 사용하는 경우 영문 대소문자, 숫자, 특수문자(`-`, `_`)만 허용되며, 6자 이상 64자 이하만 가능합니다.
+  고객사에서 결제마다 고유한 ID를 정합니다.
+
+  이미 결제 완료된 `paymentId`로 결제를 요청하는 경우 실패합니다.
+
+  토스페이먼츠에서는 6\~64자의 영문 대소문자, 숫자, 특수문자 `-`, `_`, `=`를 사용할 수 있습니다.
 
 - currency: string
 
-  **결제통화**
+  **결제 통화**
 
-  토스페이먼츠의 경우 원화(`KRW`) 결제가 기본이며, 페이팔 결제에선 `USD`만 허용됩니다. 그 외 통화는 에러를 리턴합니다.
+  원화 결제 시 `KRW`입니다.
+
+  토스페이먼츠는 `KRW`만 지원합니다. 페이팔 결제에서는 `USD`만 지원합니다.
 
 - country?: string
 
-  **국가 코드**
+  **국가**
 
-  페이팔 결제 시 필수입니다. ISO 3166-1 alpha-2 형식의 국가 코드를 입력합니다.
+  [ISO 3166-1 alpha-2](https://en.wikipedia.org/wiki/ISO_3166-1_alpha-2) 코드입니다.
+
+  토스페이먼츠 페이팔 간편결제(`easyPay.easyPayProvider`가 `PAYPAL`)에서 필수입니다.
 
 - products?: object\[]
 
-  **구매 상품 상세 정보**
+  **구매 상품 정보**
 
-  페이팔 결제 시 사용합니다. 각 상품의 `amount × quantity` 합계는 `totalAmount`와 반드시 일치해야 하며, 일치하지 않으면 에러가 리턴되고 결제창이 호출되지 않습니다.
+  토스페이먼츠 페이팔 결제 시 사용합니다. 각 상품의 `amount × quantity` 합계가 `totalAmount`와 일치해야 하며, 일치하지 않으면 오류가 반환되고 결제창이 호출되지 않습니다.
+
+  ```json
+  [
+    { "id": "1666779119262", "name": "Blue Widget", "code": "WIDGET_BLUE", "amount": 2999, "quantity": 1 },
+    { "id": "1666779134572", "name": "Red Hat", "code": "HAT_RED", "amount": 1500, "quantity": 1 }
+  ]
+  ```
 
   - id: string
 
     **상품 ID**
 
-    각 항목을 고유하게 식별하는 값입니다.
-
+    상품 정보의 각 항목을 고유하게 식별하는 값입니다.
   - name: string
 
     **상품명**
-
   - amount: number
 
     **상품 단위 가격**
 
-    정수로 입력합니다. 해외 통화의 경우 [ISO 4217](https://www.iso.org/iso-4217-currency-codes.html)의 최소 단위(minor unit)를 기준으로 합니다. (예: USD는 100배 — `$2.99` → `299`)
+    상품의 단위당 가격을 정수로 나타냅니다.
 
+    해외 통화의 경우 통화의 최소 단위(minor unit)를 기준으로 합니다. 예를 들어, USD의 최소 단위는 센트(0.01 USD)이므로, 6 USD의 경우 100배하여 600으로 입력합니다.
+
+    최소 단위는 [ISO 4217](https://www.iso.org/iso-4217-currency-codes.html)에 표준화된 것을 기준으로 합니다.
+    - KRW: 1배
+    - USD: 100배
+    - JPY: 1배
   - quantity: number
 
     **상품 수량**
-
   - description: string
 
     **상품 설명**
 
-  ```json
-  [
-    {
-      "id": "1666779119262",
-      "name": "Blue Widget",
-      "code": "WIDGET_BLUE",
-      "amount": 2999,
-      "quantity": 1
-    },
-    {
-      "id": "1666779134572",
-      "name": "Red Hat",
-      "code": "HAT_RED",
-      "amount": 1500,
-      "quantity": 1
-    }
-  ]
-  ```
+    토스페이먼츠 페이팔 결제 시 사용합니다.
 
 - isCulturalExpense?: boolean
 
   **문화비 지출 여부**
 
-  문화비(도서, 공연, 박물관 등) 지출 여부를 구분하고자 할 때 입력합니다.
+  도서, 공연, 박물관 등 문화비 지출 여부
 
 - card?: object
 
-  **카드 결제 파라미터**
+  **카드 결제 설정**
 
   - installment?: object
 
-    **할부 결제 옵션**
+    **할부 설정**
+
+    신용카드 결제 시 할부 관련 설정을 제어합니다.
+
+    **사용 예시**
+
+    **3개월 고정 할부**
+
+    ```typescript
+    installment: {
+      monthOption: {
+        fixedMonth: 3
+      }
+    }
+    ```
+
+    **2\~6개월 할부 선택**
+
+    ```typescript
+    installment: {
+      monthOption: {
+        availableMonthList: [2, 3, 4, 5, 6]
+      }
+    }
+    ```
+
+    **무이자 할부 설정 (삼성카드 2,3개월)**
+
+    ```typescript
+    installment: {
+      freeInstallmentPlans: [{
+        cardCompany: 'SAMSUNG_CARD',
+        months: [2, 3]
+      }]
+    }
+    ```
+
+    **주의사항**
+
+    - 일반적으로 5만원 이상부터 할부가 가능합니다
+    - 1개월 할부는 일시불과 동일하게 처리됩니다
+    - 카드 다이렉트 호출 시 고정 할부만 가능한 PG사가 있습니다
+    - 무이자 할부는 가맹점이 수수료를 부담하는 방식입니다
+
+    토스페이먼츠, 스마트로에서 신용카드 할부를 이용하려면 별도 계약이 필요합니다.
 
     - monthOption?: object
 
-      **할부 개월 옵션**
+      **할부 개월 수 설정**
+
+      `fixedMonth`와 `availableMonthList` 중 하나만 입력합니다.
+
+      토스페이먼츠는 `fixedMonth`와 `availableMonthList`를 지원합니다. 일시불(`0`)과 2개월부터 12개월까지의 할부를 설정할 수 있습니다. `availableMonthList`를 사용하면 배열의 최댓값이 고객이 선택할 수 있는 최대 할부 개월 수가 됩니다.
 
       - fixedMonth?: number
 
-        **고정 할부 개월수**
+        **구매자가 선택할 수 없도록 고정된 할부 개월수**
 
-        토스페이먼츠의 경우 현대카드는 1만원, 그 외는 5만원 이상 결제에 대해서만 적용됩니다.
+        구매자가 할부 개월 수를 선택할 수 있도록 하려면 `availableMonthList`를 사용해주세요.
+
+        일시불은 `0`으로 설정합니다.
+
+        토스페이먼츠에서는 현대카드는 1만원, 그 외 카드는 5만원 이상 결제에만 적용됩니다.
 
 - bypass?: object
 
-  **결제대행사 전용 파라미터**
-
-  토스페이먼츠에서는 아래의 파라미터를 지원합니다.
+  **PG사 결제창 호출 시 PG사로 그대로 bypass할 값들의 모음**
 
   - tosspayments?: object
 
-    **토스페이먼츠 전용 bypass 컨테이너**
+    **토스페이먼츠 bypass 파라미터**
+
+    예시:
+
+    ```json
+    {
+      "tosspayments": {
+        "discountCode": "즉시 할인 코드(카드사 고유 번호)",
+        "useInternationalCardOnly": true,
+        "paypal": {
+          "shipping": {
+            "fullName": "John Smith",
+            "address": {
+              "country": "US",
+              "line1": "706 E Alisal St",
+              "area1": "CA",
+              "area2": "Salinas",
+              "postalCode": "93905"
+            }
+          },
+          "setTransactionContext": {
+            "sender_account_id": "10000600",
+            "sender_email": "john@example.com",
+            "sender_country_code": "US"
+          }
+        }
+      }
+    }
+    ```
 
     - discountCode?: string
 
       **즉시 할인 코드**
 
-      토스페이먼츠와 고객사 간의 계약에 따라 프로모션을 적용할 때 사용합니다. 카드사 고유 번호를 입력합니다.
+      토스페이먼츠와 고객사 간의 계약에 따라 결제수단에 프로모션을 적용할 때, 토스페이먼츠로부터 제공받은 코드(카드사 고유 번호)를 입력합니다.
 
     - useInternationalCardOnly?: boolean
 
       **해외 카드 전용 결제 여부**
 
-      `true`로 설정하면 해외 카드로만 결제가 가능하도록 제한합니다.
+      `true`로 설정하면 해외 카드로만 결제할 수 있습니다.
 
     - paypal?: object
 
@@ -17669,33 +19030,27 @@ async function schedulePayment() {
 
             **국가 코드**
 
-            ISO 3166-1 alpha-2 형식의 국가 코드를 입력합니다. (예: 미국 `"US"`, 한국 `"KR"`)
-            `address` 객체를 전달할 경우 반드시 입력해야 합니다.
-
+            배송지 국가의 ISO 3166-1 alpha-2 코드를 입력합니다. (예: 미국 `"US"`, 한국 `"KR"`) `address` 객체를 전달할 경우 반드시 입력해야 합니다.
           - line1?: string
 
             **주소 첫 번째 줄**
 
             도로명/번지 등 기본 주소를 입력합니다. (예: `"706 E Alisal St"`)
-
           - line2?: string
 
             **주소 두 번째 줄**
 
             동·호수, 빌딩명 등 상세 주소를 입력합니다. (예: `"Suite 200"`)
-
           - area1?: string
 
             **상위 행정구역**
 
             주(state) / 도(province) / 광역시 등 국가별 상위 행정구역을 입력합니다. (예: 미국 캘리포니아주 `"CA"`)
-
           - area2: string
 
             **도시(city) 명**
 
             도시명을 입력합니다. (예: `"Salinas"`)
-
           - postalCode?: string
 
             **우편번호**
@@ -17709,32 +19064,6 @@ async function schedulePayment() {
         페이팔의 부정 거래·결제 취소·환불 등 리스크 관리에 활용되는 자유 JSON 객체입니다. 결제 거래의 안전성과 신뢰성 확보를 위해 반드시 전달해야 합니다.
 
         업종별 권장 STC 키 정의는 [페이팔 STC 가이드](https://static.tosspayments.com/public/STC.pdf)를 참고해 업종(industry)에 맞는 파라미터를 추가합니다. 문서 표의 `Data Field Name` 컬럼 값을 객체의 key로, 같은 행의 `Description`에 부합하는 값을 객체의 value로 입력합니다.
-
-  ```json
-  {
-    "tosspayments": {
-      "discountCode": "즉시 할인 코드(카드사 고유 번호)",
-      "useInternationalCardOnly": true,
-      "paypal": {
-        "shipping": {
-          "fullName": "John Smith",
-          "address": {
-            "country": "US",
-            "line1": "706 E Alisal St",
-            "area1": "CA",
-            "area2": "Salinas",
-            "postalCode": "93905"
-          }
-        },
-        "setTransactionContext": {
-          "sender_account_id": "10000600",
-          "sender_email": "john@example.com",
-          "sender_country_code": "US"
-        }
-      }
-    }
-  }
-  ```
 
 ### 빌링키 발급 (`requestIssueBillingKey`)
 
@@ -18007,15 +19336,24 @@ async function schedulePayment() {
 
 - country: string
 
-  **국가 코드**
+  **국가**
 
-  ISO 3166-1 alpha-2 형식의 국가 코드를 입력합니다. (예: `"US"`) 구매자의 결제 국가를 의미하며, 미입력 시 결제가 거부됩니다.
+  [ISO 3166-1 alpha-2](https://en.wikipedia.org/wiki/ISO_3166-1_alpha-2) 코드입니다.
+
+  토스페이먼츠 페이팔 간편결제(`easyPay.easyPayProvider`가 `PAYPAL`)에서 필수입니다.
 
 - totalAmount: number
 
   **결제 금액**
 
-  USD 최소 단위(센트) 기준 정수로 입력합니다. (예: `$29.99` → `2999`)
+  결제 금액을 정수로 나타냅니다.
+
+  해외 통화의 경우 통화의 최소 단위(minor unit)를 기준으로 합니다. 예를 들어, USD의 최소 단위는 센트(0.01 USD)이므로, 6 USD의 경우 100배하여 600으로 입력합니다.
+
+  최소 단위는 [ISO 4217](https://www.iso.org/iso-4217-currency-codes.html)에 표준화된 것을 기준으로 합니다.
+  - KRW: 1배
+  - USD: 100배
+  - JPY: 1배
 
 - customer: object
 
@@ -18066,31 +19404,26 @@ async function schedulePayment() {
     **국가 코드**
 
     배송지 국가의 ISO 3166-1 alpha-2 코드를 입력합니다. (예: 미국 `"US"`, 한국 `"KR"`) `address` 객체를 전달할 경우 반드시 입력해야 합니다.
-
   - line1?: string
 
     **주소 첫 번째 줄**
 
     도로명/번지 등 기본 주소를 입력합니다. (예: `"706 E Alisal St"`)
-
   - line2?: string
 
     **주소 두 번째 줄**
 
     동·호수, 빌딩명 등 상세 주소를 입력합니다. (예: `"Suite 200"`)
-
   - area1?: string
 
     **상위 행정구역**
 
     주(state) / 도(province) / 광역시 등 국가별 상위 행정구역을 입력합니다. (예: 미국 캘리포니아주 `"CA"`)
-
   - area2: string
 
     **도시(city) 명**
 
     도시명을 입력합니다. (예: `"Salinas"`)
-
   - postalCode?: string
 
     **우편번호**
@@ -18241,6 +19574,7 @@ title: Triple-A
 description: Triple-A 결제 연동 방법을 안내합니다.
 targetVersions:
   - v2
+targetPg: triple_a
 ---
 
 ## 채널 설정하기
@@ -18281,12 +19615,15 @@ PortOne.requestPayment({
 
   **상점 아이디**
 
+  포트원 계정에 생성된 상점을 식별하는 고유한 값으로 [관리자 콘솔 > 연동 정보](https://admin.portone.io/integration-v2/manage/channel) 우측 상단에서 확인할 수 있습니다.
+
 - paymentId: string
 
-  **고객사 주문 고유 번호**
+  **결제 ID**
 
-  - 고객사가 채번하는 주문 고유 번호입니다.
-  - 이미 승인된 `paymentId`로 결제를 시도하는 경우 에러가 발생합니다.
+  고객사에서 결제마다 고유한 ID를 정합니다.
+
+  이미 결제 완료된 `paymentId`로 결제를 요청하는 경우 실패합니다.
 
 - orderName: string
 
@@ -18298,7 +19635,11 @@ PortOne.requestPayment({
 
   **채널 키**
 
-  Triple-A 채널의 채널키를 입력합니다.
+  포트원에 등록된 결제 채널 중 하나를 지정합니다.
+
+  [관리자 콘솔 > 연동 정보](https://admin.portone.io/integration-v2/manage/channel)에서 채널 연동 후 채널 키를 확인할 수 있습니다.
+
+  채널 키와 채널 그룹 ID 중 하나를 지정해야 합니다.
 
 - totalAmount: number
 
@@ -18309,100 +19650,105 @@ PortOne.requestPayment({
   해외 통화의 경우 통화의 최소 단위(minor unit)를 기준으로 합니다. 예를 들어, USD의 최소 단위는 센트(0.01 USD)이므로, 6 USD의 경우 100배하여 600으로 입력합니다.
 
   최소 단위는 [ISO 4217](https://www.iso.org/iso-4217-currency-codes.html)에 표준화된 것을 기준으로 합니다.
-
   - KRW: 1배
   - USD: 100배
   - JPY: 1배
 
 - currency: string
 
-  **결제 통화 코드**
+  **결제 통화**
 
-  - ISO 4217 통화 코드
-  - [ISO 4217](https://en.wikipedia.org/wiki/ISO_4217)
-  - Triple-A에서 사용 가능한 통화 목록은 [Triple-A 공식 문서](https://developers.triple-a.io/docs/triplea-api-doc/8974dfffa9418-presentment-currencies-for-crypto-payments)에서 확인할 수 있습니다.
+  원화 결제 시 `KRW`입니다.
+
+  Triple-A에서 사용 가능한 통화 목록은 [Triple-A 공식 문서](https://developers.triple-a.io/docs/triplea-api-doc/8974dfffa9418-presentment-currencies-for-crypto-payments)에서 확인할 수 있습니다.
 
 - locale?: Locale
 
-  **결제창 언어**
+  **UI 언어**
 
-  - `EN_US`: 영어
-  - `ZH_CN`: 중국어 (중국 본토)
-  - `JA_JP`: 일본어
-  - `RU_RU`: 러시아어
-  - `VI_VN`: 베트남어
-  - `ID_ID`: 인도네시아어
-  - `FR_FR`: 프랑스어
-  - `NL_NL`: 네덜란드어
-  - `ES_ES`: 스페인어
-  - `PT_PT`: 포르투갈어
-  - `DE_DE`: 독일어
-  - `IT_IT`: 이탈리아어
-  - `PL_PL`: 폴란드어
-  - `AR_001`: 현대 표준 아랍어
+  KG이니시스, NHN KCP, KICC, 스마트로, KSNET, 웰컴페이먼츠 (PC), 한국결제네트웍스, 엑심베이, Triple-A, 페이먼트월에서 설정 가능하며, PG마다 지원하는 언어 목록은 차이가 있습니다.
+
+  Triple-A에서 지원하는 언어는 아래와 같습니다.
+  - 영어: `EN_US`
+  - 중국어(중국 본토): `ZH_CN`
+  - 일본어: `JA_JP`
+  - 러시아어: `RU_RU`
+  - 베트남어: `VI_VN`
+  - 인도네시아어: `ID_ID`
+  - 프랑스어: `FR_FR`
+  - 네덜란드어: `NL_NL`
+  - 스페인어: `ES_ES`
+  - 포르투갈어: `PT_PT`
+  - 독일어: `DE_DE`
+  - 이탈리아어: `IT_IT`
+  - 폴란드어: `PL_PL`
+  - 현대 표준 아랍어: `AR_001`
 
 - customer?: object
 
-  **고객 정보**
+  **구매자 정보**
 
   - customerId?: string
 
     **구매자 ID**
 
-    구매자를 식별하는 고유한 값으로, 값이 없으면 포트원에서 자동으로 생성합니다.
+    고객사에서 구매자를 식별하기 위해 정한 고유한 ID입니다.
 
+    Triple-A에 전달됩니다. 값이 없으면 포트원에서 자동으로 생성합니다.
   - fullName?: string
 
     **구매자 전체 이름**
 
-    `fullName`이 없고 `firstName`과 `lastName`이 있는 경우 `${lastName} ${firstName}`이 대신 사용됩니다.
+    `fullName`이 사용되는 PG에서 `fullName`이 없고 `firstName`과 `lastName`이 있는 경우 `{firstName} {lastName}`이 대신 사용됩니다.
+    `fullName`과 `firstName`, `lastName`을 모두 입력하면 `fullName`을 사용합니다.
 
+    Triple-A에 전달됩니다.
   - firstName?: string
 
-    **구매자 이름**
+    **구매자 성이 아닌 이름**
 
-    `firstName`을 입력하는 경우 `lastName`도 필수로 입력해야 합니다. `fullName`이 없고,
-    `firstName`과 `lastName`이 존재하는 경우 `{firstName} {lastName}`으로 저장됩니다.
-
+    `fullName` 없이 `firstName`을 입력하는 경우 `lastName`도 함께 입력해야 합니다.
   - lastName?: string
 
     **구매자 성**
 
-    `lastName`을 입력하는 경우 `firstName`도 필수로 입력해야 합니다.
-
+    `fullName` 없이 `lastName`을 입력하는 경우 `firstName`도 함께 입력해야 합니다.
   - phoneNumber?: string
 
     **구매자 휴대전화 번호**
 
-    `+6591234567`과 같이 `+(국가코드)`로 시작하는 [E.164](https://www.itu.int/rec/T-REC-E.164/) 형식의 전화번호를 입력합니다.
-
+    Triple-A에 전달됩니다. `+6591234567`과 같이 `+(국가코드)`로 시작하는 [E.164](https://www.itu.int/rec/T-REC-E.164/) 형식의 전화번호를 입력합니다.
   - email?: string
 
     **구매자 이메일 주소**
+
+    올바른 형식의 이메일 주소여야 합니다.
+
+    Triple-A에 전달됩니다.
 
 - products?: object\[]
 
   **구매 상품 정보**
 
-  입력 시 결제창에 상품 정보가 표시됩니다.
+  Triple-A에서는 입력하면 결제창에 상품 정보가 표시됩니다.
 
   - id: string
 
     **상품 ID**
 
     상품 정보의 각 항목을 고유하게 식별하는 값입니다.
-
   - name: string
 
     **상품명**
 
+    Triple-A에 전달됩니다.
   - code: string
 
     **상품 코드**
 
-    상품의 종류를 고유하게 식별하는 값입니다.
-    상품 정보 내의 여러 항목이 같은 코드를 공유할 수 있습니다.
+    상품의 종류를 고유하게 식별하는 값입니다. 상품 정보 내의 여러 항목이 같은 코드를 공유할 수 있습니다.
 
+    Triple-A의 경우 필수입니다.
   - amount: number
 
     **상품 단위 가격**
@@ -18412,20 +19758,24 @@ PortOne.requestPayment({
     해외 통화의 경우 통화의 최소 단위(minor unit)를 기준으로 합니다. 예를 들어, USD의 최소 단위는 센트(0.01 USD)이므로, 6 USD의 경우 100배하여 600으로 입력합니다.
 
     최소 단위는 [ISO 4217](https://www.iso.org/iso-4217-currency-codes.html)에 표준화된 것을 기준으로 합니다.
-
     - KRW: 1배
     - USD: 100배
     - JPY: 1배
 
+    Triple-A에 전달됩니다.
   - quantity: number
 
     **상품 수량**
 
+    Triple-A에 전달됩니다.
+
 - bypass?: oneof object
+
+  **PG사 결제창 호출 시 PG사로 그대로 bypass할 값들의 모음**
 
   - triple_a?: object
 
-    **Triple-A 특수 파라미터**
+    **Triple-A bypass 파라미터**
 
     - payer_poi?: string
 
@@ -18434,7 +19784,6 @@ PortOne.requestPayment({
       신분증, 여권 등 결제자의 신원을 증명할 수 있는 자료의 URL을 입력합니다.
 
       SGD 1500 이상의 결제 등 결제자 신원 조회가 필요한 경우에, `payer_poi`를 입력하면 별도의 신원 요청 과정을 거치지 않고 결제가 진행됩니다.
-
     - shipping_cost?: number
 
       **배송비**
@@ -18445,18 +19794,15 @@ PortOne.requestPayment({
       해외 통화의 경우 통화의 최소 단위(minor unit)를 기준으로 합니다. 예를 들어, USD의 최소 단위는 센트(0.01 USD)이므로, 6 USD의 경우 100배하여 600으로 입력합니다.
 
       최소 단위는 [ISO 4217](https://www.iso.org/iso-4217-currency-codes.html)에 표준화된 것을 기준으로 합니다.
-
       - KRW: 1배
       - USD: 100배
       - JPY: 1배
-
     - shipping_discount?: number
 
       **배송비 할인 금액**
 
       결제창에 표시할 배송비 할인 금액을 정수로 나타냅니다.
       `products`가 지정된 경우에만 사용할 수 있습니다.
-
     - tax_cost?: number
 
       **세금**
@@ -18480,7 +19826,7 @@ API로 취소 요청 시, 구매자의 이메일 주소를 전달하면 해당 �
 
 ```ts
 const response = await fetch(
-  `https://api.portone.io/payments/${paymentId}/cancel`,
+  `https://api.portone.io/payments/${encodeURIComponent(paymentId)}/cancel`,
   {
     method: "POST",
     headers: {
@@ -18558,7 +19904,7 @@ const {
 
 ```ts
 const response = await fetch(
-  `https://api.portone.io/payments/${paymentId}/cancellations/${cancellationId}/stop`,
+  `https://api.portone.io/payments/${encodeURIComponent(paymentId)}/cancellations/${encodeURIComponent(cancellationId)}/stop`,
   {
     method: "POST",
     headers: { Authorization: `PortOne ${PORTONE_API_SECRET}` },
@@ -18625,6 +19971,7 @@ title: 웰컴페이먼츠
 description: 웰컴페이먼츠 결제 연동 방법을 안내합니다.
 targetVersions:
   - v2
+targetPg: welcome
 versionVariants:
   v1: /opi/ko/integration/pg/v1/welcome/readme
 ---
@@ -18728,75 +20075,95 @@ function requestPayment() {
 
   **상점 아이디**
 
-  포트원 계정에 생성된 상점을 식별하는 고유한 값으로 관리자 콘솔에서 확인할 수 있습니다.
+  포트원 계정에 생성된 상점을 식별하는 고유한 값으로 [관리자 콘솔 > 연동 정보](https://admin.portone.io/integration-v2/manage/channel) 우측 상단에서 확인할 수 있습니다.
 
 - paymentId: string
 
-  **고객사 주문 고유 번호**
+  **결제 ID**
 
-  고객사에서 채번하는 주문 고유 번호로 매번 고유하게 채번되어야 합니다. 이미 승인 완료된 `paymentId`로 결제를 시도하는 경우 에러가 발생합니다.
+  고객사에서 결제마다 고유한 ID를 정합니다.
+
+  이미 결제 완료된 `paymentId`로 결제를 요청하는 경우 실패합니다.
 
 - orderName: string
 
   **주문명**
 
-  주문명으로 고객사에서 자유롭게 입력합니다.
+  웰컴페이먼츠에서는 최대 40바이트까지 입력할 수 있으며, 40바이트 초과시 37바이트에서 잘리고 "..."가 추가됩니다.
 
 - channelKey: string
 
   **채널 키**
 
-  포트원 콘솔 내 \[결제연동] > \[채널관리] 화면에서 채널 추가 시 생성되는 값입니다. 결제 호출 시 채널을 지정할 때 사용됩니다.
+  포트원에 등록된 결제 채널 중 하나를 지정합니다.
+
+  [관리자 콘솔 > 연동 정보](https://admin.portone.io/integration-v2/manage/channel)에서 채널 연동 후 채널 키를 확인할 수 있습니다.
+
+  채널 키와 채널 그룹 ID 중 하나를 지정해야 합니다.
 
 - totalAmount: number
 
   **결제 금액**
 
-  결제 금액으로 결제를 원하는 통화(currency)별 scale factor(소수점 몇번째 자리까지 유효한지)를 고려한 number 형식만 허용됩니다.
+  결제 금액을 정수로 나타냅니다.
+
+  해외 통화의 경우 통화의 최소 단위(minor unit)를 기준으로 합니다. 예를 들어, USD의 최소 단위는 센트(0.01 USD)이므로, 6 USD의 경우 100배하여 600으로 입력합니다.
+
+  최소 단위는 [ISO 4217](https://www.iso.org/iso-4217-currency-codes.html)에 표준화된 것을 기준으로 합니다.
+  - KRW: 1배
+  - USD: 100배
+  - JPY: 1배
 
 - currency: string
 
   **결제 통화**
 
-  결제통화로 원화 결제 시 `KRW`로 입력해야 합니다.
+  원화 결제 시 `KRW`입니다.
 
 - payMethod: string
 
   **결제수단 구분코드**
 
-  결제 호출 시 결제수단을 지정할 때 사용됩니다.
+  PG사별 지원되는 결제수단이 모두 상이합니다.
 
-  - 신용카드 : `CARD`
-  - 실시간 계좌이체 : `TRANSFER`
-  - 가상계좌 : `VIRTUAL_ACCOUNT`
-  - 휴대폰 소액결제 : `MOBILE`
-  - 간편 결제 : `EASY_PAY`
+  [각 PG사별 결제 연동 가이드](https://developers.portone.io/opi/ko/integration/pg/v2/readme?v=v2)를 참고하세요
+
+  지원하는 결제수단은 아래와 같습니다.
+  - 카드: `CARD`
+  - 실시간 계좌이체: `TRANSFER`
+  - 가상계좌: `VIRTUAL_ACCOUNT`
+  - 휴대폰 소액결제: `MOBILE`
+  - 상품권: `GIFT_CERTIFICATE`
+  - 간편결제: `EASY_PAY`
 
 - customer?: object
 
-  **고객 정보**
+  **구매자 정보**
 
   - fullName?: string
 
     **구매자 전체 이름**
 
-    - 웰컴페이먼츠의 경우 fullName 혹은 (firstName + lastName)을 필수로 입력해야 합니다.
+    `fullName`이 사용되는 PG에서 `fullName`이 없고 `firstName`과 `lastName`이 있는 경우 `{firstName} {lastName}`이 대신 사용됩니다.
+    `fullName`과 `firstName`, `lastName`을 모두 입력하면 `fullName`을 사용합니다.
 
+    KG이니시스, 웰컴페이먼츠에서는 `fullName` 또는 `firstName`과 `lastName`이 필수입니다. 최대 30바이트입니다.
   - phoneNumber?: string
 
-    **구매자 연락처**
+    **구매자 휴대전화 번호**
 
-    - 웰컴페이먼츠의 PC 결제의 경우 필수로 입력해야 합니다. (모바일인 경우에는 optional)
-
+    KG이니시스, 웰컴페이먼츠에서는 PC 결제, PC 빌링키 발급, 빌링키 발급 및 결제에서 필수입니다. 모바일 결제와 모바일 빌링키 발급에서는 선택입니다.
   - email?: string
 
-    **구매자 이메일**
+    **구매자 이메일 주소**
 
-    - 웰컴페이먼츠의 PC 결제의 경우 필수로 입력해야 합니다. (모바일인 경우에는 optional)
+    올바른 형식의 이메일 주소여야 합니다.
+
+    KG이니시스, 웰컴페이먼츠에서는 PC 결제, PC 빌링키 발급, 빌링키 발급 및 결제에서 필수입니다. 모바일 결제와 모바일 빌링키 발급에서는 선택입니다.
 
 - bypass?: oneof object
 
-  **PG사 결제창 호출 시 PG사로 그대로 bypass할 파라미터들의 모음**
+  **PG사 결제창 호출 시 PG사로 그대로 bypass할 값들의 모음**
 
   - welcome?: WelcomeBypassOnPc & WelcomeBypassOnMobile
 
@@ -18804,22 +20171,29 @@ function requestPayment() {
 
     웰컴페이먼츠는 PC 결제 모듈과 모바일 결제 모듈이 분리되어 있기 때문에 bypass 파라미터 또한 PC용과 모바일용이 분리되어 있습니다.
 
-    - **bypass 예시 코드**
+    예시:
 
-      ```json
-      {
-        "bypass": {
-          "welcome": {
-            "logo_url": "https://portone.io/assets/portone.87061e94.avif",
-            "logo_2nd": "https://admin.portone.io/assets/img/auth/lock.png",
-            "acceptmethod": ["SKIN(#C1272C)", "below1000", "ocb"],
-            "P_CARD_OPTION": "selcode=14",
-            "P_NMANE": "포트원",
-            "P_RESERVED": ["below1000=Y", "noeasypay=Y"]
-          }
+    ```json
+    {
+      "bypass": {
+        "welcome": {
+          "logo_url": "https://portone.io/assets/portone.87061e94.avif",
+          "logo_2nd": "https://admin.portone.io/assets/img/auth/lock.png",
+          "acceptmethod": [
+            "SKIN(#C1272C)",
+            "below1000",
+            "ocb"
+          ],
+          "P_CARD_OPTION": "selcode=14",
+          "P_MNAME": "포트원",
+          "P_RESERVED": [
+            "below1000=Y",
+            "noeasypay=Y"
+          ]
         }
       }
-      ```
+    }
+    ```
 
     - WelcomeBypassOnPc
 
@@ -19151,60 +20525,100 @@ function requestIssueBillingKey() {
 
   **상점 아이디**
 
-  포트원 계정에 생성된 상점을 식별하는 고유한 값으로 관리자 콘솔에서 확인할 수 있습니다.
+  포트원 계정에 생성된 상점을 식별하는 고유한 값으로 [관리자 콘솔 > 연동 정보](https://admin.portone.io/integration-v2/manage/channel) 우측 상단에서 확인할 수 있습니다.
 
 - channelKey: string
 
   **채널 키**
 
-  포트원 콘솔 내 \[결제연동] > \[채널관리] 화면에서 채널 추가 시 생성되는 값입니다. 결제 호출 시 채널을 지정할 때 사용됩니다.
+  포트원에 등록된 결제 채널 중 하나를 지정합니다.
+
+  [관리자 콘솔 > 연동 정보](https://admin.portone.io/integration-v2/manage/channel)에서 채널 연동 후 채널 키를 확인할 수 있습니다.
+
+  채널 키와 채널 그룹 ID 중 하나를 지정해야 합니다.
 
 - billingKeyMethod: string
 
-  **빌링키 발급수단**
+  **빌링키 발급 수단**
 
-  웰컴페이먼츠는 빌링키 발급 수단으로 카드만을 지원하므로 해당 파라미터는 `CARD`로 고정해야 합니다.
+  갤럭시아머니트리, NHN KCP, 한국결제네트웍스, 페이레터, 스마트로, 웰컴페이먼츠는 카드(`CARD`)만 지원합니다.
 
 - issueId: string
 
   **빌링키 발급 건 고유 ID**
 
-  - 고객사에서 채번하여 사용해야 합니다.
-  - 웰컴페이먼츠의 경우 필수 입력해야 합니다.
+  고객사에서 채번하는 고유 번호입니다.
+
+  KG이니시스, 웰컴페이먼츠, 페이레터에서는 필수입니다.
 
 - issueName: string
 
   **빌링키 발급 시 결제창에 표시되는 제목**
 
-  - 웰컴페이먼츠의 경우 필수 입력해야 합니다.
+  갤럭시아머니트리, KG이니시스, 나이스페이먼츠, 웰컴페이먼츠에서는 필수입니다.
 
 - customer?: object
 
-  **고객 정보**
+  **구매자 정보**
 
   - fullName?: string
 
     **구매자 전체 이름**
 
-    - 웰컴페이먼츠의 경우 fullName 혹은 (firstName + lastName)을 필수로 입력해야 합니다.
+    `fullName`이 사용되는 PG에서 `fullName`이 없고 `firstName`과 `lastName`이 있는 경우 `{firstName} {lastName}`이 대신 사용됩니다.
+    `fullName`과 `firstName`, `lastName`을 모두 입력하면 `fullName`을 사용합니다.
 
+    KG이니시스, 웰컴페이먼츠에서는 `fullName` 또는 `firstName`과 `lastName`이 필수입니다. 최대 30바이트입니다.
   - phoneNumber?: string
 
-    **구매자 연락처**
+    **구매자 휴대전화 번호**
 
-    - 웰컴페이먼츠의 PC 빌링키 발급의 경우 필수로 입력해야 합니다. (모바일인 경우에는 optional)
-
+    KG이니시스, 웰컴페이먼츠에서는 PC 결제, PC 빌링키 발급, 빌링키 발급 및 결제에서 필수입니다. 모바일 결제와 모바일 빌링키 발급에서는 선택입니다.
   - email?: string
 
-    **구매자 이메일**
+    **구매자 이메일 주소**
 
-    - 웰컴페이먼츠의 PC 빌링키 발급의 경우 필수로 입력해야 합니다. (모바일인 경우에는 optional)
+    올바른 형식의 이메일 주소여야 합니다.
+
+    KG이니시스, 웰컴페이먼츠에서는 PC 결제, PC 빌링키 발급, 빌링키 발급 및 결제에서 필수입니다. 모바일 결제와 모바일 빌링키 발급에서는 선택입니다.
 
 - offerPeriod?: object
 
-  **제공 기간**
+  **서비스 제공 기간**
 
-  - 웰컴페이먼츠 모바일 빌링키 발급의 경우 필수로 입력해야 합니다. (PC인 경우에는 optional)
+  range와 interval 중 하나를 입력해주세요.
+  - range: 제공 기간 범위
+  - interval: 제공 기간 주기
+
+  예1) 2023년 1월 1일 00시 00분 00초(KST) \~
+  ```js
+  range: {
+   from: '2023-01-01T00:00:00+09:00'
+  }
+  ```
+  예2) \~ 2023년 1월 1일 00시 00분 00초(KST)
+  ```js
+  range: {
+   to: '2023-01-01T00:00:00+09:00'
+  }
+  ```
+  예3) 2023년 1월 1일 00시 00분 00초(KST) \~ 2023년 12월 31일 23시 59분 59초(KST)
+  ```js
+  range: {
+   from: '2023-01-01T00:00:00+09:00',
+   to: '2023-12-31T23:59:59+09:00'
+  }
+  ```
+  예4) 30일 주기
+  `interval: '30d'`
+
+  예5) 6개월 주기
+  `interval: '6m'`
+
+  예6) 1년 주기
+  `interval: '1y'`
+
+  KG이니시스, 웰컴페이먼츠의 모바일 빌링키 발급, 모바일 빌링키 발급 및 결제에서는 필수입니다. PC에서는 선택입니다.
 
 - bypass?: oneof object
 
@@ -19212,7 +20626,7 @@ function requestIssueBillingKey() {
 
   - welcome?: object
 
-    **웰컴페이먼츠에서 제공하는 파라미터 모음**
+    **웰컴페이먼츠 bypass 파라미터**
 
     - carduse?: 'percard' | 'cocard'
 
@@ -19368,60 +20782,100 @@ function requestIssueBillingKeyAndPay() {
 
   **상점 아이디**
 
-  포트원 계정에 생성된 상점을 식별하는 고유한 값으로 관리자 콘솔에서 확인할 수 있습니다.
+  포트원 계정에 생성된 상점을 식별하는 고유한 값으로 [관리자 콘솔 > 연동 정보](https://admin.portone.io/integration-v2/manage/channel) 우측 상단에서 확인할 수 있습니다.
 
 - channelKey: string
 
   **채널 키**
 
-  포트원 콘솔 내 \[결제연동] > \[채널관리] 화면에서 채널 추가 시 생성되는 값입니다. 결제 호출 시 채널을 지정할 때 사용됩니다.
+  포트원에 등록된 결제 채널 중 하나를 지정합니다.
+
+  [관리자 콘솔 > 연동 정보](https://admin.portone.io/integration-v2/manage/channel)에서 채널 연동 후 채널 키를 확인할 수 있습니다.
+
+  채널 키와 채널 그룹 ID 중 하나를 지정해야 합니다.
 
 - billingKeyAndPayMethod: string
 
-  **빌링키 발급 및 결제수단**
+  **빌링키 발급 및 결제 수단**
 
-  웰컴페이먼츠는 빌링키 발급 및 결제 수단으로 휴대폰 소액 결제만을 지원하므로 해당 파라미터는 `PHONE`로 고정해야 합니다.
+  휴대폰 소액결제(`MOBILE`)만 지원합니다.
 
 - paymentId: string
 
-  **빌링키 발급 및 결제 건 고유 ID**
+  **결제 ID**
 
-  - 고객사에서 채번하여 사용해야 합니다.
-  - 웰컴페이먼츠의 경우 필수 입력해야 합니다.
+  고객사에서 결제마다 고유한 ID를 정합니다.
+
+  이미 결제 완료된 `paymentId`로 결제를 요청하는 경우 실패합니다.
 
 - orderName: string
 
-  **빌링키 발급 및 결제 시 결제창에 표시되는 제목**
+  **주문명**
 
-  - 웰컴페이먼츠의 경우 필수 입력해야 합니다.
+  웰컴페이먼츠에서는 최대 40바이트까지 입력할 수 있으며, 40바이트 초과시 37바이트에서 잘리고 "..."가 추가됩니다.
 
 - customer?: object
 
-  **고객 정보**
+  **구매자 정보**
 
   - fullName?: string
 
     **구매자 전체 이름**
 
-    - 웰컴페이먼츠의 경우 fullName 혹은 (firstName + lastName)을 필수로 입력해야 합니다.
+    `fullName`이 사용되는 PG에서 `fullName`이 없고 `firstName`과 `lastName`이 있는 경우 `{firstName} {lastName}`이 대신 사용됩니다.
+    `fullName`과 `firstName`, `lastName`을 모두 입력하면 `fullName`을 사용합니다.
 
+    KG이니시스, 웰컴페이먼츠에서는 `fullName` 또는 `firstName`과 `lastName`이 필수입니다. 최대 30바이트입니다.
   - phoneNumber?: string
 
-    **구매자 연락처**
+    **구매자 휴대전화 번호**
 
-    - 웰컴페이먼츠의 경우 필수 입력해야 합니다.
-
+    KG이니시스, 웰컴페이먼츠에서는 PC 결제, PC 빌링키 발급, 빌링키 발급 및 결제에서 필수입니다. 모바일 결제와 모바일 빌링키 발급에서는 선택입니다.
   - email?: string
 
-    **구매자 이메일**
+    **구매자 이메일 주소**
 
-    - 웰컴페이먼츠의 경우 필수 입력해야 합니다.
+    올바른 형식의 이메일 주소여야 합니다.
+
+    KG이니시스, 웰컴페이먼츠에서는 PC 결제, PC 빌링키 발급, 빌링키 발급 및 결제에서 필수입니다. 모바일 결제와 모바일 빌링키 발급에서는 선택입니다.
 
 - offerPeriod?: object
 
-  **제공 기간**
+  **서비스 제공 기간**
 
-  - 웰컴페이먼츠 모바일 빌링키 발급 및 결제의 경우 필수로 입력해야 합니다. (PC인 경우에는 optional)
+  range와 interval 중 하나를 입력해주세요.
+  - range: 제공 기간 범위
+  - interval: 제공 기간 주기
+
+  예1) 2023년 1월 1일 00시 00분 00초(KST) \~
+  ```js
+  range: {
+   from: '2023-01-01T00:00:00+09:00'
+  }
+  ```
+  예2) \~ 2023년 1월 1일 00시 00분 00초(KST)
+  ```js
+  range: {
+   to: '2023-01-01T00:00:00+09:00'
+  }
+  ```
+  예3) 2023년 1월 1일 00시 00분 00초(KST) \~ 2023년 12월 31일 23시 59분 59초(KST)
+  ```js
+  range: {
+   from: '2023-01-01T00:00:00+09:00',
+   to: '2023-12-31T23:59:59+09:00'
+  }
+  ```
+  예4) 30일 주기
+  `interval: '30d'`
+
+  예5) 6개월 주기
+  `interval: '6m'`
+
+  예6) 1년 주기
+  `interval: '1y'`
+
+  KG이니시스, 웰컴페이먼츠의 모바일 빌링키 발급, 모바일 빌링키 발급 및 결제에서는 필수입니다. PC에서는 선택입니다.
 
 ### 유의사항
 
@@ -19493,7 +20947,7 @@ SDK를 통한 빌링키 발급 및 결제 요청 파라미터에는 totalAmount�
 
 ## API 수기(키인)결제 요청하기
 
-수기(키인)로 결제하기 위해서는 `POST /payments/${PAYMENT_ID_HERE}/instant`를 이용하여 결제 요청을 해야합니다.
+수기(키인)로 결제하기 위해서는 `POST /payments/{paymentId}/instant`를 이용하여 결제 요청을 해야합니다.
 
 <div class="tabs-container">
 
@@ -19502,7 +20956,7 @@ SDK를 통한 빌링키 발급 및 결제 요청 파라미터에는 totalAmount�
 ```javascript
 // ... 수기(키인) 결제
 const issueResponse = await axios({
-  url: `https://api.portone.io/payments/${PAYMENT_ID_HERE}/instant`,
+  url: `https://api.portone.io/payments/${encodeURIComponent(PAYMENT_ID_HERE)}/instant`,
   method: "post",
   headers: { Authorization: `PortOne ${PORTONE_API_SECRET}` },
   data: {
@@ -19847,7 +21301,7 @@ const issueResponse = await axios({
 
 ## API 빌링키 단건 결제 요청하기
 
-발급된 빌링키로 단건 결제를 하기 위해 `POST /payments/${PAYMENT_ID_HERE}/billing-key`를 이용하여 결제를 요청합니다.
+발급된 빌링키로 단건 결제를 하기 위해 `POST /payments/{paymentId}/billing-key`를 이용하여 결제를 요청합니다.
 
 웰컴페이먼츠 기준으로 작성한 예시 코드는 아래와 같습니다.
 
@@ -19857,7 +21311,7 @@ const issueResponse = await axios({
 
 ```ts
 const response = await axios({
-  url: `https://api.portone.io/payments/${PAYMENT_ID_HERE}/billing-key`,
+  url: `https://api.portone.io/payments/${encodeURIComponent(PAYMENT_ID_HERE)}/billing-key`,
   method: "post",
   headers: { Authorization: `PortOne ${PORTONE_API_SECRET}` },
   data: {
@@ -19952,7 +21406,7 @@ const response = await axios({
 
 ## API 빌링키 예약/반복 결제 요청하기
 
-예약 결제를 하기 위해서는 `POST /payments/${PAYMENT_ID_HERE}/schedule` 를 이용하여 결제를 예약합니다.
+예약 결제를 하기 위해서는 `POST /payments/{paymentId}/schedule` 를 이용하여 결제를 예약합니다.
 
 웰컴페이먼츠 기준으로 작성한 예시 코드는 아래와 같습니다.
 
@@ -19962,7 +21416,7 @@ const response = await axios({
 
 ```ts
 const response = await axios({
-  url: `https://api.portone.io/payments/${PAYMENT_ID_HERE}/schedule`,
+  url: `https://api.portone.io/payments/${encodeURIComponent(PAYMENT_ID_HERE)}/schedule`,
   method: "post",
   headers: { Authorization: `PortOne ${PORTONE_API_SECRET}` },
   data: {
@@ -20981,15 +22435,11 @@ Webhook을 활용하면 커스텀 기능이나 다른 애플리케이션과 연�
 
 웹훅을 통해 결제 정보를 통보받을 URL을 설정하는 과정은 다음과 같습니다.
 
-(관련 이미지 첨부)
+- 포트원 관리자 콘솔 내 \[결제 연동] → \[연동 정보] → [결제알림(Webhook) 관리](https://admin.portone.io/integration-v2/manage/webhook) 탭을 선택합니다.
 
-- 포트원 관리자 콘솔 내 \[결제 연동] → \[연동 관리] → **\[결제알림(Webhook) 관리]** 탭을 선택합니다.
+- 탭 상단에서 **\[V2 실연동]** 또는 **\[V2 테스트]** 를 선택합니다. (연동 환경에 따라 웹훅 URL을 각각 다르게 설정할 수 있습니다.)
 
-- \[웹훅 버전] 항목에서 **\[결제모듈 V2]** 를 선택합니다.
-
-- \[설정 모드] 항목에서 \[실연동] 또는 \[테스트]를 선택합니다. (연동 환경에 따라 웹훅 URL을 각각 다르게 설정할 수 있습니다.)
-
-- **Endpoint URL**에 웹훅 데이터를 수신할 URL을 입력합니다.
+- **웹훅 URL**에 웹훅 데이터를 수신할 URL을 입력합니다.
 
 - **Content Type**을 설정합니다. `Content Type`은 `application/json` 또는
   `application/x-www-form-urlencoded` 중 하나로 설정할 수 있습니다.
@@ -21001,7 +22451,7 @@ Webhook을 활용하면 커스텀 기능이나 다른 애플리케이션과 연�
 <div class="hint" data-style="info">
 
 `호출 테스트` 버튼을 클릭하면 저장된 URL로 테스트 웹훅이 발송됩니다. 이를 통해 올바른 URL과 Content-Type을 지정했는지 테스트할 수 있습니다.
-콘솔 내 화면에서 Endpoint URL 변경 후 저장하지 않은 채 호출테스트를 시도하시면 이전에 저장된 주소로 발송되오니 주의하시길 바랍니다.
+콘솔 내 화면에서 웹훅 URL 변경 후 저장하지 않은 채 호출테스트를 시도하시면 이전에 저장된 주소로 발송되오니 주의하시길 바랍니다.
 
 </div>
 
@@ -21052,12 +22502,9 @@ IP 필터가 필요하신 고객사의 경우, 아래의 IP를 필터에 추가�
 
 ### 1. 웹훅 시크릿 발급하기
 
-(관련 이미지 첨부)
-
-- 포트원 관리자 콘솔 내 \[결제 연동] → \[연동 관리] → **\[결제알림(Webhook) 관리]** 탭을 선택합니다.
-- \[웹훅 버전] 항목에서 **\[결제모듈 V2]** 를 선택합니다.
-- \[설정 모드] 항목에서 \[실연동] 또는 \[테스트]를 선택합니다. (연동 환경에 따라 웹훅 시크릿을 각각 발급할 수 있습니다.)
-- 우측 하단의 **\[웹훅 시크릿 발급]** 버튼을 클릭합니다.
+- 포트원 관리자 콘솔 내 \[결제 연동] → \[연동 정보] → [결제알림(Webhook) 관리](https://admin.portone.io/integration-v2/manage/webhook) 탭을 선택합니다.
+- 탭 상단에서 **\[V2 실연동]** 또는 **\[V2 테스트]** 를 선택합니다. (연동 환경에 따라 웹훅 시크릿을 각각 발급할 수 있습니다.)
+- 웹훅 설정 아래의 웹훅 시크릿 영역에서 **\[웹훅 시크릿 발급]** 버튼을 클릭한 뒤, 확인 창에서 \[발급]을 클릭합니다.
 
 ### 2. 시크릿을 이용해 signature 검사하기
 
@@ -21128,53 +22575,6 @@ ni @portone/server-sdk
 </div>
 
 </div>
-
-Node.js의 경우 v20 이상에서 정상 동작하며, v20 미만 버전은 폴리필이 필요합니다.
-
-<details>
-
-<summary>폴리필 방법</summary>
-
-<div class="tabs-container">
-
-<div class="tabs-content" data-title="Node.js v18 이상 v20 미만">
-
-애플리케이션 코드 시작 부분에 아래 코드를 삽입해 주세요.
-
-```javascript title="CommonJS"
-globalThis.crypto = require("node:crypto").webcrypto;
-```
-
-```javascript title="ESM"
-import { webcrypto } from "node:crypto";
-globalThis.crypto = webcrypto;
-```
-
-</div>
-
-<div class="tabs-content" data-title="Node.js v18 미만">
-
-[@whatwg-node/fetch](https://www.npmjs.com/package/@whatwg-node/fetch) 패키지를 의존성에 추가해 주세요.
-
-애플리케이션 코드 시작 부분에 아래 코드를 삽입해 주세요.
-
-```javascript title="CommonJS"
-const { fetch, crypto } = require("@whatwg-node/fetch");
-globalThis.fetch = fetch;
-globalThis.crypto = crypto;
-```
-
-```javascript title="ESM"
-import { crypto, fetch } from "@whatwg-node/fetch";
-globalThis.fetch = fetch;
-globalThis.crypto = crypto;
-```
-
-</div>
-
-</div>
-
-</details>
 
 #### Python
 
@@ -21325,8 +22725,6 @@ Server SDK 사용을 원치 않으시거나 SDK가 지원되지 않는 언어를
 
 - 고객사 서버 코드에서 사용되고 있던 시크릿을 새로 발급한 시크릿으로 교체합니다.
   (시크릿은 기밀 정보이므로 어플리케이션 내에 하드코딩하지 않고 환경 변수로 관리하시는 것을 권장합니다.)
-
-(관련 이미지 첨부)
 
 - 더 이상 기존 시크릿이 고객사 서버에서 사용되지 않는 것을 확인한 후, 콘솔에서 기존 시크릿을 만료시킵니다.
 
@@ -21536,320 +22934,288 @@ ni @portone/browser-sdk
   **상점 아이디**
 
   포트원 계정에 생성된 상점을 식별하는 고유한 값으로 [관리자 콘솔 > 연동 정보](https://admin.portone.io/integration-v2/manage/channel) 우측 상단에서 확인할 수 있습니다.
-
 - channelKey: string
 
   **채널 키**
 
-  [관리자 콘솔 > 연동 정보](https://admin.portone.io/integration-v2/manage/channel)에서 채널 연동 시 생성된 채널 키입니다.
+  포트원에 등록된 결제 채널 중 하나를 지정합니다.
 
+  [관리자 콘솔 > 연동 정보](https://admin.portone.io/integration-v2/manage/channel)에서 채널 연동 후 채널 키를 확인할 수 있습니다.
+
+  채널 키와 채널 그룹 ID 중 하나를 지정해야 합니다.
 - paymentId: string
 
-  **고객사 주문 고유 번호**
+  **결제 ID**
 
-  주문을 식별하는 고유 번호로, 포트원에서 제공하지 않고 직접 입력합니다.
+  고객사에서 결제마다 고유한 ID를 정합니다.
 
-  이미 결제 완료된 `paymentId`로 결제나 가상계좌 발급을 시도하는 경우 실패합니다.
-
+  이미 결제 완료된 `paymentId`로 결제를 요청하는 경우 실패합니다.
   <!-- CONDITIONAL CONTENT pgName=(name) => name === 'toss' START -->
 
-  <div class="hint" data-style="warning">
-
-  토스페이먼츠의 경우 영문 대소문자, 숫자, `-`, `_`만 허용되며, 6자 이상 64자 이하로 입력합니다.
-
-  </div>
+  토스페이먼츠에서는 6\~64자의 영문 대소문자, 숫자, 특수문자 `-`, `_`, `=`를 사용할 수 있습니다.
 
   <!-- CONDITIONAL CONTENT pgName=(name) => name === 'toss' END -->
-
   <!-- CONDITIONAL CONTENT pgName=(name) => name === 'kcp' START -->
 
-  <div class="hint" data-style="warning">
-
-  KCP의 경우 영문 대소문자, 숫자만 허용되며, 40자 이하로 입력합니다.
-
-  </div>
+  KCP에서는 40자 이하의 영문 대소문자, 숫자를 사용할 수 있습니다.
 
   <!-- CONDITIONAL CONTENT pgName=(name) => name === 'kcp' END -->
-
   <!-- CONDITIONAL CONTENT pgName=(name) => name === 'smartro' START -->
 
-  <div class="hint" data-style="warning">
-
-  스마트로의 경우 영문 대소문자, 숫자만 허용되며, 40자 이하로 입력합니다.
-
-  </div>
+  스마트로에서는 40자 이하의 영문 대소문자, 숫자를 사용할 수 있습니다.
 
   <!-- CONDITIONAL CONTENT pgName=(name) => name === 'smartro' END -->
-
   <!-- CONDITIONAL CONTENT pgName=(name) => name === 'kpn' START -->
 
-  <div class="hint" data-style="warning">
-
-  한국결제네트웍스의 경우 영문 대소문자, 숫자만 허용되며, 32자 이하로 입력합니다.
-
-  </div>
+  한국결제네트웍스에서는 32자 이하의 영문 대소문자, 숫자를 사용할 수 있습니다.
 
   <!-- CONDITIONAL CONTENT pgName=(name) => name === 'kpn' END -->
-
   <!-- CONDITIONAL CONTENT pgName=(name) => name === 'inicis' START -->
 
-  <div class="hint" data-style="warning">
-
-  KG이니시스의 경우 ASCII 문자만 허용되며, 40자 이하로 입력합니다.
-
-  </div>
+  KG이니시스에서는 40자 이하의 ASCII 문자를 사용할 수 있습니다.
 
   <!-- CONDITIONAL CONTENT pgName=(name) => name === 'inicis' END -->
+  <!-- CONDITIONAL CONTENT pgName=(name) => name === 'kicc' START -->
 
+  KICC에서는 40자 이하의 영문 대소문자, 숫자, 특수문자 `-`, `_`를 사용할 수 있습니다.
+
+  <!-- CONDITIONAL CONTENT pgName=(name) => name === 'kicc' END -->
+  <!-- CONDITIONAL CONTENT pgName=(name) => name === 'payletter' START -->
+
+  페이레터에서는 50자 이하의 영문 대소문자, 숫자를 사용할 수 있습니다.
+
+  <!-- CONDITIONAL CONTENT pgName=(name) => name === 'payletter' END -->
+  <!-- CONDITIONAL CONTENT pgName=(name) => name === 'galaxia' START -->
+
+  갤럭시아머니트리에서는 최대 64자까지 입력할 수 있습니다.
+
+  <!-- CONDITIONAL CONTENT pgName=(name) => name === 'galaxia' END -->
 - orderName: string
 
   **주문명**
+  <!-- CONDITIONAL CONTENT pgName=(name) => name === 'toss' START -->
 
-  주문명으로 자유롭게 입력합니다.
+  토스페이먼츠에서는 최대 100자까지 입력할 수 있습니다.
 
+  <!-- CONDITIONAL CONTENT pgName=(name) => name === 'toss' END -->
   <!-- CONDITIONAL CONTENT pgName=(name) => name === 'nice' START -->
 
-  <div class="hint" data-style="warning">
-
-  나이스정보통신의 경우 최대 40바이트까지 입력할 수 있으며, 사용 가능한 특수문자는 아래와 같습니다.
+  나이스페이먼츠의 경우 최대 40바이트까지 입력할 수 있으며, 사용 가능한 특수문자는 아래와 같습니다.
 
   - 사용 가능: `_`
   - 사용 불가: `% & | $ - + = [ ]`
   - 사용 가능하나 권장하지 않음: `( )`
 
-  </div>
-
   <!-- CONDITIONAL CONTENT pgName=(name) => name === 'nice' END -->
-
   <!-- CONDITIONAL CONTENT pgName=(name) => name === 'kcp' START -->
 
-  <div class="hint" data-style="warning">
-
-  KCP의 경우 최대 100바이트까지 입력할 수 있습니다.
-
-  </div>
+  NHN KCP에서는 최대 100바이트까지 입력할 수 있습니다.
 
   <!-- CONDITIONAL CONTENT pgName=(name) => name === 'kcp' END -->
-
   <!-- CONDITIONAL CONTENT pgName=(name) => name === 'smartro' START -->
 
-  <div class="hint" data-style="warning">
-
-  스마트로의 경우 최대 40바이트까지 입력할 수 있습니다.
-
-  </div>
+  스마트로에서는 최대 40바이트까지 입력할 수 있습니다.
 
   <!-- CONDITIONAL CONTENT pgName=(name) => name === 'smartro' END -->
-
   <!-- CONDITIONAL CONTENT pgName=(name) => name === 'kpn' START -->
 
-  <div class="hint" data-style="warning">
-
-  한국결제네트웍스의 경우 최대 256바이트까지 입력할 수 있습니다.
-
-  </div>
+  한국결제네트웍스에서는 최대 256바이트까지 입력할 수 있습니다.
 
   <!-- CONDITIONAL CONTENT pgName=(name) => name === 'kpn' END -->
-
   <!-- CONDITIONAL CONTENT pgName=(name) => name === 'inicis' START -->
 
-  <div class="hint" data-style="warning">
-
-  KG이니시스의 경우 최대 40바이트까지 입력할 수 있으며, 40바이트 초과시 37바이트에서 잘리고 "..."가 추가됩니다.
-
-  </div>
+  KG이니시스에서는 최대 40바이트까지 입력할 수 있으며, 40바이트 초과시 37바이트에서 잘리고 "..."가 추가됩니다.
 
   <!-- CONDITIONAL CONTENT pgName=(name) => name === 'inicis' END -->
+  <!-- CONDITIONAL CONTENT pgName=(name) => name === 'welcome' START -->
 
+  웰컴페이먼츠에서는 최대 40바이트까지 입력할 수 있으며, 40바이트 초과시 37바이트에서 잘리고 "..."가 추가됩니다.
+
+  <!-- CONDITIONAL CONTENT pgName=(name) => name === 'welcome' END -->
+  <!-- CONDITIONAL CONTENT pgName=(name) => name === 'ksnet' START -->
+
+  KSNET에서는 EUC-KR 기준 최대 50바이트까지 입력할 수 있습니다.
+
+  <!-- CONDITIONAL CONTENT pgName=(name) => name === 'ksnet' END -->
   <!-- CONDITIONAL CONTENT pgName=(name) => name === 'naver' START -->
 
-  <div class="hint" data-style="warning">
-
-  네이버페이의 경우 `bypass.naverpay.productItems`의 개수에 따라 주문명 뒤에 `외 X개`가 붙으므로,
-  주문명을 `bypass.naverpay.productItems[0].name`으로 입력하는 것이 권장됩니다.
-
-  </div>
+  네이버페이에서는 최대 128자까지 입력할 수 있습니다.
+  `bypass.naverpay.productItems`의 개수에 따라 주문명 뒤에 `외 X개`가 붙으므로,
+  주문명을 `bypass.naverpay.productItems[0].name`과 똑같이 입력하는 것이 권장됩니다.
 
   <!-- CONDITIONAL CONTENT pgName=(name) => name === 'naver' END -->
+  <!-- CONDITIONAL CONTENT pgName=(name) => name === 'kakao' START -->
 
+  카카오페이에서는 최대 100자까지 입력할 수 있습니다.
+
+  <!-- CONDITIONAL CONTENT pgName=(name) => name === 'kakao' END -->
+  <!-- CONDITIONAL CONTENT pgName=(name) => name === 'tosspay' START -->
+
+  토스페이에서는 최대 255자까지 입력할 수 있습니다. 공백으로만 설정할 수 없고, `\`와 `,`를 포함할 수 없습니다.
+
+  <!-- CONDITIONAL CONTENT pgName=(name) => name === 'tosspay' END -->
+  <!-- CONDITIONAL CONTENT pgName=(name) => name === 'hyphen' START -->
+
+  하이픈에서는 최대 1000바이트까지 입력할 수 있습니다.
+
+  <!-- CONDITIONAL CONTENT pgName=(name) => name === 'hyphen' END -->
+  <!-- CONDITIONAL CONTENT pgName=(name) => name === 'mobilians' START -->
+
+  모빌리언스에서 최대 255바이트까지 입력할 수 있습니다.
+  모빌리언스 상품권결제에서 최대 50bytes까지 입력할 수 있습니다.
+
+  <!-- CONDITIONAL CONTENT pgName=(name) => name === 'mobilians' END -->
+  <!-- CONDITIONAL CONTENT pgName=(name) => name === 'kicc' START -->
+
+  KICC에는 50바이트까지만 전달됩니다. 해외 결제의 위챗페이, 알리페이 플러스에서는 영문만 사용하는 것을 권장합니다.
+
+  <!-- CONDITIONAL CONTENT pgName=(name) => name === 'kicc' END -->
+  <!-- CONDITIONAL CONTENT pgName=(name) => name === 'payletter' START -->
+
+  페이레터에서는 최대 100자까지 입력할 수 있습니다. `<`, `>`와 제어 문자는 사용할 수 없습니다.
+
+  <!-- CONDITIONAL CONTENT pgName=(name) => name === 'payletter' END -->
+  <!-- CONDITIONAL CONTENT pgName=(name) => name === 'hecto_global' START -->
+
+  헥토파이낸셜 해외결제에서는 UTF-8 기준 최대 128바이트까지 입력할 수 있습니다.
+
+  <!-- CONDITIONAL CONTENT pgName=(name) => name === 'hecto_global' END -->
+  <!-- CONDITIONAL CONTENT pgName=(name) => name === 'triple_a' START -->
+
+  Triple-A로 전달되지 않으며 포트원 결제 내역 확인 시에만 사용됩니다.
+
+  <!-- CONDITIONAL CONTENT pgName=(name) => name === 'triple_a' END -->
 - totalAmount: number
 
   **결제 금액**
 
-  결제 금액을 정수로 입력합니다.
+  결제 금액을 정수로 나타냅니다.
 
-  - 해외 통화의 경우 통화의 최소 단위를 기준으로 합니다. 예를 들어, USD의 최소 단위는 센트(0.01 USD)이므로, 6 USD의 경우 100배하여 600으로 입력합니다.
+  해외 통화의 경우 통화의 최소 단위(minor unit)를 기준으로 합니다. 예를 들어, USD의 최소 단위는 센트(0.01 USD)이므로, 6 USD의 경우 100배하여 600으로 입력합니다.
 
-  - 통화의 최소 단위는 [ISO 4217](https://www.iso.org/iso-4217-currency-codes.html)에 의해 표준화된 minor unit입니다.
-    - KRW: 1배
-    - USD: 100배
-    - JPY: 1배
-
+  최소 단위는 [ISO 4217](https://www.iso.org/iso-4217-currency-codes.html)에 표준화된 것을 기준으로 합니다.
+  - KRW: 1배
+  - USD: 100배
+  - JPY: 1배
 - currency: string
 
-  **화폐**
+  **결제 통화**
 
-  [ISO 4217](https://www.iso.org/iso-4217-currency-codes.html)에 의해 표준화된 알파벳 통화 코드를 입력합니다.
+  원화 결제 시 `KRW`입니다.
+  <!-- CONDITIONAL CONTENT pgName=(name) => ['toss'].includes(name) START -->
 
-  <!-- CONDITIONAL CONTENT pgName=(name) => name === 'toss' START -->
+  토스페이먼츠는 `KRW`만 지원합니다. 페이팔 결제에서는 `USD`만 지원합니다.
 
-  <div class="hint" data-style="warning">
+  <!-- CONDITIONAL CONTENT pgName=(name) => ['toss'].includes(name) END -->
+  <!-- CONDITIONAL CONTENT pgName=(name) => ['nice'].includes(name) START -->
 
-  토스페이먼츠는 `KRW`만을 지원합니다.
+  나이스페이먼츠는 `KRW`와 `USD`를 지원합니다.
 
-  </div>
+  <!-- CONDITIONAL CONTENT pgName=(name) => ['nice'].includes(name) END -->
+  <!-- CONDITIONAL CONTENT pgName=(name) => ['smartro'].includes(name) START -->
 
-  <!-- CONDITIONAL CONTENT pgName=(name) => name === 'toss' END -->
+  스마트로는 `KRW`와 `USD`를 지원합니다. 상점 아이디의 설정에 따라 결제 통화가 고정되어 `currency`와 일치하지 않을 수 있습니다.
 
-  <!-- CONDITIONAL CONTENT pgName=(name) => name === 'nice' START -->
+  <!-- CONDITIONAL CONTENT pgName=(name) => ['smartro'].includes(name) END -->
+  <!-- CONDITIONAL CONTENT pgName=(name) => ['kpn'].includes(name) START -->
 
-  <div class="hint" data-style="warning">
+  한국결제네트웍스는 `KRW`와 `USD`를 지원합니다.
 
-  나이스정보통신은 `KRW`만을 지원합니다.
+  <!-- CONDITIONAL CONTENT pgName=(name) => ['kpn'].includes(name) END -->
+  <!-- CONDITIONAL CONTENT pgName=(name) => ['ksnet'].includes(name) START -->
 
-  </div>
+  KSNET은 `KRW`와 `USD`를 지원합니다.
 
-  <!-- CONDITIONAL CONTENT pgName=(name) => name === 'nice' END -->
+  <!-- CONDITIONAL CONTENT pgName=(name) => ['ksnet'].includes(name) END -->
+  <!-- CONDITIONAL CONTENT pgName=(name) => ['kcp'].includes(name) START -->
 
-  <!-- CONDITIONAL CONTENT pgName=(name) => name === 'smartro' START -->
+  NHN KCP는 `KRW`와 `USD`를 지원합니다. `USD`는 별도 계약이 필요합니다.
 
-  <div class="hint" data-style="warning">
+  <!-- CONDITIONAL CONTENT pgName=(name) => ['kcp'].includes(name) END -->
+  <!-- CONDITIONAL CONTENT pgName=(name) => ['inicis'].includes(name) START -->
 
-  스마트로는 `KRW`와 `USD`만을 지원합니다. 상점 아이디의 설정에 따라 결제 통화가 고정되어 `currency`와 일치하지 않을 수 있습니다.
+  KG이니시스 카드 결제는 `KRW`와 `USD`를 지원합니다. 그 외 결제수단은 `KRW`만 지원합니다.
 
-  </div>
+  <!-- CONDITIONAL CONTENT pgName=(name) => ['inicis'].includes(name) END -->
+  <!-- CONDITIONAL CONTENT pgName=(name) => ['inicis_jp'].includes(name) START -->
 
-  <!-- CONDITIONAL CONTENT pgName=(name) => name === 'smartro' END -->
+  KG이니시스 일본결제는 `JPY`만 지원합니다.
 
-  <!-- CONDITIONAL CONTENT pgName=(name) => name === 'kpn' START -->
+  <!-- CONDITIONAL CONTENT pgName=(name) => ['inicis_jp'].includes(name) END -->
+  <!-- CONDITIONAL CONTENT pgName=(name) => ['kicc'].includes(name) START -->
 
-  <div class="hint" data-style="warning">
+  KICC 국내 결제는 `KRW`만 지원합니다. 해외 결제는 `KRW`와 `USD`를 지원합니다.
 
-  한국결제네트웍스는 `KRW`와 `USD`만을 지원합니다.
+  <!-- CONDITIONAL CONTENT pgName=(name) => ['kicc'].includes(name) END -->
+  <!-- CONDITIONAL CONTENT pgName=(name) => ['payletter'].includes(name) START -->
 
-  </div>
+  페이레터 국내 결제는 `KRW`만 지원합니다.
 
-  <!-- CONDITIONAL CONTENT pgName=(name) => name === 'kpn' END -->
+  <!-- CONDITIONAL CONTENT pgName=(name) => ['payletter'].includes(name) END -->
+  <!-- CONDITIONAL CONTENT pgName=(name) => ['galaxia'].includes(name) START -->
 
-  <!-- CONDITIONAL CONTENT pgName=(name) => name === 'ksnet' START -->
+  갤럭시아머니트리는 `KRW`만 지원합니다.
 
-  <div class="hint" data-style="warning">
+  <!-- CONDITIONAL CONTENT pgName=(name) => ['galaxia'].includes(name) END -->
+  <!-- CONDITIONAL CONTENT pgName=(name) => ['kakao'].includes(name) START -->
 
-  KSNET은 `KRW`와 `USD`만을 지원합니다.
+  카카오페이는 `KRW`만 지원합니다.
 
-  </div>
+  <!-- CONDITIONAL CONTENT pgName=(name) => ['kakao'].includes(name) END -->
+  <!-- CONDITIONAL CONTENT pgName=(name) => ['naver'].includes(name) START -->
 
-  <!-- CONDITIONAL CONTENT pgName=(name) => name === 'ksnet' END -->
+  네이버페이는 `KRW`만 지원합니다.
 
-  <!-- CONDITIONAL CONTENT pgName=(name) => name === 'kcp' START -->
+  <!-- CONDITIONAL CONTENT pgName=(name) => ['naver'].includes(name) END -->
+  <!-- CONDITIONAL CONTENT pgName=(name) => ['tosspay'].includes(name) START -->
 
-  <div class="hint" data-style="warning">
+  토스페이는 `KRW`만 지원합니다.
 
-  KCP는 `KRW`와 `USD`만을 지원합니다. `USD`의 경우 별도 계약이 필요합니다.
+  <!-- CONDITIONAL CONTENT pgName=(name) => ['tosspay'].includes(name) END -->
+  <!-- CONDITIONAL CONTENT pgName=(name) => ['hecto_global'].includes(name) START -->
 
-  </div>
+  헥토파이낸셜 해외결제에서는 발급받은 상점 아이디에 설정된 통화를 입력합니다.
 
-  <!-- CONDITIONAL CONTENT pgName=(name) => name === 'kcp' END -->
+  <!-- CONDITIONAL CONTENT pgName=(name) => ['hecto_global'].includes(name) END -->
+  <!-- CONDITIONAL CONTENT pgName=(name) => ['triple_a'].includes(name) START -->
 
-  <!-- CONDITIONAL CONTENT pgName=(name) => name === 'inicis' START -->
+  Triple-A에서 사용 가능한 통화 목록은 [Triple-A 공식 문서](https://developers.triple-a.io/docs/triplea-api-doc/8974dfffa9418-presentment-currencies-for-crypto-payments)에서 확인할 수 있습니다.
 
-  <div class="hint" data-style="warning">
-
-  KG이니시스 카드 결제는 `KRW`와 `USD`만을 지원합니다.
-
-  </div>
-
-  <!-- CONDITIONAL CONTENT pgName=(name) => name === 'inicis' END -->
-
-  <!-- CONDITIONAL CONTENT pgName=(name) => name === 'inicis' START -->
-
-  <div class="hint" data-style="warning">
-
-  카드 결제를 제외한 KG이니시스는 `KRW`만을 지원합니다.
-
-  </div>
-
-  <!-- CONDITIONAL CONTENT pgName=(name) => name === 'inicis' END -->
-
-  <!-- CONDITIONAL CONTENT pgName=(name) => name === 'kakao' START -->
-
-  <div class="hint" data-style="warning">
-
-  카카오페이는 `KRW`만을 지원합니다.
-
-  </div>
-
-  <!-- CONDITIONAL CONTENT pgName=(name) => name === 'kakao' END -->
-
-  <!-- CONDITIONAL CONTENT pgName=(name) => name === 'naver' START -->
-
-  <div class="hint" data-style="warning">
-
-  네이버페이는 `KRW`만을 지원합니다.
-
-  </div>
-
-  <!-- CONDITIONAL CONTENT pgName=(name) => name === 'naver' END -->
-
-  <!-- CONDITIONAL CONTENT pgName=(name) => name === 'tosspay' START -->
-
-  <div class="hint" data-style="warning">
-
-  토스페이는 `KRW`만을 지원합니다.
-
-  </div>
-
-  <!-- CONDITIONAL CONTENT pgName=(name) => name === 'tosspay' END -->
-
+  <!-- CONDITIONAL CONTENT pgName=(name) => ['triple_a'].includes(name) END -->
 - payMethod: string
 
-  **결제 수단**
+  **결제수단 구분코드**
 
-  사용할 결제 수단에 맞는 값을 입력합니다.
+  PG사별 지원되는 결제수단이 모두 상이합니다.
 
-  <!-- CONDITIONAL CONTENT pgName=(name) => name === 'eximbay' START -->
+  [각 PG사별 결제 연동 가이드](https://developers.portone.io/opi/ko/integration/pg/v2/readme?v=v2)를 참고하세요
+  <!-- CONDITIONAL CONTENT pgName=(name) => ['toss'].includes(name) START -->
 
-  <div class="hint" data-style="warning">
-
-  엑심베이의 경우 결제수단에 상관없이 `CARD`를 입력해야 하며, 특정 결제수단만을 표시하기 위해서는 `bypass.eximbay_v2`를 사용해야 합니다.
-
-  </div>
-
-  <!-- CONDITIONAL CONTENT pgName=(name) => name === 'eximbay' END -->
-
-  <details>
-
-  <summary>지원 결제 수단 코드</summary>
-
-  <!-- CONDITIONAL CONTENT pgName=(name) => name === 'toss' START -->
+  토스페이먼츠에서 지원하는 결제수단은 아래와 같습니다. 휴대폰 소액결제, 간편결제, 상품권 결제는 별도 계약이 필요합니다.
 
   - 카드: `CARD`
   - 실시간 계좌이체: `TRANSFER`
   - 가상계좌: `VIRTUAL_ACCOUNT`
   - 휴대폰 소액결제: `MOBILE`
-  - 간편결제: `EASY_PAY`
   - 상품권: `GIFT_CERTIFICATE`
+  - 간편결제: `EASY_PAY`
 
-  <div class="hint" data-style="warning">
+  <!-- CONDITIONAL CONTENT pgName=(name) => ['toss'].includes(name) END -->
+  <!-- CONDITIONAL CONTENT pgName=(name) => ['nice', 'inicis', 'kcp', 'welcome', 'galaxia', 'payletter'].includes(name) START -->
 
-  휴대폰 소액결제, 간편결제, 상품권 결제는 별도 계약이 필요합니다.
-
-  </div>
-
-  <!-- CONDITIONAL CONTENT pgName=(name) => name === 'toss' END -->
-
-  <!-- CONDITIONAL CONTENT pgName=(name) => name === 'nice' START -->
+  지원하는 결제수단은 아래와 같습니다.
 
   - 카드: `CARD`
   - 실시간 계좌이체: `TRANSFER`
   - 가상계좌: `VIRTUAL_ACCOUNT`
   - 휴대폰 소액결제: `MOBILE`
-  - 간편결제: `EASY_PAY`
   - 상품권: `GIFT_CERTIFICATE`
+  - 간편결제: `EASY_PAY`
 
-  <!-- CONDITIONAL CONTENT pgName=(name) => name === 'nice' END -->
+  <!-- CONDITIONAL CONTENT pgName=(name) => ['nice', 'inicis', 'kcp', 'welcome', 'galaxia', 'payletter'].includes(name) END -->
+  <!-- CONDITIONAL CONTENT pgName=(name) => ['smartro', 'kpn', 'ksnet'].includes(name) START -->
 
-  <!-- CONDITIONAL CONTENT pgName=(name) => name === 'smartro' START -->
+  지원하는 결제수단은 아래와 같습니다.
 
   - 카드: `CARD`
   - 실시간 계좌이체: `TRANSFER`
@@ -21857,30 +23223,10 @@ ni @portone/browser-sdk
   - 휴대폰 소액결제: `MOBILE`
   - 간편결제: `EASY_PAY`
 
-  <!-- CONDITIONAL CONTENT pgName=(name) => name === 'smartro' END -->
+  <!-- CONDITIONAL CONTENT pgName=(name) => ['smartro', 'kpn', 'ksnet'].includes(name) END -->
+  <!-- CONDITIONAL CONTENT pgName=(name) => ['kicc'].includes(name) START -->
 
-  <!-- CONDITIONAL CONTENT pgName=(name) => name === 'kpn' START -->
-
-  - 카드: `CARD`
-  - 실시간 계좌이체: `TRANSFER`
-  - 가상계좌: `VIRTUAL_ACCOUNT`
-  - 휴대폰 소액결제: `MOBILE`
-  - 간편결제: `EASY_PAY`
-
-  <!-- CONDITIONAL CONTENT pgName=(name) => name === 'kpn' END -->
-
-  <!-- CONDITIONAL CONTENT pgName=(name) => name === 'inicis' START -->
-
-  - 카드: `CARD`
-  - 실시간 계좌이체: `TRANSFER`
-  - 가상계좌: `VIRTUAL_ACCOUNT`
-  - 휴대폰 소액결제: `MOBILE`
-  - 간편결제: `EASY_PAY`
-  - 상품권: `GIFT_CERTIFICATE`
-
-  <!-- CONDITIONAL CONTENT pgName=(name) => name === 'inicis' END -->
-
-  <!-- CONDITIONAL CONTENT pgName=(name) => name === 'ksnet' START -->
+  KICC 국내 결제에서 지원하는 결제수단은 아래와 같습니다.
 
   - 카드: `CARD`
   - 실시간 계좌이체: `TRANSFER`
@@ -21888,222 +23234,163 @@ ni @portone/browser-sdk
   - 휴대폰 소액결제: `MOBILE`
   - 간편결제: `EASY_PAY`
 
-  <!-- CONDITIONAL CONTENT pgName=(name) => name === 'ksnet' END -->
+  <!-- CONDITIONAL CONTENT pgName=(name) => ['kicc'].includes(name) END -->
+  <!-- CONDITIONAL CONTENT pgName=(name) => ['inicis_jp'].includes(name) START -->
 
-  <!-- CONDITIONAL CONTENT pgName=(name) => name === 'kcp' START -->
+  KG이니시스 일본결제에서 지원하는 결제수단은 아래와 같습니다.
 
   - 카드: `CARD`
-  - 실시간 계좌이체: `TRANSFER`
-  - 가상계좌: `VIRTUAL_ACCOUNT`
-  - 휴대폰 소액결제: `MOBILE`
+  - 편의점 결제: `CONVENIENCE_STORE`
   - 간편결제: `EASY_PAY`
-  - 상품권: `GIFT_CERTIFICATE`
 
-  <!-- CONDITIONAL CONTENT pgName=(name) => name === 'kcp' END -->
+  <!-- CONDITIONAL CONTENT pgName=(name) => ['inicis_jp'].includes(name) END -->
+  <!-- CONDITIONAL CONTENT pgName=(name) => ['hecto_global'].includes(name) START -->
 
+  헥토파이낸셜 해외결제에서 지원하는 결제수단은 아래와 같습니다.
+
+  - 카드: `CARD`
+  - 간편결제: `EASY_PAY`
+
+  <!-- CONDITIONAL CONTENT pgName=(name) => ['hecto_global'].includes(name) END -->
   <!-- CONDITIONAL CONTENT pgName=(name) => ['kakao', 'naver', 'tosspay'].includes(name) START -->
 
-  - 간편결제: `EASY_PAY`
+  간편결제(`EASY_PAY`)만 지원합니다.
 
   <!-- CONDITIONAL CONTENT pgName=(name) => ['kakao', 'naver', 'tosspay'].includes(name) END -->
+  <!-- CONDITIONAL CONTENT pgName=(name) => ['eximbay'].includes(name) START -->
 
-  <!-- CONDITIONAL CONTENT pgName=(name) => name === 'eximbay' START -->
+  엑심베이에서는 결제수단과 관계없이 `CARD`를 입력합니다. 결제창에는 MID에 설정된 결제수단이 표시되며, 특정 결제수단만 표시하려면 `bypass.eximbay_v2`를 사용합니다.
 
-  - `CARD`
-
-  <!-- CONDITIONAL CONTENT pgName=(name) => name === 'eximbay' END -->
-
-  </details>
+  <!-- CONDITIONAL CONTENT pgName=(name) => ['eximbay'].includes(name) END -->
 
 <!-- CONDITIONAL CONTENT pgName=(name) => name === 'eximbay' START -->
 
 - card?: object
 
-  **카드 결제 추가 정보**
-
-  `payMethod`가 `CARD`인 경우 카드 결제와 관련한 추가 정보를 입력할 수 있습니다.
+  **카드 결제 설정**
 
   - cardCompany?: string
 
-    **단독 노출 카드사**
+    **카드사 다이렉트 호출 시 필요한 카드사 식별 값**
 
-    구매자가 카드사를 선택하지 않고 입력한 카드사 화면으로 바로 이동하도록 합니다.
+    구매자가 카드사를 선택하지 않고 지정한 카드사의 결제창으로 바로 이동합니다.
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['toss', 'nice', 'smartro', 'kpn', 'inicis', 'ksnet', 'kicc'].includes(name) START -->
 
-    <!-- CONDITIONAL CONTENT pgName=(name) => name === 'toss' START -->
+    지원하는 카드사는 아래와 같습니다.
 
-    <div class="hint" data-style="warning">
+    - `KOREA_DEVELOPMENT_BANK` (KDB산업은행 카드)
+    - `KFCC` (새마을금고 카드)
+    - `SHINHYUP` (신협 카드)
+    - `EPOST` (우체국 카드)
+    - `SAVINGS_BANK_KOREA` (저축은행 카드)
+    - `KAKAO_BANK` (카카오뱅크 카드)
+    - `WOORI_CARD` (우리카드)
+    - `BC_CARD` (BC카드)
+    - `GWANGJU_CARD` (광주카드)
+    - `SAMSUNG_CARD` (삼성카드)
+    - `SHINHAN_CARD` (신한카드)
+    - `HYUNDAI_CARD` (현대카드)
+    - `LOTTE_CARD` (롯데카드)
+    - `SUHYUP_CARD` (수협카드)
+    - `CITI_CARD` (씨티카드)
+    - `NH_CARD` (NH농협카드)
+    - `JEONBUK_CARD` (전북카드)
+    - `JEJU_CARD` (제주카드)
+    - `HANA_CARD` (하나카드)
+    - `KOOKMIN_CARD` (국민카드)
+    - `K_BANK` (케이뱅크 카드)
+    - `TOSS_BANK` (토스뱅크 카드)
 
-    토스페이먼츠의 경우 카드사 단독 노출과 동시에 할부를 설정하려면 `card.installment.monthOption.fixedMonth`를 반드시 전달해야 하며, 그렇지 않을 경우 일시불로 결제됩니다.
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['toss', 'nice', 'smartro', 'kpn', 'inicis', 'ksnet', 'kicc'].includes(name) END -->
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['kcp'].includes(name) START -->
 
-    </div>
+    NHN KCP에서 지원하는 카드사는 아래와 같습니다.
 
-    <!-- CONDITIONAL CONTENT pgName=(name) => name === 'toss' END -->
+    - `KOREA_DEVELOPMENT_BANK` (KDB산업은행 카드)
+    - `KFCC` (새마을금고 카드)
+    - `SHINHYUP` (신협 카드)
+    - `EPOST` (우체국 카드)
+    - `SAVINGS_BANK_KOREA` (저축은행 카드)
+    - `KAKAO_BANK` (카카오뱅크 카드)
+    - `WOORI_CARD` (우리카드)
+    - `BC_CARD` (BC카드)
+    - `GWANGJU_CARD` (광주카드)
+    - `SAMSUNG_CARD` (삼성카드)
+    - `SHINHAN_CARD` (신한카드)
+    - `HYUNDAI_CARD` (현대카드)
+    - `LOTTE_CARD` (롯데카드)
+    - `SUHYUP_CARD` (수협카드)
+    - `CITI_CARD` (씨티카드)
+    - `NH_CARD` (NH농협카드)
+    - `JEJU_CARD` (제주카드)
+    - `HANA_CARD` (하나카드)
+    - `KOOKMIN_CARD` (국민카드)
+    - `K_BANK` (케이뱅크 카드)
+    - `TOSS_BANK` (토스뱅크 카드)
 
-    <!-- CONDITIONAL CONTENT pgName=(name) => name === 'nice' START -->
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['kcp'].includes(name) END -->
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['toss'].includes(name) START -->
 
-    <div class="hint" data-style="warning">
+    토스페이먼츠에서 카드사 단독 노출과 함께 할부를 설정하려면 `card.installment.monthOption.fixedMonth`를 반드시 전달해야 합니다. 전달하지 않으면 일시불로 결제됩니다.
 
-    나이스정보통신의 경우 카드사 단독 노출 시 `card.installment.monthOption.fixedMonth`를 필수로 지정해야 합니다.
-    결제 금액이 할부 지원 금액 미만인 경우 할부 개월 수를 `0`으로 전달해야 합니다.
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['toss'].includes(name) END -->
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['nice'].includes(name) START -->
 
-    </div>
+    나이스페이먼츠에서 카드사 단독 노출 시 `card.installment.monthOption.fixedMonth`를 반드시 지정해야 합니다. 결제 금액이 할부 지원 금액 미만이면 할부 개월 수를 `0`으로 전달합니다.
 
-    <!-- CONDITIONAL CONTENT pgName=(name) => name === 'nice' END -->
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['nice'].includes(name) END -->
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['smartro'].includes(name) START -->
 
-    <!-- CONDITIONAL CONTENT pgName=(name) => name === 'smartro' START -->
+    스마트로에서 전북카드, 카카오뱅크 카드는 Windows에서만 단독 노출할 수 있습니다.
 
-    <div class="hint" data-style="warning">
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['smartro'].includes(name) END -->
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['kcp'].includes(name) START -->
 
-    스마트로의 경우 전북카드, 카카오뱅크 카드는 Windows에서만 단독 노출이 가능합니다.
+    NHN KCP에서 카드사 단독 노출 시 `bypass.kcp_v2.site_name`을 지정해야 할 수 있습니다. 자세한 사항은 해당 파라미터 설명을 참고해 주세요.
 
-    </div>
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['kcp'].includes(name) END -->
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['kpn'].includes(name) START -->
 
-    <!-- CONDITIONAL CONTENT pgName=(name) => name === 'smartro' END -->
-
-    <!-- CONDITIONAL CONTENT pgName=(name) => name === 'kcp' START -->
-
-    <div class="hint" data-style="warning">
-
-    KCP의 경우 카드사 단독 노출 시 `bypass.kcp_v2.site_name`을 필수로 지정해야 할 수 있습니다.
-    자세한 사항은 해당 파라미터 설명을 참조해 주세요.
-
-    </div>
-
-    <!-- CONDITIONAL CONTENT pgName=(name) => name === 'kcp' END -->
-
-    <!-- CONDITIONAL CONTENT pgName=(name) => name === 'kpn' START -->
-
-    <div class="hint" data-style="warning">
-
-    한국결제네트웍스의 경우 카드사 단독 노출 시에 아래 3가지 약관 동의 절차가 고객사 페이지 내에 있어야 합니다.
+    한국결제네트웍스에서 카드사 단독 노출 시 아래 3가지 약관 동의 절차가 고객사 페이지에 있어야 합니다. 영어 약관이 필요하면 URL 뒤에 `&langType=ENG`를 추가합니다.
 
     - `https://www.firstpay.co.kr/jsp/common/agreementPopup.jsp?type=1` (전자금융거래 이용약관)
     - `https://www.firstpay.co.kr/jsp/common/agreementPopup.jsp?type=3` (개인정보 수집 및 이용처리 동의)
     - `https://www.firstpay.co.kr/jsp/common/agreementPopup.jsp?type=4` (개인정보 제3자 제공 동의)
 
-    영어 약관이 필요한 경우 URL 뒤에 `&langType=ENG`을 추가하여 사용할 수 있습니다.
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['kpn'].includes(name) END -->
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['inicis'].includes(name) START -->
 
-    </div>
+    KG이니시스에서 카드사 단독 노출을 사용하려면 별도 계약이 필요합니다.
 
-    <!-- CONDITIONAL CONTENT pgName=(name) => name === 'kpn' END -->
-
-    <!-- CONDITIONAL CONTENT pgName=(name) => name === 'inicis' START -->
-
-    <div class="hint" data-style="warning">
-
-    KG이니시스의 경우 카드사 단독 노출 시 별도 계약이 필요합니다.
-
-    </div>
-
-    <!-- CONDITIONAL CONTENT pgName=(name) => name === 'inicis' END -->
-
-    <details>
-
-    <summary>지원 카드사 코드 목록</summary>
-
-    <!-- CONDITIONAL CONTENT pgName=(name) => name === 'toss' START -->
-
-    - `KOREA_DEVELOPMENT_BANK` (KDB산업은행 카드)
-    - `KFCC` (새마을금고 카드)
-    - `SHINHYUP` (신협 카드)
-    - `EPOST`(우체국 카드)
-    - `SAVINGS_BANK_KOREA` (저축은행 카드)
-    - `KAKAO_BANK` (카카오뱅크 카드)
-    - `WOORI_CARD` (우리카드)
-    - `BC_CARD` (BC카드)
-    - `GWANGJU_CARD` (광주카드)
-    - `SAMSUNG_CARD` (삼성카드)
-    - `SHINHAN_CARD` (신한카드)
-    - `HYUNDAI_CARD` (현대카드)
-    - `LOTTE_CARD` (롯데카드)
-    - `SUHYUP_CARD` (수협카드)
-    - `CITI_CARD` (씨티카드)
-    - `NH_CARD` (NH농협카드)
-    - `JEONBUK_CARD` (전북카드)
-    - `JEJU_CARD` (제주카드)
-    - `HANA_CARD` (하나카드)
-    - `KOOKMIN_CARD` (국민카드)
-    - `K_BANK` (케이뱅크 카드)
-    - `TOSS_BANK` (토스뱅크 카드)
-
-    <!-- CONDITIONAL CONTENT pgName=(name) => name === 'toss' END -->
-
-    <!-- CONDITIONAL CONTENT pgName=(name) => ['nice', 'smartro', 'kpn', 'inicis', 'ksnet'].includes(name) START -->
-
-    - `KOREA_DEVELOPMENT_BANK` (KDB산업은행 카드)
-    - `KFCC` (새마을금고 카드)
-    - `SHINHYUP` (신협 카드)
-    - `EPOST` (우체국 카드)
-    - `SAVINGS_BANK_KOREA` (저축은행 카드)
-    - `KAKAO_BANK` (카카오뱅크 카드)
-    - `WOORI_CARD` (우리카드)
-    - `BC_CARD` (BC카드)
-    - `GWANGJU_CARD` (광주카드)
-    - `SAMSUNG_CARD` (삼성카드)
-    - `SHINHAN_CARD` (신한카드)
-    - `HYUNDAI_CARD` (현대카드)
-    - `LOTTE_CARD` (롯데카드)
-    - `SUHYUP_CARD` (수협카드)
-    - `CITI_CARD` (씨티카드)
-    - `NH_CARD` (NH농협카드)
-    - `JEONBUK_CARD` (전북카드)
-    - `JEJU_CARD` (제주카드)
-    - `HANA_CARD` (하나카드)
-    - `KOOKMIN_CARD` (국민카드)
-    - `K_BANK` (케이뱅크 카드)
-    - `TOSS_BANK` (토스뱅크 카드)
-
-    <!-- CONDITIONAL CONTENT pgName=(name) => ['nice', 'smartro', 'kpn', 'inicis', 'ksnet'].includes(name) END -->
-
-    <!-- CONDITIONAL CONTENT pgName=(name) => name === 'kcp' START -->
-
-    - `KOREA_DEVELOPMENT_BANK` (KDB산업은행 카드)
-    - `KFCC` (새마을금고 카드)
-    - `SHINHYUP` (신협 카드)
-    - `EPOST` (우체국 카드)
-    - `SAVINGS_BANK_KOREA` (저축은행 카드)
-    - `KAKAO_BANK` (카카오뱅크 카드)
-    - `WOORI_CARD` (우리카드)
-    - `BC_CARD` (BC카드)
-    - `GWANGJU_CARD` (광주카드)
-    - `SAMSUNG_CARD` (삼성카드)
-    - `SHINHAN_CARD` (신한카드)
-    - `HYUNDAI_CARD` (현대카드)
-    - `LOTTE_CARD` (롯데카드)
-    - `SUHYUP_CARD` (수협카드)
-    - `CITI_CARD` (씨티카드)
-    - `NH_CARD` (NH농협카드)
-    - `JEJU_CARD` (제주카드)
-    - `HANA_CARD` (하나카드)
-    - `KOOKMIN_CARD` (국민카드)
-    - `K_BANK` (케이뱅크 카드)
-    - `TOSS_BANK` (토스뱅크 카드)
-
-    <!-- CONDITIONAL CONTENT pgName=(name) => name === 'kcp' END -->
-
-    </details>
-
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['inicis'].includes(name) END -->
   - availableCards?: string\[]
 
-    **카드사 일부 노출**
+    **일부 카드사만 노출 설정**
 
-    지정한 일부 카드사만을 목록에 노출할 수 있습니다. 상단의 카드사 식별 값 항목을 참고해주세요.
+    일부 카드사만을 선택 가능하게 하고 싶은 경우 사용하는 옵션입니다.
+
+    입력할 수 있는 카드사 코드는 `cardCompany`와 같습니다.
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['kicc'].includes(name) START -->
+
+    KICC에서는 `cardCompany`를 입력하면 `availableCards`는 무시되고 지정한 카드사만 사용됩니다.
+
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['kicc'].includes(name) END -->
 
   <!-- CONDITIONAL CONTENT pgName=(name) => !['kcp', 'kpn', 'inicis'].includes(name) START -->
 
   - useFreeInterestFromMall?: boolean
 
-    **상점 분담 무이자 활성화 여부**
+    **상점분담 무이자 활성화 여부**
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['toss'].includes(name) START -->
 
-    <!-- CONDITIONAL CONTENT pgName=(name) => name === 'toss' START -->
+    토스페이먼츠에서 상점 분담 무이자 할부를 이용하려면 별도 계약이 필요합니다.
 
-    <div class="hint" data-style="warning">
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['toss'].includes(name) END -->
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['payletter'].includes(name) START -->
 
-    토스페이먼츠의 경우 상점 분담 무이자 할부 이용 시 별도 계약이 필요합니다.
+    페이레터에서는 `true`로 입력하면 페이레터에 설정된 상점 분담 무이자 할부 개월이 결제창에 표시됩니다. 페이레터와 상점 분담 무이자 계약이 필요합니다.
 
-    </div>
-
-    <!-- CONDITIONAL CONTENT pgName=(name) => name === 'toss' END -->
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['payletter'].includes(name) END -->
 
   <!-- CONDITIONAL CONTENT pgName=(name) => !['kcp', 'kpn', 'inicis'].includes(name) END -->
 
@@ -22111,7 +23398,7 @@ ni @portone/browser-sdk
 
   - useInstallment?: boolean
 
-    **할부 사용 여부**
+    할부 사용 가능 여부
 
   <!-- CONDITIONAL CONTENT pgName=(name) => !['kcp', 'inicis'].includes(name) END -->
 
@@ -22119,68 +23406,106 @@ ni @portone/browser-sdk
 
     **할부 설정**
 
-    <!-- CONDITIONAL CONTENT pgName=(name) => name === 'toss' START -->
+    신용카드 결제 시 할부 관련 설정을 제어합니다.
 
-    <div class="hint" data-style="warning">
+    **사용 예시**
 
-    토스페이먼츠의 경우 신용카드 할부 이용 시 별도 계약이 필요합니다.
+    **3개월 고정 할부**
 
-    </div>
+    ```typescript
+    installment: {
+      monthOption: {
+        fixedMonth: 3
+      }
+    }
+    ```
 
-    <!-- CONDITIONAL CONTENT pgName=(name) => name === 'toss' END -->
+    **2\~6개월 할부 선택**
 
-    <!-- CONDITIONAL CONTENT pgName=(name) => name === 'smartro' START -->
+    ```typescript
+    installment: {
+      monthOption: {
+        availableMonthList: [2, 3, 4, 5, 6]
+      }
+    }
+    ```
 
-    <div class="hint" data-style="warning">
+    **무이자 할부 설정 (삼성카드 2,3개월)**
 
-    스마트로의 경우 신용카드 할부 이용 시 별도 계약이 필요합니다.
+    ```typescript
+    installment: {
+      freeInstallmentPlans: [{
+        cardCompany: 'SAMSUNG_CARD',
+        months: [2, 3]
+      }]
+    }
+    ```
 
-    </div>
+    **주의사항**
 
-    <!-- CONDITIONAL CONTENT pgName=(name) => name === 'smartro' END -->
+    - 일반적으로 5만원 이상부터 할부가 가능합니다
+    - 1개월 할부는 일시불과 동일하게 처리됩니다
+    - 카드 다이렉트 호출 시 고정 할부만 가능한 PG사가 있습니다
+    - 무이자 할부는 가맹점이 수수료를 부담하는 방식입니다
+
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['toss', 'smartro'].includes(name) START -->
+
+    토스페이먼츠, 스마트로에서 신용카드 할부를 이용하려면 별도 계약이 필요합니다.
+
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['toss', 'smartro'].includes(name) END -->
 
     - freeInstallmentPlans?: object\[]
 
       **무이자 할부 설정**
 
-      고객사가 부담하는 무이자 할부 설정입니다.
+      상점 부담 무이자 할부를 이용하려면 PG사와 사전 협의가 필요합니다.
+      요청에 상점 부담 무이자 필드를 직접 설정해야 하는지 PG사에 확인해 주세요.
 
-      <!-- CONDITIONAL CONTENT pgName=(name) => name === 'smartro' START -->
+      <!-- CONDITIONAL CONTENT pgName=(name) => ['toss'].includes(name) START -->
 
-      <div class="hint" data-style="warning">
+      토스페이먼츠에서 무이자 할부를 지원합니다.
 
-      스마트로의 경우 상점 부담 무이자 할부 이용 시 별도 계약이 필요합니다.
+      <!-- CONDITIONAL CONTENT pgName=(name) => ['toss'].includes(name) END -->
 
-      </div>
+      <!-- CONDITIONAL CONTENT pgName=(name) => ['nice'].includes(name) START -->
 
-      <!-- CONDITIONAL CONTENT pgName=(name) => name === 'smartro' END -->
+      나이스페이먼츠에서 무이자 할부를 지원합니다.
 
-      <!-- CONDITIONAL CONTENT pgName=(name) => name === 'kpn' START -->
+      <!-- CONDITIONAL CONTENT pgName=(name) => ['nice'].includes(name) END -->
 
-      <div class="hint" data-style="warning">
+      <!-- CONDITIONAL CONTENT pgName=(name) => ['inicis'].includes(name) START -->
 
-      한국결제네트웍스의 경우 상점 부담 무이자 할부 이용 시 별도 계약이 필요합니다.
+      KG이니시스에서 무이자 할부를 지원합니다.
 
-      </div>
+      <!-- CONDITIONAL CONTENT pgName=(name) => ['inicis'].includes(name) END -->
 
-      <!-- CONDITIONAL CONTENT pgName=(name) => name === 'kpn' END -->
+      <!-- CONDITIONAL CONTENT pgName=(name) => ['kcp'].includes(name) START -->
 
-      <!-- CONDITIONAL CONTENT pgName=(name) => name === 'inicis' START -->
+      NHN KCP에서 무이자 할부를 지원합니다.
 
-      <div class="hint" data-style="warning">
+      <!-- CONDITIONAL CONTENT pgName=(name) => ['kcp'].includes(name) END -->
 
-      KG이니시스의 경우 상점 부담 무이자 할부 이용 시 별도 계약이 필요합니다.
+      <!-- CONDITIONAL CONTENT pgName=(name) => ['ksnet'].includes(name) START -->
 
-      </div>
+      KSNET에서 무이자 할부를 지원합니다.
 
-      <!-- CONDITIONAL CONTENT pgName=(name) => name === 'inicis' END -->
+      <!-- CONDITIONAL CONTENT pgName=(name) => ['ksnet'].includes(name) END -->
+
+      <!-- CONDITIONAL CONTENT pgName=(name) => ['welcome'].includes(name) START -->
+
+      웰컴페이먼츠에서 무이자 할부를 지원합니다.
+
+      <!-- CONDITIONAL CONTENT pgName=(name) => ['welcome'].includes(name) END -->
+
+      <!-- CONDITIONAL CONTENT pgName=(name) => ['smartro', 'kpn', 'inicis'].includes(name) START -->
+
+      스마트로, 한국결제네트웍스, KG이니시스에서 상점 부담 무이자 할부를 이용하려면 별도 계약이 필요합니다.
+
+      <!-- CONDITIONAL CONTENT pgName=(name) => ['smartro', 'kpn', 'inicis'].includes(name) END -->
 
       - cardCompany: string
 
-        **무이자 할부를 제공하는 카드사 식별 값**
-
-        상단의 카드사 식별 값 항목을 참고해주세요.
-
+        **무이자 할부를 제공하는 카드사**
       - months: number\[]
 
         **무이자 할부를 제공하는 개월 수**
@@ -22189,35 +23514,95 @@ ni @portone/browser-sdk
 
       **할부 개월 수 설정**
 
-      할부 결제 시 할부 개월 수를 설정할 수 있습니다.
+      `fixedMonth`와 `availableMonthList` 중 하나만 입력합니다.
 
-      <!-- CONDITIONAL CONTENT pgName=(name) => name !== 'kcp' START -->
+      <!-- CONDITIONAL CONTENT pgName=(name) => ['toss'].includes(name) START -->
 
-      `fixedMonth`와 `availableMonthList` 중 하나만 제공해주세요.
+      토스페이먼츠는 `fixedMonth`와 `availableMonthList`를 지원합니다. 일시불(`0`)과 2개월부터 12개월까지의 할부를 설정할 수 있습니다. `availableMonthList`를 사용하면 배열의 최댓값이 고객이 선택할 수 있는 최대 할부 개월 수가 됩니다.
 
-      <!-- CONDITIONAL CONTENT pgName=(name) => name !== 'kcp' END -->
+      <!-- CONDITIONAL CONTENT pgName=(name) => ['toss'].includes(name) END -->
+
+      <!-- CONDITIONAL CONTENT pgName=(name) => ['nice'].includes(name) START -->
+
+      나이스페이먼츠에서 고정 할부 및 할부 선택을 지원합니다.
+
+      <!-- CONDITIONAL CONTENT pgName=(name) => ['nice'].includes(name) END -->
+
+      <!-- CONDITIONAL CONTENT pgName=(name) => ['inicis'].includes(name) START -->
+
+      KG이니시스에서 고정 할부 및 할부 선택을 지원합니다.
+
+      <!-- CONDITIONAL CONTENT pgName=(name) => ['inicis'].includes(name) END -->
+
+      <!-- CONDITIONAL CONTENT pgName=(name) => ['kcp'].includes(name) START -->
+
+      NHN KCP에서 고정 할부 및 할부 선택을 지원합니다.
+
+      <!-- CONDITIONAL CONTENT pgName=(name) => ['kcp'].includes(name) END -->
+
+      <!-- CONDITIONAL CONTENT pgName=(name) => ['smartro'].includes(name) START -->
+
+      스마트로에서 고정 할부만 지원합니다.
+
+      <!-- CONDITIONAL CONTENT pgName=(name) => ['smartro'].includes(name) END -->
+
+      <!-- CONDITIONAL CONTENT pgName=(name) => ['ksnet'].includes(name) START -->
+
+      KSNET에서 고정 할부 및 할부 선택을 지원합니다.
+
+      <!-- CONDITIONAL CONTENT pgName=(name) => ['ksnet'].includes(name) END -->
+
+      <!-- CONDITIONAL CONTENT pgName=(name) => ['welcome'].includes(name) START -->
+
+      웰컴페이먼츠에서 고정 할부 및 할부 선택을 지원합니다.
+
+      <!-- CONDITIONAL CONTENT pgName=(name) => ['welcome'].includes(name) END -->
+
+      <!-- CONDITIONAL CONTENT pgName=(name) => ['kpn'].includes(name) START -->
+
+      KPN에서 고정 할부만 지원합니다.
+
+      <!-- CONDITIONAL CONTENT pgName=(name) => ['kpn'].includes(name) END -->
+
+      <!-- CONDITIONAL CONTENT pgName=(name) => ['toss_brandpay'].includes(name) START -->
+
+      토스 브랜드페이에서 고정 할부만 지원합니다. `availableMonthList`에 2개 이상의 값이 있으면 오류가 발생합니다.
+
+      <!-- CONDITIONAL CONTENT pgName=(name) => ['toss_brandpay'].includes(name) END -->
+
+      <!-- CONDITIONAL CONTENT pgName=(name) => ['ksnet'].includes(name) START -->
+
+      KSNET 간편결제에서는 네이버페이, 카카오페이, L페이만 할부 개월 수를 설정할 수 있습니다.
+
+      <!-- CONDITIONAL CONTENT pgName=(name) => ['ksnet'].includes(name) END -->
 
       - fixedMonth: number
 
-        **구매자가 선택할 수 없도록 고정된 할부 개월 수**
+        **구매자가 선택할 수 없도록 고정된 할부 개월수**
 
         구매자가 할부 개월 수를 선택할 수 있도록 하려면 `availableMonthList`를 사용해주세요.
 
-        <!-- CONDITIONAL CONTENT pgName=(name) => name === 'toss' START -->
+        일시불은 `0`으로 설정합니다.
+        <!-- CONDITIONAL CONTENT pgName=(name) => ['toss'].includes(name) START -->
 
-        <div class="hint" data-style="warning">
+        토스페이먼츠에서는 현대카드는 1만원, 그 외 카드는 5만원 이상 결제에만 적용됩니다.
 
-        토스페이먼츠의 경우 현대카드는 1만원, 그 외는 5만원 이상 결제에 대해서만 적용됩니다.
+        <!-- CONDITIONAL CONTENT pgName=(name) => ['toss'].includes(name) END -->
+        <!-- CONDITIONAL CONTENT pgName=(name) => ['kakao'].includes(name) START -->
 
-        </div>
+        카카오페이에서는 결제 금액이 5만원 미만이어도 이 값이 있으면 체크카드로 결제할 수 없습니다.
 
-        <!-- CONDITIONAL CONTENT pgName=(name) => name === 'toss' END -->
+        <!-- CONDITIONAL CONTENT pgName=(name) => ['kakao'].includes(name) END -->
 
       <!-- CONDITIONAL CONTENT pgName=(name) => !['kcp', 'smartro', 'inicis'].includes(name) START -->
 
       - availableMonthList: number\[]
 
-        **구매자가 선택할 수 있는 할부 개월 수 목록**
+        **구매자가 선택할 수 있는 할부 개월수 리스트**
+
+        구매자가 할부 개월 수를 선택할 수 없도록 하려면 `fixedMonth`를 사용해주세요.
+
+        목록에 `0`을 포함하면 일시불도 선택할 수 있습니다. 예를 들어 `[0, 2, 3, 4, 5, 6]`이면 일시불과 2\~6개월 할부를 선택할 수 있습니다.
 
       <!-- CONDITIONAL CONTENT pgName=(name) => !['kcp', 'smartro', 'inicis'].includes(name) END -->
 
@@ -22225,37 +23610,22 @@ ni @portone/browser-sdk
 
   - useCardPoint?: boolean
 
-    **카드사 포인트 사용 여부**
-
+    **카드 포인트 사용 설정**
     <!-- CONDITIONAL CONTENT pgName=(name) => name === 'toss' START -->
 
-    <div class="hint" data-style="warning">
-
-    토스페이먼츠의 경우 카드사 포인트 사용 시 별도 계약이 필요합니다.
-
-    </div>
+    토스페이먼츠에서 카드 포인트 사용을 제어합니다. `true`로 설정하면 카드 포인트 사용이 체크된 상태로 결제창이 열리고, `false`로 설정하거나 값을 지정하지 않으면 구매자가 직접 카드 포인트 사용 여부를 선택할 수 있습니다. 별도 계약이 필요합니다.
 
     <!-- CONDITIONAL CONTENT pgName=(name) => name === 'toss' END -->
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['nice', 'inicis'].includes(name) START -->
 
-    <!-- CONDITIONAL CONTENT pgName=(name) => name === 'nice' START -->
+    나이스페이먼츠, KG이니시스에서 카드사 포인트를 사용하려면 별도 계약이 필요합니다.
 
-    <div class="hint" data-style="warning">
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['nice', 'inicis'].includes(name) END -->
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['kicc'].includes(name) START -->
 
-    나이스정보통신의 경우 카드사 포인트 사용 시 별도 계약이 필요합니다.
+    KICC에서는 `true`로 설정하면 결제창에서 카드사 포인트 사용 여부를 선택할 수 있습니다.
 
-    </div>
-
-    <!-- CONDITIONAL CONTENT pgName=(name) => name === 'nice' END -->
-
-    <!-- CONDITIONAL CONTENT pgName=(name) => name === 'inicis' START -->
-
-    <div class="hint" data-style="warning">
-
-    KG이니시스의 경우 카드사 포인트 사용 시 별도 계약이 필요합니다.
-
-    </div>
-
-    <!-- CONDITIONAL CONTENT pgName=(name) => name === 'inicis' END -->
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['kicc'].includes(name) END -->
 
   <!-- CONDITIONAL CONTENT pgName=(name) => !['kcp', 'smartro'].includes(name) END -->
 
@@ -22264,16 +23634,16 @@ ni @portone/browser-sdk
   - useAppCardOnly?: boolean
 
     **앱 카드만 허용할지 여부**
-
     <!-- CONDITIONAL CONTENT pgName=(name) => name === 'toss' START -->
 
-    <div class="hint" data-style="warning">
-
-    토스페이먼츠의 경우 씨티카드는 적용이 불가능합니다.
-
-    </div>
+    토스페이먼츠에서 특정 카드사(국민, 농협, 롯데, 삼성, 신한, 우리, 현대)의 앱카드 결제만 사용할지 여부를 설정합니다.
 
     <!-- CONDITIONAL CONTENT pgName=(name) => name === 'toss' END -->
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['toss'].includes(name) START -->
+
+    토스페이먼츠에서 씨티카드에는 적용되지 않습니다.
+
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['toss'].includes(name) END -->
 
   <!-- CONDITIONAL CONTENT pgName=(name) => !['kpn', 'inicis'].includes(name) END -->
 
@@ -22283,29 +23653,45 @@ ni @portone/browser-sdk
 
 - virtualAccount?: object
 
-  **가상계좌 발급 추가 정보**
+  **가상계좌 결제 설정**
 
-  `payMethod`가 `VIRTUAL_ACCOUNT`인 경우 가상계좌와 관련한 추가 정보를 입력할 수 있습니다.
+  `payMethod`가 `VIRTUAL_ACCOUNT`일 때 사용합니다.
 
   <!-- CONDITIONAL CONTENT pgName=(name) => name !== 'kcp' START -->
 
   - cashReceiptType?: string
 
-    **결제창에서 발급 가능한 현금영수증 발급 유형**
+    **현금영수증 유형**
 
-    - `PERSONAL` (소득공제용)
-    - `CORPORATE` (지출증빙용)
-    - `ANONYMOUS` (미발행(국세청번호 자동발급))
+    토스페이먼츠, KG이니시스, 스마트로, 웰컴페이먼츠, 한국결제네트웍스에서 지원합니다. 동작은 PG에 따라 다릅니다.
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['toss'].includes(name) START -->
 
-    <!-- CONDITIONAL CONTENT pgName=(name) => name === 'smartro' START -->
+    토스페이먼츠에서는 기본값으로 사용되고 UI에서 변경 가능합니다. 단, `ANONYMOUS`의 경우는 현금영수증 설정이 표시되지 않습니다.
 
-    <div class="hint" data-style="warning">
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['toss'].includes(name) END -->
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['inicis', 'welcome'].includes(name) START -->
 
-    스마트로의 경우 `cashReceiptType`과 `bankCode`를 같이 사용해야 합니다.
+    KG이니시스, 웰컴페이먼츠에서는 `ANONYMOUS`인 경우 현금영수증 설정이 표시되지 않습니다. 이외의 값은 무시됩니다.
 
-    </div>
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['inicis', 'welcome'].includes(name) END -->
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['smartro'].includes(name) START -->
 
-    <!-- CONDITIONAL CONTENT pgName=(name) => name === 'smartro' END -->
+    스마트로에서는 UI를 건너뛸 때 필수이며, `bankCode`와 함께 사용해야 합니다. 이외에는 무시됩니다.
+
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['smartro'].includes(name) END -->
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['kpn'].includes(name) START -->
+
+    한국결제네트웍스에서는 `ANONYMOUS`인 경우 현금영수증 설정이 표시되지 않고, `ANONYMOUS` 이외의 값일 경우 UI에서 현금영수증 정보 입력이 강제됩니다.
+    지정하지 않으면 현금영수증 정보 입력은 선택입니다.
+
+    `PERSONAL`과 `CORPORATE`의 차이는 없습니다.
+
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['kpn'].includes(name) END -->
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['payletter'].includes(name) START -->
+
+    페이레터에서는 입력하면 결제창에 현금영수증 발급 창이 표시됩니다. 발급 유형과 식별 번호는 구매자가 결제창에서 직접 입력하므로, 이 값과 `customerIdentifier`는 페이레터로 전달되지 않습니다.
+
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['payletter'].includes(name) END -->
 
   <!-- CONDITIONAL CONTENT pgName=(name) => name !== 'kcp' END -->
 
@@ -22313,19 +23699,14 @@ ni @portone/browser-sdk
 
   - customerIdentifier?: string
 
-    **현금영수증 발행 대상 식별 정보**
+    **현금영수증 구매자 번호**
 
-    소득공제용(`PERSONAL`)의 경우 전화번호를, 지출증빙용(`CORPORATE`)의 경우 사업자번호를 입력하며, 미발행(`ANONYMOUS`)의 경우 무시됩니다.
+    카드일련번호, 주민등록번호, 사업자등록번호, 휴대전화번호 중 하나입니다. 스마트로에서 PG UI를 건너뛸 때 사용합니다.
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['smartro'].includes(name) START -->
 
-    <!-- CONDITIONAL CONTENT pgName=(name) => name === 'smartro' START -->
+    스마트로에서는 UI를 건너뛰고 `cashReceiptType`이 `ANONYMOUS`가 아닐 때 필수입니다.
 
-    <div class="hint" data-style="warning">
-
-    스마트로의 경우 `cashReceiptType`에 `ANONYMOUS` 외의 값이 설정되면 올바른 `customerIdentifier`를 반드시 입력해야 합니다.
-
-    </div>
-
-    <!-- CONDITIONAL CONTENT pgName=(name) => name === 'smartro' END -->
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['smartro'].includes(name) END -->
 
   <!-- CONDITIONAL CONTENT pgName=(name) => !['kpn', 'kcp'].includes(name) END -->
 
@@ -22351,50 +23732,17 @@ ni @portone/browser-sdk
 
   - bankCode?: string
 
-    **단독 노출 은행**
+    **은행**
 
-    구매자가 은행을 선택하지 않고 입력한 은행이 자동 선택되도록 합니다.
+    가상계좌를 발급할 은행입니다. KCP와 스마트로에서 지원합니다.
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['kcp'].includes(name) START -->
 
-    <details>
+    NHN KCP에서는 `availableBanks`에 은행 하나만 지정한 것처럼 동작합니다. `availableBanks`가 우선합니다.
 
-    <summary>지원 은행 코드</summary>
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['kcp'].includes(name) END -->
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['smartro'].includes(name) START -->
 
-    <!-- CONDITIONAL CONTENT pgName=(name) => name === 'toss' START -->
-
-    - `KYONGNAM_BANK` (경남은행)
-    - `GWANGJU_BANK` (광주은행)
-    - `KOOKMIN_BANK` (국민은행)
-    - `INDUSTRIAL_BANK_OF_KOREA` (기업은행)
-    - `NH_NONGHYUP_BANK` (NH농협은행)
-    - `DAEGU_BANK` (대구은행)
-    - `BUSAN_BANK` (부산은행)
-    - `KFCC` (새마을금고)
-    - `SUHYUP_BANK` (수협은행)
-    - `SHINHAN_BANK` (신한은행)
-    - `WOORI_BANK` (우리은행)
-    - `EPOST` (우체국)
-    - `HANA_BANK` (하나은행)
-
-    <!-- CONDITIONAL CONTENT pgName=(name) => name === 'toss' END -->
-
-    <!-- CONDITIONAL CONTENT pgName=(name) => name === 'nice' START -->
-
-    - `INDUSTRIAL_BANK_OF_KOREA` (기업은행)
-    - `KOOKMIN_BANK` (국민은행)
-    - `NH_NONGHYUP_BANK` (NH농협은행)
-    - `WOORI_BANK` (우리은행)
-    - `SC_BANK_KOREA` (SC제일은행)
-    - `DAEGU_BANK` (대구은행)
-    - `BUSAN_BANK` (부산은행)
-    - `GWANGJU_BANK` (광주은행)
-    - `EPOST` (우체국)
-    - `HANA_BANK` (하나은행)
-    - `SHINHAN_BANK` (신한은행)
-    - `K_BANK` (케이뱅크)
-
-    <!-- CONDITIONAL CONTENT pgName=(name) => name === 'nice' END -->
-
-    <!-- CONDITIONAL CONTENT pgName=(name) => name === 'smartro' START -->
+    스마트로에서는 설정하면 UI가 열리지 않고 바로 가상계좌가 발급됩니다. 에스크로 결제에서는 사용할 수 없습니다. 지원하는 은행은 아래와 같습니다.
 
     - `INDUSTRIAL_BANK_OF_KOREA` (기업은행)
     - `KOOKMIN_BANK` (국민은행)
@@ -22412,81 +23760,64 @@ ni @portone/browser-sdk
     - `JEONBUK_BANK` (전북은행)
     - `KYONGNAM_BANK` (경남은행)
 
-    <!-- CONDITIONAL CONTENT pgName=(name) => name === 'smartro' END -->
-
-    <!-- CONDITIONAL CONTENT pgName=(name) => name === 'kpn' START -->
-
-    - `INDUSTRIAL_BANK_OF_KOREA` (기업은행)
-    - `KOOKMIN_BANK` (국민은행)
-    - `NH_NONGHYUP_BANK` (NH농협은행)
-    - `WOORI_BANK` (우리은행)
-    - `SC_BANK_KOREA` (SC제일은행)
-    - `CITI_BANK_KOREA` (한국씨티은행)
-    - `DAEGU_BANK` (대구은행)
-    - `BUSAN_BANK` (부산은행)
-    - `GWANGJU_BANK` (광주은행)
-    - `EPOST` (우체국)
-    - `HANA_BANK` (하나은행)
-    - `SHINHAN_BANK` (신한은행)
-    - `KYONGNAM_BANK` (경남은행)
-
-    <!-- CONDITIONAL CONTENT pgName=(name) => name === 'kpn' END -->
-
-    <!-- CONDITIONAL CONTENT pgName=(name) => name === 'ksnet' START -->
-
-    - `INDUSTRIAL_BANK_OF_KOREA` (기업은행)
-    - `KOOKMIN_BANK` (국민은행)
-    - `NH_NONGHYUP_BANK` (NH농협은행)
-    - `WOORI_BANK` (우리은행)
-    - `SC_BANK_KOREA` (SC제일은행)
-    - `DAEGU_BANK` (대구은행)
-    - `BUSAN_BANK` (부산은행)
-    - `GWANGJU_BANK` (광주은행)
-    - `EPOST` (우체국)
-    - `HANA_BANK` (하나은행)
-    - `SHINHAN_BANK` (신한은행)
-    - `JEONBUK_BANK` (전북은행)
-    - `KYONGNAM_BANK` (경남은행)
-
-    <!-- CONDITIONAL CONTENT pgName=(name) => name === 'ksnet' END -->
-
-    </details>
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['smartro'].includes(name) END -->
 
   <!-- CONDITIONAL CONTENT pgName=(name) => !['kcp', 'kpn'].includes(name) END -->
 
   - accountExpiry?: object
 
-    **가상계좌 입금 만료기한**
+    **가상계좌 입금 만료 기한**
 
-    `validHours`와 `dueDate` 중 하나만 입력해주세요.
+    토스페이먼츠, KG이니시스, NHN KCP에서 지원합니다.
 
-    <!-- CONDITIONAL CONTENT pgName=(name) => name === 'nice' START -->
+    `validHours`와 `dueDate` 중 하나만 지정합니다.
 
-    <div class="hint" data-style="warning">
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['toss'].includes(name) START -->
 
-    나이스정보통신의 경우 입금 만료기한을 필수로 입력해야 합니다.
+    토스페이먼츠에서는 초 단위로 전달됩니다. 최대 2160시간(90일)까지 설정 가능합니다.
 
-    </div>
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['toss'].includes(name) END -->
 
-    <!-- CONDITIONAL CONTENT pgName=(name) => name === 'nice' END -->
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['kcp'].includes(name) START -->
+
+    KCP에서는 초 단위로 전달됩니다.
+
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['kcp'].includes(name) END -->
+
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['inicis'].includes(name) START -->
+
+    KG이니시스에서는 분 단위로 전달됩니다.
+
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['inicis'].includes(name) END -->
+
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['mobilians'].includes(name) START -->
+
+    모빌리언스 가상계좌 결제에서 필수입니다.
+
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['mobilians'].includes(name) END -->
+
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['nice', 'galaxia', 'kicc'].includes(name) START -->
+
+    나이스페이먼츠, 갤럭시아머니트리, KICC 가상계좌 결제에서 필수입니다.
+
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['nice', 'galaxia', 'kicc'].includes(name) END -->
+
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['kicc', 'payletter'].includes(name) START -->
+
+    KICC, 페이레터에서는 입력한 값을 KST 기준 날짜와 시각으로 변환해 전달합니다.
+
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['kicc', 'payletter'].includes(name) END -->
 
     - validHours?: number
 
-      **가상계좌 입금 유효 시간**
+      **유효 시간**
 
-      가상계좌 입금 유효기간을 시간 단위로 입력해주세요.
-
-      - `3`을 전달하면 지금으로부터 3시간 후에 만료됩니다.
-
+      입금 기한을 시간 단위로 지정합니다. 예를 들어 `3`을 전달하면 지금으로부터 3시간 후가 입금 기한으로 지정됩니다.
     - dueDate?: string
 
-      **가상계좌 입금 만료 시각**
+      **만료 시각**
 
-      - 아래 형식 중 하나로 입력해주세요.
-        - `YYYYMMDD`
-        - `YYYYMMDDHHmmss`
-        - `YYYY-MM-DD`
-        - `YYYY-MM-DD HH:mm:ss`
+      RFC 3339 date-time 형식(예: `2025-01-01T23:59:59+09:00`)으로 입력하며, 시간대를 반드시 포함해야 합니다. 미래 시각만 허용됩니다.
 
 <!-- CONDITIONAL CONTENT when=({ payMethod }) => payMethod === "virtualAccount" END -->
 
@@ -22494,32 +23825,71 @@ ni @portone/browser-sdk
 
 - transfer?: object
 
-  **계좌이체 추가 정보**
+  **계좌이체 결제 설정**
 
-  `payMethod`가 `TRANSFER`인 경우 계좌이체와 관련한 추가 정보를 입력할 수 있습니다.
+  `payMethod`가 `TRANSFER`일 때 사용합니다.
 
   - cashReceiptType?: string
 
-    **결제창에서 발급 가능한 현금영수증 발급 유형**
+    **현금영수증 유형**
 
-    - `PERSONAL` (소득공제용)
-    - `CORPORATE` (지출증빙용)
-    - `ANONYMOUS` (미발행(국세청번호 자동발급))
+    토스페이먼츠, NICE페이먼츠, KG이니시스, 스마트로, KSNET, 웰컴페이먼츠, 한국결제네트웍스에서 지원합니다. 동작은 PG에 따라 다릅니다.
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['toss'].includes(name) START -->
+
+    토스페이먼츠에서는 기본값으로 사용되고 UI에서 변경 가능합니다. 단, `ANONYMOUS`의 경우는 현금영수증 설정이 표시되지 않습니다.
+
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['toss'].includes(name) END -->
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['nice'].includes(name) START -->
+
+    NICE페이먼츠에서는 PG UI를 건너뛸 때 필수입니다. 이외에는 무시됩니다.
+
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['nice'].includes(name) END -->
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['inicis', 'ksnet', 'welcome'].includes(name) START -->
+
+    KG이니시스, KSNET, 웰컴페이먼츠에서는 `ANONYMOUS`인 경우 현금영수증 설정이 표시되지 않습니다. 이외의 값은 무시됩니다.
+
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['inicis', 'ksnet', 'welcome'].includes(name) END -->
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['smartro'].includes(name) START -->
+
+    스마트로에서는 PG UI를 건너뛸 때 필수입니다. 설정할 경우 자동으로 PG UI를 건너뜁니다.
+
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['smartro'].includes(name) END -->
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['kpn'].includes(name) START -->
+
+    한국결제네트웍스에서는 `ANONYMOUS`인 경우 현금영수증 설정이 표시되지 않고, `ANONYMOUS` 이외의 값일 경우 UI에서 현금영수증 정보 입력이 강제됩니다.
+    지정하지 않으면 현금영수증 정보 입력은 선택입니다.
+
+    `PERSONAL`과 `CORPORATE`의 차이는 없습니다.
+
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['kpn'].includes(name) END -->
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['payletter'].includes(name) START -->
+
+    페이레터에서는 가상계좌의 `cashReceiptType`과 같이 결제창에 현금영수증 발급 창을 표시할지만 결정합니다.
+
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['payletter'].includes(name) END -->
 
   <!-- CONDITIONAL CONTENT pgName=(name) => !['inicis', 'kcp'].includes(name) START -->
 
   - customerIdentifier?: string
 
-    **현금영수증 발행 대상 식별 정보**
+    **현금영수증 구매자 번호**
 
-    휴대폰 번호 또는 사업자번호를 입력합니다.
+    카드일련번호, 주민등록번호, 사업자등록번호, 휴대전화번호 중 하나입니다. NICE페이먼츠와 스마트로에서 PG UI를 건너뛸 때 사용합니다.
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['nice'].includes(name) START -->
 
-    <!-- CONDITIONAL CONTENT pgName=(name) => name === 'ksnet' START -->
+    NICE페이먼츠에서는 PG UI를 건너뛰고 `cashReceiptType`이 `ANONYMOUS`가 아닐 때 필수입니다. 이외에는 무시됩니다.
 
-    KSNET의 경우 휴대폰 번호 및 사업자번호는 숫자만 입력해야 합니다.
-    하이픈(`-`)을 포함한 다른 문자가 포함되는 경우 별다른 에러 표시 없이 결제는 정상승인되지만 현금영수증이 발급되지 않습니다.
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['nice'].includes(name) END -->
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['smartro'].includes(name) START -->
 
-    <!-- CONDITIONAL CONTENT pgName=(name) => name === 'ksnet' END -->
+    스마트로에서는 PG UI를 건너뛰고 `cashReceiptType`이 `ANONYMOUS`가 아닐 때 필수입니다. 설정할 경우 자동으로 PG UI를 건너뜁니다.
+
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['smartro'].includes(name) END -->
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['ksnet'].includes(name) START -->
+
+    KSNET에서는 휴대전화번호와 사업자등록번호를 숫자만 입력해야 합니다. 하이픈(`-`) 등 다른 문자가 포함되면 결제는 정상 승인되지만 현금영수증이 발급되지 않습니다.
+
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['ksnet'].includes(name) END -->
 
   <!-- CONDITIONAL CONTENT pgName=(name) => !['inicis', 'kcp'].includes(name) END -->
 
@@ -22562,24 +23932,35 @@ ni @portone/browser-sdk
 
 - mobile?: object
 
-  **휴대폰 소액결제 추가 정보**
+  **휴대전화 결제 설정**
 
-  `payMethod`가 `MOBILE`인 경우 휴대폰 소액결제와 관련한 추가 정보를 입력할 수 있습니다.
+  `payMethod`가 `MOBILE`일 때 사용합니다.
+
+  <!-- CONDITIONAL CONTENT pgName=(name) => name !== 'kpn' START -->
+
+  **통신사 코드**
+
+  - `SKT` (SK텔레콤)
+  - `KT` (KT)
+  - `LGU` (LG U+)
+  - `HELLO` (LG 헬로모바일)
+  - `KCT` (티플러스)
+  - `SK7` (SK 세븐모바일)
+
+  <!-- CONDITIONAL CONTENT pgName=(name) => name !== 'kpn' END -->
 
   <!-- CONDITIONAL CONTENT pgName=(name) => !['kpn', 'inicis'].includes(name) START -->
 
   - carrier?: string
 
-    **단독 호출 통신사**
+    **휴대폰 소액결제 통신사 바로 호출을 위한 통신사 구분 값**
 
-    구매자가 통신사를 선택하지 않고 입력한 통신사가 자동 선택되도록 합니다.
+    구매자가 통신사를 선택하지 않고 지정한 통신사가 자동 선택되도록 합니다.
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['kicc'].includes(name) START -->
 
-    - `SKT` (SKT)
-    - `KT` (KT)
-    - `LGU` (LGU)
-    - `HELLO` (LG 헬로모바일)
-    - `KCT` (티플러스)
-    - `SK7` (SK 세븐모바일)
+    KICC에서는 `SKT`, `KT`, `LGU`, `SK7`을 지원합니다.
+
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['kicc'].includes(name) END -->
 
   <!-- CONDITIONAL CONTENT pgName=(name) => !['kpn', 'inicis'].includes(name) END -->
 
@@ -22589,7 +23970,7 @@ ni @portone/browser-sdk
 
     **통신사 일부 노출**
 
-    지정한 일부 통신사만을 목록에 노출할 수 있습니다. 상단의 통신사 식별 값 항목을 참고해주세요.
+    결제창에 표시할 통신사의 코드를 배열로 입력합니다. 위 통신사 코드 목록을 참고해 주세요.
 
     <!-- CONDITIONAL CONTENT pgName=(name) => name === 'inicis' START -->
 
@@ -22609,70 +23990,51 @@ ni @portone/browser-sdk
 
 - giftCertificate?: object
 
-  **상품권 추가 정보**
+  **상품권 결제 설정**
 
-  `payMethod`가 `GIFT_CERTIFICATE`인 경우 상품권과 관련한 추가 정보를 입력할 수 있습니다.
+  `payMethod`가 `GIFT_CERTIFICATE`일 때 사용합니다.
 
   - giftCertificateType?: string
-
-    **상품권 유형**
-
-    <!-- CONDITIONAL CONTENT pgName=(name) => name === "toss" START -->
-
-    <div class="hint" data-style="warning">
-
-    토스페이먼츠의 경우 상품권 유형을 필수로 지정해야 합니다.
-
-    </div>
-
-    <!-- CONDITIONAL CONTENT pgName=(name) => name === "toss" END -->
-
-    <!-- CONDITIONAL CONTENT pgName=(name) => name === "nice" START -->
-
-    <div class="hint" data-style="warning">
-
-    나이스정보통신의 경우 상품권 유형을 필수로 지정해야 합니다.s
-
-    </div>
-
-    <!-- CONDITIONAL CONTENT pgName=(name) => name === "nice" END -->
-
-    <!-- CONDITIONAL CONTENT pgName=(name) => name === 'inicis' START -->
-
-    <div class="hint" data-style="warning">
-
-    KG이니시스 모바일 환경의 경우 상품권 유형을 필수로 지정해야 합니다.
-
-    </div>
-
-    <!-- CONDITIONAL CONTENT pgName=(name) => name === 'inicis' END -->
-
-    <details>
-
-    <summary>지원 상품권 유형 코드</summary>
-
     <!-- CONDITIONAL CONTENT pgName=(name) => ['toss', 'inicis'].includes(name) START -->
+
+    토스페이먼츠, KG이니시스에서 지원하는 상품권은 아래와 같습니다. 토스페이먼츠에서는 필수이며, KG이니시스에서는 모바일 환경에서 필수입니다.
 
     - `BOOKNLIFE` (도서문화상품권)
     - `SMART_MUNSANG` (스마트문상, (구)게임문화상품권)
     - `CULTURELAND` (컬쳐랜드 문화상품권)
 
     <!-- CONDITIONAL CONTENT pgName=(name) => ['toss', 'inicis'].includes(name) END -->
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['nice'].includes(name) START -->
 
-    <!-- CONDITIONAL CONTENT pgName=(name) => name === "nice" START -->
+    나이스페이먼츠에서는 필수이며, 컬쳐랜드 문화상품권(`CULTURELAND`)만 지원합니다.
 
-    - `CULTURELAND` (컬쳐랜드 문화상품권)
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['nice'].includes(name) END -->
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['kcp'].includes(name) START -->
 
-    <!-- CONDITIONAL CONTENT pgName=(name) => name === "nice" END -->
-
-    <!-- CONDITIONAL CONTENT pgName=(name) => name === 'kcp' START -->
+    NHN KCP에서 지원하는 상품권은 아래와 같습니다.
 
     - `CULTURELAND` (컬쳐랜드 문화상품권)
     - `BOOKNLIFE` (도서문화상품권)
 
-    <!-- CONDITIONAL CONTENT pgName=(name) => name === 'kcp' END -->
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['kcp'].includes(name) END -->
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['galaxia'].includes(name) START -->
 
-    </details>
+    갤럭시아머니트리에서 지원하는 상품권은 아래와 같습니다.
+
+    - `CULTURELAND` (컬쳐랜드 문화상품권)
+    - `SMART_MUNSANG` (스마트문상, (구)게임문화상품권)
+    - `BOOKNLIFE` (도서문화상품권)
+
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['galaxia'].includes(name) END -->
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['payletter'].includes(name) START -->
+
+    페이레터에서는 상품권 결제 시 필수이며, 지원하는 상품권은 아래와 같습니다.
+
+    - `BOOKNLIFE` (도서문화상품권)
+    - `SMART_MUNSANG` (스마트문상, (구)게임문화상품권)
+    - `CULTURELAND` (컬쳐랜드 문화상품권)
+
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['payletter'].includes(name) END -->
 
 <!-- CONDITIONAL CONTENT when=({ payMethod }) => payMethod === "giftCertificate" END -->
 
@@ -22680,41 +24042,20 @@ ni @portone/browser-sdk
 
 - easyPay?: object
 
-  **간편결제 추가 정보**
+  **간편결제 설정**
 
-  `payMethod`가 `EASY_PAY`인 경우 간편결제와 관련한 추가 정보를 입력할 수 있습니다.
+  `payMethod`가 `EASY_PAY`일 때 사용합니다.
 
   <!-- CONDITIONAL CONTENT pgName=(name) => !['kakao', 'naver', 'tosspay'].includes(name) START -->
 
   - easyPayProvider?: string
 
-    **간편결제 수단**
+    **간편결제 UI 직접 호출**
 
-    <!-- CONDITIONAL CONTENT pgName=(name) => name === 'kpn' START -->
+    PG 제휴 간편결제의 UI를 직접 호출하기 위해, 간편결제 서비스를 지정합니다.
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['toss'].includes(name) START -->
 
-    <div class="hint" data-style="warning">
-
-    한국결제네트웍스의 경우 간편결제 수단을 직접 지정하려면 별도 계약이 필요합니다.
-
-    </div>
-
-    <!-- CONDITIONAL CONTENT pgName=(name) => name === 'kpn' END -->
-
-    <!-- CONDITIONAL CONTENT pgName=(name) => name === 'inicis' START -->
-
-    <div class="hint" data-style="warning">
-
-    KG이니시스의 경우 간편결제 수단 설정 시 별도 계약이 필요합니다.
-
-    </div>
-
-    <!-- CONDITIONAL CONTENT pgName=(name) => name === 'inicis' END -->
-
-    <details>
-
-    <summary>지원 간편결제 코드</summary>
-
-    <!-- CONDITIONAL CONTENT pgName=(name) => name === 'toss' START -->
+    토스페이먼츠에서 지원하는 간편결제는 아래와 같습니다.
 
     - `PAYCO` (페이코)
     - `SAMSUNGPAY` (삼성페이)
@@ -22724,10 +24065,12 @@ ni @portone/browser-sdk
     - `NAVERPAY` (네이버페이)
     - `LPAY` (L페이)
     - `TOSSPAY` (토스페이)
+    - `PAYPAL` (페이팔)
 
-    <!-- CONDITIONAL CONTENT pgName=(name) => name === 'toss' END -->
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['toss'].includes(name) END -->
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['nice'].includes(name) START -->
 
-    <!-- CONDITIONAL CONTENT pgName=(name) => name === 'nice' START -->
+    나이스페이먼츠에서 지원하는 간편결제는 아래와 같습니다.
 
     - `PAYCO` (페이코)
     - `SKPAY` (11페이)
@@ -22739,9 +24082,10 @@ ni @portone/browser-sdk
     - `LPAY` (L페이)
     - `TOSSPAY` (토스페이)
 
-    <!-- CONDITIONAL CONTENT pgName=(name) => name === 'nice' END -->
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['nice'].includes(name) END -->
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['smartro'].includes(name) START -->
 
-    <!-- CONDITIONAL CONTENT pgName=(name) => name === 'smartro' START -->
+    스마트로에서 지원하는 간편결제는 아래와 같습니다. 네이버페이는 카드 결제만 가능하며, 네이버페이 포인트 및 머니 결제는 결제수단을 `CARD`로 설정해 주세요.
 
     - `PAYCO` (페이코)
     - `KAKAOPAY` (카카오페이)
@@ -22752,27 +24096,22 @@ ni @portone/browser-sdk
     - `SAMSUNGPAY` (삼성페이)
     - `TOSSPAY` (토스페이)
     - `LINEPAY` (라인페이)
-    - `TMONEYPAY` (티머니)
+    - `TMONEY` (티머니)
 
-    <div class="hint" data-style="warning">
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['smartro'].includes(name) END -->
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['kpn'].includes(name) START -->
 
-    스마트로의 경우 네이버페이는 카드결제만 가능합니다.
-    네이버페이 포인트 및 머니 결제는 결제수단을 `CARD`로 설정해 주세요.
-
-    </div>
-
-    <!-- CONDITIONAL CONTENT pgName=(name) => name === 'smartro' END -->
-
-    <!-- CONDITIONAL CONTENT pgName=(name) => name === 'kpn' START -->
+    한국결제네트웍스에서 간편결제 수단을 직접 지정하려면 별도 계약이 필요합니다. 지원하는 간편결제는 아래와 같습니다.
 
     - `KAKAOPAY` (카카오페이)
     - `SAMSUNGPAY` (삼성페이)
     - `TOSSPAY` (토스페이)
     - `PAYCO` (페이코)
 
-    <!-- CONDITIONAL CONTENT pgName=(name) => name === 'kpn' END -->
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['kpn'].includes(name) END -->
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['inicis'].includes(name) START -->
 
-    <!-- CONDITIONAL CONTENT pgName=(name) => name === 'inicis' START -->
+    KG이니시스에서 간편결제 수단을 지정하려면 별도 계약이 필요합니다. 지원하는 간편결제는 아래와 같습니다.
 
     - `KAKAOPAY` (카카오페이)
     - `NAVERPAY` (네이버페이)
@@ -22783,9 +24122,10 @@ ni @portone/browser-sdk
     - `TOSSPAY` (토스페이)
     - `PAYCO` (페이코)
 
-    <!-- CONDITIONAL CONTENT pgName=(name) => name === 'inicis' END -->
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['inicis'].includes(name) END -->
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['kcp'].includes(name) START -->
 
-    <!-- CONDITIONAL CONTENT pgName=(name) => name === 'kcp' START -->
+    NHN KCP에서 지원하는 간편결제는 아래와 같습니다.
 
     - `NAVERPAY` (네이버페이)
     - `PAYCO` (페이코)
@@ -22796,24 +24136,64 @@ ni @portone/browser-sdk
     - `SSGPAY` (SSG페이)
     - `TOSSPAY` (토스페이)
 
-    <!-- CONDITIONAL CONTENT pgName=(name) => name === 'kcp' END -->
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['kcp'].includes(name) END -->
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['ksnet'].includes(name) START -->
 
-    <!-- CONDITIONAL CONTENT pgName=(name) => name === 'ksnet' START -->
+    KSNET에서 지원하는 간편결제는 아래와 같습니다. 카카오페이를 사용하려면 앱 또는 웹 하단에 대표자명, 주소, 전화번호와 같은 상점 정보를 입력해야 합니다.
 
     - `KAKAOPAY` (카카오페이)
     - `LPAY` (L페이)
     - `NAVERPAY` (네이버페이)
     - `PAYCO` (페이코)
 
-    <div class="hint" data-style="warning">
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['ksnet'].includes(name) END -->
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['galaxia'].includes(name) START -->
 
-    KSNET의 경우 카카오페이를 사용하기 위해서는 앱 또는 웹 하단에 대표자명, 주소, 전화번호와 같은 상점 정보를 필수로 입력해야 합니다.
+    갤럭시아머니트리에서 지원하는 간편결제는 아래와 같습니다.
 
-    </div>
+    - `KAKAOPAY` (카카오페이)
+    - `NAVERPAY` (네이버페이)
+    - `TOSSPAY` (토스페이)
+    - `SAMSUNGPAY` (삼성페이)
+    - `APPLEPAY` (애플페이)
+    - `PAYCO` (페이코)
 
-    <!-- CONDITIONAL CONTENT pgName=(name) => name === 'ksnet' END -->
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['galaxia'].includes(name) END -->
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['kicc'].includes(name) START -->
 
-    </details>
+    KICC 국내 결제에서는 간편결제 시 필수이며, 지정한 간편결제사의 결제창을 엽니다. 지원하는 간편결제는 아래와 같습니다.
+
+    - `KAKAOPAY` (카카오페이)
+    - `NAVERPAY` (네이버페이)
+    - `TOSSPAY` (토스페이)
+    - `SAMSUNGPAY` (삼성페이)
+    - `APPLEPAY` (애플페이)
+    - `PAYCO` (페이코)
+
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['kicc'].includes(name) END -->
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['payletter'].includes(name) START -->
+
+    페이레터에서는 간편결제 시 필수이며, 지정한 간편결제사의 결제창을 엽니다. 지원하는 간편결제는 아래와 같습니다.
+
+    - `KAKAOPAY` (카카오페이)
+    - `NAVERPAY` (네이버페이)
+    - `TOSSPAY` (토스페이)
+    - `PAYCO` (페이코)
+    - `SAMSUNGPAY` (삼성페이)
+
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['payletter'].includes(name) END -->
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['hecto_global'].includes(name) START -->
+
+    헥토파이낸셜 해외결제에서 지원하는 간편결제는 아래와 같습니다.
+
+    - `AUPAY` (auPAY)
+    - `PAYPAY` (PayPay)
+    - `RAKUTENPAY` (라쿠텐페이)
+    - `MERPAY` (Merpay)
+    - `APPLEPAY` (애플페이)
+    - `GOOGLE_PAY` (구글페이)
+
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['hecto_global'].includes(name) END -->
 
   <!-- CONDITIONAL CONTENT pgName=(name) => !['kakao', 'naver', 'tosspay'].includes(name) END -->
 
@@ -22822,16 +24202,11 @@ ni @portone/browser-sdk
   - useFreeInterestFromMall?: boolean
 
     **상점분담 무이자 활성화 여부**
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['nice'].includes(name) START -->
 
-    <!-- CONDITIONAL CONTENT pgName=(name) => name === 'nice' START -->
+    나이스페이먼츠에서 카카오페이, 네이버페이, 애플페이, L페이를 사용할 때는 상점 분담 무이자를 사용할 수 없습니다.
 
-    <div class="hint" data-style="warning">
-
-    나이스정보통신의 경우 카카오페이, 네이버페이, 애플페이, LPAY 사용 시 상점분담 무이자를 사용하실 수 없습니다.
-
-    </div>
-
-    <!-- CONDITIONAL CONTENT pgName=(name) => name === 'nice' END -->
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['nice'].includes(name) END -->
 
   <!-- CONDITIONAL CONTENT pgName=(name) => !['kpn', 'inicis', 'ksnet'].includes(name) END -->
 
@@ -22841,116 +24216,27 @@ ni @portone/browser-sdk
 
     **카드사 포인트 사용 여부**
 
+    토스페이먼츠 브랜드페이에서 사용합니다.
+    `true`로 설정하면 카드사 포인트 사용이 켜진 상태로 UI가 표시됩니다.
+    이외의 경우 구매자가 카드사 포인트 사용 여부를 선택할 수 있습니다.
+    토스페이먼츠와의 추가 게약이 필요합니다.
+
   <!-- CONDITIONAL CONTENT pgName=(name) => !['kpn', 'inicis'].includes(name) END -->
 
   <!-- CONDITIONAL CONTENT pgName=(name) => !['kpn', 'inicis', 'naver', 'tosspay'].includes(name) START -->
 
   - availableCards?: string\[]
 
-    **카드사 일부 노출**
+    **일부 카드사만 노출 설정**
 
-    지정한 일부 카드사만을 목록에 노출할 수 있습니다.
+    일부 카드사만을 선택 가능하게 하고 싶은 경우 사용하는 옵션입니다.
 
-    <details>
+    입력할 수 있는 카드사 코드는 `card.cardCompany`와 같습니다.
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['kicc'].includes(name) START -->
 
-    <summary>지원 카드사 코드 목록</summary>
+    KICC에서는 카드사 1곳만 입력할 수 있습니다.
 
-    <!-- CONDITIONAL CONTENT pgName=(name) => name === 'toss' START -->
-
-    - `KOREA_DEVELOPMENT_BANK` (KDB산업은행 카드)
-    - `KFCC` (새마을금고 카드)
-    - `SHINHYUP` (신협 카드)
-    - `EPOST`(우체국 카드)
-    - `SAVINGS_BANK_KOREA` (저축은행 카드)
-    - `KAKAO_BANK` (카카오뱅크 카드)
-    - `WOORI_CARD` (우리카드)
-    - `BC_CARD` (BC카드)
-    - `GWANGJU_CARD` (광주카드)
-    - `SAMSUNG_CARD` (삼성카드)
-    - `SHINHAN_CARD` (신한카드)
-    - `HYUNDAI_CARD` (현대카드)
-    - `LOTTE_CARD` (롯데카드)
-    - `SUHYUP_CARD` (수협카드)
-    - `CITI_CARD` (씨티카드)
-    - `NH_CARD` (NH농협카드)
-    - `JEONBUK_CARD` (전북카드)
-    - `JEJU_CARD` (제주카드)
-    - `HANA_CARD` (하나카드)
-    - `KOOKMIN_CARD` (국민카드)
-    - `K_BANK` (케이뱅크 카드)
-    - `TOSS_BANK` (토스뱅크 카드)
-
-    <!-- CONDITIONAL CONTENT pgName=(name) => name === 'toss' END -->
-
-    <!-- CONDITIONAL CONTENT pgName=(name) => ['nice', 'smartro', 'kpn', 'inicis', 'ksnet'].includes(name) START -->
-
-    - `KOREA_DEVELOPMENT_BANK` (KDB산업은행 카드)
-    - `KFCC` (새마을금고 카드)
-    - `SHINHYUP` (신협 카드)
-    - `EPOST` (우체국 카드)
-    - `SAVINGS_BANK_KOREA` (저축은행 카드)
-    - `KAKAO_BANK` (카카오뱅크 카드)
-    - `WOORI_CARD` (우리카드)
-    - `BC_CARD` (BC카드)
-    - `GWANGJU_CARD` (광주카드)
-    - `SAMSUNG_CARD` (삼성카드)
-    - `SHINHAN_CARD` (신한카드)
-    - `HYUNDAI_CARD` (현대카드)
-    - `LOTTE_CARD` (롯데카드)
-    - `SUHYUP_CARD` (수협카드)
-    - `CITI_CARD` (씨티카드)
-    - `NH_CARD` (NH농협카드)
-    - `JEONBUK_CARD` (전북카드)
-    - `JEJU_CARD` (제주카드)
-    - `HANA_CARD` (하나카드)
-    - `KOOKMIN_CARD` (국민카드)
-    - `K_BANK` (케이뱅크 카드)
-    - `TOSS_BANK` (토스뱅크 카드)
-
-    <!-- CONDITIONAL CONTENT pgName=(name) => ['nice', 'smartro', 'kpn', 'inicis', 'ksnet'].includes(name) END -->
-
-    <!-- CONDITIONAL CONTENT pgName=(name) => name === 'kcp' START -->
-
-    - `KOREA_DEVELOPMENT_BANK` (KDB산업은행 카드)
-    - `KFCC` (새마을금고 카드)
-    - `SHINHYUP` (신협 카드)
-    - `EPOST` (우체국 카드)
-    - `SAVINGS_BANK_KOREA` (저축은행 카드)
-    - `KAKAO_BANK` (카카오뱅크 카드)
-    - `WOORI_CARD` (우리카드)
-    - `BC_CARD` (BC카드)
-    - `GWANGJU_CARD` (광주카드)
-    - `SAMSUNG_CARD` (삼성카드)
-    - `SHINHAN_CARD` (신한카드)
-    - `HYUNDAI_CARD` (현대카드)
-    - `LOTTE_CARD` (롯데카드)
-    - `SUHYUP_CARD` (수협카드)
-    - `CITI_CARD` (씨티카드)
-    - `NH_CARD` (NH농협카드)
-    - `JEJU_CARD` (제주카드)
-    - `HANA_CARD` (하나카드)
-    - `KOOKMIN_CARD` (국민카드)
-    - `K_BANK` (케이뱅크 카드)
-    - `TOSS_BANK` (토스뱅크 카드)
-
-    <!-- CONDITIONAL CONTENT pgName=(name) => name === 'kcp' END -->
-
-    <!-- CONDITIONAL CONTENT pgName=(name) => name === 'kakao' START -->
-
-    - `SHINHAN_CARD` (신한카드)
-    - `KOOKMIN_CARD` (국민카드)
-    - `HYUNDAI_CARD` (현대카드)
-    - `LOTTE_CARD` (롯데카드)
-    - `SAMSUNG_CARD` (삼성카드)
-    - `NH_CARD` (NH농협카드)
-    - `BC_CARD` (BC카드)
-    - `HANA_CARD` (하나카드)
-    - `CITI_CARD` (씨티카드)
-    - `KAKAO_BANK` (카카오뱅크 카드)
-
-    <!-- CONDITIONAL CONTENT pgName=(name) => name === 'kakao' END -->
-
-    </details>
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['kicc'].includes(name) END -->
 
   <!-- CONDITIONAL CONTENT pgName=(name) => !['kpn', 'inicis', 'naver', 'tosspay'].includes(name) END -->
 
@@ -22960,15 +24246,53 @@ ni @portone/browser-sdk
 
     **할부 설정**
 
-    <!-- CONDITIONAL CONTENT pgName=(name) => name === 'nice' START -->
+    신용카드 결제 시 할부 관련 설정을 제어합니다.
 
-    <div class="hint" data-style="warning">
+    **사용 예시**
 
-    나이스정보통신의 경우 할부 사용 시 별도 계약이 필요합니다.
+    **3개월 고정 할부**
 
-    </div>
+    ```typescript
+    installment: {
+      monthOption: {
+        fixedMonth: 3
+      }
+    }
+    ```
 
-    <!-- CONDITIONAL CONTENT pgName=(name) => name === 'nice' END -->
+    **2\~6개월 할부 선택**
+
+    ```typescript
+    installment: {
+      monthOption: {
+        availableMonthList: [2, 3, 4, 5, 6]
+      }
+    }
+    ```
+
+    **무이자 할부 설정 (삼성카드 2,3개월)**
+
+    ```typescript
+    installment: {
+      freeInstallmentPlans: [{
+        cardCompany: 'SAMSUNG_CARD',
+        months: [2, 3]
+      }]
+    }
+    ```
+
+    **주의사항**
+
+    - 일반적으로 5만원 이상부터 할부가 가능합니다
+    - 1개월 할부는 일시불과 동일하게 처리됩니다
+    - 카드 다이렉트 호출 시 고정 할부만 가능한 PG사가 있습니다
+    - 무이자 할부는 가맹점이 수수료를 부담하는 방식입니다
+
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['toss', 'smartro'].includes(name) START -->
+
+    토스페이먼츠, 스마트로에서 신용카드 할부를 이용하려면 별도 계약이 필요합니다.
+
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['toss', 'smartro'].includes(name) END -->
 
     <!-- CONDITIONAL CONTENT pgName=(name) => !['ksnet', 'kakao'].includes(name) START -->
 
@@ -22976,14 +24300,54 @@ ni @portone/browser-sdk
 
       **무이자 할부 설정**
 
-      고객사가 부담하는 무이자 할부 설정입니다.
+      상점 부담 무이자 할부를 이용하려면 PG사와 사전 협의가 필요합니다.
+      요청에 상점 부담 무이자 필드를 직접 설정해야 하는지 PG사에 확인해 주세요.
+
+      <!-- CONDITIONAL CONTENT pgName=(name) => ['toss'].includes(name) START -->
+
+      토스페이먼츠에서 무이자 할부를 지원합니다.
+
+      <!-- CONDITIONAL CONTENT pgName=(name) => ['toss'].includes(name) END -->
+
+      <!-- CONDITIONAL CONTENT pgName=(name) => ['nice'].includes(name) START -->
+
+      나이스페이먼츠에서 무이자 할부를 지원합니다.
+
+      <!-- CONDITIONAL CONTENT pgName=(name) => ['nice'].includes(name) END -->
+
+      <!-- CONDITIONAL CONTENT pgName=(name) => ['inicis'].includes(name) START -->
+
+      KG이니시스에서 무이자 할부를 지원합니다.
+
+      <!-- CONDITIONAL CONTENT pgName=(name) => ['inicis'].includes(name) END -->
+
+      <!-- CONDITIONAL CONTENT pgName=(name) => ['kcp'].includes(name) START -->
+
+      NHN KCP에서 무이자 할부를 지원합니다.
+
+      <!-- CONDITIONAL CONTENT pgName=(name) => ['kcp'].includes(name) END -->
+
+      <!-- CONDITIONAL CONTENT pgName=(name) => ['ksnet'].includes(name) START -->
+
+      KSNET에서 무이자 할부를 지원합니다.
+
+      <!-- CONDITIONAL CONTENT pgName=(name) => ['ksnet'].includes(name) END -->
+
+      <!-- CONDITIONAL CONTENT pgName=(name) => ['welcome'].includes(name) START -->
+
+      웰컴페이먼츠에서 무이자 할부를 지원합니다.
+
+      <!-- CONDITIONAL CONTENT pgName=(name) => ['welcome'].includes(name) END -->
+
+      <!-- CONDITIONAL CONTENT pgName=(name) => ['smartro', 'kpn', 'inicis'].includes(name) START -->
+
+      스마트로, 한국결제네트웍스, KG이니시스에서 상점 부담 무이자 할부를 이용하려면 별도 계약이 필요합니다.
+
+      <!-- CONDITIONAL CONTENT pgName=(name) => ['smartro', 'kpn', 'inicis'].includes(name) END -->
 
       - cardCompany: string
 
-        **무이자 할부를 제공하는 카드사 식별 값**
-
-        상단의 카드사 식별 값 항목을 참고해주세요.
-
+        **무이자 할부를 제공하는 카드사**
       - months: number\[]
 
         **무이자 할부를 제공하는 개월 수**
@@ -22994,59 +24358,95 @@ ni @portone/browser-sdk
 
       **할부 개월 수 설정**
 
-      할부 결제 시 할부 개월 수를 설정할 수 있습니다.
+      `fixedMonth`와 `availableMonthList` 중 하나만 입력합니다.
 
-      <!-- CONDITIONAL CONTENT pgName=(name) => name !== 'kakao' START -->
+      <!-- CONDITIONAL CONTENT pgName=(name) => ['toss'].includes(name) START -->
 
-      `fixedMonth`와 `availableMonthList` 중 하나만 제공해주세요.
+      토스페이먼츠는 `fixedMonth`와 `availableMonthList`를 지원합니다. 일시불(`0`)과 2개월부터 12개월까지의 할부를 설정할 수 있습니다. `availableMonthList`를 사용하면 배열의 최댓값이 고객이 선택할 수 있는 최대 할부 개월 수가 됩니다.
 
-      <!-- CONDITIONAL CONTENT pgName=(name) => name !== 'kakao' END -->
+      <!-- CONDITIONAL CONTENT pgName=(name) => ['toss'].includes(name) END -->
 
-      <!-- CONDITIONAL CONTENT pgName=(name) => name === 'ksnet' START -->
+      <!-- CONDITIONAL CONTENT pgName=(name) => ['nice'].includes(name) START -->
 
-      <div class="hint" data-style="warning">
+      나이스페이먼츠에서 고정 할부 및 할부 선택을 지원합니다.
 
-      KSNET의 경우 할부 개월 수 설정은 네이버페이, 카카오페이, L페이만 가능합니다.
+      <!-- CONDITIONAL CONTENT pgName=(name) => ['nice'].includes(name) END -->
 
-      </div>
+      <!-- CONDITIONAL CONTENT pgName=(name) => ['inicis'].includes(name) START -->
 
-      <!-- CONDITIONAL CONTENT pgName=(name) => name === 'ksnet' END -->
+      KG이니시스에서 고정 할부 및 할부 선택을 지원합니다.
+
+      <!-- CONDITIONAL CONTENT pgName=(name) => ['inicis'].includes(name) END -->
+
+      <!-- CONDITIONAL CONTENT pgName=(name) => ['kcp'].includes(name) START -->
+
+      NHN KCP에서 고정 할부 및 할부 선택을 지원합니다.
+
+      <!-- CONDITIONAL CONTENT pgName=(name) => ['kcp'].includes(name) END -->
+
+      <!-- CONDITIONAL CONTENT pgName=(name) => ['smartro'].includes(name) START -->
+
+      스마트로에서 고정 할부만 지원합니다.
+
+      <!-- CONDITIONAL CONTENT pgName=(name) => ['smartro'].includes(name) END -->
+
+      <!-- CONDITIONAL CONTENT pgName=(name) => ['ksnet'].includes(name) START -->
+
+      KSNET에서 고정 할부 및 할부 선택을 지원합니다.
+
+      <!-- CONDITIONAL CONTENT pgName=(name) => ['ksnet'].includes(name) END -->
+
+      <!-- CONDITIONAL CONTENT pgName=(name) => ['welcome'].includes(name) START -->
+
+      웰컴페이먼츠에서 고정 할부 및 할부 선택을 지원합니다.
+
+      <!-- CONDITIONAL CONTENT pgName=(name) => ['welcome'].includes(name) END -->
+
+      <!-- CONDITIONAL CONTENT pgName=(name) => ['kpn'].includes(name) START -->
+
+      KPN에서 고정 할부만 지원합니다.
+
+      <!-- CONDITIONAL CONTENT pgName=(name) => ['kpn'].includes(name) END -->
+
+      <!-- CONDITIONAL CONTENT pgName=(name) => ['toss_brandpay'].includes(name) START -->
+
+      토스 브랜드페이에서 고정 할부만 지원합니다. `availableMonthList`에 2개 이상의 값이 있으면 오류가 발생합니다.
+
+      <!-- CONDITIONAL CONTENT pgName=(name) => ['toss_brandpay'].includes(name) END -->
+
+      <!-- CONDITIONAL CONTENT pgName=(name) => ['ksnet'].includes(name) START -->
+
+      KSNET 간편결제에서는 네이버페이, 카카오페이, L페이만 할부 개월 수를 설정할 수 있습니다.
+
+      <!-- CONDITIONAL CONTENT pgName=(name) => ['ksnet'].includes(name) END -->
 
       - fixedMonth: number
 
-        **구매자가 선택할 수 없도록 고정된 할부 개월 수**
-
-        <!-- CONDITIONAL CONTENT pgName=(name) => name !== 'kakao' START -->
+        **구매자가 선택할 수 없도록 고정된 할부 개월수**
 
         구매자가 할부 개월 수를 선택할 수 있도록 하려면 `availableMonthList`를 사용해주세요.
 
-        <!-- CONDITIONAL CONTENT pgName=(name) => name !== 'kakao' END -->
+        일시불은 `0`으로 설정합니다.
+        <!-- CONDITIONAL CONTENT pgName=(name) => ['toss'].includes(name) START -->
 
-        <!-- CONDITIONAL CONTENT pgName=(name) => name === 'kakao' START -->
+        토스페이먼츠에서는 현대카드는 1만원, 그 외 카드는 5만원 이상 결제에만 적용됩니다.
 
-        <div class="hint" data-style="warning">
+        <!-- CONDITIONAL CONTENT pgName=(name) => ['toss'].includes(name) END -->
+        <!-- CONDITIONAL CONTENT pgName=(name) => ['kakao'].includes(name) START -->
 
-        카카오페이의 경우, 결제 금액이 5만원 미만이어도 해당 파라미터가 채워져 있으면 체크카드로 결제가 불가능합니다.
+        카카오페이에서는 결제 금액이 5만원 미만이어도 이 값이 있으면 체크카드로 결제할 수 없습니다.
 
-        </div>
-
-        <!-- CONDITIONAL CONTENT pgName=(name) => name === 'kakao' END -->
+        <!-- CONDITIONAL CONTENT pgName=(name) => ['kakao'].includes(name) END -->
 
       <!-- CONDITIONAL CONTENT pgName=(name) => name !== 'kakao' START -->
 
       - availableMonthList: number\[]
 
-        **구매자가 선택할 수 있는 할부 개월 수 목록**
+        **구매자가 선택할 수 있는 할부 개월수 리스트**
 
-        <!-- CONDITIONAL CONTENT pgName=(name) => name === 'toss' START -->
+        구매자가 할부 개월 수를 선택할 수 없도록 하려면 `fixedMonth`를 사용해주세요.
 
-        <div class="hint" data-style="warning">
-
-        토스페이먼츠의 경우 자체 정책에 따라 **일시불부터 전달한 값 중 최댓값까지 모두 표시**됩니다.
-
-        </div>
-
-        <!-- CONDITIONAL CONTENT pgName=(name) => name === 'toss' END -->
+        목록에 `0`을 포함하면 일시불도 선택할 수 있습니다. 예를 들어 `[0, 2, 3, 4, 5, 6]`이면 일시불과 2\~6개월 할부를 선택할 수 있습니다.
 
       <!-- CONDITIONAL CONTENT pgName=(name) => name !== 'kakao' END -->
 
@@ -23056,11 +24456,24 @@ ni @portone/browser-sdk
 
   - cashReceiptType?: string
 
-    **결제창에서 발급 가능한 현금영수증 발급 유형**
+    **현금영수증 유형**
 
-    - `PERSONAL` (소득공제용)
-    - `CORPORATE` (지출증빙용)
-    - `ANONYMOUS` (미발행(국세청번호 자동발급))
+    나이스페이먼츠, 토스페이먼츠 브랜드페이에서 사용합니다.
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['nice'].includes(name) START -->
+
+    나이스페이먼츠에서는 네이버페이 포인트·머니, SSGPAY 계좌이체 UI를 직접 호출할 때 필수입니다.
+
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['nice'].includes(name) END -->
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['toss_brandpay'].includes(name) START -->
+
+    토스페이먼츠 브랜드페이에서 사용됩니다.
+
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['toss_brandpay'].includes(name) END -->
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['kicc'].includes(name) START -->
+
+    KICC에서는 `customerIdentifier`와 함께 입력해야 하며, 소득공제용(`PERSONAL`)과 지출증빙용(`CORPORATE`)을 지원합니다.
+
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['kicc'].includes(name) END -->
 
   <!-- CONDITIONAL CONTENT pgName=(name) => !['kpn', 'tosspay'].includes(name) END -->
 
@@ -23068,7 +24481,16 @@ ni @portone/browser-sdk
 
   - customerIdentifier?: string
 
-    **현금영수증 발행 대상 식별 정보**
+    **현금영수증 구매자 번호**
+
+    카드일련번호, 주민등록번호, 사업자등록번호, 휴대전화번호 중 하나입니다.
+
+    `cashReceiptType`이 있고 `ANONYMOUS`가 아닐 때 필수입니다.
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['kicc'].includes(name) START -->
+
+    KICC에서는 카드번호, 사업자번호, 휴대폰번호 중 하나를 하이픈 없이 숫자만 입력합니다.
+
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['kicc'].includes(name) END -->
 
   <!-- CONDITIONAL CONTENT pgName=(name) => !['kpn', 'inicis', 'tosspay'].includes(name) END -->
 
@@ -23076,25 +24498,59 @@ ni @portone/browser-sdk
 
   - availablePayMethods?: string\[]
 
-    **노출할 간편결제 방식**
+    **표시할 간편결제 수단 목록**
 
-    - `CARD` (카드 결제)
-    - `CHARGE` (포인트 충전 및 적립 결제)
-    - `MONEY` (토스페이 머니 결제)
-    - `TRANSFER` (계좌 결제)
+    나이스페이먼츠, NHN KCP, KSNET에서 일부 간편결제의 UI를 직접 호출할 때 사용합니다.
 
-    <!-- CONDITIONAL CONTENT pgName=(name) => name === "nice" START -->
+    PG 제휴를 통해 간편결제를 이용할 때에는 복합결제가 불가능한 경우가 많습니다. 즉, 전액 카드 결제나 전액 포인트 결제 등만 가능합니다.
+    보통 UI 안에서 결제 수단을 선택하게 되나, 일부 PG에서는 UI를 호출할 때 수단 중 하나를 지정할 수 있는 기능을 제공하기도 합니다.
+    이때 `availablePayMethods`가 사용됩니다.
 
-    <div class="hint" data-style="warning">
+    단, 나이스페이먼츠를 통해 네이버페이 UI를 직접 호출할 때에는 **필수**임에 유의합니다.
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['nice'].includes(name) START -->
 
-    나이스정보통신의 경우 일부 간편결제 수단에 대해 `availablePayMethods`가 필수입니다.
+    나이스페이먼츠에서는 네이버페이, 토스페이 SSGPAY UI를 직접 호출할 때에 사용합니다.
 
-    - 네이버페이: 카드 결제인 경우 `CARD`, 포인트 혹은 머니 결제인 경우 `CHARGE`를 입력합니다.
-    - SSG페이: 계좌 결제를 노출하는 `TRANSFER`만 유효하며, 카드 혹은 머니 결제인 경우 `availablePayMethods`를 생략해야 합니다.
+    네이버페이 UI를 직접 호출할 때에는 필수입니다.
 
-    </div>
+    - `CARD`: 네이버페이 카드 결제 UI를 엽니다.
+    - `CHARGE` 또는 `MONEY`: 네이버페이 포인트·머니 결제 UI를 엽니다.
 
-    <!-- CONDITIONAL CONTENT pgName=(name) => name === "nice" END -->
+    토스페이 UI를 직접 호출할 때에는 선택입니다. 기본값은 둘 모두 지정한 것과 같습니다.
+
+    - `CARD`: 토스페이 카드 결제 UI를 엽니다.
+    - `CHARGE` 또는 `MONEY`: 토스페이 포인트 결제 UI를 엽니다.
+    - 둘 모두 지정: 카드 또는 포인트 결제 중 하나를 선택하는 UI를 엽니다.
+
+    SSGPAY UI를 직접 호출할 때에는 계좌 결제를 표시하는 `TRANSFER`만 유효하며, 카드 또는 머니 결제는 `availablePayMethods`를 생략해야 합니다.
+
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['nice'].includes(name) END -->
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['kcp'].includes(name) START -->
+
+    NHN KCP에서는 네이버페이 UI를 직접 호출할 때에 사용합니다. 기본값은 둘 모두 지정한 것과 같습니다.
+
+    - `CARD`: 네이버페이 카드 결제 UI를 엽니다.
+    - `CHARGE` 또는 `MONEY`: 네이버페이 포인트·머니 결제 UI를 엽니다.
+    - 둘 모두 지정: 카드 또는 포인트·머니 결제 중 하나를 선택하는 UI를 엽니다.
+
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['kcp'].includes(name) END -->
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['ksnet'].includes(name) START -->
+
+    KSNET에서는 카카오페이 UI를 직접 호출할 때에 사용합니다. 기본값은 둘 모두 지정한 것과 같습니다.
+
+    - `CARD`: 카카오페이 카드 결제 UI를 엽니다.
+    - `CHARGE` 또는 `MONEY`: 카카오페이 포인트 결제 UI를 엽니다.
+    - 둘 모두 지정: 카드 또는 포인트 결제 중 하나를 선택하는 UI를 엽니다.
+
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['ksnet'].includes(name) END -->
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['kicc'].includes(name) START -->
+
+    KICC에서는 네이버페이 결제 시 사용합니다.
+
+    - `CARD`: 네이버페이 카드
+    - `CHARGE`: 네이버페이 포인트·머니
+
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['kicc'].includes(name) END -->
 
   <!-- CONDITIONAL CONTENT pgName=(name) => !['kpn', 'inicis'].includes(name) END -->
 
@@ -23104,213 +24560,419 @@ ni @portone/browser-sdk
 
   **면세 금액**
 
-  결제 금액 중 면세금액에 해당하는 금액을 입력합니다.
+  결제 금액 중 면세 금액에 해당하는 금액입니다. 결제 금액과 같이 통화의 최소 단위를 기준으로 입력합니다.
 
-  - 미입력 시 0으로 취급됩니다.
-  - 결제 금액과 동일하게 통화별 scale factor가 적용된 금액으로 전달해주세요.
+  미입력 시 0으로 취급됩니다.
+  <!-- CONDITIONAL CONTENT pgName=(name) => ['toss'].includes(name) START -->
 
-  <!-- CONDITIONAL CONTENT pgName=(name) => name === 'toss' START -->
+  토스페이먼츠에서 면세 및 복합과세를 이용하려면 별도 계약이 필요합니다.
 
-  <div class="hint" data-style="warning">
+  <!-- CONDITIONAL CONTENT pgName=(name) => ['toss'].includes(name) END -->
+  <!-- CONDITIONAL CONTENT pgName=(name) => ['nice'].includes(name) START -->
 
-  토스페이먼츠의 경우 면세 및 복합과세 이용 시 별도 계약이 필요합니다.
+  나이스페이먼츠와 지정금액 또는 복합과세 방식으로 계약한 경우 면세 처리를 위해 반드시 입력해야 합니다. 입력하지 않으면 결제 금액이 모두 과세 처리됩니다.
 
-  </div>
+  <!-- CONDITIONAL CONTENT pgName=(name) => ['nice'].includes(name) END -->
+  <!-- CONDITIONAL CONTENT pgName=(name) => ['ksnet'].includes(name) START -->
 
-  <!-- CONDITIONAL CONTENT pgName=(name) => name === 'toss' END -->
+  KSNET과 복합과세로 계약한 경우 면세 처리를 위해 반드시 입력해야 합니다. 입력하지 않으면 결제 금액이 모두 과세 처리됩니다.
 
-  <!-- CONDITIONAL CONTENT pgName=(name) => name === 'nice' START -->
+  <!-- CONDITIONAL CONTENT pgName=(name) => ['ksnet'].includes(name) END -->
+  <!-- CONDITIONAL CONTENT pgName=(name) => ['kcp'].includes(name) START -->
 
-  <div class="hint" data-style="warning">
+  NHN KCP에서 면세 금액을 직접 지정하려면 별도 계약이 필요합니다. 계약하지 않고 값을 지정하면 요청과 다른 금액으로 결제될 수 있습니다.
 
-  나이스정보통신와 계약 시 지정된 면세금액을 반드시 입력해야 합니다.
+  <!-- CONDITIONAL CONTENT pgName=(name) => ['kcp'].includes(name) END -->
+  <!-- CONDITIONAL CONTENT pgName=(name) => ['kpn'].includes(name) START -->
 
-  </div>
+  한국결제네트웍스에서 면세 금액을 직접 지정하려면 별도 계약이 필요합니다. 계약하지 않고 값을 지정하면 요청과 다른 금액으로 결제될 수 있습니다. 면세 금액을 지정하면 MID에 설정된 면세 및 과세 여부보다 지정한 금액을 우선합니다.
 
-  <!-- CONDITIONAL CONTENT pgName=(name) => name === 'nice' END -->
+  <!-- CONDITIONAL CONTENT pgName=(name) => ['kpn'].includes(name) END -->
+  <!-- CONDITIONAL CONTENT pgName=(name) => ['inicis'].includes(name) START -->
 
-  <!-- CONDITIONAL CONTENT pgName=(name) => name === 'kcp' START -->
+  KG이니시스에서 면세 금액을 직접 지정하려면 별도 계약이 필요합니다.
 
-  <div class="hint" data-style="warning">
-
-  KCP의 경우 면세 금액을 직접 지정하기 위해서는 별도 계약이 필요합니다.
-  계약을 진행하지 않고 값을 지정하는 경우 요청한 내용과 다른 금액으로 결제가 발생할 수 있습니다.
-
-  </div>
-
-  <!-- CONDITIONAL CONTENT pgName=(name) => name === 'kcp' END -->
-
-  <!-- CONDITIONAL CONTENT pgName=(name) => name === 'kpn' START -->
-
-  <div class="hint" data-style="warning">
-
-  한국결제네트웍스의 경우 면세 금액을 직접 지정하기 위해서는 별도 계약이 필요합니다.
-  계약을 진행하지 않고 값을 지정하는 경우 요청한 내용과 다른 금액으로 결제가 발생할 수 있습니다.
-  면세 금액이 지정된 경우, MID에 지정된 면세 및 과세 여부보다 지정된 금액을 우선합니다.
-
-  </div>
-
-  <!-- CONDITIONAL CONTENT pgName=(name) => name === 'kpn' END -->
-
-  <!-- CONDITIONAL CONTENT pgName=(name) => name === 'inicis' START -->
-
-  <div class="hint" data-style="warning">
-
-  KG이니시스의 경우 면세 금액을 직접 지정하기 위해서는 별도 계약이 필요합니다.
-
-  </div>
-
-  <!-- CONDITIONAL CONTENT pgName=(name) => name === 'inicis' END -->
+  <!-- CONDITIONAL CONTENT pgName=(name) => ['inicis'].includes(name) END -->
 
 - vatAmount?: number
 
-  **부가세**
+  **부가세 금액**
 
-  부가세 금액을 입력합니다.
+  결제 금액과 같이 통화의 최소 단위를 기준으로 입력합니다.
 
-  - 미입력 시 과세 금액의 1/11 로 자동 계산됩니다.
-  - 결제 금액과 동일하게 통화별 scale factor가 적용된 금액으로 전달해주세요.
+  미입력 시 과세 금액의 1/11로 자동 계산됩니다.
+  <!-- CONDITIONAL CONTENT pgName=(name) => ['kcp'].includes(name) START -->
 
-  <!-- CONDITIONAL CONTENT pgName=(name) => name === 'kcp' START -->
+  NHN KCP에서 부가세 금액을 직접 지정하려면 별도 계약이 필요합니다. 계약하지 않고 값을 지정하면 요청과 다른 금액으로 결제될 수 있습니다.
 
-  <div class="hint" data-style="warning">
+  <!-- CONDITIONAL CONTENT pgName=(name) => ['kcp'].includes(name) END -->
+  <!-- CONDITIONAL CONTENT pgName=(name) => ['inicis'].includes(name) START -->
 
-  KCP의 경우 부가세 금액을 직접 지정하기 위해서는 별도 계약이 필요합니다.
-  계약을 진행하지 않고 값을 지정하는 경우 요청한 내용과 다른 금액으로 결제가 발생할 수 있습니다.
+  KG이니시스에서 부가세 금액을 직접 지정하려면 별도 계약이 필요합니다.
 
-  </div>
-
-  <!-- CONDITIONAL CONTENT pgName=(name) => name === 'kcp' END -->
-
-  <!-- CONDITIONAL CONTENT pgName=(name) => name === 'inicis' START -->
-
-  <div class="hint" data-style="warning">
-
-  KG이니시스의 경우 부가세 금액을 직접 지정하기 위해서는 별도 계약이 필요합니다.
-
-  </div>
-
-  <!-- CONDITIONAL CONTENT pgName=(name) => name === 'inicis' END -->
+  <!-- CONDITIONAL CONTENT pgName=(name) => ['inicis'].includes(name) END -->
 
 - customer?: object
 
   **구매자 정보**
 
-  <!-- CONDITIONAL CONTENT pgName=(name) => name === 'ksnet' START -->
+  <!-- CONDITIONAL CONTENT pgName=(name) => ['eximbay'].includes(name) START -->
 
-  <div class="hint" data-style="warning">
+  엑심베이에서는 구매자 이름과 이메일 주소가 필수입니다.
 
-  KSNET 결제 시 구매자 이름을 필수로 입력해야 합니다.
+  <!-- CONDITIONAL CONTENT pgName=(name) => ['eximbay'].includes(name) END -->
 
-  </div>
+  <!-- CONDITIONAL CONTENT pgName=(name) => ['paymentwall'].includes(name) START -->
 
-  <!-- CONDITIONAL CONTENT pgName=(name) => name === 'ksnet' END -->
+  페이먼트월에서는 구매자 ID와 이메일 주소가 필수입니다.
 
-  <!-- CONDITIONAL CONTENT pgName=(name) => name === 'inicis' START -->
+  <!-- CONDITIONAL CONTENT pgName=(name) => ['paymentwall'].includes(name) END -->
 
-  <div class="hint" data-style="warning">
+  <!-- CONDITIONAL CONTENT pgName=(name) => ['hecto_global'].includes(name) START -->
 
-  KG이니시스 결제 시 구매자 이름, 전화번호, 이메일을 필수로 입력해야 합니다.
+  헥토파이낸셜 해외결제에서는 구매자 ID가 필수입니다.
 
-  </div>
+  <!-- CONDITIONAL CONTENT pgName=(name) => ['hecto_global'].includes(name) END -->
 
-  <!-- CONDITIONAL CONTENT pgName=(name) => name === 'inicis' END -->
+  <!-- CONDITIONAL CONTENT pgName=(name) => ['naver'].includes(name) START -->
 
-  <!-- CONDITIONAL CONTENT pgName=(name) => name === 'smartro' START -->
+  네이버페이 계약 당시 고위험 업종으로 별도 안내를 받은 경우 구매자 이름, 출생년도, 출생월, 출생일이 필수입니다.
 
-  <div class="hint" data-style="warning">
-
-  스마트로 결제 시 구매자 전화번호를 필수로 입력해야 합니다.
-
-  </div>
-
-  <!-- CONDITIONAL CONTENT pgName=(name) => name === 'smartro' END -->
-
-  <!-- CONDITIONAL CONTENT pgName=(name) => name === 'naver' START -->
-
-  <div class="hint" data-style="warning">
-
-  네이버페이 계약 당시 고위험 업종으로 별도 안내를 받은 경우 고객의 이름, 출생년도, 출생월, 출생일을 필수로 입력해야 합니다.
-
-  </div>
-
-  <!-- CONDITIONAL CONTENT pgName=(name) => name === 'naver' END -->
-
-  <!-- CONDITIONAL CONTENT pgName=(name) => name === 'eximbay' START -->
-
-  <div class="hint" data-style="warning">
-
-  엑심베이의 경우 구매자 이름과 이메일을 필수로 입력해야 합니다.
-  일본 편의점 결제 사용 시 구매자 전화번호를 필수로 입력해야 합니다.
-
-  </div>
-
-  <!-- CONDITIONAL CONTENT pgName=(name) => name === 'eximbay' END -->
+  <!-- CONDITIONAL CONTENT pgName=(name) => ['naver'].includes(name) END -->
 
   - customerId?: string
 
-    **구매자 고유 아이디**
+    **구매자 ID**
 
-    구매자를 식별하는 고유 번호로, 자유롭게 입력합니다.
+    고객사에서 구매자를 식별하기 위해 정한 고유한 ID입니다.
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['toss'].includes(name) START -->
+
+    토스페이먼츠 빌링키 발급에서 사용합니다. 값이 없으면 포트원에서 자동으로 생성합니다.
+
+    로마자 대소문자, 숫자, 특수문자 -, \_, =, ., @를 하나 이상 포함한 2\~50자 문자열이어야 합니다.
+
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['toss'].includes(name) END -->
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['smartro'].includes(name) START -->
+
+    스마트로에서는 20자 이내여야 합니다.
+
+    스마트로 간편결제에서 필수입니다. PINPAY 결제의 경우 고객별로 고유한 값이 필요합니다.
+
+    스마트로 빌링키 발급에서 필수입니다. 로마자, 숫자 사용 가능하며, 특수문자는 사용 불가능합니다.
+
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['smartro'].includes(name) END -->
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['inicis_jp'].includes(name) START -->
+
+    KG이니시스 SBPS 일본결제에서 필수입니다. 이 경우 30자 이내여야 합니다.
+
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['inicis_jp'].includes(name) END -->
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['mobilians'].includes(name) START -->
+
+    모빌리언스 상품권 결제에서 필수입니다. 20자 이내여야 합니다.
+
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['mobilians'].includes(name) END -->
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['triple_a'].includes(name) START -->
+
+    Triple-A에 전달됩니다. 값이 없으면 포트원에서 자동으로 생성합니다.
+
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['triple_a'].includes(name) END -->
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['galaxia'].includes(name) START -->
+
+    갤럭시아머니트리에서는 필수입니다. 최대 50바이트(한글은 글자당 2바이트)입니다.
+
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['galaxia'].includes(name) END -->
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['hecto_global'].includes(name) START -->
+
+    헥토파이낸셜 해외결제에서는 필수입니다. UTF-8 기준 최대 50바이트입니다.
+
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['hecto_global'].includes(name) END -->
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['payletter'].includes(name) START -->
+
+    페이레터에서는 필수입니다. 최대 50자이며, 도서문화상품권 결제에서는 최대 30자입니다.
+
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['payletter'].includes(name) END -->
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['paymentwall'].includes(name) START -->
+
+    페이먼트월에서는 필수입니다.
+
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['paymentwall'].includes(name) END -->
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['tosspay'].includes(name) START -->
+
+    토스페이 빌링키 발급에서는 필수입니다.
+
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['tosspay'].includes(name) END -->
 
   - fullName?: string
 
     **구매자 전체 이름**
 
-    - `fullName`과 (`firstName`, `lastName`) 쌍 중 하나만 입력해 주세요.
+    `fullName`이 사용되는 PG에서 `fullName`이 없고 `firstName`과 `lastName`이 있는 경우 `{firstName} {lastName}`이 대신 사용됩니다.
+    `fullName`과 `firstName`, `lastName`을 모두 입력하면 `fullName`을 사용합니다.
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['toss'].includes(name) START -->
+
+    토스페이먼츠에 전달됩니다. 최대 100자입니다. 값이 있으면 구매자 대상 이메일에 포함됩니다.
+
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['toss'].includes(name) END -->
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['nice'].includes(name) START -->
+
+    NICE페이먼츠에 전달됩니다. 최대 30바이트입니다. 알리페이 결제의 경우 필수입니다.
+
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['nice'].includes(name) END -->
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['inicis', 'welcome'].includes(name) START -->
+
+    KG이니시스, 웰컴페이먼츠에서는 `fullName` 또는 `firstName`과 `lastName`이 필수입니다. 최대 30바이트입니다.
+
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['inicis', 'welcome'].includes(name) END -->
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['kcp'].includes(name) START -->
+
+    NHN KCP에 전달됩니다. 최대 30자입니다. 모바일에서 카드사 UI를 직접 호출할 경우 필수입니다.
+
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['kcp'].includes(name) END -->
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['smartro'].includes(name) START -->
+
+    스마트로에서는 최대 30자입니다.
+
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['smartro'].includes(name) END -->
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['ksnet'].includes(name) START -->
+
+    KSNET에서는 필수입니다. 최대 50바이트입니다.
+
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['ksnet'].includes(name) END -->
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['kpn'].includes(name) START -->
+
+    한국결제네트웍스에 전달됩니다. `fullName` 또는 `firstName`과 `lastName`이 필수입니다. 최대 100자입니다.
+
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['kpn'].includes(name) END -->
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['hyphen'].includes(name) START -->
+
+    하이픈에서는 필수입니다. `fullName`이 없으면 `{lastName} {firstName}`을 사용합니다.
+
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['hyphen'].includes(name) END -->
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['mobilians'].includes(name) START -->
+
+    모빌리언스에서는 필수입니다. 최대 40자
+
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['mobilians'].includes(name) END -->
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['triple_a'].includes(name) START -->
+
+    Triple-A에 전달됩니다.
+
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['triple_a'].includes(name) END -->
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['inicis_jp'].includes(name) START -->
+
+    KG이니시스 일본결제에서는 `fullName` 또는 `firstName`과 `lastName`이 필수입니다. `fullName`이 없으면 `{lastName}{firstName}`을 사용합니다.
+
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['inicis_jp'].includes(name) END -->
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['kicc'].includes(name) START -->
+
+    KICC에는 20바이트까지만 전달됩니다.
+
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['kicc'].includes(name) END -->
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['payletter'].includes(name) START -->
+
+    페이레터에서는 최대 20자입니다.
+
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['payletter'].includes(name) END -->
 
   - firstName?: string
 
-    **구매자의 성을 제외한 이름**
+    **구매자 성이 아닌 이름**
 
-    - `firstName`과 `lastName`은 함께 입력해야 합니다. 전체 이름은 `{firstName} {lastName}`으로 기록됩니다.
+    `fullName` 없이 `firstName`을 입력하는 경우 `lastName`도 함께 입력해야 합니다.
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['paypal'].includes(name) START -->
+
+    페이팔에서 구매자 페이팔 계정 소유자의 이름을 지정합니다.
+
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['paypal'].includes(name) END -->
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['inicis', 'welcome', 'kpn', 'inicis_jp'].includes(name) START -->
+
+    `fullName`을 입력하지 않는 경우 `firstName`과 `lastName`이 필수입니다.
+
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['inicis', 'welcome', 'kpn', 'inicis_jp'].includes(name) END -->
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['hecto_global'].includes(name) START -->
+
+    헥토파이낸셜 해외결제에서는 구매자 이메일 주소를 입력하는 경우 필수입니다. UTF-8 기준 최대 32바이트입니다.
+
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['hecto_global'].includes(name) END -->
 
   - lastName?: string
 
-    **구매자의 성**
+    **구매자 성**
 
-    - `firstName`과 `lastName`은 함께 입력해야 합니다. 전체 이름은 `{firstName} {lastName}`으로 기록됩니다.
+    `fullName` 없이 `lastName`을 입력하는 경우 `firstName`도 함께 입력해야 합니다.
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['paypal'].includes(name) START -->
+
+    페이팔에서 구매자 페이팔 계정 소유자의 성을 지정합니다.
+
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['paypal'].includes(name) END -->
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['inicis', 'welcome', 'kpn', 'inicis_jp'].includes(name) START -->
+
+    `fullName`을 입력하지 않는 경우 `firstName`과 `lastName`이 필수입니다.
+
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['inicis', 'welcome', 'kpn', 'inicis_jp'].includes(name) END -->
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['hecto_global'].includes(name) START -->
+
+    헥토파이낸셜 해외결제에서는 구매자 이메일 주소를 입력하는 경우 필수입니다. UTF-8 기준 최대 32바이트입니다.
+
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['hecto_global'].includes(name) END -->
 
   - phoneNumber?: string
 
-    **구매자 전화번호**
+    **구매자 휴대전화 번호**
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['toss'].includes(name) START -->
+
+    토스페이먼츠에 전달됩니다. 퀵계좌이체, 가상계좌에서 기본값으로 사용되고, UI에서 변경 가능합니다.
+
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['toss'].includes(name) END -->
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['nice'].includes(name) START -->
+
+    NICE페이먼츠에 전달됩니다.
+
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['nice'].includes(name) END -->
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['inicis', 'welcome'].includes(name) START -->
+
+    KG이니시스, 웰컴페이먼츠에서는 PC 결제, PC 빌링키 발급, 빌링키 발급 및 결제에서 필수입니다. 모바일 결제와 모바일 빌링키 발급에서는 선택입니다.
+
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['inicis', 'welcome'].includes(name) END -->
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['kcp'].includes(name) START -->
+
+    NHN KCP에 전달됩니다.
+
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['kcp'].includes(name) END -->
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['smartro'].includes(name) START -->
+
+    스마트로에서는 결제창 호출 시 필수입니다.
+
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['smartro'].includes(name) END -->
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['mobilians'].includes(name) START -->
+
+    모빌리언스 계좌이체 뱅크페이 다이렉트 호출결제에서 필수입니다.
+
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['mobilians'].includes(name) END -->
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['triple_a'].includes(name) START -->
+
+    Triple-A에 전달됩니다. `+6591234567`과 같이 `+(국가코드)`로 시작하는 [E.164](https://www.itu.int/rec/T-REC-E.164/) 형식의 전화번호를 입력합니다.
+
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['triple_a'].includes(name) END -->
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['galaxia'].includes(name) START -->
+
+    갤럭시아머니트리 계좌이체 결제에서는 필수입니다.
+
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['galaxia'].includes(name) END -->
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['kicc'].includes(name) START -->
+
+    KICC에서는 하이픈(`-`) 없이 11자 이내로 입력해야 합니다.
+
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['kicc'].includes(name) END -->
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['ksnet'].includes(name) START -->
+
+    KSNET 모바일 결제에서 BC카드, 수협카드, 전북카드, 광주카드, 카카오뱅크카드를 다이렉트 호출하는 경우 필수입니다.
+
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['ksnet'].includes(name) END -->
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['eximbay'].includes(name) START -->
+
+    엑심베이 일본 편의점 결제에서는 필수입니다.
+
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['eximbay'].includes(name) END -->
 
   - email?: string
 
     **구매자 이메일 주소**
 
-    <!-- CONDITIONAL CONTENT pgName=(name) => name === 'inicis' START -->
+    올바른 형식의 이메일 주소여야 합니다.
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['toss'].includes(name) START -->
 
-    <div class="hint" data-style="warning">
+    토스페이먼츠에서는 기본값으로 사용되고 UI에서 변경 가능합니다. 최대 100자입니다.
 
-    KG이니시스의 경우 특수문자는 `@`와 `.`만 허용됩니다.
+    이메일 주소가 있는 경우 결제 상태가 바뀌면 해당 주소로 이메일이 발송됩니다.
 
-    </div>
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['toss'].includes(name) END -->
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['nice'].includes(name) START -->
 
-    <!-- CONDITIONAL CONTENT pgName=(name) => name === 'inicis' END -->
+    NICE페이먼츠에 전달됩니다.
+
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['nice'].includes(name) END -->
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['inicis', 'welcome'].includes(name) START -->
+
+    KG이니시스, 웰컴페이먼츠에서는 PC 결제, PC 빌링키 발급, 빌링키 발급 및 결제에서 필수입니다. 모바일 결제와 모바일 빌링키 발급에서는 선택입니다.
+
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['inicis', 'welcome'].includes(name) END -->
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['inicis'].includes(name) START -->
+
+    KG이니시스에서는 특수문자 `@`, `.`만 사용할 수 있습니다.
+
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['inicis'].includes(name) END -->
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['kcp'].includes(name) START -->
+
+    NHN KCP에 전달됩니다. PC에서 카드사 UI를 직접 호출할 경우 필수입니다.
+
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['kcp'].includes(name) END -->
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['smartro'].includes(name) START -->
+
+    스마트로에 전달됩니다. 최대 60자입니다.
+
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['smartro'].includes(name) END -->
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['mobilians'].includes(name) START -->
+
+    모빌리언스 계좌이체 뱅크페이 다이렉트 호출결제에서 필수입니다.
+
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['mobilians'].includes(name) END -->
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['triple_a'].includes(name) START -->
+
+    Triple-A에 전달됩니다.
+
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['triple_a'].includes(name) END -->
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['eximbay'].includes(name) START -->
+
+    엑심베이에서는 필수입니다. 결제 완료 메일이 발송됩니다.
+
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['eximbay'].includes(name) END -->
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['hecto_global'].includes(name) START -->
+
+    헥토파이낸셜 해외결제에서는 UTF-8 기준 최대 60바이트입니다.
+
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['hecto_global'].includes(name) END -->
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['kicc'].includes(name) START -->
+
+    KICC에서는 50자 이내로 입력해야 합니다.
+
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['kicc'].includes(name) END -->
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['paymentwall'].includes(name) START -->
+
+    페이먼트월에서는 필수입니다.
+
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['paymentwall'].includes(name) END -->
 
   - address?: object
 
     **구매자 주소**
 
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['triple_a'].includes(name) START -->
+
+    Triple-A에 전달됩니다.
+
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['triple_a'].includes(name) END -->
+
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['kicc'].includes(name) START -->
+
+    KICC에는 200바이트까지만 전달됩니다.
+
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['kicc'].includes(name) END -->
+
     - country?: string
 
       **국가**
 
-      [ISO 3166-1 alpha-2](https://www.iso.org/iso-3166-country-codes.html)에 의해 표준화된 2글자 국가 코드입니다.
-
+      [ISO 3166-1 alpha-2](https://en.wikipedia.org/wiki/ISO_3166-1_alpha-2) 코드입니다.
     - addressLine1: string
 
-      **일반 주소**
-
+      **주소 첫째 줄**
     - addressLine2: string
 
-      **상세 주소**
-
+      **주소 둘째 줄**
     - city?: string
 
       **도시**
-
     - province?: string
 
       **주, 도, 시**
@@ -23318,57 +24980,104 @@ ni @portone/browser-sdk
   - zipcode?: string
 
     **구매자 우편번호**
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['kicc'].includes(name) START -->
+
+    KICC에서는 에스크로 결제의 수취인 우편번호로만 전달됩니다. 숫자만 사용해 6자 이내로 입력해야 합니다.
+
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['kicc'].includes(name) END -->
 
   - gender?: string
 
     **구매자 성별**
 
-    - `MALE`, `FEMALE`, `OTHER` 중 하나를 입력해주세요.
+    정보성 필드입니다.
 
   - birthYear?: string
 
     **구매자 출생년도**
 
-    - `1990`과 같이 숫자 4자리로 입력해 주세요.
+    `"1990"`과 같은 형식입니다.
+
+    KG이니시스 통합인증에서 `flgFixedUser`가 `Y`인 경우 필수입니다.
 
   - birthMonth?: string
 
     **구매자 출생월**
 
-    - `07`과 같이 숫자 2자리로 입력해 주세요.
+    `"12"`, `"07"`과 같은 형식입니다.
+
+    KG이니시스 통합인증에서 `flgFixedUser`가 `Y`인 경우 필수입니다.
 
   - birthDay?: string
 
     **구매자 출생일**
 
-    - `08`과 같이 숫자 2자리로 입력해 주세요.
+    `"25"`, `"08"`과 같은 형식입니다.
+
+    KG이니시스 통합인증에서 `flgFixedUser`가 `Y`인 경우 필수입니다.
 
 - customData?: object
 
-  `customData`에는 임의의 데이터를 저장할 수 있습니다.
-  서버에서 결제건 조회 시에 확인할 수 있으며, 상품 정보를 전달하여 서버가 인식한 상품 정보와 일치하는지 확인할 수 있습니다.
+  **결제 정보에 포함할 고객사 커스텀 JSON 데이터**
+
+  서버에서 결제 건을 조회할 때 확인할 수 있습니다. 예를 들어 상품 정보를 담아 두면 서버가 인식한 상품 정보와 일치하는지 확인할 수 있습니다.
 
 - bypass?: object
 
-  **결제대행사 고유 기능**
+  **PG사 결제창 호출 시 PG사로 그대로 bypass할 값들의 모음**
 
   <!-- CONDITIONAL CONTENT pgName=(name) => name === "toss" START -->
 
   - tosspayments?: object
 
+    **토스페이먼츠 bypass 파라미터**
+
+    예시:
+
+    ```json
+    {
+      "tosspayments": {
+        "discountCode": "즉시 할인 코드(카드사 고유 번호)",
+        "useInternationalCardOnly": true,
+        "paypal": {
+          "shipping": {
+            "fullName": "John Smith",
+            "address": {
+              "country": "US",
+              "line1": "706 E Alisal St",
+              "area1": "CA",
+              "area2": "Salinas",
+              "postalCode": "93905"
+            }
+          },
+          "setTransactionContext": {
+            "sender_account_id": "10000600",
+            "sender_email": "john@example.com",
+            "sender_country_code": "US"
+          }
+        }
+      }
+    }
+    ```
+
     - discountCode?: string
 
-      - 결제수단에 프로모션을 적용할 경우 토스페이먼츠로부터 제공받은 코드를 입력합니다.
+      **즉시 할인 코드**
 
+      토스페이먼츠와 고객사 간의 계약에 따라 결제수단에 프로모션을 적용할 때, 토스페이먼츠로부터 제공받은 코드(카드사 고유 번호)를 입력합니다.
     - useInternationalCardOnly?: boolean
 
-      - `true`로 설정하면 해외 카드로만 결제를 허용합니다.
+      **해외 카드 전용 결제 여부**
+
+      `true`로 설정하면 해외 카드로만 결제할 수 있습니다.
 
   <!-- CONDITIONAL CONTENT pgName=(name) => name === "toss" END -->
 
   <!-- CONDITIONAL CONTENT pgName=(name) => name === "nice" START -->
 
   - nice_v2?: object
+
+    (신)나이스페이먼츠 bypass 파라미터
 
     - LogoImage?: string
 
@@ -23379,7 +25088,6 @@ ni @portone/browser-sdk
       **PC환경 결제창 스크롤 미사용 여부**
 
       기본값은 `N`입니다.
-
       - `Y`: 미사용
       - `N`: 사용
 
@@ -23393,43 +25101,27 @@ ni @portone/browser-sdk
 
       **문화상품권 결제 시 구매자 CI 정보**
 
-      아이디/비밀번호 외 추가로 CI 인증이 필요한 경우 사용합니다.
-
-      <div class="hint" data-style="warning">
-
-      나이스정보통신와 별도 계약이 필요합니다.
-
-      </div>
+      아이디/비밀번호 외 추가로 CI 인증이 필요한 경우 사용합니다. 나이스페이먼츠와 별도 계약이 필요합니다.
 
     - MallUserID?: string
 
       **구매자 식별 번호**
 
-      <div class="hint" data-style="warning">
-
       문화 상품권 결제 시 필수 입력입니다.
-
-      </div>
 
     - DirectCouponYN?: string
 
       **신용카드 쿠폰 자동 적용 여부**
 
       기본값은 `N`입니다.
-
       - `Y`: 사전 등록된 선 할인 쿠폰을 자동 적용
       - `N`: 쿠폰 미적용
 
-      <div class="hint" data-style="warning">
-
-      나이스정보통신와 별도 계약이 필요합니다.
-
-      </div>
+      할부 거래 요청 시 할인 적용 후 승인 금액이 할부 가능 금액(50,000원) 미만이면 인증에 실패합니다. 나이스페이먼츠와 별도 계약이 필요합니다.
 
     - DirectShowOpt?: string
 
       **단독 호출 결제 수단**
-
       - `BANK`: 계좌이체
       - `CELLPHONE`: 휴대폰 소액결제
 
@@ -23438,20 +25130,29 @@ ni @portone/browser-sdk
       **카드사별 호출 방식**
 
       `카드 코드:노출 유형` 값의 목록을 `|`로 구분하여 입력해주세요.
-
       - 카드 코드
-        - `02` (국민)
-        - `04` (삼성)
-        - `06` (신한)
-        - `07` (현대)
-        - `08` (롯데)
-        - `12` (NH)
-        - `15` (우리)
+
+      - `02` (국민)
+
+      - `04` (삼성)
+
+      - `06` (신한)
+
+      - `07` (현대)
+
+      - `08` (롯데)
+
+      - `12` (NH)
+
+      - `15` (우리)
 
       - 노출 유형
-        - `1` (안심클릭)
-        - `2` (간편결제)
-        - `3` (앱카드 직접 호출)
+
+      - `1` (안심클릭)
+
+      - `2` (간편결제)
+
+      - `3` (앱카드 직접 호출)
 
       - `08:3|02:3`의 경우 롯데카드와 국민카드 선택시 앱카드를 직접 호출합니다.
 
@@ -23461,11 +25162,7 @@ ni @portone/browser-sdk
 
       페이코 계정 자동 로그인 기능을 사용하는 경우 입력합니다.
 
-      <div class="hint" data-style="warning">
-
-      나이스정보통신와 별도 계약이 필요합니다.
-
-      </div>
+      나이스페이먼츠와 별도 계약이 필요합니다.
 
     - PaycoAccessToken?: string
 
@@ -23473,11 +25170,7 @@ ni @portone/browser-sdk
 
       페이코 계정 자동 로그인 기능을 사용하는 경우 입력합니다.
 
-      <div class="hint" data-style="warning">
-
-      나이스정보통신와 별도 계약이 필요합니다.
-
-      </div>
+      나이스페이먼츠와 별도 계약이 필요합니다.
 
     - SamsungPayType?: string
 
@@ -23500,20 +25193,19 @@ ni @portone/browser-sdk
 
   - smartro_v2?: object
 
+    **스마트로 V2 bypass 파라미터**
+
     - GoodsCnt?: number
 
       **결제 상품 품목 개수**
-
     - SkinColor?: string
 
       **결제창 색상**
 
-      `RED`, `GREEN`, `BLUE`, `PURPLE`을 선택할 수 있으며, 기본값은 `RED`입니다.
-
+      `RED`, `GREEN`, `BLUE`, `PURPLE` 중 하나를 입력하며, 기본값은 `RED`입니다.
     - OpenType?: string
 
       **허용 카드 국가 설정**
-
       - `KR`: 국내 카드만 허용 (기본값)
       - `EN`: 해외 카드만 허용
 
@@ -23523,15 +25215,17 @@ ni @portone/browser-sdk
 
   - kpn?: object
 
+    **KPN bypass 파라미터**
+
     - CardSelect?: string\[]
 
-      **카드결제 특수 결제방식 노출**
+      **카드 결제 특수 결제방식 노출**
 
-      카드결제 시에 특정 카드사에 해당하지 않는 특수 결제방식을 노출할 수 있습니다.
-
-      - `GLOBAL`: 해외 카드(Visa, Mastercard, JCB)를 노출합니다.
-      - `LEGACY_AUTH`: 구 인증결제 방식을 노출합니다.
-      - `KEY_IN`: 키인 결제를 노출합니다.
+      카드 결제 시 특정 카드사에 해당하지 않는 특수 결제방식을 노출합니다.
+      - `GLOBAL`: 해외 카드(Visa, Mastercard, JCB)
+      - `11PAY`: 11Pay(SK Pay)
+      - `LEGACY_AUTH`: 구 인증 결제
+      - `KEY_IN`: 키인 결제
 
   <!-- CONDITIONAL CONTENT pgName=(name) => name === 'kpn' END -->
 
@@ -23539,92 +25233,73 @@ ni @portone/browser-sdk
 
   - kcp_v2?: object
 
-  * site_logo?: string
+    **NHN KCP bypass 파라미터**
 
-    **결제창 로고 URL**
+    - site_logo?: string
 
-    - 결제창 좌측 상단에 표시됩니다.
-    - 이미지 사이즈는 가로 150px, 세로 50px 미만으로 설정해야 하며, GIF, JPG 파일만 지원됩니다.
+      **결제창 로고 URL**
 
-  * skin_indx?: number
+      결제창 좌측 상단에 표시됩니다. 이미지 크기는 가로 150px, 세로 50px 미만이어야 하며, GIF, JPG 파일만 지원합니다.
+    - skin_indx?: number
 
-    **결제창 색상**
+      **결제창 색상**
 
-    PC로 결제창 호출 시 결제창 색상을 변경합니다.
+      PC로 결제창을 호출할 때 결제창 색상을 변경합니다. `1`부터 `12`까지 설정할 수 있습니다.
+      - 1: 청색 (#207bba, 기본값)
+      - 2: 자주색 (#b52ecb)
+      - 3: 갈색 (#9a6d3f)
+      - 4: 분홍색 (#e41f7d)
+      - 5: 남색 (#284c8c)
+      - 6: 청록색 (#319cb9)
+      - 7: 황토색 (#a77f1d)
+      - 8: 주황색 (#b2b2b2)
+      - 9: 초록색 (#3cc871)
+      - 10: 다홍색 (#ee3b34)
+      - 11: 검은색 (#000000)
+      - 12: 은색 (#f4f4f4)
+    - kcp_pay_title?: string
 
-    - 1: 청색 (#207bba, 기본값)
-    - 2: 자주색 (#b52ecb)
-    - 3: 갈색 (#9a6d3f)
-    - 4: 분홍색 (#e41f7d)
-    - 5: 남색 (#284c8c)
-    - 6: 청록색 (#319cb9)
-    - 7: 황토색 (#a77f1d)
-    - 8: 주황색 (#b2b2b2)
-    - 9: 초록색 (#3cc871)
-    - 10: 다홍색 (#ee3b34)
-    - 11: 검은색 (#000000)
-    - 12: 은색 (#f4f4f4)
+      **결제창 상단 문구**
 
-  * kcp_pay_title?: string
+      결제창의 상단에 `NHN KCP - 결제의 중심!` 대신 표시될 문구입니다.
+    - shop_user_id?: string
 
-    **결제창 상단 문구**
+      **리스크 관리를 위한 고객사 회원 ID**
 
-    결제창의 상단에 `NHN KCP - 결제의 중심!` 대신 표시될 문구입니다.
+      KCP에서 부정거래를 신속하게 탐지하기 위한 파라미터로, 고객사에서 관리하는 구매자의 회원 ID를 입력합니다. 상품권, 휴대폰 결제 시 필수입니다.
+    - site_name?: string
 
-  * shop_user_id?: string
+      **결제창에 표기될 상호명**
 
-    **기관에 따라 리스크 관리 조치를 위한 쇼핑몰 관리 ID**
+      카드사 단독 노출(다이렉트 호출) 시 결제창에 표기됩니다.
+      - PC에서는 신한, 현대, 삼성, 농협, 하나, 외환, 롯데, 씨티, 우리카드를 단독 노출할 때 필수입니다.
+      - 모바일에서는 필수입니다.
+    - disp_tax_yn?: string
 
-    - 상품권, 휴대폰 결제 시 필수로 입력해야 합니다.
+      **가상계좌 및 계좌이체 현금영수증 노출 여부**
 
-  * site_name?: string
+      결제창에서 현금영수증 노출 여부를 설정합니다. 실시간 계좌이체 또는 가상계좌 결제 시 사용할 수 있습니다.
+      - `Y`: 노출
+      - `N`: 노출하지 않음
+      - `R`: 소득공제로 노출
+      - `E`: 지출증빙으로 노출
+    - deli_term?: string
 
-    **카드사 단독 노출 시 결제창에 표기될 상호명**
+      **에스크로 결제 예상 배송 소요일**
 
-    - PC의 경우 신한, 현대, 삼성, 농협, 하나, 외환, 롯데, 씨티, 우리카드 단독 노출 시 필수로 입력해야 합니다.
-    - 모바일의 경우 필수로 입력해야 합니다.
+      에스크로 결제 시 결제 상품의 예상 배송 소요일입니다. 에스크로 결제 시 입력을 권장합니다.
+      - 기본값은 `00`입니다.
+      - 항상 두 자리 수로 입력합니다. 예상 배송 소요기간이 3일이면 `03`으로 입력합니다.
+    - complex_pnt_yn?: string
 
-  * disp_tax_yn?: string
+      **복합 포인트 사용 여부**
+      - `Y`: 카드 및 포인트 결제
+      - `N`: 포인트로만 결제
+    - pt_memcorp_cd?: string
 
-    **현금영수증 노출 여부**
+      **베네피아 회원소속사코드**
 
-    결제창에서 현금영수증 노출 여부를 설정합니다. 실시간 계좌이체 또는 가상계좌 결제 시 사용할 수 있습니다.
-
-    - `Y`: 노출
-    - `N`: 노출하지 않음
-    - `R`: 소득공제로 노출
-    - `E`: 지출증빙으로 노출
-
-  * deli_term?: string
-
-    **에스크로 결제 예상 배송 소요일**
-
-    에스크로 결제 시, 결제 상품의 예상 배송 소요일입니다. 에스크로 결제 사용 시 입력을 권장하고 있습니다.
-
-    - 기본값은 `00`입니다.
-    - 항상 두 자리 수로 입력되어야 합니다. 예상 배송 소요기간이 3일인 경우, `03`으로 입력합니다.
-
-  * complex_pnt_yn?: string
-
-    **복합 포인트 사용 여부**
-
-    - `Y`: 카드 및 포인트 결제
-    - `N`: 포인트로만 결제
-
-  * pt_memcorp_cd?: string
-
-    **베네피아 회원소속사코드**
-
-    베네피아 복지포인트를 사용하는 경우 필수로 입력합니다.
-
-  * disp_tax_yn?: string
-
-    **가상계좌 및 계좌이체 현금영수증 노출 여부**
-
-    - `Y`: 노출
-    - `N`: 미노출
-    - `R`: 소득공제용 노출
-    - `E`: 지출증빙용 노출
+      베네피아 복지포인트를 사용하는 경우 필수로 입력합니다.
 
   <!-- CONDITIONAL CONTENT pgName=(name) => name === "kcp" END -->
 
@@ -23632,12 +25307,13 @@ ni @portone/browser-sdk
 
   - ksnet?: object
 
+    KSNET bypass 파라미터
+
     <!-- CONDITIONAL CONTENT when=({ payMethod }) => payMethod === "easyPay" START -->
 
     - easyPayDirect?: boolean
 
       **간편결제 직접 호출 여부**
-
       - `true`로 설정하면 KSNET 결제창을 표시하지 않고 간편결제 화면을 바로 표시합니다.
       - 간편결제 직접 호출 시 `productType` 파라미터는 필수입니다.
       - 카카오페이 직접 호출 시 `storeDetails.ceoFullName`, `storeDetails.address`, `storeDetails.phoneNumber` 값이 필수입니다.
@@ -23650,7 +25326,9 @@ ni @portone/browser-sdk
 
       **간편결제 표시 구분**
 
-      `'1'`일 경우 간편결제 수단을 표시합니다.
+      카드 결제 시 결제창에 간편결제 수단을 표시할지 설정합니다.
+      - `0`: 표시하지 않음
+      - `1`: 표시
 
     <!-- CONDITIONAL CONTENT when=({ payMethod }) => payMethod === "card" END -->
 
@@ -23950,56 +25628,98 @@ ni @portone/browser-sdk
 
   **리디렉션 방식에서 결제 완료 후 이동할 URL**
 
-  - 대부분의 모바일 환경에서 필수로 입력해야 합니다.
+  결제사 페이지로 이동하여 진행하는 리디렉션 방식의 경우 필수로 설정해야 합니다. 대부분의 모바일 환경이 리디렉션 방식에 해당됩니다.
 
 - noticeUrls?: string\[]
 
-  **결제 웹훅 수신 URL**
+  **웹훅 수신 URL**
 
-  관리자 콘솔에서 설정한 웹훅 주소 대신 사용할 주소입니다.
+  포트원 관리자 콘솔에 설정한 웹훅 URL 대신 사용할 웹훅 URL을 결제시마다 설정할 수 있습니다.
 
-  - 해당 값 설정시 관리자 콘솔에 설정한 주소로는 웹훅이 발송되지 않습니다.
+  설정하면 관리자 콘솔에 설정한 웹훅 URL로는 웹훅이 발송되지 않습니다.
+
+  올바른 HTTP(S) URL이어야 합니다.
 
 - appScheme?: string
 
-  **모바일 결제 후 고객사 앱으로 복귀하기 위한 URL scheme**
+  **모바일 결제 후 고객사 앱으로 복귀를 위한 URL scheme**
+  - WebView 환경 결제시 필수설정 항목 입니다.
+  - ISP/앱카드 앱에서 결제정보인증 후 기존 앱으로 복귀할 때 사용합니다.
+  <!-- CONDITIONAL CONTENT pgName=(name) => ['toss'].includes(name) START -->
 
-  ISP/앱카드에서 결제 완료 후 고객사 앱으로 복귀할 때 사용합니다.
+  토스페이먼츠에서는 `myappscheme://` 형식으로 입력합니다.
 
-  <!-- CONDITIONAL CONTENT pgName=(name) => name === "toss" START -->
+  <!-- CONDITIONAL CONTENT pgName=(name) => ['toss'].includes(name) END -->
+  <!-- CONDITIONAL CONTENT pgName=(name) => ['kakao'].includes(name) START -->
 
-  <div class="hint" data-style="warning">
+  카카오페이에서는 iOS에서만 사용할 수 있습니다.
 
-  토스페이먼츠의 경우 `myappscheme://` 형식으로 입력해 주세요.
+  <!-- CONDITIONAL CONTENT pgName=(name) => ['kakao'].includes(name) END -->
+  <!-- CONDITIONAL CONTENT pgName=(name) => ['galaxia'].includes(name) START -->
 
-  </div>
+  갤럭시아머니트리에서는 iOS 앱 결제 시 필수입니다. 앱이 아닌 모바일 웹 결제에서는 입력하지 않습니다.
 
-  <!-- CONDITIONAL CONTENT pgName=(name) => name === "toss" END -->
-
-  <!-- CONDITIONAL CONTENT pgName=(name) => name === "kakao" START -->
-
-  <div class="hint" data-style="warning">
-
-  카카오페이의 경우 iOS에서만 사용 가능합니다.
-
-  </div>
-
-  <!-- CONDITIONAL CONTENT pgName=(name) => name === "kakao" END -->
+  <!-- CONDITIONAL CONTENT pgName=(name) => ['galaxia'].includes(name) END -->
 
 - productType?: string
 
   **상품 유형**
 
-  휴대폰 소액결제 시 `productType`는 필수 입력이며, 상점에 설정된 상품 유형과 입력된 상품 유형이 다른 경우 결제가 실패합니다.
+  휴대폰 소액결제 시 필수입니다. 상점에 설정된 상품 유형과 입력한 상품 유형이 다르면 결제가 실패합니다.
+  <!-- CONDITIONAL CONTENT pgName=(name) => ['ksnet'].includes(name) START -->
 
-  - 실물 상품: `PRODUCT_TYPE_REAL`
-  - 디지털 상품: `PRODUCT_TYPE_DIGITAL`
+  KSNET 상점 아이디에 디지털 상품 유형으로 설정된 경우 항상 `PRODUCT_TYPE_DIGITAL`로 입력해야 합니다.
+
+  <!-- CONDITIONAL CONTENT pgName=(name) => ['ksnet'].includes(name) END -->
 
 - offerPeriod?: oneof object
 
   **서비스 제공 기간**
 
-  `range`와 `interval` 중 하나만 입력해주세요.
+  range와 interval 중 하나를 입력해주세요.
+
+  - range: 제공 기간 범위
+  - interval: 제공 기간 주기
+
+  예1) 2023년 1월 1일 00시 00분 00초(KST) \~
+
+  ```js
+  range: {
+   from: '2023-01-01T00:00:00+09:00'
+  }
+  ```
+
+  예2) \~ 2023년 1월 1일 00시 00분 00초(KST)
+
+  ```js
+  range: {
+   to: '2023-01-01T00:00:00+09:00'
+  }
+  ```
+
+  예3) 2023년 1월 1일 00시 00분 00초(KST) \~ 2023년 12월 31일 23시 59분 59초(KST)
+
+  ```js
+  range: {
+   from: '2023-01-01T00:00:00+09:00',
+   to: '2023-12-31T23:59:59+09:00'
+  }
+  ```
+
+  예4) 30일 주기
+  `interval: '30d'`
+
+  예5) 6개월 주기
+  `interval: '6m'`
+
+  예6) 1년 주기
+  `interval: '1y'`
+
+  <!-- CONDITIONAL CONTENT pgName=(name) => ['inicis', 'welcome'].includes(name) START -->
+
+  KG이니시스, 웰컴페이먼츠의 모바일 빌링키 발급, 모바일 빌링키 발급 및 결제에서는 필수입니다. PC에서는 선택입니다.
+
+  <!-- CONDITIONAL CONTENT pgName=(name) => ['inicis', 'welcome'].includes(name) END -->
 
   - range?: object
 
@@ -24025,222 +25745,408 @@ ni @portone/browser-sdk
 
   - interval?: string
 
-    **제공 기간**
+    **서비스 제공 주기**
 
-    - `{number}d` (`{number}`일)
-    - `{number}m` (`{number}`분)
-    - `{number}y` (`{number}`년)
+    아래 형식 중 하나로 입력합니다.
+    - `{number}d`: `{number}`일
+    - `{number}m`: `{number}`개월
+    - `{number}y`: `{number}`년
 
 - products?: object\[]
 
-  **구매 상품 상세 정보**
+  **구매 상품 정보**
 
   <!-- CONDITIONAL CONTENT pgName=(name) => name === 'eximbay' START -->
 
-  <div class="hint" data-style="warning">
-
-  엑심베이의 경우 간편결제 사용 시 필수로 입력해야 하며, 상품 정보에 상품 링크가 필수입니다.
-
-  </div>
+  해외카드 결제를 제외하고 필수 입력입니다. 해외카드의 경우에도 위험 거래 관리가 필요한 경우 요구될 수 있습니다.
 
   <!-- CONDITIONAL CONTENT pgName=(name) => name === 'eximbay' END -->
 
+  <!-- CONDITIONAL CONTENT pgName=(name) => ['kicc'].includes(name) START -->
+
+  KICC 에스크로 결제에서는 상품 정보를 1개 이상 20개 이하로 입력해야 합니다. 각 상품의 단가(`amount`)와 수량(`quantity`)을 곱한 금액의 합계가 `totalAmount`와 같아야 합니다.
+
+  <!-- CONDITIONAL CONTENT pgName=(name) => ['kicc'].includes(name) END -->
+
+  <!-- CONDITIONAL CONTENT pgName=(name) => ['toss'].includes(name) START -->
+
+  토스페이먼츠 페이팔 결제 시 사용합니다. 각 상품의 `amount × quantity` 합계가 `totalAmount`와 일치해야 하며, 일치하지 않으면 오류가 반환되고 결제창이 호출되지 않습니다.
+
+  ```json
+  [
+    { "id": "1666779119262", "name": "Blue Widget", "code": "WIDGET_BLUE", "amount": 2999, "quantity": 1 },
+    { "id": "1666779134572", "name": "Red Hat", "code": "HAT_RED", "amount": 1500, "quantity": 1 }
+  ]
+  ```
+
+  <!-- CONDITIONAL CONTENT pgName=(name) => ['toss'].includes(name) END -->
+
+  <!-- CONDITIONAL CONTENT pgName=(name) => ['triple_a'].includes(name) START -->
+
+  Triple-A에서는 입력하면 결제창에 상품 정보가 표시됩니다.
+
+  <!-- CONDITIONAL CONTENT pgName=(name) => ['triple_a'].includes(name) END -->
+
   - id: string
 
-    **상품 아이디**
+    **상품 ID**
 
+    상품 정보의 각 항목을 고유하게 식별하는 값입니다.
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['kicc'].includes(name) START -->
+
+    KICC에서는 40바이트 이내로 입력해야 합니다.
+
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['kicc'].includes(name) END -->
   - name: string
 
     **상품명**
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['triple_a'].includes(name) START -->
 
+    Triple-A에 전달됩니다.
+
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['triple_a'].includes(name) END -->
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['kicc'].includes(name) START -->
+
+    KICC에는 50바이트까지만 전달됩니다.
+
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['kicc'].includes(name) END -->
   - code?: string
 
     **상품 코드**
 
+    상품의 종류를 고유하게 식별하는 값입니다. 상품 정보 내의 여러 항목이 같은 코드를 공유할 수 있습니다.
     <!-- CONDITIONAL CONTENT pgName=(name) => name === 'toss' START -->
 
-    <div class="hint" data-style="warning">
-
-    토스페이먼츠의 경우 반드시 입력해주세요.
-
-    </div>
+    토스페이먼츠의 경우 필수입니다.
 
     <!-- CONDITIONAL CONTENT pgName=(name) => name === 'toss' END -->
+    <!-- CONDITIONAL CONTENT pgName=(name) => name === 'triple_a' START -->
 
+    Triple-A의 경우 필수입니다.
+
+    <!-- CONDITIONAL CONTENT pgName=(name) => name === 'triple_a' END -->
   - amount: number
 
     **상품 단위 가격**
 
-    - 결제 금액과 동일하게 통화별 scale factor가 적용된 금액으로 전달해주세요.
+    상품의 단위당 가격을 정수로 나타냅니다.
 
+    해외 통화의 경우 통화의 최소 단위(minor unit)를 기준으로 합니다. 예를 들어, USD의 최소 단위는 센트(0.01 USD)이므로, 6 USD의 경우 100배하여 600으로 입력합니다.
+
+    최소 단위는 [ISO 4217](https://www.iso.org/iso-4217-currency-codes.html)에 표준화된 것을 기준으로 합니다.
+    - KRW: 1배
+    - USD: 100배
+    - JPY: 1배
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['triple_a'].includes(name) START -->
+
+    Triple-A에 전달됩니다.
+
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['triple_a'].includes(name) END -->
   - quantity: number
 
     **상품 수량**
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['triple_a'].includes(name) START -->
 
+    Triple-A에 전달됩니다.
+
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['triple_a'].includes(name) END -->
   - tag?: string
 
     **상품 태그**
-
   - link?: string
 
-    **상품 링크**
+    **상품 판매 URL**
+    <!-- CONDITIONAL CONTENT pgName=(name) => name === 'eximbay' START -->
+
+    엑심베이에서 products 파라미터를 사용하는 경우 필수로 입력해야 합니다.
+
+    <!-- CONDITIONAL CONTENT pgName=(name) => name === 'eximbay' END -->
 
 - storeDetails?: object
 
   **상점 정보**
 
-  <!-- CONDITIONAL CONTENT pgName=(name) => name === "ksnet" START -->
+  <!-- CONDITIONAL CONTENT pgName=(name) => name === 'ksnet' START -->
 
-  <div class="hint" data-style="warning">
+  KSNET 카카오페이 UI를 직접 호출할 때 `ceoFullName`, `address`, `phoneNumber`가 필수입니다.
 
-  KSNET의 경우 카카오페이 직접 호출 시 `storeDetails.ceoFullName`, `storeDetails.address`, `storeDetails.phoneNumber` 값이 필수입니다.
+  <!-- CONDITIONAL CONTENT pgName=(name) => name === 'ksnet' END -->
 
-  </div>
+  <!-- CONDITIONAL CONTENT pgName=(name) => name === 'nice' START -->
 
-  <!-- CONDITIONAL CONTENT pgName=(name) => name === "ksnet" END -->
+  나이스페이먼츠에서는 매출 전표에 표기할 용도로 선택 입력합니다.
+
+  <!-- CONDITIONAL CONTENT pgName=(name) => name === 'nice' END -->
+
+  <!-- CONDITIONAL CONTENT pgName=(name) => name === 'inicis_jp' START -->
+
+  KG이니시스 일본결제에서는 JPPG(gmoPayment) 결제의 상점 정보로 사용되거나, 편의점 결제 시 영수증 표시 정보로 사용됩니다.
+
+  <!-- CONDITIONAL CONTENT pgName=(name) => name === 'inicis_jp' END -->
 
   - ceoFullName?: string
 
-    **상점 대표자 이름**
+    **대표자 이름**
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['ksnet'].includes(name) START -->
 
+    KSNET에서 카카오페이 UI를 직접 열 때 필수입니다.
+
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['ksnet'].includes(name) END -->
   - phoneNumber?: string
 
-    **상점 전화번호**
+    **전화번호**
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['nice'].includes(name) START -->
 
+    나이스페이먼츠에 전달됩니다. 매출전표에 판매사업자 전화번호로 기재됩니다.
+
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['nice'].includes(name) END -->
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['ksnet'].includes(name) START -->
+
+    KSNET에서 카카오페이 UI를 직접 열 때 필수입니다.
+
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['ksnet'].includes(name) END -->
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['inicis_jp'].includes(name) START -->
+
+    KG이니시스 일본결제에서 CBT 유형이 JPPG인 경우 필수입니다.
+
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['inicis_jp'].includes(name) END -->
   - address?: string
 
-    **상점 주소**
+    **주소**
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['ksnet'].includes(name) START -->
 
+    KSNET에서 카카오페이 UI를 직접 열 때 필수입니다.
+
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['ksnet'].includes(name) END -->
   - zipcode?: string
 
-    **상점 우편번호**
-
+    우편번호
   - businessName?: string
 
-    **상점 사업자명**
+    **사업자명 (상호)**
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['nice'].includes(name) START -->
 
+    나이스페이먼츠에 전달됩니다. 매출전표에 판매사업자 상호로 기재됩니다.
+
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['nice'].includes(name) END -->
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['inicis'].includes(name) START -->
+
+    KG이니시스 모바일 결제에서 가맹점 이름으로 전달됩니다.
+
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['inicis'].includes(name) END -->
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['welcome'].includes(name) START -->
+
+    웰컴페이먼츠 모바일 결제에서 가맹점 이름으로 전달됩니다.
+
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['welcome'].includes(name) END -->
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['hyphen'].includes(name) START -->
+
+    하이픈에 상점 이름으로 전달됩니다. 지정하지 않으면 기본값으로 포트원 콘솔의 상점 이름이 사용됩니다.
+
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['hyphen'].includes(name) END -->
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['hecto_global'].includes(name) START -->
+
+    헥토파이낸셜 해외결제에서 상점 이름으로 전달됩니다. UTF-8 기준 최대 100바이트까지 허용합니다.
+
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['hecto_global'].includes(name) END -->
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['ksnet'].includes(name) START -->
+
+    KSNET에서 국민카드, 우리카드, 하나카드, 농협카드, 삼성카드, 현대카드, 롯데카드, 신한카드, 씨티카드를 다이렉트 호출하는 경우 필수입니다.
+
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['ksnet'].includes(name) END -->
   - businessRegistrationNumber?: string
 
-    **상점 사업자 번호**
+    **사업자 등록 번호**
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['nice'].includes(name) START -->
+
+    나이스페이먼츠에 전달됩니다. 매출전표에 판매사업자 사업자등록번호로 기재됩니다.
+
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['nice'].includes(name) END -->
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['ksnet'].includes(name) START -->
+
+    KSNET에서 국민카드, 우리카드, 하나카드, 농협카드, 삼성카드, 현대카드, 롯데카드, 신한카드, 씨티카드를 다이렉트 호출하는 경우 필수입니다.
+
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['ksnet'].includes(name) END -->
 
 - isCulturalExpense?: boolean
 
   **문화비 지출 여부**
 
   도서, 공연, 박물관 등 문화비 지출 여부
+  <!-- CONDITIONAL CONTENT pgName=(name) => ['kakao'].includes(name) START -->
 
-  <!-- CONDITIONAL CONTENT pgName=(name) => name === "kakao" START -->
+  카카오페이는 문화비를 지원하지 않으며, `isCulturalExpense` 값은 포트원 내부에만 저장됩니다.
 
-  <div class="hint" data-style="warning">
-
-  카카오페이의 경우 문화비는 지원하지 않으며, `isCulturalExpense` 값은 포트원 내부적으로만 저장됩니다.
-
-  </div>
-
-  <!-- CONDITIONAL CONTENT pgName=(name) => name === "kakao" END -->
+  <!-- CONDITIONAL CONTENT pgName=(name) => ['kakao'].includes(name) END -->
 
 - isEscrow?: boolean
 
   **에스크로 결제 여부**
 
-  `true`로 설정하면 에스크로를 사용합니다.
+  미입력 시 기본값: `false`
+  - 에스크로 설정은 PG사와 협의 이후 진행되어야 합니다.
+  <!-- CONDITIONAL CONTENT pgName=(name) => ['toss', 'nice', 'kpn', 'inicis'].includes(name) START -->
 
-  <!-- CONDITIONAL CONTENT pgName=(name) => name === "toss" START -->
+  토스페이먼츠, 나이스페이먼츠, 한국결제네트웍스, KG이니시스에서 에스크로를 사용하려면 별도 계약이 필요합니다.
 
-  <div class="hint" data-style="warning">
+  <!-- CONDITIONAL CONTENT pgName=(name) => ['toss', 'nice', 'kpn', 'inicis'].includes(name) END -->
+  <!-- CONDITIONAL CONTENT pgName=(name) => ['kakao'].includes(name) START -->
 
-  토스페이먼츠의 경우 에스크로 사용 시 별도 계약이 필요합니다.
+  카카오페이는 에스크로 결제를 지원하지 않으며, `isEscrow` 값은 포트원 내부에만 저장됩니다.
 
-  </div>
+  <!-- CONDITIONAL CONTENT pgName=(name) => ['kakao'].includes(name) END -->
+  <!-- CONDITIONAL CONTENT pgName=(name) => ['galaxia'].includes(name) START -->
 
-  <!-- CONDITIONAL CONTENT pgName=(name) => name === "toss" END -->
+  갤럭시아머니트리에서는 계좌이체와 가상계좌 결제에서만 에스크로를 사용할 수 있습니다.
 
-  <!-- CONDITIONAL CONTENT pgName=(name) => name === 'nice' START -->
+  <!-- CONDITIONAL CONTENT pgName=(name) => ['galaxia'].includes(name) END -->
+  <!-- CONDITIONAL CONTENT pgName=(name) => ['kicc'].includes(name) START -->
 
-  <div class="hint" data-style="warning">
+  KICC에서는 실시간 계좌이체와 가상계좌 결제에서만 사용할 수 있습니다. `true`로 설정하면 구매자 이름(`customer.fullName` 또는 `customer.firstName`과 `customer.lastName`), 구매자 연락처(`customer.phoneNumber`), 구매자 이메일(`customer.email`), 상품 정보(`products`)를 모두 입력해야 합니다.
 
-  나이스정보통신의 경우 에스크로 사용 시 별도 계약이 필요합니다.
+  <!-- CONDITIONAL CONTENT pgName=(name) => ['kicc'].includes(name) END -->
 
-  </div>
+<!-- CONDITIONAL CONTENT pgName=(name) => ['kcp', 'kpn', 'inicis'].includes(name) START -->
 
-  <!-- CONDITIONAL CONTENT pgName=(name) => name === 'nice' END -->
+- locale?: string
 
-  <!-- CONDITIONAL CONTENT pgName=(name) => name === 'kpn' START -->
+  **UI 언어**
 
-  <div class="hint" data-style="warning">
-
-  한국결제네트웍스의 경우 에스크로 사용 시 별도 계약이 필요합니다.
-
-  </div>
-
-  <!-- CONDITIONAL CONTENT pgName=(name) => name === 'kpn' END -->
-
-  <!-- CONDITIONAL CONTENT pgName=(name) => name === 'inicis' START -->
-
-  <div class="hint" data-style="warning">
-
-  KG이니시스의 경우 에스크로 사용 시 별도 계약이 필요합니다.
-
-  </div>
-
-  <!-- CONDITIONAL CONTENT pgName=(name) => name === 'inicis' END -->
-
-  <!-- CONDITIONAL CONTENT pgName=(name) => name === 'kakao' START -->
-
-  <div class="hint" data-style="warning">
-
-  카카오페이의 경우 에스크로 결제를 지원하지 않으며, `isEscrow` 값은 포트원 내부적으로만 저장됩니다.
-
-  </div>
-
-  <!-- CONDITIONAL CONTENT pgName=(name) => name === 'kakao' END -->
-
-  <!-- CONDITIONAL CONTENT pgName=(name) => ['kcp', 'kpn', 'inicis'].includes(name) START -->
-
-  - locale?: string
-
-  **결제창 언어**
-
+  KG이니시스, NHN KCP, KICC, 스마트로, KSNET, 웰컴페이먼츠 (PC), 한국결제네트웍스, 엑심베이, Triple-A, 페이먼트월에서 설정 가능하며, PG마다 지원하는 언어 목록은 차이가 있습니다.
   <!-- CONDITIONAL CONTENT pgName=(name) => ['kcp', 'kpn'].includes(name) START -->
+
+  지원하는 언어는 아래와 같습니다.
 
   - 한국어: `KO_KR`
   - 영어: `EN_US`
 
   <!-- CONDITIONAL CONTENT pgName=(name) => ['kcp', 'kpn'].includes(name) END -->
+  <!-- CONDITIONAL CONTENT pgName=(name) => ['inicis'].includes(name) START -->
 
-  <!-- CONDITIONAL CONTENT pgName=(name) => name === 'inicis' START -->
+  KG이니시스에서 지원하는 언어는 아래와 같습니다. 중국어(간체)는 PC 결제에서만 지원합니다.
 
   - 한국어: `KO_KR`
   - 영어: `EN_US`
   - 중국어(간체): `ZH_CN`
 
-  <div class="hint" data-style="warning">
+  <!-- CONDITIONAL CONTENT pgName=(name) => ['inicis'].includes(name) END -->
+  <!-- CONDITIONAL CONTENT pgName=(name) => ['kicc'].includes(name) START -->
 
-  KG이니시스의 경우 중국어(간체)는 PC 결제 시에만 지원됩니다.
+  KICC 국내 결제에서 지원하는 언어는 아래와 같습니다. 지원하지 않는 값을 입력하면 기본 언어로 결제창이 열립니다. 카드사, 간편결제사 또는 통신사의 결제창을 바로 호출하면 적용되지 않습니다.
 
-  </div>
+  - 한국어: `KO_KR`
+  - 영어: `EN_US`
+  - 일본어: `JA_JP`
+  - 중국어(중국 본토): `ZH_CN`
+  - 중국어(대만): `ZH_TW`
 
-  <!-- CONDITIONAL CONTENT pgName=(name) => name === 'inicis' END -->
+  KICC 해외 결제에서 지원하는 언어는 아래와 같습니다. 기본값은 `ZH_CN`입니다.
 
-  <!-- CONDITIONAL CONTENT pgName=(name) => ['kcp', 'kpn', 'inicis'].includes(name) END -->
+  - 중국어(중국 본토): `ZH_CN`
+  - 한국어: `KO_KR`
+  - 영어: `EN_US`
+  - 중국어(대만): `ZH_TW`
+
+  <!-- CONDITIONAL CONTENT pgName=(name) => ['kicc'].includes(name) END -->
+  <!-- CONDITIONAL CONTENT pgName=(name) => ['eximbay'].includes(name) START -->
+
+  엑심베이에서 지원하는 언어는 아래와 같습니다.
+
+  - 한국어: `KO_KR`
+  - 영어: `EN_US`
+  - 일본어: `JA_JP`
+  - 중국어(중국 본토): `ZH_CN`
+  - 중국어(대만): `ZH_TW`
+  - 태국어: `TH_TH`
+  - 베트남어: `VI_VN`
+
+  <!-- CONDITIONAL CONTENT pgName=(name) => ['eximbay'].includes(name) END -->
+  <!-- CONDITIONAL CONTENT pgName=(name) => ['paymentwall'].includes(name) START -->
+
+  페이먼트월에서 지원하는 언어는 아래와 같습니다.
+
+  - 한국어: `KO_KR`
+  - 영어: `EN_US`
+  - 일본어: `JA_JP`
+  - 중국어(중국 본토): `ZH_CN`
+  - 중국어(대만): `ZH_TW`
+  - 태국어: `TH_TH`
+  - 러시아어: `RU_RU`
+  - 베트남어: `VI_VN`
+  - 프랑스어: `FR_FR`
+  - 네덜란드어: `NL_NL`
+  - 스페인어: `ES_ES`
+  - 포르투갈어: `PT_PT`
+  - 독일어: `DE_DE`
+  - 이탈리아어: `IT_IT`
+  - 폴란드어: `PL_PL`
+  - 튀르키예어: `TR_TR`
+  - 스웨덴어: `SV_SE`
+  - 핀란드어: `FI_FI`
+  - 우크라이나어: `UK_UA`
+  - 그리스어: `EL_GR`
+  - 타갈로그어: `TL_PH`
+  - 힌디어: `HI_IN`
+  - 크로아티아어: `HR_HR`
+  - 리투아니아어: `LT_LT`
+  - 슬로베니아어: `SL_SI`
+  - 세르비아어: `SR_RS`
+  - 불가리아어: `BG_BG`
+  - 포르투갈어(브라질): `PT_BR`
+
+  <!-- CONDITIONAL CONTENT pgName=(name) => ['paymentwall'].includes(name) END -->
+  <!-- CONDITIONAL CONTENT pgName=(name) => ['triple_a'].includes(name) START -->
+
+  Triple-A에서 지원하는 언어는 아래와 같습니다.
+
+  - 영어: `EN_US`
+  - 중국어(중국 본토): `ZH_CN`
+  - 일본어: `JA_JP`
+  - 러시아어: `RU_RU`
+  - 베트남어: `VI_VN`
+  - 인도네시아어: `ID_ID`
+  - 프랑스어: `FR_FR`
+  - 네덜란드어: `NL_NL`
+  - 스페인어: `ES_ES`
+  - 포르투갈어: `PT_PT`
+  - 독일어: `DE_DE`
+  - 이탈리아어: `IT_IT`
+  - 폴란드어: `PL_PL`
+  - 현대 표준 아랍어: `AR_001`
+
+  <!-- CONDITIONAL CONTENT pgName=(name) => ['triple_a'].includes(name) END -->
+
+<!-- CONDITIONAL CONTENT pgName=(name) => ['kcp', 'kpn', 'inicis'].includes(name) END -->
 
 - country?: string
 
-  **결제 국가**
+  **국가**
 
-  [ISO 3166-1 alpha-2](https://www.iso.org/iso-3166-country-codes.html)에 의해 표준화된 2글자 국가 코드입니다.
+  [ISO 3166-1 alpha-2](https://en.wikipedia.org/wiki/ISO_3166-1_alpha-2) 코드입니다.
+  <!-- CONDITIONAL CONTENT pgName=(name) => name === 'toss' START -->
+
+  토스페이먼츠 페이팔 간편결제(`easyPay.easyPayProvider`가 `PAYPAL`)에서 필수입니다.
+
+  <!-- CONDITIONAL CONTENT pgName=(name) => name === 'toss' END -->
 
 - promotionId?: string
 
   **프로모션 아이디**
 
+  포트원의 프로모션 기능 이용시 지정합니다.
+
+  관리자 콘솔의 \[프로모션] 메뉴에서 확인할 수 있습니다. 프로모션 ID를 지정하고 카드 다이렉트 방식으로 결제창을 호출하면, 프로모션에 설정된 할인 조건과 금액에 따라 할인이 적용됩니다.
+
 - popup?: object
 
-  **결제창이 팝업 방식일 경우 결제창에 적용할 속성**
+  **팝업 관련 필드**
+
+  UI가 팝업 창으로 열릴 때 적용되는 속성입니다.
 
   - center?: boolean
 
-    `true`로 설정하면 결제창이 브라우저 화면의 정중앙에 표시됩니다.
+    **팝업 정중앙 표시**
+    `true`로 설정하면 팝업이 브라우저 화면의 정중앙에 표시됩니다. 결제사 및 환경에 따라 적용되지 않을 수 있습니다.
 
 <!-- SECTION client:request-payment END -->
 
@@ -24362,53 +26268,6 @@ ni @portone/server-sdk
 </div>
 
 </div>
-
-Node.js의 경우 v20 이상에서 정상 동작하며, v20 미만 버전은 폴리필이 필요합니다.
-
-<details>
-
-<summary>폴리필 방법</summary>
-
-<div class="tabs-container">
-
-<div class="tabs-content" data-title="Node.js v18 이상 v20 미만">
-
-애플리케이션 코드 시작 부분에 아래 코드를 삽입해 주세요.
-
-```javascript title="CommonJS"
-globalThis.crypto = require("node:crypto").webcrypto;
-```
-
-```javascript title="ESM"
-import { webcrypto } from "node:crypto";
-globalThis.crypto = webcrypto;
-```
-
-</div>
-
-<div class="tabs-content" data-title="Node.js v18 미만">
-
-[@whatwg-node/fetch](https://www.npmjs.com/package/@whatwg-node/fetch) 패키지를 의존성에 추가해 주세요.
-
-애플리케이션 코드 시작 부분에 아래 코드를 삽입해 주세요.
-
-```javascript title="CommonJS"
-const { fetch, crypto } = require("@whatwg-node/fetch");
-globalThis.fetch = fetch;
-globalThis.crypto = crypto;
-```
-
-```javascript title="ESM"
-import { crypto, fetch } from "@whatwg-node/fetch";
-globalThis.fetch = fetch;
-globalThis.crypto = crypto;
-```
-
-</div>
-
-</div>
-
-</details>
 
 <!-- CONDITIONAL CONTENT language=backend/Express END -->
 
@@ -25201,53 +27060,6 @@ ni @portone/server-sdk
 
 </div>
 
-Node.js의 경우 v20 이상에서 정상 동작하며, v20 미만 버전은 폴리필이 필요합니다.
-
-<details>
-
-<summary>폴리필 방법</summary>
-
-<div class="tabs-container">
-
-<div class="tabs-content" data-title="Node.js v18 이상 v20 미만">
-
-애플리케이션 코드 시작 부분에 아래 코드를 삽입해 주세요.
-
-```javascript title="CommonJS"
-globalThis.crypto = require("node:crypto").webcrypto;
-```
-
-```javascript title="ESM"
-import { webcrypto } from "node:crypto";
-globalThis.crypto = webcrypto;
-```
-
-</div>
-
-<div class="tabs-content" data-title="Node.js v18 미만">
-
-[@whatwg-node/fetch](https://www.npmjs.com/package/@whatwg-node/fetch) 패키지를 의존성에 추가해 주세요.
-
-애플리케이션 코드 시작 부분에 아래 코드를 삽입해 주세요.
-
-```javascript title="CommonJS"
-const { fetch, crypto } = require("@whatwg-node/fetch");
-globalThis.fetch = fetch;
-globalThis.crypto = crypto;
-```
-
-```javascript title="ESM"
-import { crypto, fetch } from "@whatwg-node/fetch";
-globalThis.fetch = fetch;
-globalThis.crypto = crypto;
-```
-
-</div>
-
-</div>
-
-</details>
-
 ## Python
 
 ![PyPI - Version](https://img.shields.io/pypi/v/portone-server-sdk)
@@ -25474,16 +27286,10 @@ description: >-
 
 ## 관리자 계정 관리
 
-_파란색 부분은 사용 가능한 버튼 표기입니다_
-
-(이미지 첨부: 관리자 계정 시점)
-
-(이미지 첨부: 그 외 계정 시점)
+관리자 콘솔의 **설정** → [관리자 계정 관리](https://admin.portone.io/merchant?tab=accounts)에서 고객사 계정을 관리합니다. 조회 권한만 있는 계정에는 **관리자 계정**으로 표시됩니다.
 
 - 관리자 계정은 해당 화면에서 고객사에 소속된 계정들을 신규 생성, 발급, 역할 및 정보 수정, 삭제 하실 수 있습니다.
 - 나머지 계정은 해당 화면을 통해 고객사에 소속된 계정들을 조회하실 수 있습니다.
-
-![](</gitbook-assets/ko/image (175).png>) ![](</gitbook-assets/ko/image (126).png>)
 
 ## 고객사, 하위 상점 체계
 
@@ -25497,15 +27303,13 @@ _파란색 부분은 사용 가능한 버튼 표기입니다_
 
 ## 하위 상점 관리
 
-### 고객사 관리자 계정 시점
+관리자 콘솔의 **설정** → [하위 상점 관리](https://admin.portone.io/merchant?tab=stores)에서 하위 상점을 선택합니다. 조회 권한만 있는 계정에는 **하위 상점**으로 표시됩니다.
 
-(이미지 첨부: 고객사 관리자 계정 계정 시점)
+### 고객사 관리자 계정 시점
 
 - 고객사 관리자 계정은 하위상점을 추가, 수정 할 수 있으며 해당 하위상점의 소속된 계정을 생성, 수정, 삭제 하실 수 있으십니다.
 
 #### 하위상점 추가 및 수정
-
-![](</gitbook-assets/ko/image (237).png>) ![](</gitbook-assets/ko/image (200).png>)
 
 - 상점 명 입력, 사용할 결제채널 선택, 서비스 url 입력, 담당자 정보 입력, 티어코드 입력 후 하위상점을 추가하실 수 있습니다
   - 사용할 결제 채널은 전자결제 신청하기를 통해서 발급되고 연동에서 관리중인 고객사의 결제채널을 할당 해 줄 수 있습니다.
@@ -25514,34 +27318,16 @@ _파란색 부분은 사용 가능한 버튼 표기입니다_
 
 #### 하위계정 추가
 
-![](</gitbook-assets/ko/image (267).png>) ![](</gitbook-assets/ko/image (173).png>)
-
 - 계정 아이디, 역할 (Manager, Read Only), 메모를 입력하신 뒤 하위계정을 생성 하실 수 있습니다.
-
-### 그 외 계정 시점
-
-(이미지 첨부: 관리자 계정 외 고객사 계정 시점)
-
-(이미지 첨부: 하위 상점 매니저 계정 시점)
-
-(이미지 첨부: 매니저 계정 외 하위 상점 계정 시점)
 
 ## 하위상점별 웹훅 설정 <a href="#agency-webhook" id="agency-webhook" />
 
-하위상점 수정에서 결제알림 동일 설정 옵션을 해제하면 하위상점별 웹훅 설정을 할 수 있습니다.
+하위 상점의 웹훅 설정에서 대표 상점과 동일하게 설정하는 옵션을 해제하면 하위상점별 웹훅 설정을 할 수 있습니다.
 
-1. 상점/계정 관리에서 하위상점 관리 > 별도로 웹훅을 설정할 하위상점 선택
-2. 하위상점 수정에서 `결제알림은 대표 상점과 동일하게 설정할게요` 체크박스 해제
-3. 결제 연동에서 별도로 웹훅을 설정할 하위상점으로 변경
-4. 결제알림(Webhook) 관리 탭에서 설정
-
-(관련 이미지 첨부)
-
-하단의 결제알림 동일설정 체크박스를 해제해주세요
-
-(관련 이미지 첨부)
-
-웹훅 연동을 원하시는 하위상점을 선택한 뒤 결제알림 관리 탭에서 웹훅을 수정해주세요.
+1. **결제 연동** → [연동 정보](https://admin.portone.io/integration-v2)에서 화면 상단의 상점 선택 메뉴로 별도로 웹훅을 설정할 하위 상점을 선택합니다.
+2. [결제알림(Webhook) 관리](https://admin.portone.io/integration-v2/manage/webhook) 탭에서 설정할 버전과 환경(예: **V2 실연동**)을 선택합니다.
+3. `웹훅 설정을 대표 상점과 동일하게 설정할게요.` 체크박스를 해제합니다.
+4. 웹훅 URL을 입력하고 `저장`을 클릭합니다.
 
 
 # https://developers.portone.io/opi/ko/console/guide/billing-payments
@@ -25556,6 +27342,8 @@ targetVersions:
   - v2
 ---
 
+관리자 콘솔에서 **통합 조회** > [빌링 결제](https://admin.portone.io/payments/schedule)를 열고, 빌링 결제 내역이나 캘린더를 확인하세요.
+
 <div class="hint" data-style="info">
 
 빌링결제 상세 내역 조회 및 캘린더의 경우 상점별로 데이터가 표시됩니다.
@@ -25565,7 +27353,7 @@ targetVersions:
 
 ## 상세 내역 조회
 
-(이미지 첨부: \[결제] - \[빌링결제 내역 조회] 예시 화면)
+(이미지 첨부: \[통합 조회] - \[빌링 결제] 화면 예시)
 
 <!-- VERSION-SPECIFIC: V1 ONLY CONTENT START -->
 
@@ -25647,8 +27435,6 @@ targetVersions:
 
 ### 리커버리
 
-(이미지 첨부: \[결제] - \[빌링결제 내역 조회] - \[리커버리] 화면 예시)
-
 전날 실패한 모든 빌링결제를 매일 설정한 시간에 자동으로 재시도합니다.
 예를 들어 리커버리 시간을 16시로 설정한 경우 매일 16시에 전날 00시\~23시59분까지 발생한 결제 실패 건에 대해
 일괄 재시도를 시도합니다. 이 때, 결제 실패된 경우 다음 날 리커버리 항목에 포함되며, 결제 성공 상태가 될 때까지
@@ -25707,17 +27493,7 @@ targetVersions:
 해당 모달에서 결제 건의 상세정보, 예약해지 및 변경, 예약 결제 히스토리를 확인할 수 있습니다.
 
 - 상세정보 카테고리에서는 고객정보, 예약정보 등을 확인할 수 있습니다.
-
 - 예약 해지 변경 카테고리에서는 예약 해지 또는 예약일 변경을 할 수 있습니다.
-
-  <details>
-
-  <summary>예약 상태 건 클릭 시 상세 조회 화면 예시</summary>
-
-  (관련 이미지 첨부)
-
-  </details>
-
 - 예약 결제 히스토리 카테고리에서는 해당 거래 건의 상태 변경 히스토리를 확인할 수 있습니다.
 
 </li>
@@ -25789,17 +27565,7 @@ targetVersions:
 해당 모달에서 결제 건의 상세정보, 재시도 재예약, 예약 결제 히스토리를 확인할 수 있습니다.
 
 - 상세정보 카테고리에서는 고객정보, 예약정보 등을 확인할 수 있습니다.
-
 - 재시도 재예약 카테고리에서는 해당 건을 즉시 재시도하거나 결제를 재예약할 수 있습니다.
-
-  <details>
-
-  <summary>실패 상태 건 클릭 시 상세 조회 화면 예시</summary>
-
-  (관련 이미지 첨부)
-
-  </details>
-
 - 예약 결제 히스토리 카테고리에서는 해당 거래 건의 상태 변경 히스토리를 확인할 수 있습니다.
 
 </li>
@@ -25829,17 +27595,7 @@ targetVersions:
 해당 모달에서 결제 건의 상세정보, 재예약, 예약 결제 히스토리를 확인할 수 있습니다.
 
 - 상세정보 카테고리에서는 고객정보, 예약정보 등을 확인할 수 있습니다.
-
 - 재예약 카테고리에서는 해당 건을 다시 재예약할 수 있습니다.
-
-  <details>
-
-  <summary>해지 상태 건 클릭 시 상세 조회 화면 예시</summary>
-
-  (관련 이미지 첨부)
-
-  </details>
-
 - 예약 결제 히스토리 카테고리에서는 해당 거래 건의 상태 변경 히스토리를 확인할 수 있습니다.
 
 </li>
@@ -25847,8 +27603,6 @@ targetVersions:
 </ul>
 
 ## 빌링결제 캘린더
-
-(이미지 첨부: \[결제] - \[빌링결제 캘린더] 예시 화면)
 
 빌링결제 캘린더에서는 빌링결제 건에 대한 월간/일간 데이터를 확인할 수 있습니다.
 
@@ -25873,7 +27627,7 @@ targetVersions:
 title: 연동 정보
 description: >-
   포트원 결제 모듈을 사용하기 위한 연동 설정을 관리할 수 있습니다. 결제대행사 채널 관리, 식별코드 및 API Keys, 결제알림(웹훅)
-  관리, 추가 설정 관리 방법에 대해 안내합니다.
+  관리, 화이트리스트 관리, 본인인증 개인정보 보관기간 설정 방법에 대해 안내합니다.
 targetVersions:
   - v1
   - v2
@@ -25886,23 +27640,28 @@ targetVersions:
 
 ### 연동 방법
 
+관리자 콘솔의 \[결제 연동] → \[연동 정보] → [채널 관리](https://admin.portone.io/integration-v2/manage/channel)에서 \[채널 추가]를 클릭하세요.
+
+<div class="hint" data-style="info">
+
+채널은 대표 상점에서만 추가할 수 있습니다.
+하위 상점에서 사용할 채널은 \[설정] → [하위 상점 관리](https://admin.portone.io/merchant?tab=stores)에서 하위 상점을 추가하거나 수정할 때 할당하세요.
+
+</div>
+
 <div class="tabs-container">
 
 <div class="tabs-content" data-title="테스트 연동">
 
 #### 테스트 환경 채널 연동 방법
 
-(관련 이미지 첨부)
+1. `환경`을 `테스트`로 선택해 주세요.
 
-1. 연동 모드를 `테스트`로 변경해 주세요.
 2. 사용할 `결제대행사`를 선택해 주세요.
 
-(관련 이미지 첨부)
+3. 연동할 결제방식 및 결제수단에 따라 `결제 모듈`을 선택해 주세요.
 
-5. 연동할 결제방식 및 결제수단에 따라 `결제 모듈`을 선택해 주세요.
-6. `다음` 버튼을 클릭해 주세요.
-
-(관련 이미지 첨부)
+4. `다음` 버튼을 클릭해 주세요.
 
 5. `채널 이름`은 원하시는 이름으로 입력해 주세요. 채널 이름은 채널 목록에 표시되므로 사용자가 구분할 수 있는 값으로 입력하여 사용해 주세요. ex) KCP 정기결제용
    (공용 테스트 채널이 제공되는 결제대행사의 경우 MID 선택 시 자동으로 표시됩니다.)
@@ -25915,9 +27674,9 @@ targetVersions:
 
 9. `과세구분`을 선택해 주세요. 과세 혹은 면세 설정 시 \[결제사 정산] 메뉴에서 부가세 신고 참고 자료용 데이터에 적용됩니다.
 
-10. `저장`버튼을 눌러 채널을 추가를 완료합니다.
+10. `저장` 버튼을 눌러 채널 추가를 완료합니다.
 
-<div class="hint" data-Style="info">
+<div class="hint" data-style="info">
 
 채널 등록 시 결제대행사별 저장하는 파라미터가 다릅니다. 파라미터 정보 확인은 하단의 \[결제대행사 선택하여 연동하기]를 확인해주세요.
 
@@ -25929,25 +27688,17 @@ targetVersions:
 
 #### 운영 환경 채널 연동 방법
 
-(관련 이미지 첨부)
-
-1. 연동 모드를 `실연동`으로 변경해 주세요.
+1. `환경`을 `실연동`으로 선택해 주세요.
 2. 사용할 `결제대행사`를 선택해 주세요.
-
-(관련 이미지 첨부)
-
 3. 연동할 결제방식 및 결제수단에 따라 `결제 모듈`을 선택해 주세요.
 4. `다음` 버튼을 클릭해 주세요.
-
-(관련 이미지 첨부)
-
 5. `채널 이름`은 원하시는 이름으로 입력해 주세요. 채널 이름은 채널 목록에 표시되므로 사용자가 구분할 수 있는 값으로 입력하여 사용해 주세요. ex) KCP 정기결제용
 6. `채널 속성`을 선택해 주세요. 기본적으로 `결제`가 선택됩니다. 본인인증 용도로 채널을 연동하시는 경우 `본인인증`을 선택해 주세요.
 7. 결제대행사와 계약 후 발급 받은 `상점 아이디`와 추가 정보를 입력해 주세요.
 8. `과세구분`을 선택해 주세요. 과세 혹은 면세 설정 시 \[결제사 정산]메뉴에서 부가세 신고 참고 자료용 데이터에 적용됩니다.
-9. `저장`버튼을 눌러 채널을 추가를 완료합니다.
+9. `저장` 버튼을 눌러 채널 추가를 완료합니다.
 
-<div class="hint" data-Style="info">
+<div class="hint" data-style="info">
 
 채널 등록 시 결제대행사별 저장하는 파라미터가 다릅니다. 파라미터 정보 확인은 하단의 \[결제대행사 선택하여 연동하기]를 확인해주세요.
 
@@ -25987,9 +27738,7 @@ targetVersions:
 
 <!-- VERSION-SPECIFIC: V1 ONLY CONTENT START -->
 
-- 관리자 콘솔 화면에서 \[결제 연동] → \[연동 관리] → \[식별코드·API Keys] 메뉴에서 \[V1 API]를 선택하여 고객사 식별코드, REST API Key, REST API Secret을 확인할 수 있습니다.
-
-(관련 이미지 첨부)
+- 관리자 콘솔 화면에서 \[결제 연동] → \[연동 정보] → [식별코드 ・ API Keys](https://admin.portone.io/integration-v2/manage/api-keys) 메뉴에서 \[V1 API]를 선택하여 고객사 식별코드, REST API Key, REST API Secret을 확인할 수 있습니다.
 
 ### 고객사 식별코드
 
@@ -26004,7 +27753,7 @@ targetVersions:
 
 <div class="hint" data-style="danger">
 
-REST API Key, REST API Secret **결제 거래 건을 컨트롤할 수 있는 민감 정보**로 외부로 유출되지 않도록 주의가 필요합니다.
+REST API Key와 REST API Secret은 **결제 거래 건을 제어할 수 있는 민감 정보**이므로 외부로 유출되지 않도록 주의가 필요합니다.
 
 </div>
 
@@ -26016,9 +27765,7 @@ REST API Key, REST API Secret **결제 거래 건을 컨트롤할 수 있는 민
 
 포트원 V2 결제 모듈 연동 시 필요한 상점 아이디(Store ID)를 복사할 수 있습니다.
 
-(관련 이미지 첨부)
-
-- 관리자 콘솔 화면에서 \[결제 연동] → \[연동 관리] 화면에서 상점 아이디를 복사할 수 있습니다.
+- 관리자 콘솔 화면에서 \[결제 연동] → \[연동 정보] → [식별코드 ・ API Keys](https://admin.portone.io/integration-v2/manage/api-keys) 메뉴에서 \[V2 API]를 선택하면 `Store ID` 항목에서 상점 아이디를 복사할 수 있습니다.
 
 <div class="hint" data-style="info">
 
@@ -26036,12 +27783,9 @@ REST API Key, REST API Secret **결제 거래 건을 컨트롤할 수 있는 민
 V2 API를 연동하기 위해서는 V2 API Secret을 별도로 발급한 후 사용이 가능합니다.
 V2 API Secret 은 **Owner, Admin** 계정에서만 발급 및 삭제가 가능합니다.
 
-(관련 이미지 첨부)
-
-- 관리자 콘솔 화면에서 \[결제연동] → \[연동 관리] → \[식별코드·API Keys] 메뉴에서 \[V2 API]를 선택합니다.
-- `새로운 API Secret 발급`을 클릭합니다.
-- Secret 목록에 표시될 `Secret 이름`을 입력하고 `만료 기한`을 선택한 후 `생성`을 클릭합니다.
-- 생성된 Secret을 복사합니다. `API Secret을 확인했습니다`를 누른 후엔 Secret 값을 확인할 수 없으니 주의해 주세요.
+- 관리자 콘솔 화면에서 \[결제 연동] → \[연동 정보] → [식별코드 ・ API Keys](https://admin.portone.io/integration-v2/manage/api-keys) 메뉴에서 \[V2 API]를 선택합니다.
+- Secret 목록에 표시될 `V2 Secret 이름`을 입력하고 `만료 기한`을 선택한 후 `발급`을 클릭합니다.
+- 화면에 표시된 Secret을 복사합니다. `확인`을 누르거나 페이지를 벗어난 후에는 Secret 값을 다시 확인할 수 없으니 주의해 주세요.
 
 <div class="hint" data-style="danger">
 
@@ -26098,15 +27842,11 @@ URL은 관리자 콘솔에서 두 가지 형태로 지원하고 있습니다.
 
 웹훅을 통해 결제 정보를 통보받을 URL을 설정하는 과정은 다음과 같습니다.
 
-(관련 이미지 첨부)
+- 포트원 관리자 콘솔 내 \[결제 연동] → \[연동 정보] → [결제알림(Webhook) 관리](https://admin.portone.io/integration-v2/manage/webhook) 탭을 선택합니다.
 
-- 포트원 관리자 콘솔 내 \[결제 연동] → \[연동 관리] → **\[결제알림(Webhook) 관리]** 탭을 선택합니다.
+- 탭 상단에서 **\[V1 실연동]** 또는 **\[V1 테스트]** 를 선택합니다. (연동 환경에 따라 웹훅 URL을 각각 다르게 설정할 수 있습니다.)
 
-- \[웹훅 버전] 항목에서 **\[결제모듈 V1]** 을 선택합니다.
-
-- \[설정 모드] 항목에서 \[실연동] 또는 \[테스트]를 선택합니다. (연동 환경에 따라 웹훅 URL을 각각 다르게 설정할 수 있습니다.)
-
-- **Endpoint URL**에 웹훅 데이터를 수신할 URL을 입력합니다.
+- **웹훅 URL**에 웹훅 데이터를 수신할 URL을 입력합니다.
 
 - **Content Type**을 설정합니다. `Content Type`은 `application/json`
   또는 `application/x-www-form-urlencoded` 중 하나로 설정할 수 있습니다.
@@ -26116,7 +27856,7 @@ URL은 관리자 콘솔에서 두 가지 형태로 지원하고 있습니다.
 <div class="hint" data-style="info">
 
 `호출 테스트` 버튼을 클릭하면 저장된 URL로 테스트 웹훅이 발송됩니다. 이를 통해 올바른 URL과 Content-Type을 지정했는지 테스트할 수 있습니다.
-콘솔 내 화면에서 Endpoint URL 변경 후 저장하지 않은 채 호출테스트를 시도하시면 이전에 저장된 주소로 발송되오니 주의하시길 바랍니다.
+콘솔 내 화면에서 웹훅 URL 변경 후 저장하지 않은 채 호출테스트를 시도하시면 이전에 저장된 주소로 발송되오니 주의하시길 바랍니다.
 
 </div>
 
@@ -26124,15 +27864,11 @@ URL은 관리자 콘솔에서 두 가지 형태로 지원하고 있습니다.
 
 <!-- VERSION-SPECIFIC: V2 ONLY CONTENT START -->
 
-(관련 이미지 첨부)
+- 포트원 관리자 콘솔 내 \[결제 연동] → \[연동 정보] → [결제알림(Webhook) 관리](https://admin.portone.io/integration-v2/manage/webhook) 탭을 선택합니다.
 
-- 포트원 관리자 콘솔 내 \[결제 연동] → \[연동 관리] → **\[결제알림(Webhook) 관리]** 탭을 선택합니다.
+- 탭 상단에서 **\[V2 실연동]** 또는 **\[V2 테스트]** 를 선택합니다. (연동 환경에 따라 웹훅 URL을 각각 다르게 설정할 수 있습니다.)
 
-- \[웹훅 버전] 항목에서 **\[결제모듈 V2]** 를 선택합니다.
-
-- \[설정 모드] 항목에서 \[실연동] 또는 \[테스트]를 선택합니다. (연동 환경에 따라 웹훅 URL을 각각 다르게 설정할 수 있습니다.)
-
-- **Endpoint URL**에 웹훅 데이터를 수신할 URL을 입력합니다.
+- **웹훅 URL**에 웹훅 데이터를 수신할 URL을 입력합니다.
 
 - **Content Type**을 설정합니다. `Content Type`은 `application/json` 또는
   `application/x-www-form-urlencoded` 중 하나로 설정할 수 있습니다.
@@ -26142,21 +27878,20 @@ URL은 관리자 콘솔에서 두 가지 형태로 지원하고 있습니다.
 <div class="hint" data-style="info">
 
 `호출 테스트` 버튼을 클릭하면 저장된 URL로 테스트 웹훅이 발송됩니다. 이를 통해 올바른 URL과 Content-Type을 지정했는지 테스트할 수 있습니다.
-콘솔 내 화면에서 Endpoint URL 변경 후 저장하지 않은 채 호출테스트를 시도하시면 이전에 저장된 주소로 발송되오니 주의하시길 바랍니다.
+콘솔 내 화면에서 웹훅 URL 변경 후 저장하지 않은 채 호출테스트를 시도하시면 이전에 저장된 주소로 발송되오니 주의하시길 바랍니다.
 
 </div>
 
 <!-- VERSION-SPECIFIC: V2 ONLY CONTENT END -->
 
-## 추가 설정 관리
+## 화이트리스트
 
 <!-- VERSION-SPECIFIC: V1 ONLY CONTENT START -->
 
 ### 화이트리스트(whitelist) 관리
 
-(관련 이미지 첨부)
-
-- 결제 요청 시 허용할 IP대역대를 관리할 수 있습니다.
+- 관리자 콘솔의 \[결제 연동] → \[연동 정보] → [보안 설정](https://admin.portone.io/integration/manage?tab=security) 탭에서 결제 요청 시 허용할 IP 대역을 관리할 수 있습니다.
+  `화이트리스트 사용`을 켜고 허용할 규칙(IP/CIDR)을 추가하세요.
 
 - 포트원 관리자의 IP보안설정에 입력하는 값은 IP가 아닌 CIDR 블록방식 으로 입력하셔야 합니다.
   예를 들어 입력 하시고자 하는 IP가 `1.1.1.1` 이라고 가정 했을때 해당 IP 하나만 허용하고 싶으시다면
@@ -26173,6 +27908,36 @@ URL은 관리자 콘솔에서 두 가지 형태로 지원하고 있습니다.
 
 <!-- VERSION-SPECIFIC: V2 ONLY CONTENT END -->
 
+## 본인인증 개인정보 보관기간
+
+관리자 콘솔의 \[결제 연동] → \[연동 정보] → [보안 설정](https://admin.portone.io/integration/manage?tab=security) 탭에서 포트원에 저장된 본인인증 개인정보의 보관기간을 설정할 수 있습니다.
+
+- 인증 완료 후 보관기간이 지난 건의 개인정보는 순차적으로 자동 삭제됩니다.
+- `1일`, `7일`, `30일`, `90일`, `180일`, `365일` 중에서 선택할 수 있습니다. 기본값은 `미설정`이며, 이 경우 자동으로 삭제되지 않습니다.
+- 상점별로 설정하며, V1과 V2 본인인증 건에 함께 적용됩니다.
+
+<div class="hint" data-style="danger">
+
+보관기간은 **설정 전에 인증한 건에도 적용**되며, 삭제된 개인정보는 복구할 수 없습니다.
+
+</div>
+
+<!-- VERSION-SPECIFIC: V1 ONLY CONTENT START -->
+
+삭제된 건을 [조회](https://developers.portone.io/api/rest-v1/certification?v=v1#get%20%2Fcertifications%2F%7Bimp_uid%7D)하면 `name`, `phone`, `unique_key`, `unique_in_site`는 `[MASKED]`로, `birthday`는 빈 값으로 표시됩니다.
+
+특정 건을 바로 삭제하려면 [본인인증 정보삭제 API](https://developers.portone.io/api/rest-v1/certification?v=v1#delete%20%2Fcertifications%2F%7Bimp_uid%7D)를 이용해 주세요.
+
+<!-- VERSION-SPECIFIC: V1 ONLY CONTENT END -->
+
+<!-- VERSION-SPECIFIC: V2 ONLY CONTENT START -->
+
+삭제된 건을 [조회](https://developers.portone.io/api/rest-v2/identityVerification?v=v2#get%20%2Fidentity-verifications%2F%7BidentityVerificationId%7D)하면 `name`, `phoneNumber`, `ci`, `di`는 `[MASKED]`로 표시되고, `birthDate`, `gender`, `operator`, `isForeigner`는 응답에 포함되지 않습니다.
+
+특정 건을 바로 삭제하려면 [본인인증 삭제 API](https://developers.portone.io/api/rest-v2/identityVerification?v=v2#delete%20%2Fidentity-verifications%2F%7BidentityVerificationId%7D)를 이용해 주세요.
+
+<!-- VERSION-SPECIFIC: V2 ONLY CONTENT END -->
+
 
 # https://developers.portone.io/opi/ko/console/guide/home
 
@@ -26183,12 +27948,12 @@ description: >-
   안내합니다.
 ---
 
-(이미지 첨부: 관리자콘솔-홈 화면 예시)
+(이미지 첨부: 관리자 콘솔 홈 화면 예시 (테스트 데이터 활성화))
 
 ## 대시보드
 
 1주/1개월/6개월/사용자 선택 기간에 따른 일간 결제 데이터를 확인할 수 있습니다.
-아직 실 결제가 일어나지 않은 경우 오른쪽 상단에 \[테스트 데이터]를 활성화하여 대시보드 그래프 예시 등을
+아직 실 결제가 일어나지 않은 경우 \[테스트 데이터]를 활성화하여 대시보드 그래프 예시 등을
 확인할 수 있습니다.
 
 - 거래액 : 결제승인이 발생한 모든 금액이 표시됩니다. 현재 결제 상태가 승인(`PAID`)
@@ -26267,7 +28032,9 @@ targetVersions:
   - v2
 ---
 
-(관련 이미지 첨부)
+관리자 콘솔에서 **통합 조회** > [통합 결제](https://admin.portone.io/payments)를 열면 결제 내역을 확인할 수 있습니다.
+
+(이미지 첨부: \[통합 조회] - \[통합 결제] 화면 예시)
 
 ## 기준 시각
 
@@ -26588,17 +28355,12 @@ targetVersions:
 
 ## 프로모션 생성하기
 
-프로모션 결제를 사용하기 위해서는 포트원 관리자콘솔 내 \[프로모션]에서 프로모션 설정이 필요합니다.
+프로모션 결제를 사용하기 위해서는 관리자 콘솔의 **부가서비스** > [프로모션](https://admin.portone.io/promotions)에서 프로모션 설정이 필요합니다.
 프로모션은 상점별로 생성하여 사용할 수 있으며, 하위상점을 사용하시는 고객사의 경우 프로모션을 각각 생성하여 사용하시길 권장드립니다.
 
-1. 포트원 콘솔 내에서 \[프로모션]을 클릭하세요.
-2. \[+ 프로모션 추가]를 클릭하세요.
-
-(이미지 첨부: 콘솔 내 프로모션 화면 예시 1)
-
+1. 관리자 콘솔에서 **부가서비스** > [프로모션](https://admin.portone.io/promotions)을 여세요.
+2. \[프로모션 추가]를 클릭하세요.
 3. **프로모션 추가** 화면에서 다음 정보를 입력하세요.
-
-(이미지 첨부: 콘솔 내 프로모션 화면 예시 2)
 
 - \[프로모션 이름] : 생성된 프로모션을 고객사에서 구분할 수 있는 이름을 입력하시길 권장드립니다.
 
@@ -26624,12 +28386,7 @@ targetVersions:
 
 1. 생성된 프로모션 우측에 \[...]을 클릭하세요.
 2. \[수정]을 클릭하세요.
-
-(이미지 첨부: 콘솔 내 프로모션 화면 예시 3)
-
 3. **프로모션 수정** 화면에서 원하는 정보를 수정하세요.
-
-(이미지 첨부: 콘솔 내 프로모션 화면 예시 4)
 
 - **예정** 상태인 경우, 프로모션 아이디를 제외한 모든 정보를 수정할 수 있습니다.
 - **일시중지**, **진행중**, **예산소진** 상태인 경우 프로모션 이름 및 프로모션 일정만 수정할 수 있습니다.
@@ -26734,34 +28491,28 @@ title: 전자결제 신청
 description: 결제대행사 및 결제수단을 선택하고 전자결제를 신청하는 과정을 안내합니다.
 ---
 
-포트원 관리자콘솔에서 [로그인](https://admin.portone.io/auth/signin)을 한 뒤 좌측 하단에 있는
-**\[전자결제 신청]** 버튼을 클릭하면 고객사가 사용하고자 하는 모든 결제 수단과 이를 지원하는 결제대행사를
+포트원 관리자콘솔에서 [로그인](https://admin.portone.io/auth/signin)을 한 뒤 사이드바 하단의
+**\[전자결제 신청]** 카드에서 [신청하기](https://admin.portone.io/onboarding) 버튼을 클릭하면 고객사가 사용하고자 하는 모든 결제 수단과 이를 지원하는 결제대행사를
 신청할 수 있는 페이지로 이동합니다.
-
-(관련 이미지 첨부)
 
 ## 시작하기
 
-(관련 이미지 첨부)
-
-- \[개인정보 제 3자 제공], \[개인정보 수집 및 이용] 약관을 확인하시고 동의하는 경우 체크합니다.
+- \[개인정보 제 3자 제공], \[개인정보 수집 및 이용], \[정산정보 수집 및 이용] 약관을 확인하시고 동의하는 경우 체크합니다.
 
 - `개발 연동 테스트` 를 누르면 `결제 연동` 페이지로 이동합니다.
   `결제 연동` 페이지에서 테스트 채널을 추가하여 전자결제 신청 전에 결제 테스트를 해볼 수 있습니다.
 
-- `시작하기`를 누르면 `비즈니스 인증` 페이지로 이동합니다.
+- `동의하고 신청하기`를 누르면 `비즈니스 인증` 페이지로 이동합니다.
   `비즈니스 인증` 페이지에서 사업자 정보를 추가한 후 전자결제 신청을 진행할 수 있습니다.
 
 - 우측 상단 `서비스 둘러보기`를 클릭하면 해당 페이지에서 벗어나 포트원 관리자콘솔을 둘러볼 수 있습니다.
 
-- 우측 상단 `이미 가입된 결제대행사가 있어요`를 클릭하면 포트원 고객센터로 연결됩니다.
+- 우측 상단 `이미 가입한 결제대행사가 있어요`를 클릭하면 포트원 고객센터로 연결됩니다.
   문의사항이 있으신 경우 메세지를 남겨주시면 결제 대행사 추가 가입 절차에 대해 안내 드리겠습니다.
 
 ## 비즈니스 인증
 
 ### 사업자 정보 등록
-
-(관련 이미지 첨부)
 
 - 전자결제신청(결제대행사 계약)을 진행할 사업자 등록증 사본을 첨부해 주세요.
 
@@ -26779,14 +28530,10 @@ description: 결제대행사 및 결제수단을 선택하고 전자결제를 �
 
 ### 담당자 정보 등록
 
-(관련 이미지 첨부)
-
 - 전자결제 신청 완료 후 결제대행사 및 포트원의 안내를 받을 담당자 정보를 등록해 주세요.
 - 사업자 등록증상의 대표자 정보와 담당자 정보가 일치하는 경우 `대표자 1 정보 불러오기` 를 선택해 주세요.
 
 ### 서비스 정보 등록
-
-(관련 이미지 첨부)
 
 - 상세 판매 품목 : 판매하시는 서비스 유형(업종)을 선택해 주세요. (중복 선택 가능)
 
@@ -26801,23 +28548,18 @@ description: 결제대행사 및 결제수단을 선택하고 전자결제를 �
 
 ### 최종 확인
 
-(관련 이미지 첨부)
-
 - 등록된 정보를 최종적으로 확인합니다.
 
 - 정보 수정이 필요하시면 `정보 수정하기` 버튼을 클릭해 주세요.
 
 - 비즈니스 인증 `제출하기` 클릭 시, `전자결제 신청하기` 페이지로 이동합니다.
 
-- 주의 : 제출 이후 이미 등록한 비즈니스 정보에 대해서 수정이 필요한 경우 `상점·계정관리`의 사업자
-  정보에서 `정보 수정 요청`을 클릭하여 [포트원 고객센터](https://x06k7.channel.io/lounge)를 통해
+- 주의 : 제출 이후 이미 등록한 비즈니스 정보에 대해서 수정이 필요한 경우 **설정** → [사업자 정보](https://admin.portone.io/merchant?tab=information)에서 `정보 수정 요청`을 클릭하여 [포트원 고객센터](https://x06k7.channel.io/lounge)를 통해
   수정이 가능합니다.
 
 ## 전자결제 신청
 
 ### 포트원 추천 패키지
-
-(관련 이미지 첨부)
 
 - 이용하실 결제수단 및 결제형태를 선택해 주세요.
 
@@ -26825,8 +28567,6 @@ description: 결제대행사 및 결제수단을 선택하고 전자결제를 �
   결제대행사 선택이 어려우신 경우 추천패키지로 쉽고 간편하게 신청이 가능합니다.
 
 ### 결제대행사 직접 선택하기
-
-(관련 이미지 첨부)
 
 - 우측 상단 `전자결제 직접 선택하기` 버튼을 클릭하시면 원하시는 결제대행사(PG사)를 직접 선택하여
   신청하실 수 있습니다.
@@ -26851,20 +28591,14 @@ description: 결제대행사 및 결제수단을 선택하고 전자결제를 �
 
 ### 추가 정보 입력
 
-(관련 이미지 첨부)
-
 - 특정 결제대행사의 경우, 계약에 필요한 상세 정보 입력이 필요합니다. 내용을 확인하고 꼼꼼히 상세 정보를 입력해주세요.
 
 ### 최종 확인
-
-(관련 이미지 첨부)
 
 - 선택하신 결제대행사와 결제수단을 확인해주세요.
 - 추가 신청이 필요한 경우 `이전으로 가기` 버튼을 클릭해 주세요.
 
 ## 신청 내역 확인
-
-(관련 이미지 첨부)
 
 - 신청한 결제대행사와 결제수단을 확인할 수 있습니다.
 
@@ -26938,122 +28672,121 @@ description: >-
 
 ## 상세 기능 설명
 
-### 1. 거래내역
-
-- 일 총거래건수와 거래금액, 총 거래 이상 건수, 거래이상금액을 확인 가능합니다.
-
-### 2. 정산내역
+### 1. 정산 일자별 조회
 
 - 일 정산금과 수수료를 확인 가능할 수 있습니다.
 
-### 3. 거래건별조회
+### 2. 정산 건별 조회
 
 - 고객사 주문번호, PG 거래번호, 포트원 거래번호를 하나의 엑셀에서 볼 수 있습니다.
 - 결제수단별 상세내역을 확인할 수 있습니다.
 - 공급가액, 면세가액, 부가세, PG 정산 수수료, PG 정산 수수료 부가세
 
+### 3. 포트원 데이터 대사
+
+- 조회 기간 내 총 거래 건수와 거래 금액을 통화별로 확인하고, 대사상태별로 거래 내역을 조회할 수 있습니다.
+
 ## 메뉴별 기능 설명
 
-### 1. 거래 정산내역
+### 1. PG 정산 내역
 
-거래일 기준 고객사 거래데이터, 혹은 정산일 기준 정산데이터를 확인할 수 있습니다.
+정산일 기준 정산데이터를 확인할 수 있습니다.
 
-- **정산내역**에서는 정산일 기준으로 데이터가 조회됩니다.
+- **정산 일자별 조회**에서는 정산일 기준으로 데이터가 조회됩니다.
 
-- **거래내역**에서는 거래일 기준으로 데이터가 조회되고 이는 PG사와 동일한 기준입니다.
+- **정산 건별 조회**에서는 거래일 또는 정산일 기준으로 데이터가 조회됩니다.
 
-- 조회 기간으로 기본 조회 후, 조회기간 내 상점아이디와 PG 고객 식별아이디, 그리고 대사상태값으로
+- 조회 기간으로 기본 조회 후, 조회기간 내 상점아이디와 PG MID로
   필터링 가능합니다.
-  - 아무 것도 선택하지 않았을 경우 이번달 1일부터 어제까지의 기간이 선택됩니다.
+  - 아무 것도 선택하지 않았을 경우 이번달 1일부터 말일까지의 기간이 선택됩니다.
 
-#### 1.1 거래 내역
+#### 1.1 정산 일자별 조회
 
 (관련 이미지 첨부)
 
-**(1) 요약대시보드**
+**(1) 조회 기간**
+
+- 조회 기간을 선택할 수 있습니다.
+
+**(2) 요약대시보드**
 
 - 설정한 조건으로 조회한 거래 결과의 요약을 확인할 수 있습니다.
 
-- 총 거래건수와 거래금액 : 설정한 조건으로 조회한 총 거래 건수와 거래 금액을 확인할 수 있습니다.
+- 거래금액, 정산 완료 금액, 정산 예정 금액, PG 수수료, PG 수수료 부가세를 확인할 수 있습니다.
+  - 통화를 선택하여 통화별로 확인하실 수 있습니다.
 
-- 총 거래 이상건수와 총 거래 이상 금액 : 설정한 조건으로 조회한 총 거래 이상 건수와 거래 이상 금액을 확인할 수 있습니다.
-  - 통화를 선택하여 통화별로 확인하실 수 있으며 통화가 다른 경우 KRW 로 환산하지 않습니다.
-  - 거래 이상 금액 : PG사 결제 금액과 고객사가 포트원에 연동한 주문금액을 비교했을 때 불일치하거나, PG사와 고객사 정보 어느 한 쪽이 없어서 비교할 수 없는 경우의 금액의 합계
+**(3) 필터**
 
-**(2) 필터**
+- 표 머리글에서 PG MID와 상점아이디로 필터링할 수 있습니다. (복수 선택 가능)
 
-- 대사상태, PG 고객식별아이디와 상점아이디로 필터링할 수 있습니다. (복수 선택 가능)
-- 필터 초기화 선택 시 조회기간과 필터가 모두 초기화됩니다.
-
-**(3) 표 설정**
+**(4) 표 설정**
 
 - 표시되는 항목을 선택하여 항목을 **커스터마이징** 할 수 있습니다.
 
 (관련 이미지 첨부)
 
-- 초기 설정값은 모두 선택사항으로 설정 화면에서 제외할 수 있습니다.
 - 초기화를 통해 초기 설정값으로 되돌아갈 수 있습니다.
 
-**(4) 엑셀 다운로드**
+**(5) 상세 버튼**
 
-- 조회 조건에 해당하는 **전체 데이터를 엑셀로 다운로드**할 수 있습니다.
+- 해당 정산일의 정산 건별 조회로 이동할 수 있습니다.
 
-**(5) 테이블 조회**
+**(6) 테이블 조회**
 
-- 일별 합계 (해당 날짜에 대한 상점아이디, PG 고객 식별아이디의 전체 합계)
-  - 합계 내 PG 고객 식별 아이디로 상세 조회 가능
+- 일별 합계 (해당 날짜에 대한 상점아이디, PG MID의 전체 합계)
+  - 오른쪽 위에서 표/캘린더 보기 전환 가능
 
 - 개별 항목
-  - 거래내역 - 거래일, 대사상태(대사일치, 불일치, 불능, 수집이전거래건), 상점아이디,
-    PG 고객 식별아이디&결제대행사, 거래건수, 거래금액, 취소건수, 취소금액, 거래 이상 건수, 거래 이상 금액
+  - 정산 일자별 조회 - 정산일, 상점아이디, PG MID, 정산건 수, 정산 금액,
+    거래 금액, PG수수료, PG수수료 부가세
 
-- 조회일자가 같고, 통화가 다를 경우 다음 열에 표시됩니다.
-
-- 참고 사항
-  - 수집이전 거래건 : 오래된 거래건이 늦게 정산되어, PG사에서 수집 가능한 거래정보가 없는 경우에 해당합니다.
-    정산정보 외에 일부 거래정보가 누락되어 있을 수 있습니다.
-
-#### 1.2 정산 내역
+#### 1.2 정산 건별 조회
 
 (관련 이미지 첨부)
 
-**(1) 요약대시보드**
+**(1) 검색**
+
+- 설정한 조건에 해당하는 **조회 리스트**에서, 검색명과 정확히 일치하는 내역을 확인할 수 있습니다.
+  - 주문명 검색
+  - PG 거래 번호
+  - 고객사 거래 번호
+  - 포트원 거래 번호
+
+- 참고 사항 : 유사 검색 기능은 지원되지 않습니다.
+  ex) “포트원”을 검색하기 위해 “포트”를 검색하여도 “포트원”이 조회되지 않습니다.
+
+**(2) 요약대시보드**
 
 - 설정한 조건으로 조회한 거래 결과의 요약을 확인할 수 있습니다.
-- 총 정산과 정산금액 : 설정한 조건으로 조회한 총 정산 건수와 정산 금액을 확인할 수 있습니다.
 
-**(2) 필터**
+- 거래금액, 정산 완료 금액, 정산 예정 금액, PG 수수료, PG 수수료 부가세를 확인할 수 있습니다.
+  - 통화를 선택하여 통화별로 확인하실 수 있습니다.
 
-- PG 고객식별아이디와 상점아이디로 적용 가능 (복수 선택 가능)
-- 필터 초기화 선택 시 조회기간과 필터가 모두 초기화됩니다.
+**(3) 조회기준일**
 
-**(3) 표 설정**
+- 거래일/정산일 을 선택하고 조회 기간을 설정할 수 있습니다.
+
+**(4) 필터**
+
+- 거래구분(승인, 취소, 부분취소, 기타취소, 정산후보정), 상점아이디, PG MID, 거래유형, 통화로 적용 가능 (복수 선택 가능)
+- 기타 취소는 식별할 수 없는 취소건(unclassified cancel) 에 해당합니다.
+
+**(5) 표 설정**
 
 - 표시되는 항목을 선택하여 항목을 **커스터마이징** 할 수 있습니다.
 
 (관련 이미지 첨부)
 
-- 초기 설정값은 모두 선택사항으로 설정 화면에서 제외할 수 있습니다.
 - 초기화를 통해 초기 설정값으로 되돌아갈 수 있습니다.
 
-**(4) 엑셀 다운로드**  조회 조건에 해당하는 **전체 데이터를 엑셀로 다운로드**할 수 있습니다.
+**(6) 엑셀 다운로드**  선택한 조회 기준일과 기간에 해당하는 거래 및 정산 데이터를 **엑셀로 다운로드**할 수 있습니다.
 
-**(5) 테이블 조회**
+### 2. PG 거래 대사 > 포트원 데이터 대사
 
-- 일별 합계 (해당 날짜에 대한 상점아이디, PG 고객 식별아이디의 전체 합계)
-  - 선택하여 합계 내 PG 고객 식별 아이디로 상세 조회 가능
-  - 정산내역 - 정산일, 상점아이디, PG 고객식별아이디&결제대행사, 정산건수, 정산금액, 취소건수, 취소금액, 거래금액, PG 수수료, PG 수수료 부가세
+포트원에 저장된 결제 정보와 PG사 거래 데이터를 비교할 수 있습니다.
 
-- 조회일자가 같고, 통화가 다를 경우 다음 열에 표시됩니다.
-
-### 2. 거래 건별조회
-
-고객사 거래정산데이터 상세내역을 확인할 수 있습니다.
-
-- 조회 기간으로 기본 조회 후, 조회기간 내 상점아이디와 PG 고객 식별아이디, 대사상태, 거래상태(승인, 부분취소, 취소, 기타 취소)값으로 필터링 가능합니다.
-  - 아무 것도 선택하지 않았을 경우 이번달 1일부터 어제까지의 기간이 선택됩니다.
-
-- 기타 취소는 식별할 수 없는 취소건(unclassified cancel) 에 해당합니다.
+- 조회 기간으로 기본 조회 후, 조회기간 내 상점아이디와 PG MID, 대사상태, 거래구분, 거래유형, 통화값으로 필터링 가능합니다.
+  - 아무 것도 선택하지 않았을 경우 이번달 1일부터 말일까지의 기간이 선택됩니다.
 
 (관련 이미지 첨부)
 
@@ -27074,18 +28807,22 @@ description: >-
 
 - 총 거래금액 : 설정한 조건으로 조회한 총 거래 금액을 확인할 수 있습니다.
 
-- 총 거래 이상 금액 : 설정한 조건으로 조회한 총 거래 이상 금액을 확인할 수 있습니다.
+- 대사불일치와 대사불능 건수 및 금액 : 설정한 조건으로 조회한 대사불일치와 대사불능 건수 및 금액을 확인할 수 있습니다.
   - 거래이상금액 : PG사 결제 금액과 고객사가 포트원에 연동한 주문금액을 비교했을 때 불일치하거나,
     PG사와 고객사 정보 어느 한 쪽이 없어서 비교할 수 없는 경우의 금액의 합계
 
 **(3) 조회기준일**
 
-- 거래일/정산일 을 선택할 수 있습니다.
+- 거래일/정산일 을 선택하고 조회 기간을 설정할 수 있습니다.
 
 **(4) 필터**
 
-- 대사상태, 거래 구분, 거래 유형, PG 고객식별아이디와 상점아이디 적용 가능 (복수 선택 가능)
-- 필터 초기화 선택 시 조회기간과 필터가 모두 초기화됩니다.
+- 대사상태, 거래 구분, 거래 유형, PG MID와 상점아이디, 통화 적용 가능 (복수 선택 가능)
+
+- 대사상태 - 대사일치, 대사불일치, 대사불능, 수집전거래
+  - 수집전거래 : 정산 데이터는 확인되지만 이에 해당하는 거래 데이터가 확인되지 않는 경우입니다.
+    동일한 PG MID를 여러 채널이 사용하고 있거나 거래 데이터 수집이 누락되었을 수 있습니다.
+
 - 대사 상태 - “대사 불일치” 상태값의 종류
 
 |사유                |설명                                                                                                     |비고                                                                                                                                                         |
@@ -27101,23 +28838,20 @@ description: >-
 
 (관련 이미지 첨부)
 
-- 초기 설정값은 모두 선택사항으로 설정 화면에서 제외할 수 있습니다.
 - 초기화를 통해 초기 설정값으로 되돌아갈 수 있습니다.
 
 **(6) 엑셀 다운로드**
 
-- 조회 조건에 해당하는 **전체 데이터를 엑셀로 다운로드**할 수 있습니다.
+- 선택한 조회 기준일과 기간에 해당하는 거래 및 정산 데이터를 **엑셀로 다운로드**할 수 있습니다.
 
 **(7) 테이블 조회**
 
 - 조회조건 반영
-  - 거래정산내역에서 검색을 원하는 리스트를 선택하여 거래건별조회로 진입했을 경우 해당 조건으로 조회된 결과가 보여집니다.
-    - 조회기준일, 조회기간, 필터가 반영됩니다.
+  - 사이드바 메뉴에서 직접 선택하여 포트원 데이터 대사로 진입했을 경우 이번달 1일부터 말일까지의 모든 데이터가 조회됩니다.
 
-  - 사이드바 메뉴에서 직접 선택하여 거래건별조회로 진입했을 경우 이번달 1일부터 어제까지의 모든 데이터가 조회됩니다.
+- 거래 건별로 대사상태와 PG 및 포트원의 거래 금액을 비교할 수 있습니다.
 
-- 개별 항목
-  - 거래일, 대사상태(대사일치, 불일치, 불능, 수집이전거래건), 상점아이디, PG 고객 식별아이디&결제대행사, 고객사 결제번호(주문번호), PG 결제번호, 포트원 결제번호, 주문명, 거래유형, 거래금액, 공급가액, 면세가액, 부가세, PG수수료, PG수수료 부가세, 정산금액, 거래 이상 금액, 에스크로
+- 대사불일치인 경우 거래 금액(포트원) 옆에 PG 거래 금액과의 차액이 표시됩니다.
 
 **(8) 거래유형 상세정보**
 
@@ -27192,17 +28926,12 @@ targetVersions:
 
 ## 프로모션 생성하기
 
-프로모션 결제를 사용하기 위해서는 포트원 관리자콘솔 내 \[프로모션]에서 프로모션 설정이 필요합니다.
+프로모션 결제를 사용하기 위해서는 포트원 관리자콘솔의 \[부가서비스] → [프로모션](https://admin.portone.io/promotions)에서 프로모션 설정이 필요합니다.
 프로모션은 상점별로 생성하여 사용할 수 있으며, 하위상점을 사용하시는 고객사의 경우 프로모션을 각각 생성하여 사용하시길 권장드립니다.
 
-1. 포트원 콘솔 내에서 \[프로모션]을 클릭하세요.
-2. \[+ 프로모션 추가]를 클릭하세요.
-
-(이미지 첨부: 콘솔 내 프로모션 화면 예시 1)
-
+1. 포트원 콘솔에서 \[부가서비스] → [프로모션](https://admin.portone.io/promotions)으로 이동하세요.
+2. \[프로모션 추가]를 클릭하세요.
 3. **프로모션 추가** 화면에서 다음 정보를 입력하세요.
-
-(이미지 첨부: 콘솔 내 프로모션 화면 예시 2)
 
 - \[프로모션 이름] : 생성된 프로모션을 고객사에서 구분할 수 있는 이름을 입력하시길 권장드립니다.
 
@@ -27252,12 +28981,7 @@ targetVersions:
 
 1. 생성된 프로모션 우측에 \[...]을 클릭하세요.
 2. \[수정]을 클릭하세요.
-
-(이미지 첨부: 콘솔 내 프로모션 화면 예시 3)
-
 3. **프로모션 수정** 화면에서 원하는 정보를 수정하세요.
-
-(이미지 첨부: 콘솔 내 프로모션 화면 예시 4)
 
 - **예정** 상태인 경우, 프로모션 아이디를 제외한 모든 정보를 수정할 수 있습니다.
 - **일시중지**, **진행중**, **예산소진** 상태인 경우 프로모션 이름 및 프로모션 일정만 수정할 수 있습니다.
@@ -27425,7 +29149,7 @@ const getPaymentAmount = (discountScheme, amount) => {
 
 const orderAmount = getOrderAmount();
 const response = await fetch(
-  `https://api.portone.io/promotions/${promotionId}`,
+  `https://api.portone.io/promotions/${encodeURIComponent(promotionId)}`,
   {
     method: "GET",
     headers: {
@@ -27560,11 +29284,11 @@ PortOne.requestPayment({
 
     **카드 다이렉트 호출**
 
-  - code?: string
+    - code?: string
 
-    **카드사 코드**
+      **카드사 코드**
 
-    카드 다이렉트 호출 시 [카드사 코드](https://developers.portone.io/opi/ko/support/code-info/card-code) 문서를 참조하여 프로모션과 동일한 카드사로 지정해야 합니다.
+      카드 다이렉트 호출 시 [카드사 코드](https://developers.portone.io/opi/ko/support/code-info/card-code) 문서를 참조하여 프로모션과 동일한 카드사로 지정해야 합니다.
 
 <!-- VERSION-SPECIFIC: V1 ONLY CONTENT END -->
 
@@ -27572,16 +29296,15 @@ PortOne.requestPayment({
 
 - promotionId?: string
 
-  **프로모션 ID**
+  **프로모션 아이디**
 
-  관리자 콘솔의 \[프로모션] 메뉴에서 확인할 수 있습니다.
+  포트원의 프로모션 기능 이용시 지정합니다.
 
-  프로모션 ID 지정 및 카드 다이렉트 방식으로 결제창을 호출하면, 프로모션 내 설정된 할인 조건 및 금액에 따라
-  할인 금액이 적용되어 결제가 진행됩니다.
+  관리자 콘솔의 \[프로모션] 메뉴에서 확인할 수 있습니다. 프로모션 ID를 지정하고 카드 다이렉트 방식으로 결제창을 호출하면, 프로모션에 설정된 할인 조건과 금액에 따라 할인이 적용됩니다.
 
 - card?: object
 
-  **카드 정보**
+  **카드 결제 설정**
 
   - cardCompany?: string
 
@@ -28478,60 +30201,21 @@ targetVersions:
 
 ## 스마트 라우팅 그룹 생성하기
 
-스마트 라우팅을 사용하기 위해서는 포트원 관리자콘솔 내 \[연동 관리] - \[스마트 라우팅]에서 그룹 설정이 필요합니다.
-
-1. (관련 이미지 첨부)
-
-   포트원 콘솔 내에서 \[연동 관리] - \[스마트 라우팅]을 클릭하세요.
-
-2. \[스마트 라우팅 그룹 생성하기]를 클릭하세요.
-
-3. (관련 이미지 첨부)
-
-   연동할 환경을 선택하세요. \[실연동], \[테스트] 선택 시 해당 환경으로 등록된 채널만 표시됩니다.
-   스마트 라우팅 그룹 내에 동일한 환경의 채널끼리만 설정이 가능합니다.
-
-4. \[그룹 이름]은 필수로 입력해야 합니다. 그룹 이름은 별칭과 같이 사용되므로 그룹의 특징을
-   잘 나타내는 이름으로 작성하시길 권장드립니다.
-
-5. \[그룹 아이디]의 경우 그룹 생성 후 자동으로 채번되며, 결제 요청 시 사용됩니다.
-
-6. \[+채널 추가]를 클릭하세요.
-
-7. (관련 이미지 첨부)
-
-   그룹에 사용할 채널을 선택하세요. [지원 PG사 확인 바로가기](https://developers.portone.io/opi/ko/extra/smart-routing/intro?v=v2#사용-가능한-pg사-및-결제수단-)
-
-8. 채널은 최소 1개부터 최대 10개까지 설정이 가능합니다.
-
-9. 채널 추가 후 **비활성화** 하는 경우 해당 채널은 입력된 비율과 상관없이 라우팅 시 배제됩니다.
-
-10. 비율의 합은 100% 미만이거나 초과될 수 없습니다. 총 합이 100%여야만 합니다.
-
-11. 채널 설정을 완료하였으면 \[저장] 버튼을 클릭하여 그룹을 생성합니다.
+1. 관리자 콘솔에서 **결제 연동** → [스마트라우팅](https://admin.portone.io/integration-v2/smart-routing)을 열고 그룹을 만들 환경을 선택하세요. 같은 환경에 등록된 채널만 한 그룹에 추가할 수 있습니다.
+2. **그룹 추가**를 클릭한 후 그룹 이름을 입력하세요.
+3. **채널 추가**를 클릭하고 그룹에 포함할 채널을 선택하세요. 한 그룹에 채널을 1개 이상, 최대 10개까지 추가할 수 있습니다. [지원 PG사 확인 바로가기](https://developers.portone.io/opi/ko/extra/smart-routing/intro?v=v2)
+4. 각 채널의 활성 상태와 비율을 설정하세요. 비활성 채널은 설정한 비율과 관계없이 라우팅 대상에서 제외되며, 활성 채널의 비율 합계는 100%여야 합니다.
+5. **저장**을 클릭하세요. 생성된 그룹의 아이디는 자동으로 발급되며 결제 요청 시 사용합니다.
 
 ## 스마트 라우팅 그룹 수정하기
 
-1. (관련 이미지 첨부)
-
-   생성된 그룹은 위와 같이 표시됩니다.
-
-2. 그룹 설정을 변경하고 싶으신 경우 해당 그룹을 클릭하세요.
-
-3. (관련 이미지 첨부)
-
-   이미 생성된 그룹 내에서 결제대행사를 추가 혹은 삭제할 수 있습니다.
-
-4. 결제대행사별 비율을 변경할 수 있습니다.
-
-5. \[예약 시간 설정]을 체크한 후 시간을 설정하면 변경 시점을 예약할 수 있습니다. 예약 시간은 시간 단위로
-   선택 가능하며, 미래 시점으로만 예약할 수 있습니다.
-
-6. 즉시 적용을 원하시는 경우 \[예약 시간 설정]을 체크하지 않은 채 \[저장]을 클릭하세요.
+1. 스마트 라우팅 목록에서 수정할 그룹 카드를 클릭하세요.
+2. 현재 설정을 바꾸려면 채널을 추가 또는 삭제하거나 채널별 비율을 변경한 후 **저장**을 클릭하세요.
+3. 적용 시점을 예약하려면 **예약 적용**을 켜고, 미래 시각과 그때 적용할 채널 및 비율을 설정한 후 **저장**을 클릭하세요.
 
 ## 스마트 라우팅 그룹 삭제하기
 
-1. 수정 모드에서 \[그룹 삭제]를 클릭하세요.
+1. 그룹 카드를 열고 **삭제**를 클릭하세요.
 
 2. 삭제된 그룹은 복원되지 않으며, 결제 요청 파라미터 변경 없이 그룹을 삭제하는 경우 결제가
    원활하지 않을 수 있습니다. 삭제 시 신중히 진행하시길 권장드립니다.
@@ -28725,31 +30409,339 @@ PortOne.requestPayment({
 
 - storeId: string
 
-  **고객사 ID**
+  **상점 아이디**
+
+  포트원 계정에 생성된 상점을 식별하는 고유한 값으로 [관리자 콘솔 > 연동 정보](https://admin.portone.io/integration-v2/manage/channel) 우측 상단에서 확인할 수 있습니다.
 
 - paymentId: string
 
-  **고객사 주문 고유 번호**
+  **결제 ID**
+
+  고객사에서 결제마다 고유한 ID를 정합니다.
+
+  이미 결제 완료된 `paymentId`로 결제를 요청하는 경우 실패합니다.
+  <!-- CONDITIONAL CONTENT pgName=(name) => name === 'toss' START -->
+
+  토스페이먼츠에서는 6\~64자의 영문 대소문자, 숫자, 특수문자 `-`, `_`, `=`를 사용할 수 있습니다.
+
+  <!-- CONDITIONAL CONTENT pgName=(name) => name === 'toss' END -->
+  <!-- CONDITIONAL CONTENT pgName=(name) => name === 'kcp' START -->
+
+  KCP에서는 40자 이하의 영문 대소문자, 숫자를 사용할 수 있습니다.
+
+  <!-- CONDITIONAL CONTENT pgName=(name) => name === 'kcp' END -->
+  <!-- CONDITIONAL CONTENT pgName=(name) => name === 'smartro' START -->
+
+  스마트로에서는 40자 이하의 영문 대소문자, 숫자를 사용할 수 있습니다.
+
+  <!-- CONDITIONAL CONTENT pgName=(name) => name === 'smartro' END -->
+  <!-- CONDITIONAL CONTENT pgName=(name) => name === 'kpn' START -->
+
+  한국결제네트웍스에서는 32자 이하의 영문 대소문자, 숫자를 사용할 수 있습니다.
+
+  <!-- CONDITIONAL CONTENT pgName=(name) => name === 'kpn' END -->
+  <!-- CONDITIONAL CONTENT pgName=(name) => name === 'inicis' START -->
+
+  KG이니시스에서는 40자 이하의 ASCII 문자를 사용할 수 있습니다.
+
+  <!-- CONDITIONAL CONTENT pgName=(name) => name === 'inicis' END -->
+  <!-- CONDITIONAL CONTENT pgName=(name) => name === 'kicc' START -->
+
+  KICC에서는 40자 이하의 영문 대소문자, 숫자, 특수문자 `-`, `_`를 사용할 수 있습니다.
+
+  <!-- CONDITIONAL CONTENT pgName=(name) => name === 'kicc' END -->
+  <!-- CONDITIONAL CONTENT pgName=(name) => name === 'payletter' START -->
+
+  페이레터에서는 50자 이하의 영문 대소문자, 숫자를 사용할 수 있습니다.
+
+  <!-- CONDITIONAL CONTENT pgName=(name) => name === 'payletter' END -->
+  <!-- CONDITIONAL CONTENT pgName=(name) => name === 'galaxia' START -->
+
+  갤럭시아머니트리에서는 최대 64자까지 입력할 수 있습니다.
+
+  <!-- CONDITIONAL CONTENT pgName=(name) => name === 'galaxia' END -->
 
 - orderName: string
 
   **주문명**
+  <!-- CONDITIONAL CONTENT pgName=(name) => name === 'toss' START -->
+
+  토스페이먼츠에서는 최대 100자까지 입력할 수 있습니다.
+
+  <!-- CONDITIONAL CONTENT pgName=(name) => name === 'toss' END -->
+  <!-- CONDITIONAL CONTENT pgName=(name) => name === 'nice' START -->
+
+  나이스페이먼츠의 경우 최대 40바이트까지 입력할 수 있으며, 사용 가능한 특수문자는 아래와 같습니다.
+
+  - 사용 가능: `_`
+  - 사용 불가: `% & | $ - + = [ ]`
+  - 사용 가능하나 권장하지 않음: `( )`
+
+  <!-- CONDITIONAL CONTENT pgName=(name) => name === 'nice' END -->
+  <!-- CONDITIONAL CONTENT pgName=(name) => name === 'kcp' START -->
+
+  NHN KCP에서는 최대 100바이트까지 입력할 수 있습니다.
+
+  <!-- CONDITIONAL CONTENT pgName=(name) => name === 'kcp' END -->
+  <!-- CONDITIONAL CONTENT pgName=(name) => name === 'smartro' START -->
+
+  스마트로에서는 최대 40바이트까지 입력할 수 있습니다.
+
+  <!-- CONDITIONAL CONTENT pgName=(name) => name === 'smartro' END -->
+  <!-- CONDITIONAL CONTENT pgName=(name) => name === 'kpn' START -->
+
+  한국결제네트웍스에서는 최대 256바이트까지 입력할 수 있습니다.
+
+  <!-- CONDITIONAL CONTENT pgName=(name) => name === 'kpn' END -->
+  <!-- CONDITIONAL CONTENT pgName=(name) => name === 'inicis' START -->
+
+  KG이니시스에서는 최대 40바이트까지 입력할 수 있으며, 40바이트 초과시 37바이트에서 잘리고 "..."가 추가됩니다.
+
+  <!-- CONDITIONAL CONTENT pgName=(name) => name === 'inicis' END -->
+  <!-- CONDITIONAL CONTENT pgName=(name) => name === 'welcome' START -->
+
+  웰컴페이먼츠에서는 최대 40바이트까지 입력할 수 있으며, 40바이트 초과시 37바이트에서 잘리고 "..."가 추가됩니다.
+
+  <!-- CONDITIONAL CONTENT pgName=(name) => name === 'welcome' END -->
+  <!-- CONDITIONAL CONTENT pgName=(name) => name === 'ksnet' START -->
+
+  KSNET에서는 EUC-KR 기준 최대 50바이트까지 입력할 수 있습니다.
+
+  <!-- CONDITIONAL CONTENT pgName=(name) => name === 'ksnet' END -->
+  <!-- CONDITIONAL CONTENT pgName=(name) => name === 'naver' START -->
+
+  네이버페이에서는 최대 128자까지 입력할 수 있습니다.
+  `bypass.naverpay.productItems`의 개수에 따라 주문명 뒤에 `외 X개`가 붙으므로,
+  주문명을 `bypass.naverpay.productItems[0].name`과 똑같이 입력하는 것이 권장됩니다.
+
+  <!-- CONDITIONAL CONTENT pgName=(name) => name === 'naver' END -->
+  <!-- CONDITIONAL CONTENT pgName=(name) => name === 'kakao' START -->
+
+  카카오페이에서는 최대 100자까지 입력할 수 있습니다.
+
+  <!-- CONDITIONAL CONTENT pgName=(name) => name === 'kakao' END -->
+  <!-- CONDITIONAL CONTENT pgName=(name) => name === 'tosspay' START -->
+
+  토스페이에서는 최대 255자까지 입력할 수 있습니다. 공백으로만 설정할 수 없고, `\`와 `,`를 포함할 수 없습니다.
+
+  <!-- CONDITIONAL CONTENT pgName=(name) => name === 'tosspay' END -->
+  <!-- CONDITIONAL CONTENT pgName=(name) => name === 'hyphen' START -->
+
+  하이픈에서는 최대 1000바이트까지 입력할 수 있습니다.
+
+  <!-- CONDITIONAL CONTENT pgName=(name) => name === 'hyphen' END -->
+  <!-- CONDITIONAL CONTENT pgName=(name) => name === 'mobilians' START -->
+
+  모빌리언스에서 최대 255바이트까지 입력할 수 있습니다.
+  모빌리언스 상품권결제에서 최대 50bytes까지 입력할 수 있습니다.
+
+  <!-- CONDITIONAL CONTENT pgName=(name) => name === 'mobilians' END -->
+  <!-- CONDITIONAL CONTENT pgName=(name) => name === 'kicc' START -->
+
+  KICC에는 50바이트까지만 전달됩니다. 해외 결제의 위챗페이, 알리페이 플러스에서는 영문만 사용하는 것을 권장합니다.
+
+  <!-- CONDITIONAL CONTENT pgName=(name) => name === 'kicc' END -->
+  <!-- CONDITIONAL CONTENT pgName=(name) => name === 'payletter' START -->
+
+  페이레터에서는 최대 100자까지 입력할 수 있습니다. `<`, `>`와 제어 문자는 사용할 수 없습니다.
+
+  <!-- CONDITIONAL CONTENT pgName=(name) => name === 'payletter' END -->
+  <!-- CONDITIONAL CONTENT pgName=(name) => name === 'hecto_global' START -->
+
+  헥토파이낸셜 해외결제에서는 UTF-8 기준 최대 128바이트까지 입력할 수 있습니다.
+
+  <!-- CONDITIONAL CONTENT pgName=(name) => name === 'hecto_global' END -->
+  <!-- CONDITIONAL CONTENT pgName=(name) => name === 'triple_a' START -->
+
+  Triple-A로 전달되지 않으며 포트원 결제 내역 확인 시에만 사용됩니다.
+
+  <!-- CONDITIONAL CONTENT pgName=(name) => name === 'triple_a' END -->
 
 - totalAmount: number
 
   **결제 금액**
 
+  결제 금액을 정수로 나타냅니다.
+
+  해외 통화의 경우 통화의 최소 단위(minor unit)를 기준으로 합니다. 예를 들어, USD의 최소 단위는 센트(0.01 USD)이므로, 6 USD의 경우 100배하여 600으로 입력합니다.
+
+  최소 단위는 [ISO 4217](https://www.iso.org/iso-4217-currency-codes.html)에 표준화된 것을 기준으로 합니다.
+  - KRW: 1배
+  - USD: 100배
+  - JPY: 1배
+
 - currency: string
 
   **결제 통화**
+
+  원화 결제 시 `KRW`입니다.
+  <!-- CONDITIONAL CONTENT pgName=(name) => ['toss'].includes(name) START -->
+
+  토스페이먼츠는 `KRW`만 지원합니다. 페이팔 결제에서는 `USD`만 지원합니다.
+
+  <!-- CONDITIONAL CONTENT pgName=(name) => ['toss'].includes(name) END -->
+  <!-- CONDITIONAL CONTENT pgName=(name) => ['nice'].includes(name) START -->
+
+  나이스페이먼츠는 `KRW`와 `USD`를 지원합니다.
+
+  <!-- CONDITIONAL CONTENT pgName=(name) => ['nice'].includes(name) END -->
+  <!-- CONDITIONAL CONTENT pgName=(name) => ['smartro'].includes(name) START -->
+
+  스마트로는 `KRW`와 `USD`를 지원합니다. 상점 아이디의 설정에 따라 결제 통화가 고정되어 `currency`와 일치하지 않을 수 있습니다.
+
+  <!-- CONDITIONAL CONTENT pgName=(name) => ['smartro'].includes(name) END -->
+  <!-- CONDITIONAL CONTENT pgName=(name) => ['kpn'].includes(name) START -->
+
+  한국결제네트웍스는 `KRW`와 `USD`를 지원합니다.
+
+  <!-- CONDITIONAL CONTENT pgName=(name) => ['kpn'].includes(name) END -->
+  <!-- CONDITIONAL CONTENT pgName=(name) => ['ksnet'].includes(name) START -->
+
+  KSNET은 `KRW`와 `USD`를 지원합니다.
+
+  <!-- CONDITIONAL CONTENT pgName=(name) => ['ksnet'].includes(name) END -->
+  <!-- CONDITIONAL CONTENT pgName=(name) => ['kcp'].includes(name) START -->
+
+  NHN KCP는 `KRW`와 `USD`를 지원합니다. `USD`는 별도 계약이 필요합니다.
+
+  <!-- CONDITIONAL CONTENT pgName=(name) => ['kcp'].includes(name) END -->
+  <!-- CONDITIONAL CONTENT pgName=(name) => ['inicis'].includes(name) START -->
+
+  KG이니시스 카드 결제는 `KRW`와 `USD`를 지원합니다. 그 외 결제수단은 `KRW`만 지원합니다.
+
+  <!-- CONDITIONAL CONTENT pgName=(name) => ['inicis'].includes(name) END -->
+  <!-- CONDITIONAL CONTENT pgName=(name) => ['inicis_jp'].includes(name) START -->
+
+  KG이니시스 일본결제는 `JPY`만 지원합니다.
+
+  <!-- CONDITIONAL CONTENT pgName=(name) => ['inicis_jp'].includes(name) END -->
+  <!-- CONDITIONAL CONTENT pgName=(name) => ['kicc'].includes(name) START -->
+
+  KICC 국내 결제는 `KRW`만 지원합니다. 해외 결제는 `KRW`와 `USD`를 지원합니다.
+
+  <!-- CONDITIONAL CONTENT pgName=(name) => ['kicc'].includes(name) END -->
+  <!-- CONDITIONAL CONTENT pgName=(name) => ['payletter'].includes(name) START -->
+
+  페이레터 국내 결제는 `KRW`만 지원합니다.
+
+  <!-- CONDITIONAL CONTENT pgName=(name) => ['payletter'].includes(name) END -->
+  <!-- CONDITIONAL CONTENT pgName=(name) => ['galaxia'].includes(name) START -->
+
+  갤럭시아머니트리는 `KRW`만 지원합니다.
+
+  <!-- CONDITIONAL CONTENT pgName=(name) => ['galaxia'].includes(name) END -->
+  <!-- CONDITIONAL CONTENT pgName=(name) => ['kakao'].includes(name) START -->
+
+  카카오페이는 `KRW`만 지원합니다.
+
+  <!-- CONDITIONAL CONTENT pgName=(name) => ['kakao'].includes(name) END -->
+  <!-- CONDITIONAL CONTENT pgName=(name) => ['naver'].includes(name) START -->
+
+  네이버페이는 `KRW`만 지원합니다.
+
+  <!-- CONDITIONAL CONTENT pgName=(name) => ['naver'].includes(name) END -->
+  <!-- CONDITIONAL CONTENT pgName=(name) => ['tosspay'].includes(name) START -->
+
+  토스페이는 `KRW`만 지원합니다.
+
+  <!-- CONDITIONAL CONTENT pgName=(name) => ['tosspay'].includes(name) END -->
+  <!-- CONDITIONAL CONTENT pgName=(name) => ['hecto_global'].includes(name) START -->
+
+  헥토파이낸셜 해외결제에서는 발급받은 상점 아이디에 설정된 통화를 입력합니다.
+
+  <!-- CONDITIONAL CONTENT pgName=(name) => ['hecto_global'].includes(name) END -->
+  <!-- CONDITIONAL CONTENT pgName=(name) => ['triple_a'].includes(name) START -->
+
+  Triple-A에서 사용 가능한 통화 목록은 [Triple-A 공식 문서](https://developers.triple-a.io/docs/triplea-api-doc/8974dfffa9418-presentment-currencies-for-crypto-payments)에서 확인할 수 있습니다.
+
+  <!-- CONDITIONAL CONTENT pgName=(name) => ['triple_a'].includes(name) END -->
 
 - payMethod: string
 
   **결제수단 구분코드**
 
+  PG사별 지원되는 결제수단이 모두 상이합니다.
+
+  [각 PG사별 결제 연동 가이드](https://developers.portone.io/opi/ko/integration/pg/v2/readme?v=v2)를 참고하세요
+  <!-- CONDITIONAL CONTENT pgName=(name) => ['toss'].includes(name) START -->
+
+  토스페이먼츠에서 지원하는 결제수단은 아래와 같습니다. 휴대폰 소액결제, 간편결제, 상품권 결제는 별도 계약이 필요합니다.
+
+  - 카드: `CARD`
+  - 실시간 계좌이체: `TRANSFER`
+  - 가상계좌: `VIRTUAL_ACCOUNT`
+  - 휴대폰 소액결제: `MOBILE`
+  - 상품권: `GIFT_CERTIFICATE`
+  - 간편결제: `EASY_PAY`
+
+  <!-- CONDITIONAL CONTENT pgName=(name) => ['toss'].includes(name) END -->
+  <!-- CONDITIONAL CONTENT pgName=(name) => ['nice', 'inicis', 'kcp', 'welcome', 'galaxia', 'payletter'].includes(name) START -->
+
+  지원하는 결제수단은 아래와 같습니다.
+
+  - 카드: `CARD`
+  - 실시간 계좌이체: `TRANSFER`
+  - 가상계좌: `VIRTUAL_ACCOUNT`
+  - 휴대폰 소액결제: `MOBILE`
+  - 상품권: `GIFT_CERTIFICATE`
+  - 간편결제: `EASY_PAY`
+
+  <!-- CONDITIONAL CONTENT pgName=(name) => ['nice', 'inicis', 'kcp', 'welcome', 'galaxia', 'payletter'].includes(name) END -->
+  <!-- CONDITIONAL CONTENT pgName=(name) => ['smartro', 'kpn', 'ksnet'].includes(name) START -->
+
+  지원하는 결제수단은 아래와 같습니다.
+
+  - 카드: `CARD`
+  - 실시간 계좌이체: `TRANSFER`
+  - 가상계좌: `VIRTUAL_ACCOUNT`
+  - 휴대폰 소액결제: `MOBILE`
+  - 간편결제: `EASY_PAY`
+
+  <!-- CONDITIONAL CONTENT pgName=(name) => ['smartro', 'kpn', 'ksnet'].includes(name) END -->
+  <!-- CONDITIONAL CONTENT pgName=(name) => ['kicc'].includes(name) START -->
+
+  KICC 국내 결제에서 지원하는 결제수단은 아래와 같습니다.
+
+  - 카드: `CARD`
+  - 실시간 계좌이체: `TRANSFER`
+  - 가상계좌: `VIRTUAL_ACCOUNT`
+  - 휴대폰 소액결제: `MOBILE`
+  - 간편결제: `EASY_PAY`
+
+  <!-- CONDITIONAL CONTENT pgName=(name) => ['kicc'].includes(name) END -->
+  <!-- CONDITIONAL CONTENT pgName=(name) => ['inicis_jp'].includes(name) START -->
+
+  KG이니시스 일본결제에서 지원하는 결제수단은 아래와 같습니다.
+
+  - 카드: `CARD`
+  - 편의점 결제: `CONVENIENCE_STORE`
+  - 간편결제: `EASY_PAY`
+
+  <!-- CONDITIONAL CONTENT pgName=(name) => ['inicis_jp'].includes(name) END -->
+  <!-- CONDITIONAL CONTENT pgName=(name) => ['hecto_global'].includes(name) START -->
+
+  헥토파이낸셜 해외결제에서 지원하는 결제수단은 아래와 같습니다.
+
+  - 카드: `CARD`
+  - 간편결제: `EASY_PAY`
+
+  <!-- CONDITIONAL CONTENT pgName=(name) => ['hecto_global'].includes(name) END -->
+  <!-- CONDITIONAL CONTENT pgName=(name) => ['kakao', 'naver', 'tosspay'].includes(name) START -->
+
+  간편결제(`EASY_PAY`)만 지원합니다.
+
+  <!-- CONDITIONAL CONTENT pgName=(name) => ['kakao', 'naver', 'tosspay'].includes(name) END -->
+  <!-- CONDITIONAL CONTENT pgName=(name) => ['eximbay'].includes(name) START -->
+
+  엑심베이에서는 결제수단과 관계없이 `CARD`를 입력합니다. 결제창에는 MID에 설정된 결제수단이 표시되며, 특정 결제수단만 표시하려면 `bypass.eximbay_v2`를 사용합니다.
+
+  <!-- CONDITIONAL CONTENT pgName=(name) => ['eximbay'].includes(name) END -->
+
 - virtualAccount?: object
 
-  가상계좌 결제 사용 시 필요한 파라미터입니다.
+  **가상계좌 결제 설정**
+
+  `payMethod`가 `VIRTUAL_ACCOUNT`일 때 사용합니다.
 
   - accountExpiry: object
 
@@ -28759,11 +30751,14 @@ PortOne.requestPayment({
 
     - validHours?: number
 
-      **가상계좌 입금 유효 시간**
+      **유효 시간**
 
+      입금 기한을 시간 단위로 지정합니다. 예를 들어 `3`을 전달하면 지금으로부터 3시간 후가 입금 기한으로 지정됩니다.
     - dueDate?: string
 
-      **가상계좌 입금 유효 시각**
+      **만료 시각**
+
+      RFC 3339 date-time 형식(예: `2025-01-01T23:59:59+09:00`)으로 입력하며, 시간대를 반드시 포함해야 합니다. 미래 시각만 허용됩니다.
 
 - easyPay?: object
 
@@ -28773,31 +30768,386 @@ PortOne.requestPayment({
 
   - easyPayProvider?: string
 
-    **간편결제 수단**
+    **간편결제 UI 직접 호출**
+
+    PG 제휴 간편결제의 UI를 직접 호출하기 위해, 간편결제 서비스를 지정합니다.
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['toss'].includes(name) START -->
+
+    토스페이먼츠에서 지원하는 간편결제는 아래와 같습니다.
+
+    - `PAYCO` (페이코)
+    - `SAMSUNGPAY` (삼성페이)
+    - `APPLEPAY` (애플페이)
+    - `SSGPAY` (SSG페이)
+    - `KAKAOPAY` (카카오페이)
+    - `NAVERPAY` (네이버페이)
+    - `LPAY` (L페이)
+    - `TOSSPAY` (토스페이)
+    - `PAYPAL` (페이팔)
+
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['toss'].includes(name) END -->
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['nice'].includes(name) START -->
+
+    나이스페이먼츠에서 지원하는 간편결제는 아래와 같습니다.
+
+    - `PAYCO` (페이코)
+    - `SKPAY` (11페이)
+    - `SAMSUNGPAY` (삼성페이)
+    - `SSGPAY` (SSG페이)
+    - `APPLEPAY` (애플페이)
+    - `KAKAOPAY` (카카오페이)
+    - `NAVERPAY` (네이버페이)
+    - `LPAY` (L페이)
+    - `TOSSPAY` (토스페이)
+
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['nice'].includes(name) END -->
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['smartro'].includes(name) START -->
+
+    스마트로에서 지원하는 간편결제는 아래와 같습니다. 네이버페이는 카드 결제만 가능하며, 네이버페이 포인트 및 머니 결제는 결제수단을 `CARD`로 설정해 주세요.
+
+    - `PAYCO` (페이코)
+    - `KAKAOPAY` (카카오페이)
+    - `NAVERPAY` (네이버페이)
+    - `SKPAY` (11페이)
+    - `LPAY` (L페이)
+    - `PINPAY` (핀페이)
+    - `SAMSUNGPAY` (삼성페이)
+    - `TOSSPAY` (토스페이)
+    - `LINEPAY` (라인페이)
+    - `TMONEY` (티머니)
+
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['smartro'].includes(name) END -->
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['kpn'].includes(name) START -->
+
+    한국결제네트웍스에서 간편결제 수단을 직접 지정하려면 별도 계약이 필요합니다. 지원하는 간편결제는 아래와 같습니다.
+
+    - `KAKAOPAY` (카카오페이)
+    - `SAMSUNGPAY` (삼성페이)
+    - `TOSSPAY` (토스페이)
+    - `PAYCO` (페이코)
+
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['kpn'].includes(name) END -->
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['inicis'].includes(name) START -->
+
+    KG이니시스에서 간편결제 수단을 지정하려면 별도 계약이 필요합니다. 지원하는 간편결제는 아래와 같습니다.
+
+    - `KAKAOPAY` (카카오페이)
+    - `NAVERPAY` (네이버페이)
+    - `SAMSUNGPAY` (삼성페이)
+    - `SSGPAY` (SSG페이)
+    - `APPLEPAY` (애플페이)
+    - `LPAY` (L페이)
+    - `TOSSPAY` (토스페이)
+    - `PAYCO` (페이코)
+
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['inicis'].includes(name) END -->
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['kcp'].includes(name) START -->
+
+    NHN KCP에서 지원하는 간편결제는 아래와 같습니다.
+
+    - `NAVERPAY` (네이버페이)
+    - `PAYCO` (페이코)
+    - `KAKAOPAY` (카카오페이)
+    - `SAMSUNGPAY` (삼성페이)
+    - `APPLEPAY` (애플페이)
+    - `LPAY` (L페이)
+    - `SSGPAY` (SSG페이)
+    - `TOSSPAY` (토스페이)
+
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['kcp'].includes(name) END -->
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['ksnet'].includes(name) START -->
+
+    KSNET에서 지원하는 간편결제는 아래와 같습니다. 카카오페이를 사용하려면 앱 또는 웹 하단에 대표자명, 주소, 전화번호와 같은 상점 정보를 입력해야 합니다.
+
+    - `KAKAOPAY` (카카오페이)
+    - `LPAY` (L페이)
+    - `NAVERPAY` (네이버페이)
+    - `PAYCO` (페이코)
+
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['ksnet'].includes(name) END -->
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['galaxia'].includes(name) START -->
+
+    갤럭시아머니트리에서 지원하는 간편결제는 아래와 같습니다.
+
+    - `KAKAOPAY` (카카오페이)
+    - `NAVERPAY` (네이버페이)
+    - `TOSSPAY` (토스페이)
+    - `SAMSUNGPAY` (삼성페이)
+    - `APPLEPAY` (애플페이)
+    - `PAYCO` (페이코)
+
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['galaxia'].includes(name) END -->
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['kicc'].includes(name) START -->
+
+    KICC 국내 결제에서는 간편결제 시 필수이며, 지정한 간편결제사의 결제창을 엽니다. 지원하는 간편결제는 아래와 같습니다.
+
+    - `KAKAOPAY` (카카오페이)
+    - `NAVERPAY` (네이버페이)
+    - `TOSSPAY` (토스페이)
+    - `SAMSUNGPAY` (삼성페이)
+    - `APPLEPAY` (애플페이)
+    - `PAYCO` (페이코)
+
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['kicc'].includes(name) END -->
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['payletter'].includes(name) START -->
+
+    페이레터에서는 간편결제 시 필수이며, 지정한 간편결제사의 결제창을 엽니다. 지원하는 간편결제는 아래와 같습니다.
+
+    - `KAKAOPAY` (카카오페이)
+    - `NAVERPAY` (네이버페이)
+    - `TOSSPAY` (토스페이)
+    - `PAYCO` (페이코)
+    - `SAMSUNGPAY` (삼성페이)
+
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['payletter'].includes(name) END -->
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['hecto_global'].includes(name) START -->
+
+    헥토파이낸셜 해외결제에서 지원하는 간편결제는 아래와 같습니다.
+
+    - `AUPAY` (auPAY)
+    - `PAYPAY` (PayPay)
+    - `RAKUTENPAY` (라쿠텐페이)
+    - `MERPAY` (Merpay)
+    - `APPLEPAY` (애플페이)
+    - `GOOGLE_PAY` (구글페이)
+
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['hecto_global'].includes(name) END -->
 
 - productType: string
 
   **상품 유형**
 
-  스마트 라우팅을 이용한 휴대폰 소액결제 사용 시 필수 입력해야 합니다.
+  휴대폰 소액결제 시 필수입니다. 상점에 설정된 상품 유형과 입력한 상품 유형이 다르면 결제가 실패합니다.
+  <!-- CONDITIONAL CONTENT pgName=(name) => ['ksnet'].includes(name) START -->
+
+  KSNET 상점 아이디에 디지털 상품 유형으로 설정된 경우 항상 `PRODUCT_TYPE_DIGITAL`로 입력해야 합니다.
+
+  <!-- CONDITIONAL CONTENT pgName=(name) => ['ksnet'].includes(name) END -->
 
 - customer: object
 
   **구매자 정보**
 
+  <!-- CONDITIONAL CONTENT pgName=(name) => ['eximbay'].includes(name) START -->
+
+  엑심베이에서는 구매자 이름과 이메일 주소가 필수입니다.
+
+  <!-- CONDITIONAL CONTENT pgName=(name) => ['eximbay'].includes(name) END -->
+
+  <!-- CONDITIONAL CONTENT pgName=(name) => ['paymentwall'].includes(name) START -->
+
+  페이먼트월에서는 구매자 ID와 이메일 주소가 필수입니다.
+
+  <!-- CONDITIONAL CONTENT pgName=(name) => ['paymentwall'].includes(name) END -->
+
+  <!-- CONDITIONAL CONTENT pgName=(name) => ['hecto_global'].includes(name) START -->
+
+  헥토파이낸셜 해외결제에서는 구매자 ID가 필수입니다.
+
+  <!-- CONDITIONAL CONTENT pgName=(name) => ['hecto_global'].includes(name) END -->
+
+  <!-- CONDITIONAL CONTENT pgName=(name) => ['naver'].includes(name) START -->
+
+  네이버페이 계약 당시 고위험 업종으로 별도 안내를 받은 경우 구매자 이름, 출생년도, 출생월, 출생일이 필수입니다.
+
+  <!-- CONDITIONAL CONTENT pgName=(name) => ['naver'].includes(name) END -->
+
   - fullName: string
 
     **구매자 전체 이름**
 
-    `fullName` 파라미터 대신 `firstName`과 `lastName` 파라미터를 사용해도 됩니다.
+    `fullName`이 사용되는 PG에서 `fullName`이 없고 `firstName`과 `lastName`이 있는 경우 `{firstName} {lastName}`이 대신 사용됩니다.
+    `fullName`과 `firstName`, `lastName`을 모두 입력하면 `fullName`을 사용합니다.
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['toss'].includes(name) START -->
 
+    토스페이먼츠에 전달됩니다. 최대 100자입니다. 값이 있으면 구매자 대상 이메일에 포함됩니다.
+
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['toss'].includes(name) END -->
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['nice'].includes(name) START -->
+
+    NICE페이먼츠에 전달됩니다. 최대 30바이트입니다. 알리페이 결제의 경우 필수입니다.
+
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['nice'].includes(name) END -->
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['inicis', 'welcome'].includes(name) START -->
+
+    KG이니시스, 웰컴페이먼츠에서는 `fullName` 또는 `firstName`과 `lastName`이 필수입니다. 최대 30바이트입니다.
+
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['inicis', 'welcome'].includes(name) END -->
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['kcp'].includes(name) START -->
+
+    NHN KCP에 전달됩니다. 최대 30자입니다. 모바일에서 카드사 UI를 직접 호출할 경우 필수입니다.
+
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['kcp'].includes(name) END -->
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['smartro'].includes(name) START -->
+
+    스마트로에서는 최대 30자입니다.
+
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['smartro'].includes(name) END -->
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['ksnet'].includes(name) START -->
+
+    KSNET에서는 필수입니다. 최대 50바이트입니다.
+
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['ksnet'].includes(name) END -->
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['kpn'].includes(name) START -->
+
+    한국결제네트웍스에 전달됩니다. `fullName` 또는 `firstName`과 `lastName`이 필수입니다. 최대 100자입니다.
+
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['kpn'].includes(name) END -->
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['hyphen'].includes(name) START -->
+
+    하이픈에서는 필수입니다. `fullName`이 없으면 `{lastName} {firstName}`을 사용합니다.
+
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['hyphen'].includes(name) END -->
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['mobilians'].includes(name) START -->
+
+    모빌리언스에서는 필수입니다. 최대 40자
+
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['mobilians'].includes(name) END -->
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['triple_a'].includes(name) START -->
+
+    Triple-A에 전달됩니다.
+
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['triple_a'].includes(name) END -->
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['inicis_jp'].includes(name) START -->
+
+    KG이니시스 일본결제에서는 `fullName` 또는 `firstName`과 `lastName`이 필수입니다. `fullName`이 없으면 `{lastName}{firstName}`을 사용합니다.
+
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['inicis_jp'].includes(name) END -->
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['kicc'].includes(name) START -->
+
+    KICC에는 20바이트까지만 전달됩니다.
+
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['kicc'].includes(name) END -->
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['payletter'].includes(name) START -->
+
+    페이레터에서는 최대 20자입니다.
+
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['payletter'].includes(name) END -->
   - phoneNumber: string
 
-    **구매자 연락처**
+    **구매자 휴대전화 번호**
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['toss'].includes(name) START -->
 
+    토스페이먼츠에 전달됩니다. 퀵계좌이체, 가상계좌에서 기본값으로 사용되고, UI에서 변경 가능합니다.
+
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['toss'].includes(name) END -->
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['nice'].includes(name) START -->
+
+    NICE페이먼츠에 전달됩니다.
+
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['nice'].includes(name) END -->
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['inicis', 'welcome'].includes(name) START -->
+
+    KG이니시스, 웰컴페이먼츠에서는 PC 결제, PC 빌링키 발급, 빌링키 발급 및 결제에서 필수입니다. 모바일 결제와 모바일 빌링키 발급에서는 선택입니다.
+
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['inicis', 'welcome'].includes(name) END -->
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['kcp'].includes(name) START -->
+
+    NHN KCP에 전달됩니다.
+
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['kcp'].includes(name) END -->
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['smartro'].includes(name) START -->
+
+    스마트로에서는 결제창 호출 시 필수입니다.
+
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['smartro'].includes(name) END -->
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['mobilians'].includes(name) START -->
+
+    모빌리언스 계좌이체 뱅크페이 다이렉트 호출결제에서 필수입니다.
+
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['mobilians'].includes(name) END -->
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['triple_a'].includes(name) START -->
+
+    Triple-A에 전달됩니다. `+6591234567`과 같이 `+(국가코드)`로 시작하는 [E.164](https://www.itu.int/rec/T-REC-E.164/) 형식의 전화번호를 입력합니다.
+
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['triple_a'].includes(name) END -->
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['galaxia'].includes(name) START -->
+
+    갤럭시아머니트리 계좌이체 결제에서는 필수입니다.
+
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['galaxia'].includes(name) END -->
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['kicc'].includes(name) START -->
+
+    KICC에서는 하이픈(`-`) 없이 11자 이내로 입력해야 합니다.
+
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['kicc'].includes(name) END -->
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['ksnet'].includes(name) START -->
+
+    KSNET 모바일 결제에서 BC카드, 수협카드, 전북카드, 광주카드, 카카오뱅크카드를 다이렉트 호출하는 경우 필수입니다.
+
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['ksnet'].includes(name) END -->
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['eximbay'].includes(name) START -->
+
+    엑심베이 일본 편의점 결제에서는 필수입니다.
+
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['eximbay'].includes(name) END -->
   - email: string
 
     **구매자 이메일 주소**
+
+    올바른 형식의 이메일 주소여야 합니다.
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['toss'].includes(name) START -->
+
+    토스페이먼츠에서는 기본값으로 사용되고 UI에서 변경 가능합니다. 최대 100자입니다.
+
+    이메일 주소가 있는 경우 결제 상태가 바뀌면 해당 주소로 이메일이 발송됩니다.
+
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['toss'].includes(name) END -->
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['nice'].includes(name) START -->
+
+    NICE페이먼츠에 전달됩니다.
+
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['nice'].includes(name) END -->
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['inicis', 'welcome'].includes(name) START -->
+
+    KG이니시스, 웰컴페이먼츠에서는 PC 결제, PC 빌링키 발급, 빌링키 발급 및 결제에서 필수입니다. 모바일 결제와 모바일 빌링키 발급에서는 선택입니다.
+
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['inicis', 'welcome'].includes(name) END -->
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['inicis'].includes(name) START -->
+
+    KG이니시스에서는 특수문자 `@`, `.`만 사용할 수 있습니다.
+
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['inicis'].includes(name) END -->
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['kcp'].includes(name) START -->
+
+    NHN KCP에 전달됩니다. PC에서 카드사 UI를 직접 호출할 경우 필수입니다.
+
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['kcp'].includes(name) END -->
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['smartro'].includes(name) START -->
+
+    스마트로에 전달됩니다. 최대 60자입니다.
+
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['smartro'].includes(name) END -->
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['mobilians'].includes(name) START -->
+
+    모빌리언스 계좌이체 뱅크페이 다이렉트 호출결제에서 필수입니다.
+
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['mobilians'].includes(name) END -->
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['triple_a'].includes(name) START -->
+
+    Triple-A에 전달됩니다.
+
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['triple_a'].includes(name) END -->
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['eximbay'].includes(name) START -->
+
+    엑심베이에서는 필수입니다. 결제 완료 메일이 발송됩니다.
+
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['eximbay'].includes(name) END -->
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['hecto_global'].includes(name) START -->
+
+    헥토파이낸셜 해외결제에서는 UTF-8 기준 최대 60바이트입니다.
+
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['hecto_global'].includes(name) END -->
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['kicc'].includes(name) START -->
+
+    KICC에서는 50자 이내로 입력해야 합니다.
+
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['kicc'].includes(name) END -->
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['paymentwall'].includes(name) START -->
+
+    페이먼트월에서는 필수입니다.
+
+    <!-- CONDITIONAL CONTENT pgName=(name) => ['paymentwall'].includes(name) END -->
 
 기타 파라미터는 \[결제요청 파라미터]\(/sdk/ko/v2-sdk/payment-request 문서를 참고하시길 바립니다.
 
@@ -29249,7 +31599,7 @@ if (!paymentResponse.ok)
 
 ```ts
 const issueResponse = await fetch(
-  `https://api.iamport.kr/subscribe/customers/${customer_uid}`,
+  `https://api.iamport.kr/subscribe/customers/${encodeURIComponent(customer_uid)}`,
   {
     method: "POST",
     headers: {
@@ -29978,7 +32328,7 @@ API 빌링키 발급 요청 시 스마트 라우팅 그룹 아이디를 지정�
 
 (관련 이미지 첨부)
 
-스마트 라우팅을 사용하기 위해서는 포트원 관리자콘솔 내 \[연동 관리] - \[스마트 라우팅]에서 그룹 설정이 필요합니다.
+스마트 라우팅을 사용하기 위해서는 포트원 관리자 콘솔의 \[결제 연동] → [스마트라우팅](https://admin.portone.io/integration-v2/smart-routing)에서 그룹 설정이 필요합니다.
 자세한 내용은 [스마트 라우팅 그룹 설정 가이드](https://developers.portone.io/opi/ko/extra/smart-routing/console-guide)에서 확인할 수 있습니다.
 
 그룹 설정 후 결제 요청 시 `channelGroupId` 파라미터를 지정하여 호출해야 합니다.
@@ -30033,30 +32383,29 @@ targetVersions:
   - v2
 ---
 
-## <span id="registration">1. 포트원 회원가입 하기</span>포트원 관리자 콘솔은 **별도 계약 없이 무료로** 회원가입이 가능합니다.* 포트원 콘솔 화면에서 \[가입하기]를 클릭해 주세요. [→ 포트원 콘솔 바로 가기](https://admin.portone.io)(이미지 첨부: 로그인 화면 예시)* 포트원에서 사용할 이메일 주소 및 비밀번호를 입력한 후 \[가입]을 눌러주세요.(이미지 첨부: 회원가입 화면 예시)* 가입 완료 후 입력하신 이메일로 인증 메일이 발송됩니다. 메일 인증 전까지 로그인이 불가능하오니 꼭 인증 후 로그인을 시도해 주세요.(이미지 첨부: 인증 메일 내용 예시)<div class="hint" data-style="info">메일을 받지 못하신 경우 스팸메일함을 확인해주세요.</div><br />## 2. 전자결제 신청하기비지니스 정보(사업자 정보) 등록 후 이용할 결제대행사 및 결제수단 신청합니다.* 로그인 후 \[홈]화면에서 왼쪽 상단에 \[전자결제 신청]을 클릭해 주세요.
-* 약관 동의 후 \[시작하기!]를 클릭해 주세요.(이미지 첨부: 약관동의 화면 예시)* \[비지니스 인증] 정보를 단계에 따라 입력합니다.
-* \[전자결제 신청] 정보를 단계에 따라 선택합니다.**아직 전자결제 신청 전이라면 상세 가이드를 참고하여 전자결제를 신청해보세요!** [→ 전자결제 신청 상세 가이드 바로가기](http://help.portone.io/category/procedure/pg-application)<div class="hint" data-style="info">
+## <span id="registration">1. 포트원 회원가입 하기</span>포트원 관리자 콘솔은 **별도 계약 없이 무료로** 회원가입이 가능합니다.* 포트원 콘솔 화면에서 \[가입하기]를 클릭해 주세요. [→ 포트원 콘솔 바로 가기](https://admin.portone.io)
+* 포트원에서 사용할 이메일 주소 및 비밀번호를 입력한 후 \[가입]을 눌러주세요.
+* 가입 완료 후 입력하신 이메일로 인증 메일이 발송됩니다. 메일 인증 전까지 로그인이 불가능하오니 꼭 인증 후 로그인을 시도해 주세요.<div class="hint" data-style="info">메일을 받지 못하신 경우 스팸메일함을 확인해주세요.</div><br />## 2. 전자결제 신청하기비지니스 정보(사업자 정보) 등록 후 이용할 결제대행사 및 결제수단 신청합니다.* 관리자 콘솔에 로그인한 뒤 사이드바 하단의 \[전자결제 신청] 카드에서 [신청하기](https://admin.portone.io/onboarding)를 클릭해 주세요.
+* 약관 동의 후 \[동의하고 신청하기]를 클릭해 주세요.
+* \[비지니스 인증] 정보를 단계에 따라 입력합니다.
+* \[전자결제 신청] 정보를 단계에 따라 선택합니다.**아직 전자결제 신청 전이라면 상세 가이드를 참고하여 전자결제를 신청해보세요!** [→ 전자결제 신청 상세 가이드 바로가기](https://help.portone.io/category/procedure/pg-application)<div class="hint" data-style="info">
 
 전자결제 신청 전 테스트를 하고싶으신 분은 아래 결제대행사 채널 설정하기를
 참고하신 후 테스트 환경으로 채널 추가하여 테스트를 진행하실 수 있습니다.
 
-</div>## <span id="channel-config">3. 결제대행사 채널 설정하기</span>결제 연동 시 사용할 결제대행사 채널을 추가합니다.* 관리자 콘솔 화면에서 \[결제 연동] → \[연동 관리] → \[채널 관리] 메뉴에서 연동하고자 하는 결제대행사 및 결제 모듈을 선택하여 채널을 추가합니다.### 3-1. 연동 방법<div class="tabs-container">
+</div>## <span id="channel-config">3. 결제대행사 채널 설정하기</span>결제 연동 시 사용할 결제대행사 채널을 추가합니다.* 관리자 콘솔 화면에서 \[결제 연동] → \[연동 정보] → [채널 관리](https://admin.portone.io/integration-v2/manage/channel)에서 \[채널 추가]를 클릭합니다.### 3-1. 연동 방법<div class="tabs-container">
 
 <div class="tabs-content" data-title="테스트 연동">
 
 #### 테스트 환경 채널 연동 방법
 
-(관련 이미지 첨부)
+1. `환경`을 `테스트`로 선택해 주세요.
 
-1. 연동 모드를 `테스트`로 변경해 주세요.
 2. 사용할 `결제대행사`를 선택해 주세요.
 
-(관련 이미지 첨부)
+3. 연동할 결제방식 및 결제수단에 따라 `결제 모듈`을 선택해 주세요.
 
-5. 연동할 결제방식 및 결제수단에 따라 `결제 모듈`을 선택해 주세요.
-6. `다음` 버튼을 클릭해 주세요.
-
-(관련 이미지 첨부)
+4. `다음` 버튼을 클릭해 주세요.
 
 5. `채널 이름`은 원하시는 이름으로 입력해 주세요. 채널 이름은 채널 목록에 표시되므로 사용자가 구분할 수 있는 값으로 입력하여 사용해 주세요. ex) KCP 정기결제용
    (공용 테스트 채널이 제공되는 결제대행사의 경우 MID 선택 시 자동으로 표시됩니다.)
@@ -30069,7 +32418,7 @@ targetVersions:
 
 9. `과세구분`을 선택해 주세요. 과세 혹은 면세 설정 시 \[결제사 정산] 메뉴에서 부가세 신고 참고 자료용 데이터에 적용됩니다.
 
-10. `저장`버튼을 눌러 채널을 추가를 완료합니다.
+10. `저장` 버튼을 눌러 채널 추가를 완료합니다.
 
 <div class="hint" data-style="info">
 
@@ -30083,23 +32432,15 @@ targetVersions:
 
 #### 운영 환경 채널 연동 방법
 
-(관련 이미지 첨부)
-
-1. 연동 모드를 `실연동`으로 변경해 주세요.
+1. `환경`을 `실연동`으로 선택해 주세요.
 2. 사용할 `결제대행사`를 선택해 주세요.
-
-(관련 이미지 첨부)
-
 3. 연동할 결제방식 및 결제수단에 따라 `결제 모듈`을 선택해 주세요.
 4. `다음` 버튼을 클릭해 주세요.
-
-(관련 이미지 첨부)
-
 5. `채널 이름`은 원하시는 이름으로 입력해 주세요. 채널 이름은 채널 목록에 표시되므로 사용자가 구분할 수 있는 값으로 입력하여 사용해 주세요. ex) KCP 정기결제용
 6. `채널 속성`을 선택해 주세요. 기본적으로 `결제`가 선택됩니다. 본인인증 용도로 채널을 연동하시는 경우 `본인인증`을 선택해 주세요.
 7. 결제대행사와 계약 후 발급 받은 `상점 아이디`와 추가 정보를 입력해 주세요.
 8. `과세구분`을 선택해 주세요. 과세 혹은 면세 설정 시 \[결제사 정산]메뉴에서 부가세 신고 참고 자료용 데이터에 적용됩니다.
-9. `저장`버튼을 눌러 채널을 추가를 완료합니다.
+9. `저장` 버튼을 눌러 채널 추가를 완료합니다.
 
 <div class="hint" data-style="info">
 
@@ -30932,7 +33273,11 @@ PG 거래대사 메뉴를 사용하시는 경우 \[대사 시크릿 키] 항목�
 &#x20;   \</Details.Content>
 \</VersionGate>
 \</Details>
-\*/## <span id="integration-identifiers">4. 포트원 연동정보 확인하기</span>포트원을 이용한 결제 연동 시 필요한 연동정보를 확인합니다.<!-- VERSION-SPECIFIC: V1 ONLY CONTENT START -->* 관리자 콘솔 화면에서 \[결제 연동] → \[연동 관리] → \[식별코드·API Keys] 메뉴에서 \[V1 API]를 선택하여 고객사 식별코드, REST API Key, REST API Secret을 확인할 수 있습니다." "(관련 이미지 첨부)<div class="hint" data-style="info">
+\*/## <span id="integration-identifiers">4. 포트원 연동정보 확인하기</span>포트원을 이용한 결제 연동 시 필요한 연동정보를 확인합니다.<!-- VERSION-SPECIFIC: V1 ONLY CONTENT START -->
+
+- 관리자 콘솔 화면에서 \[결제 연동] → \[연동 정보] → [식별코드 ・ API Keys](https://admin.portone.io/integration-v2/manage/api-keys) 메뉴에서 \[V1 API]를 선택하여 고객사 식별코드, REST API Key, REST API Secret을 확인할 수 있습니다.
+
+<div class="hint" data-style="info">
 
 **고객사 식별코드란?**
 
@@ -30940,18 +33285,24 @@ PG 거래대사 메뉴를 사용하시는 경우 \[대사 시크릿 키] 항목�
 - 결제창 연동 시 사용되며, 결제 호출 시 \[객체 초기화]에 사용됩니다.
 - **기술 문의** 시 해당 값을 공유해 주시면 빠르게 문제 해결을 도와드릴 수 있습니다.
 
-</div><div class="hint" data-style="info">
+</div>
+
+<div class="hint" data-style="info">
 
 **REST API Key, REST API Secret란?**
 
 - V1 API 호출 시 사용되는 Access Token을 발급할 때 사용되는 값입니다.
 - REST API Secret은 재발급이 가능하며, 재발급 즉시 기존의 Secret은 사용이 불가능합니다.
 
-</div><div class="hint" data-style="danger">
+</div>
+
+<div class="hint" data-style="danger">
 
 REST API Key, REST API Secret **결제 거래 건을 컨트롤할 수 있는 민감 정보**로 외부로 유출되지 않도록 주의가 필요합니다.
 
-</div><!-- VERSION-SPECIFIC: V1 ONLY CONTENT END --><!-- VERSION-SPECIFIC: V2 ONLY CONTENT START -->### 4-1. 상점 아이디(Store ID) 복사하기포트원을 이용한 결제 연동 시 필요한 상점 아이디(Store ID)를 복사할 수 있습니다." "(관련 이미지 첨부)* 관리자 콘솔 화면에서 \[결제 연동] → \[연동 관리] 화면에서 상점 아이디를 복사할 수 있습니다.
+</div>
+
+<!-- VERSION-SPECIFIC: V1 ONLY CONTENT END --><!-- VERSION-SPECIFIC: V2 ONLY CONTENT START -->### 4-1. 상점 아이디(Store ID) 복사하기포트원을 이용한 결제 연동 시 필요한 상점 아이디(Store ID)를 복사할 수 있습니다.* 관리자 콘솔 화면에서 \[결제 연동] → \[연동 정보] → [식별코드 ・ API Keys](https://admin.portone.io/integration-v2/manage/api-keys) 메뉴에서 \[V2 API]를 선택하면 `Store ID` 항목에서 상점 아이디를 복사할 수 있습니다.
 
   <div class="hint" data-style="info">
 
@@ -30963,10 +33314,9 @@ REST API Key, REST API Secret **결제 거래 건을 컨트롤할 수 있는 민
   - **기술 문의 시 해당 값을 공유**해 주시면 빠르게 문제 해결을 도와드릴 수 있습니다.
 
   </div>### 4-2. V2 API Secret 발급하기V2 API를 연동하기 위해서는 V2 API Secret을 별도로 발급한 후 사용이 가능합니다.
-V2 API Secret 은 **Owner, Admin** 계정에서만 발급 및 삭제가 가능합니다." "(관련 이미지 첨부)* 관리자 콘솔 화면에서 \[결제연동] → \[연동 관리] → \[식별코드·API Keys] 메뉴에서 \[V2 API]를 선택합니다.
-* `새로운 API Secret 발급`을 클릭합니다.
-* Secret 목록에 표시될 `Secret 이름`을 입력하고 `만료 기한`을 선택한 후 `생성`을 클릭합니다.
-* 생성된 Secret을 복사합니다. `API Secret을 확인했습니다`를 누른 후엔 Secret 값을 확인할 수 없으니 주의해 주세요." "<div class="hint" data-style="danger">
+V2 API Secret 은 **Owner, Admin** 계정에서만 발급 및 삭제가 가능합니다.* 관리자 콘솔 화면에서 \[결제 연동] → \[연동 정보] → [식별코드 ・ API Keys](https://admin.portone.io/integration-v2/manage/api-keys) 메뉴에서 \[V2 API]를 선택합니다.
+* Secret 목록에 표시될 `V2 Secret 이름`을 입력하고 `만료 기한`을 선택한 후 `발급`을 클릭합니다.
+* 화면에 표시된 Secret을 복사합니다. `확인`을 누르거나 페이지를 벗어난 후에는 Secret 값을 다시 확인할 수 없으니 주의해 주세요." "<div class="hint" data-style="danger">
 
 API Secret 발급 직후에만 값을 확인할 수 있습니다. 페이지를 벗어나면 API Secret
 확인이 불가하오니 복사한 후 임의의 장소에 저장하여 사용하세요. 만약, API
@@ -32368,6 +34718,35 @@ Java 6 가이드와 마찬가지 방법으로 서드파티 라이브러리를 �
 [^sha-1-collision]: Gaëtan Leurent; Thomas Peyrin (2020-01-05). ["SHA-1 is a Shambles - First Chosen-Prefix Collision on SHA-1 and Application to the PGP Web of Trust"](https://eprint.iacr.org/2020/014.pdf) (PDF).
 
 
+# https://developers.portone.io/opi/ko/support/troubleshooting
+
+---
+title: 문제 해결
+description: 결제 및 본인인증 연동 중 발생하는 문제를 확인하고 해결하는 방법을 안내합니다.
+targetVersions:
+  - v1
+  - v2
+---
+
+## 결제·인증 팝업이 열리지 않거나 결과가 돌아오지 않아요
+
+팝업이 아예 열리지 않으면 먼저 브라우저에서 해당 사이트의 팝업을 허용했는지 확인하세요.
+팝업을 허용했는데도 열리지 않거나, 인증을 마친 뒤 원래 결제창이 빈 화면에 멈추고 SDK 응답이 오지 않는다면 `Cross-Origin-Opener-Policy`(COOP) 응답 헤더를 확인하세요.
+
+이 헤더가 `same-origin`이면 브라우저가 다른 출처의 팝업과 팝업을 연 창 사이의 연결을 끊을 수 있습니다.
+이때 팝업이 열려 있어도 닫힌 것으로 감지되거나 인증 결과가 원래 창에 전달되지 않을 수 있습니다.
+
+### 확인 및 조치 방법
+
+1. 브라우저 개발자 도구의 네트워크(Network) 탭을 열고 결제나 본인인증을 호출하는 가맹점 페이지를 새로고침합니다. 해당 페이지의 문서 응답 헤더에서 `Cross-Origin-Opener-Policy`의 값을 확인합니다.
+2. 값이 `same-origin`이라면 결제·본인인증을 호출하는 페이지에 `Cross-Origin-Opener-Policy: same-origin-allow-popups`를 적용해 보세요.
+3. 문제가 발생한 브라우저에서 다시 시도합니다. 팝업이 열리고 SDK에 결과가 전달되는지 확인하세요.
+
+팝업을 여는 방식과 브라우저에 따라 `same-origin-allow-popups`를 적용해도 문제가 남을 수 있습니다.
+
+헤더 동작에 대한 자세한 내용은 [HTML 표준의 Cross-origin opener policies](https://html.spec.whatwg.org/multipage/browsers.html#cross-origin-opener-policies)를 참고해 주세요.
+
+
 # https://developers.portone.io/sdk/ko/readme
 
 ---
@@ -33291,7 +35670,7 @@ headers = {
 'Content-Type': 'application/json'
 }
 
-orderTransferResponse =requests.post('https://api.portone.io/platform/transfer/order', headers=headers, json=orderTransferData)
+orderTransferResponse =requests.post('https://api.portone.io/platform/transfers/order', headers=headers, json=orderTransferData)
 ```
 
 </div>
@@ -33313,7 +35692,7 @@ const orderTransferData = {
 };
 
 axios
-  .post("https://api.portone.io/platform/transfer/order", orderTransferData, {
+  .post("https://api.portone.io/platform/transfers/order", orderTransferData, {
     headers: {
       "Content-Type": "application/json",
       Authorization: `PortOne ${PORTONE_API_SECRET}`,
@@ -33434,7 +35813,7 @@ headers = {
 'Content-Type': 'application/json'
 }
 
-orderCancelTransferResponse =requests.post('https://api.portone.io/platform/transfer/order', headers=headers, json=orderCancelTransferData)
+orderCancelTransferResponse =requests.post('https://api.portone.io/platform/transfers/order', headers=headers, json=orderCancelTransferData)
 ```
 
 </div>
@@ -33463,7 +35842,7 @@ const orderCancelTransferData = {
 
 axios
   .post(
-    "https://api.portone.io/platform/transfer/order",
+    "https://api.portone.io/platform/transfers/order",
     orderCancelTransferData,
     {
       headers: {
@@ -33604,7 +35983,7 @@ headers = {
 'Content-Type': 'application/json'
 }
 
-orderTransferResponse =requests.post('https://api.portone.io/platform/transfer/order', headers=headers, json=orderTransferData)
+orderTransferResponse =requests.post('https://api.portone.io/platform/transfers/order', headers=headers, json=orderTransferData)
 ```
 
 </div>
@@ -33652,7 +36031,7 @@ const headers = {
 };
 
 axios
-  .post("https://api.portone.io/platform/transfer/order", orderTransferData, {
+  .post("https://api.portone.io/platform/transfers/order", orderTransferData, {
     headers: headers,
   })
   .then((response) => {
@@ -33815,7 +36194,7 @@ headers = {
 'Content-Type': 'application/json'
 }
 
-orderCancelTransferResponse =requests.post('https://api.portone.io/platform/transfer/order', headers=headers, json=orderCancelTransferData)
+orderCancelTransferResponse =requests.post('https://api.portone.io/platform/transfers/order', headers=headers, json=orderCancelTransferData)
 ```
 
 </div>
@@ -33850,7 +36229,7 @@ const orderCancelTransferData = {
 
 axios
   .post(
-    "https://api.portone.io/platform/transfer/order",
+    "https://api.portone.io/platform/transfers/order",
     orderCancelTransferData,
     {
       headers: {
@@ -33977,7 +36356,7 @@ headers = {
 'Content-Type': 'application/json'
 }
 
-orderTransferResponse_A =requests.post('https://api.portone.io/platform/transfer/order', headers=headers, json=orderTransferData_A)
+orderTransferResponse_A =requests.post('https://api.portone.io/platform/transfers/order', headers=headers, json=orderTransferData_A)
 
 orderTransferData_B ={
 "partnerId": "partner_B", # 파트너 B 파트너 아이디 등록 가정
@@ -33989,7 +36368,7 @@ orderTransferData_B ={
 "isForTest": False # 테스트 정산 여부
 }
 
-orderTransferResponse_B =requests.post('https://api.portone.io/platform/transfer/order', headers=headers, json=orderTransferData_B)
+orderTransferResponse_B =requests.post('https://api.portone.io/platform/transfers/order', headers=headers, json=orderTransferData_B)
 ```
 
 </div>
@@ -34029,7 +36408,7 @@ const headers = {
 async function sendOrderTransfer(data) {
   try {
     const response = await axios.post(
-      "https://api.portone.io/platform/transfer/order",
+      "https://api.portone.io/platform/transfers/order",
       data,
       {
         headers: headers,
@@ -34388,7 +36767,7 @@ headers = {
 'Content-Type': 'application/json'
 }
 
-orderTransfer_A =requests.post('https://api.portone.io/platform/transfer/order', headers=headers, json=orderTransfer_payload)
+orderTransfer_A =requests.post('https://api.portone.io/platform/transfers/order', headers=headers, json=orderTransfer_payload)
 ```
 
 </div>
@@ -34564,7 +36943,7 @@ headers = {
 'Content-Type': 'application/json'
 }
 
-orderTransfer_A =requests.post('https://api.portone.io/platform/transfer/order', headers=headers, json=orderTransfer_payload)
+orderTransfer_A =requests.post('https://api.portone.io/platform/transfers/order', headers=headers, json=orderTransfer_payload)
 ```
 
 </div>
@@ -34817,7 +37196,7 @@ headers = {
 'Content-Type': 'application/json'
 }
 
-orderTransferResponse =requests.post('https://api.portone.io/platform/transfer/order', headers=headers, json=orderTransfer_payload)
+orderTransferResponse =requests.post('https://api.portone.io/platform/transfers/order', headers=headers, json=orderTransfer_payload)
 ```
 
 </div>
@@ -34844,7 +37223,7 @@ const headers = {
 async function sendOrderTransfer(data) {
   try {
     const response = await axios.post(
-      "https://api.portone.io/platform/transfer/order",
+      "https://api.portone.io/platform/transfers/order",
       data,
       {
         headers: headers,
@@ -41745,3 +44124,358 @@ AI가 현재 수행 중인 작업을 실시간으로 보여주었습니다. (Per
 개발자가 더 이상 단순 반복 업무에 시달리지 않는 세상, 누구나 말 한마디로 결제를 연동하는 세상.
 
 포트원의 ‘AI를 활용한 결제 연동 경험 혁신’은 이제 막 본궤도에 올랐습니다.
+
+
+# https://developers.portone.io/blog/posts/2026-12/zero-downtime-db-upgrade-1
+
+---
+title: 무중단 DB 업그레이드 - 1. 설계
+description: DB Proxy 로 이전 DB 사용을 draining 하고 새 DB 로 Switchover 하는 무중단 DB 업그레이드 설계를 소개합니다.
+author: Rajin9601
+date: 2026-12-01T15:00:00.000Z
+tags:
+  - Infra
+  - Database
+  - MySQL
+  - PostgreSQL
+---
+
+/\* eslint-disable mdx/remark \*/AWS Managed DB 를 사용하다 보면, AWS 에서 DB 버전 업그레이드를 하라는 알림을 받게 됩니다. 업그레이드를 제때 하지 않으면 Extended Support 비용을 내야 하고, 그렇다고 업그레이드를 하려면 결국 다운타임이 생기기에 서비스 점검 시간을 걸게 됩니다. (Aurora 기준으로, LTS 버전이 아니라면 업그레이드를 거의 1년에 한 번씩 하게 됩니다.) 그렇기에 많은 회사에서는 새벽에 서비스 점검 시간을 가지면서 서비스 공지를 띄우고 작업을 합니다.[포트원](https://www.portone.io/)은 다른 회사에 결제 시스템을 제공하는 회사입니다. 그래서 DB 업그레이드를 위해 점검 시간을 걸면 포트원을 사용하는 모든 회사에 점검 시간이 생기기 때문에, 점검 시간을 걸겠다는 결정은 상당히 비싼 결정입니다. 따라서 저희는 무중단 업그레이드를 목표로 잡고 DB 업그레이드를 진행하였습니다.## AWS RDS Blue/Green Deployments현재 AWS 에서 제공하는 DB 업그레이드 방법 중 다운타임을 가장 최소화할 수 있는 것은 Blue/Green Deployments 입니다. 원리는 다음과 같습니다.1) 새로운 DB (Green DB)를 만들고, 이전 DB (Blue DB)로부터 replication 을 설정하여 이전 DB 의 변경사항을 따라잡도록 합니다.
+2) 새로운 DB 를 `read_only` 상태로 두고 여러 가지 테스트를 해봅니다.
+3) 문제가 없을 것 같으면 새로운 DB 로 Switchover 를 진행합니다.
+   1. 이전 DB 에 있는 연결들을 모두 끊습니다.
+   2. 새로운 DB 가 이전 DB 의 변경사항을 모두 따라잡을 때까지 기다립니다.
+   3. DB 연결에 사용되던 endpoint 의 DNS record 들을 변경하여 새로운 DB 를 가리키도록 만듭니다.(이미지 첨부: AWS RDS Blue-Green Deployments 의 Switchover 과정)이 방법을 쓰면 다운타임은 최소화되지만, 일반적인 서버 프로그램에서는 다운타임을 없애기가 쉽지 않습니다. 그 이유는 총 2가지입니다.첫 번째 이유는 이전 DB 에 있는 연결들을 모두 끊기 때문입니다. 서버에 DB 연결이 끊기더라도 자동으로 재시도하는 로직이 잘 짜여 있지 않은 이상, 진행 중인 요청 처리에 문제가 생깁니다. 하지만 재시도를 구현하려면 단순히 재시도만 하는 것이 아니라 여러 가지를 고려해야 합니다. DB 연결이 끊겼을 때 서버는 해당 transaction 의 commit 이 성공했는지 실패했는지를 구분할 수 없기 때문에, transaction 은 idempotent 해야 하고, transaction 중간의 서버 코드에 외부 side effect 가 없어야 하는 등의 원칙이 있어야만 재시도를 할 수 있습니다.두 번째 이유는 새로운 DB 로 연결을 바꾸는 것을 DNS record 변경을 통해서 한다는 점입니다. 서버에 있는 DNS cache 때문에, cache 가 만료되기를 기다려야 합니다. cache 를 중간에 직접 비우는 방식으로 보완할 수는 있겠지만, DNS 를 통해서 DB 를 교체한다면 무중단으로 하는 것은 쉽지 않을 것입니다.## 무중단 업그레이드 설계AWS RDS Blue/Green Deployments 에 있는 문제들을 해결해야만 무중단 DB 업그레이드가 가능해집니다. 두 번째 이유인 DNS record 문제는 NLB 같은 Proxy 를 하나 두면 해결됩니다. 하지만 첫 번째 문제인 "이전 DB 에 있는 연결을 모두 끊는다"를 해결하기 위해서는 "DB 연결에 대해 잘 알고 있는 DB Proxy"가 필요합니다. DB Proxy 가 transaction 같은 DB 연결에 대한 정보들을 알고 있어서 DB Proxy 뒷단에 연결되어 있는 DB 만 교체할 수 있다면, 클라이언트 입장에서는 DB 변경을 인지하지 못하는 무중단 업그레이드가 가능해집니다. 무중단 업그레이드의 단계는 다음과 같습니다.1) 새로운 DB (Green DB)를 만들고, 이전 DB (Blue DB)로부터 replication 을 설정하여 이전 DB 의 변경사항을 따라잡도록 합니다.
+2) 클라이언트(서버)들은 DB Proxy 를 바라보도록 하고, DB Proxy 는 이전 DB 로 연결시켜줍니다.
+3) 새로운 DB 를 `read_only` 상태로 두고 여러 가지 테스트를 해봅니다.
+4) 문제가 없을 것 같으면 새로운 DB 로 Switchover 를 진행합니다.
+   1. DB Proxy 에서 이전 DB 사용을 draining 합니다.
+      1. 진행 중인 transaction 이 있는 연결은 해당 transaction 이 끝날 때까지 기다립니다.
+      2. 클라이언트가 새로운 transaction 을 열려고 하면, DB Proxy 는 이를 뒷단 DB 에 전달하지 않고 붙잡아 둡니다.
+      3. 진행 중인 transaction 이 모두 끝날 때까지 기다려 draining 을 완료합니다.
+   2. 새로운 DB 가 이전 DB 의 변경사항을 모두 따라잡을 때까지 기다립니다.
+   3. DB Proxy 에서 새로운 DB 를 사용하도록 합니다. (Switchover)
+      1. DB Proxy 가 뒷단 DB 에 전달하지 않고 있던 query 를 이제야 새로운 DB 에 전달합니다.
+      2. 새로운 DB 의 응답을 클라이언트에 정상적으로 전달하기 때문에, 클라이언트 입장에서는 단순히 query 가 느려진 것처럼 느껴집니다.(이미지 첨부: DB Proxy 를 사용한 무중단 Switchover 과정)이렇게 업그레이드를 하면, draining 에 2초가 걸렸다고 했을 때 그 시점에 서버로 들어온 모든 요청의 latency 가 최대 2초 증가하긴 하지만, 서버의 응답은 정상적으로 나오기 때문에 다운타임은 생기지 않습니다. 이런 무중단 업그레이드를 하기 위해서는 서버에 대한 몇 가지 가정이 필요합니다.1) 서버에서는 DB 에 transaction 을 길게 잡고 있지 않아야 합니다.
+   - draining 할 때 기다리는 시간만큼 요청의 latency 가 길어지기 때문에, 이 시간이 장애 상황과 동일한 수준으로 길어지면 문제가 됩니다.
+2) DB 에 transaction 을 잡고 있으면서 새롭게 DB transaction 을 여는 코드가 Switchover 중에 동작하면 안 됩니다.
+   - 이런 코드는 새로운 transaction 이 열려야 이전 transaction 이 끝납니다. 그런데 Switchover 중의 DB Proxy 는 새로운 transaction 은 delay 시키고 기존 transaction 은 끝날 때까지 기다리기 때문에, 일종의 deadlock 이 발생하면서 draining 이 실패하게 됩니다.이 두 가지 가정을 만족하는 서버 프로그램은 상대적으로 많을 것입니다. 또한 항상 이 두 가정을 만족해야 하는 것이 아니라 Switchover 하는 순간의 요청들만 만족하면 되기 때문에, 두 가정을 만족하지 않는 요청 종류가 드물다면 확률을 믿고 Switchover 가 성공할 때까지 시도하는 방법도 있습니다.포트원의 경우 [MySQL](https://developers.portone.io/blog/posts/2026-12/zero-downtime-db-upgrade-2) 과 [PostgreSQL](https://developers.portone.io/blog/posts/2026-12/zero-downtime-db-upgrade-3) 을 모두 사용하고 있기 때문에, 무중단 업그레이드 과정을 두 DB 에 대해서 모두 설계하고 실행하였습니다. 다음 글들에서 각 DB 에서 어떻게 무중단 업그레이드를 구현했는지 설명하겠습니다.---**무중단 DB 업그레이드 시리즈**1) 무중단 DB 업그레이드 - 1. 설계 (현재 글)
+2) [무중단 DB 업그레이드 - 2. MySQL](https://developers.portone.io/blog/posts/2026-12/zero-downtime-db-upgrade-2)
+3) [무중단 DB 업그레이드 - 3. PostgreSQL](https://developers.portone.io/blog/posts/2026-12/zero-downtime-db-upgrade-3)
+
+
+# https://developers.portone.io/blog/posts/2026-12/zero-downtime-db-upgrade-2
+
+---
+title: 무중단 DB 업그레이드 - 2. MySQL
+description: ProxySQL 을 사용해 MySQL 5.5 를 8.0 으로 무중단 업그레이드한 과정을 소개합니다.
+author: Rajin9601
+date: 2026-12-01T15:00:01.000Z
+tags:
+  - Infra
+  - Database
+  - MySQL
+  - ProxySQL
+---
+
+/\* eslint-disable mdx/remark \*/## MySQL DB 업그레이드포트원의 MySQL DB 는 5.5 로 상당히 오래된 버전을 사용하고 있었기에 8.0 으로 업그레이드를 진행하였습니다. MySQL DB 업그레이드는 2025년 초에 진행하였습니다.### 새로운 DB 만들기이전 DB 와 연결되어 있는 새로운 버전의 DB 를 만드는 것은 AWS RDS 나 Aurora 를 사용한다면 비교적 쉽게 할 수 있습니다. 포트원의 경우 EC2 에 직접 운영하던 MySQL DB 가 있었기 때문에, xtrabackup 을 통해 새로운 DB 를 만들고 해당 DB 를 5.5 로부터 major 버전을 하나씩 올려가며 8.0 까지 업그레이드하였습니다. changelog 를 보며 breaking change 들을 파악하고, 문제가 없도록 DB column type 조작, system variable 변경, charset 변경 등을 진행하였습니다. (해당 과정은 다른 팀원이 담당해주셨기에 자세한 내용은 적지 않습니다.) 업그레이드된 DB 를 사용해도 서버에 문제가 없는지, 성능에는 문제가 없는지 등을 서버 개발자분들이 확인하며 필요한 서버 작업들을 해주셨습니다.### 번외: DB 사용하는 곳 트래킹하기해당 MySQL DB 는 인프라 최신화 이전부터 사용되던 DB 이고, 포트원에는 레거시 시스템이 존재했기 때문에 해당 DB 를 어디서 사용하고 있는지 불분명한 부분들이 있었습니다. 그래서 해당 DB 를 사용하는 서버들을 확실하게 트래킹해볼 필요가 있었습니다. `show processlist` 에는 현재 존재하는 연결만 보입니다. 만약 어느 서버에서 connection pool 없이 DB 가 필요할 때마다 연결을 맺고 끊는 형태로 DB 를 사용하고 있었다면 `show processlist` 로는 관측이 안 될 수 있다고 판단하였습니다. 그래서 `init_connect` 와 procedure 를 통해, 연결이 생길 때마다 MySQL table 에 흔적을 남기도록 하였습니다. 실제로 이 방법으로 레거시 서버들을 찾아냈습니다.<details>
+
+<summary>구체적인 MySQL query 문들</summary>
+
+```sql
+-- init_connect 는 super user 는 실행이 안되기 때문에, root 빼고는 다 revoke 하자
+-- super 권한을 없애주는 쿼리 뽑아내기. 뽑은걸 실행한다 
+SELECT CONCAT("Revoke super on *.* from'", user, "'@'", host, "';") AS query
+  FROM mysql.user
+ WHERE Super_priv != 'N';
+
+-- 연결이 생길때마다 트래킹해줄 테이블
+CREATE TABLE login_tracking (
+  user VARCHAR(16)
+, host VARCHAR(60)
+, ts TIMESTAMP
+, PRIMARY KEY (user)
+);
+
+-- login_tracking 테이블에 자신의 연결정보를 넣어주는 procedure
+DELIMITER //
+
+CREATE PROCEDURE login_trigger()
+SQL SECURITY DEFINER
+BEGIN
+  INSERT INTO login_tracking (user, host, ts)
+  VALUES (SUBSTR(USER(), 1, instr(USER(), '@')-1), substr(USER(), instr(USER(), '@')+1), NOW())
+  ON DUPLICATE KEY UPDATE host = substr(USER(), instr(USER(), '@')+1), ts = NOW();
+END;
+
+//
+DELIMITER ;
+
+-- procedure 실행 권한을 주는 쿼리 뽑아내는 방법. 뽑은걸 실행한다.
+SELECT CONCAT("GRANT EXECUTE ON PROCEDURE {db_name}.login_trigger TO '", user, "'@'", host, "';") AS query
+  FROM mysql.user
+ WHERE Super_priv = 'N';
+
+-- 각 user 로 로그인해서 문제없이 procedure 실행되는지 확인
+Call {db_name}.login_trigger();
+
+-- 잘 기록되었는지 확인해보기
+select * from {db_name}.login_tracking order by ts desc limit 100;
+
+-- init_connect 수정
+show global variables like "init%"; 
+SET GLOBAL init_connect="CALL {db_name}.login_trigger()"; 
+
+```
+
+</details>### ProxySQL[1편](https://developers.portone.io/blog/posts/2026-12/zero-downtime-db-upgrade-1)에서는 "DB 연결에 대해 잘 알고 있는 DB Proxy 가 필요하다" 정도로만 설명하였지만, DB Proxy 는 무중단 업그레이드의 핵심입니다. 연결을 draining 하는 기능, 그리고 클라이언트와 DB Proxy 사이의 연결은 유지하면서 DB Proxy 와 MySQL DB 사이의 연결은 교체하는 기능이 있어야 하고, 동시에 안정성을 신뢰할 수 있는 DB Proxy 여야 합니다. MySQL 에서는 ProxySQL 이 모든 조건을 충족하였기에 ProxySQL 을 사용하기로 결정하였습니다. 하지만 ProxySQL 을 사용하는 것만으로는 원했던 draining 이 되지 않았고, 여러 설정을 해줘야 했습니다. 그중 가장 중요한 설정 2가지를 설명하겠습니다.#### 1. Multiplexing무중단 업그레이드 설계를 보면, 클라이언트와 ProxySQL 사이의 연결(앞단 연결)이 정상적인 상태에서 ProxySQL 과 MySQL DB 사이의 연결(뒷단 연결)이 바뀌어야 합니다. 그래야 서버(클라이언트) 입장에서는 아무 일도 없는 것처럼 느끼는 상태에서 뒷단의 DB 가 바뀔 수 있습니다. 하나의 앞단 연결에서 transaction 단위로 ProxySQL 뒷단의 연결을 자유롭게 바꿀 수 있는 기능을 ProxySQL 에서는 Multiplexing 이라고 합니다.Multiplexing 이 되려면 앞단 연결에서 주고받는 query 중에 DB 연결 단위로 작동하는 개념을 사용하는 query 가 없어야 합니다. 예시로는 session variable, user variable 이 있습니다. 서버가 하나의 앞단 연결에서 다음과 같은 query 들을 보냈는데, Multiplexing 때문에 각 query 가 실제로는 뒷단 DB 로의 연결 A, B, C 에 각각 들어갔다면 ProxySQL 이 없었을 때와는 다른 결과가 나올 것입니다.```sql
+SELECT @order_id;  -- 연결 A. 아직 저장한 값이 없어서 NULL 이 반환됨
+
+SET @order_id = 123; -- 연결 B 에만 @order_id 가 저장됨.
+
+SELECT * FROM orders WHERE id = @order_id; -- ProxySQL 이 없었다면, 같은 연결에 저장된 123 을 사용해 id 가 123 인 주문이 나온다.
+                                           -- 하지만 연결 C 로 간다면 @order_id 가 NULL 이어서 아무 row 도 나오지 않는다.
+```(이미지 첨부: 같은 query 3개를, Multiplexing 설정만 바꿔서 비교하기)이러한 문제를 방지하기 위해서, ProxySQL 은 query 에 `@` 가 들어가기만 하면, 즉 user variable 을 사용하거나 session variable 을 SELECT 만 하더라도 해당 앞단 연결에 대해서는 Multiplexing 을 꺼버립니다.[^1] 그렇게 되면 해당 앞단 연결에는 하나의 뒷단 연결을 독점으로 배정해주게 됩니다. 이 외에도 Multiplexing 이 꺼지는 조건들이 있기에, 개발 환경에서 ProxySQL 의 앞단 연결들의 Multiplexing 이 꺼졌는지, 꺼졌다면 왜 꺼졌는지 알아내고 이를 해결해야 합니다. Multiplexing 정보를 보려면 ProxySQL 을 다음과 같이 설정하고 `stats_mysql_processlist` 를 보면 됩니다.```sql
+-- ProxySQL admin 에서 실행. 이 설정을 해야, processlist 에서 Multiplexing 관련 정보를 볼수 있다.
+UPDATE global_variables SET variable_value = 1 WHERE variable_name = 'mysql-show_processlist_extended';
+LOAD MYSQL VARIABLES TO RUNTIME;
+``````bash
+# extended_info 에 JSON 형태로 적혀있는 연결 정보를 연결마다 뽑아본다.
+mysql -u <admin user> -p'<admin password>' -h 127.0.0.1 -P6032 --batch --skip-column-names \
+  -e "SELECT user, extended_info FROM stats_mysql_processlist" |
+while read -r app info; do
+  echo "$info" | jq -c --arg app "$app" '{app: $app, MultiplexDisabled: .backends[0].conn.MultiplexDisabled, status: .backends[0].conn.status, auto_increment_delay_token: .backends[0].conn.auto_increment_delay_token}'
+done
+```포트원의 경우, Multiplexing 이 꺼지는 경우가 크게 2가지 있었습니다.첫 번째는 MySQL driver 의 query 였습니다. MySQL driver 가 연결을 맺을 때 해당 연결의 session variable 들을 읽어오면서 Multiplexing 이 꺼졌습니다. (예시: [mysql-connector-j](https://github.com/mysql/mysql-connector-j/blob/1c3f5c149e0bfe31c7fbeb24e2d260cd890972c4/src/main/core-impl/java/com/mysql/cj/NativeSession.java#L494-L503)) mysql-connector-j 에서는 session variable 들을 조회해서 그 값을 저장해놓고, 필요할 때 해당 값들을 메모리에서 읽어오고 있었습니다. 이 문제의 해결책은 "해당 값을 SELECT 만 했을 때는 Multiplexing 이 꺼지지 않도록 설정하는 것"입니다. 만약 누군가 값을 변경하면 Multiplexing 이 꺼지면서 해당 뒷단 연결은 변경한 앞단 연결에 독점 배정되고, 해당 앞단 연결이 사라지면 뒷단 연결도 사라집니다.[^2] 따라서 Multiplexing 이 가능한 뒷단 연결의 session variable 들은 모두 DB 의 연결 초기값일 것입니다. 즉, 독점 배정되지 않은 뒷단 연결들의 session variable 값은 모두 일치하기 때문에, SELECT 에 한해서는 Multiplexing 이 꺼지지 않아도 됩니다.(이미지 첨부: Multiplexing 되는 뒷단 연결들은 항상 연결 초기값을 가지고 있다)이런 경우를 처리하기 위해 ProxySQL 에는 `mysql_query_rules` 라는 기능이 있습니다. `mysql_query_rules` 를 통해 "특정 regex 에 해당하는 query 에 대해서는 Multiplexing 을 끄지 않는다"는 설정을 할 수 있고, [MySQL driver 같은 문제의 해결책으로 이를 사용하는 것을 ProxySQL 측에서 권장합니다.](https://github.com/sysown/proxysql/issues/1632#issuecomment-414032364)두 번째는 auto_increment_delay 입니다. 서버 애플리케이션 중에는 INSERT query 후에 `LAST_INSERT_ID()` 를 조회해서 해당 값을 사용하는 경우가 있습니다. 이 경우 때문에 ProxySQL 은 INSERT query 를 실행한 후, 후속 query 5개를 실행하기 전까지 Multiplexing 을 잠시 꺼놓는 기능이 기본으로 설정되어 있습니다. ([ProxySQL 문서](https://proxysql.com/documentation/global-variables/mysql-variables/#mysql-auto_increment_delay_multiplex)) 포트원의 경우엔 코드 분석과 ProxySQL 에 남아있는 query 데이터(`stats_mysql_query_digest`)를 통해서 `LAST_INSERT_ID()` 를 사용하지 않는 것을 확인하였고, `mysql-auto_increment_delay_multiplex` 설정을 0 으로 하여 이 기능을 끔으로써 해결하였습니다.만약 이 외에 Multiplexing 이 꺼지는 경우가 보인다면, 잘 분석해서 그 문제를 어떻게 회피할 수 있을지 고민해야 합니다. 하지만 특별한 경우가 아니라면 여기의 가이드로 해결되지 않을까 생각합니다.#### 2. MySQL 버전MySQL 연결 protocol 을 보면, DB 와 클라이언트 간의 handshake 단계에서 DB 가 자신의 버전을 알려주도록 되어 있습니다. ([MySQL Protocol - Initial Handshake Packet](https://dev.mysql.com/doc/dev/mysql-server/latest/page_protocol_connection_phase_packets_protocol_handshake_v10.html) 의 `server version`) 그러다 보니 ProxySQL 은 클라이언트와 연결을 맺을 때부터 MySQL 의 버전을 알려줘야 하기 때문에, 자신의 뒷단에 있는 DB 들의 버전을 가져와서 넘겨주는 식의 동작을 하기가 힘듭니다. 따라서 [ProxySQL 설정](https://proxysql.com/documentation/global-variables/mysql-variables/#mysql-server_version)으로 클라이언트에게 알려줄 버전을 지정하도록 되어 있습니다. 포트원은 5.5 를 8.0 으로 옮기는 업그레이드였고, 모든 프로그램이 그렇듯 DB 역시 backward compatibility 를 지키려고 하기 때문에 ProxySQL 에 설정하는 버전은 5.5 로 두는 것이 안전합니다.그렇다는 건 클라이언트는 5.5 라고 생각하며 query 를 보내는데, 이것이 뒷단의 8.0 DB 에 전달될 수 있다는 뜻이고, 그래서 8.0 에 생긴 breaking change 에 영향을 받을 수밖에 없습니다. 문제가 된 변경은 다음과 같습니다.* `query_cache_size`, `query_cache_type`: 사라짐
+* `tx_isolation`: `transaction_isolation` 으로 변경해당 문제들도 `mysql_query_rules` 기능을 통해서 해결할 수 있습니다. `match_pattern`, `replace_pattern` 을 통해 query 의 특정 부분을 변경하는 것을 지원합니다. 이 기능으로 문제가 된 query 들을 바꾸는 규칙을 Switchover 할 때 같이 생성하는 방식으로 해결할 수도 있지만, 포트원의 경우 문제가 되는 query 들이 driver 가 연결할 때만 나오는 문제였기 때문에, 좀 더 쉽게 `mysql_query_rules` 에서 해당 값들을 하드코딩하는 식으로 해결하였습니다. (뒤의 `mysql_query_rules` 참고)#### 결론: ProxySQL 설정결론적으로 `mysql_query_rules` 와 적당한 설정들로 문제들을 다 해결할 수 있었습니다. DB 를 어떻게 사용하느냐에 따라 모두 다르겠지만, 여기 설명한 경우가 일반적인 경우이지 않을까 생각합니다. 만약 다른 문제들이 있다면 각 문제를 나름의 방식대로 해결할 수 있을 것 같습니다. 회사마다 MySQL driver 에서 나오는 query 가 다를 수 있기 때문에 그대로 적용할 수는 없겠지만, 이해를 돕기 위해 최종적으로 사용한 `mysql_query_rules` 를 첨부합니다.<details>
+
+<summary>mysql_query_rules</summary>
+
+모든 rule 은 `active = 1` 입니다. `-` 는 NULL 입니다.
+
+|rule_id|flagIN|match_digest                                                                                                             |match_pattern                                                                   |replace_pattern                                   |flagOUT|multiplex|apply|comment                                                               |
+|-------|------|-------------------------------------------------------------------------------------------------------------------------|--------------------------------------------------------------------------------|--------------------------------------------------|-------|---------|-----|----------------------------------------------------------------------|
+|1      |0     |`^SELECT @@session.auto_increment_increment AS auto_increment_increment,@@character_set_client AS character_set_client.*`|`@@query_cache_size AS query_cache_size, @@query_cache_type AS query_cache_type`|`0 AS query_cache_size, 'OFF' AS query_cache_type`|10     |2        |0    |for multiplexing & mysql 8.0 backend                                  |
+|2      |0     |`^SELECT @@session.autocommit`                                                                                           |-                                                                               |-                                                 |-      |2        |1    |for multiplexing                                                      |
+|3      |0     |`^SELECT @@session.tx_isolation`                                                                                         |`@@session.tx_isolation`                                                        |`'REPEATABLE-READ' as '@@session.tx_isolation'`   |-      |2        |1    |for multiplexing & mysql 8.0 backend                                  |
+|4      |0     |`^SELECT @@tx_isolation AS i,@@innodb_lock_wait_timeout AS l,@@version_comment AS v`                                     |`@@tx_isolation`                                                                |`'REPEATABLE-READ'`                               |-      |2        |1    |for multiplexing & mysql 8.0 backend                                  |
+|5      |10    |`^SELECT @@session.auto_increment_increment AS auto_increment_increment,@@character_set_client AS character_set_client.*`|`@@tx_isolation`                                                                |`'REPEATABLE-READ'`                               |-      |2        |1    |for multiplexing & mysql 8.0 backends. this is chain rule from rule 1.|
+
+</details>### SwitchoverSwitchover 과정을 간략하게 설명하면 다음과 같습니다.1) 5초 타이머를 시작합니다. 만약 아래 과정이 5초를 넘기면, Switchover 를 취소하고 다시 이전 DB 를 사용하도록 합니다.
+   1. DB Proxy 에서 이전 DB 사용을 draining 합니다.
+   2. 새로운 DB 가 이전 DB 의 변경사항을 모두 따라잡을 때까지 기다립니다.
+2) DB Proxy 에서 새로운 DB 를 사용하도록 합니다.#### 이전 DB 사용 drainingdraining 은 ProxySQL 의 `OFFLINE_SOFT` 라는 상태를 사용하면 됩니다. ProxySQL 은 여러 DB 를 backend 로 등록할 수 있고, 등록된 DB 의 status 를 조절해서 해당 DB 를 사용할지 말지를 결정할 수 있습니다. `ONLINE` 은 해당 DB 를 뒷단 연결로 사용할 수 있는 상태이고, 사용하지 않는 상태는 `OFFLINE_HARD` 와 `OFFLINE_SOFT`, 두 가지가 있습니다.
+`OFFLINE_SOFT` 는 이미 해당 DB 를 사용하고 있는 연결은 계속 사용하도록 허용하되 새로운 연결은 받지 않는 상태이고, `OFFLINE_HARD` 는 이미 존재하는 연결도 강제로 끊습니다. `OFFLINE_SOFT` 를 사용하면 무중단 업그레이드에서 원하는 draining 을 할 수 있습니다.`OFFLINE_SOFT` 로 설정한 후 모든 연결이 draining 되었는지 확인하려면, 이전 DB 에 연결이 남아 있는지 확인하면 됩니다. 이는 ProxySQL 에서 확인할 수도 있고, 이전 DB 의 processlist 로 확인할 수도 있습니다. 실제 Switchover 스크립트에서는 둘 다 polling 하여 연결이 없는 것을 확인하였습니다.#### 변경사항을 모두 따라잡았는지 확인이전 DB 에 연결이 모두 사라지면, 더 이상 새로운 변경사항이 쌓이지 않습니다. 이제 남은 것은 이전 DB 의 변경사항들이 새로운 DB 에 모두 반영되었는지 확인하는 것입니다. 가장 확실한 방법은 binlog replication 정보를 보는 것입니다. 이전 DB 의 binlog position 과 새로운 DB 의 replication status 의 `Read_Master_Log_Pos`, `Exec_Master_Log_Pos`, 총 3개의 값이 모두 같은지를 polling 하면서 확인하였습니다. 만약 GTID 가 설정되어 있다면 GTID 로 확인하는 것이 확실하지만, 5.5 에는 GTID 가 없기 때문에 선택할 수 없었습니다.#### 실행 타임아웃Switchover 스크립트를 실행하는 중에는 새로운 DB query 들이 모두 delay 되기 때문에, 이 시간을 최소화하고 싶었습니다. 그렇다고 너무 짧게 잡으면 모든 과정을 끝내는 것이 불가능해지기 때문에 적당한 값으로 타협하는 것이 중요했습니다. 목표치는 3초, 최대 5초라고 생각했습니다. 5초를 넘어가면 일반적인 latency 를 훨씬 뛰어넘게 되면서 포트원을 사용하는 회사의 response timeout 에 걸릴까 봐 그 이상으로 높이고 싶진 않았습니다.
+Switchover 실행 전에, 3초가 실제로 가능한지 알아보기 위해 테스트를 하고 싶었습니다. 그래서 Switchover 스크립트에서 새로운 DB 를 사용하는 단계(아래 "결론: Switchover 과정" 의 3번 단계)를 없앤 상태로, 트래픽이 제일 적은 새벽 시간대에 여러 번 실행해보며 실험했습니다. 그 결과, 일반적으로 2초 이하로 걸리는 것을 볼 수 있어 안심하고 Switchover 를 진행할 수 있었습니다. 실제로 Switchover 를 했을 때에도 2초 이하로 걸려, 문제없이 무중단 DB 업그레이드를 완수할 수 있었습니다.#### 결론: Switchover 과정실제 Switchover 스크립트의 과정은 다음과 같습니다.1) 이전 DB 를 `OFFLINE_SOFT` 로 변경 ← draining 시작. 새로운 transaction 은 대기
+2) 타임아웃 안에서 아래 조건들이 모두 만족될 때까지 polling
+   - ProxySQL 에서 이전 DB 로의 뒷단 연결 수가 0 (`stats_mysql_connection_pool` 의 `ConnUsed + ConnFree`)
+   - 이전 DB 의 processlist 에 서버 애플리케이션의 연결이 없음
+   - 이전 DB 의 `show master status` 의 Position 과 새로운 DB 의 `show slave status` 의 `Read_Master_Log_Pos`, `Exec_Master_Log_Pos` 가 모두 같음
+3) 성공하면, 새로운 DB 를 `ONLINE` 으로 변경 ← 대기하던 transaction 들이 새로운 DB 로 전달됨
+4) 타임아웃이 지나거나 에러가 나면, 이전 DB 를 다시 `ONLINE` 으로 변경 ← 롤백ProxySQL 의 상태 변경은 ProxySQL admin 에서 다음과 같은 query 로 합니다.```sql
+UPDATE mysql_servers SET status = 'OFFLINE_SOFT' WHERE hostname = '<old db>';
+LOAD MYSQL SERVERS TO RUNTIME;
+SAVE MYSQL SERVERS TO DISK;
+```(이미지 첨부: ProxySQL 을 사용한 MySQL Switchover 과정 (숫자는 예시))## 추가적인 내용### MySQL 8.0 테스트서버 개발자와 QA 팀에서 MySQL 8.0 을 사용했을 때 문제가 없는지 확인해주시긴 했지만, 실제 운영 환경에서 들어오는 요청의 모든 유형을 테스트해본다는 건 사실 불가능에 가깝습니다. 또한 운영 환경의 요청 유형 조합과 빈도가 그대로 들어왔을 때의 DB 부하 등을 체크하기 위해서, 운영 환경에서 실행되고 있는 DB query 들로 테스트를 해보고 싶었습니다. 이를 위해서 ProxySQL 의 Mirroring 기능을 사용하였습니다.ProxySQL Mirroring 을 사용하면 사용 중인 DB 와 클라이언트에 영향 없이, 들어오는 모든 query 를 그대로 다른 DB 에 미러링할 수 있습니다. DB 의 정합성, transaction 같은 것들을 모두 지켜가며 미러링하는 것은 불가능하지만, 미러링의 목적이 부하 테스트이자 query 에 문제가 있는지 확인하는 용도이기 때문에 큰 문제는 없습니다. 그래서 총 2가지의 Mirroring 실험을 진행했습니다.1) replication 진행 중인 replica 로 SELECT query 만 미러링해보기
+2) replication 을 끊고 INSERT, UPDATE, DELETE 문 전부를 미러링해보기미러링을 한 후, ProxySQL 의 `stats_mysql_query_digest` 에서 response time 과 `sum_rows_affected` 를, `stats_mysql_errors` 에서 error 가 뜨는지 등을 확인하여 MySQL 8.0 에서 문제가 생기는 query 가 있는지 확인하였고, DB 의 CPU utilization 같은 지표들을 통해 문제가 없는지 파악했습니다.ProxySQL Mirroring 은 아니지만, 개발자분이 만들어주신 benchmark 를 통해 알게 된 문제가 있었습니다. benchmark 를 돌려보니 5.5 DB 에서는 문제없이 돌았는데, 같은 부하로 8.0 DB 에 돌렸을 땐 버티지 못했습니다. 이유는 query cache 기능이었습니다. MySQL 의 query cache 는 8.0 에서 완전히 사라진 기능으로, SELECT 문의 결과값을 caching 해놓고 똑같은 SELECT 문이 들어왔을 때 caching 된 값을 바로 반환해주는 기능입니다. (cache invalidation 은 table 단위로 일어나며, SELECT 문이 읽는 table 중 하나라도 변경이 생기면 invalidate 됩니다.) index 를 타지 않는 query 가 있었는데, 해당 table 이 변경이 많지 않은 table 이다 보니 query cache 의 수혜를 많이 받아 5.5 에서는 문제가 없었지만 8.0 에서는 문제가 생긴 것이었습니다. 해당 table 에 적당한 index 를 걸어줌으로써 해결하였습니다.### 롤백 플랜만약 8.0 으로 업그레이드를 했는데 이전에 발견하지 못한 큰 문제가 있다면, 롤백을 해야 할 수도 있다고 생각했습니다. 그때를 대비하려면 8.0 DB 로부터 replication 을 받는 5.5 DB 를 만들어 놓아야만 정합성 문제 없이 DB 롤백이 가능해집니다. 하지만 MySQL 의 binlog replication 은 원래 replica 가 source 보다 major 버전이 한 단계 위인 경우, 즉 한 단계 아래 버전으로부터 받아오는 것만 정식 지원합니다. 다시 말해, 업그레이드하는 방향으로 한 버전씩의 replication 만 정식 지원하고, 역방향이나 2단계 이상 뛰어넘는 replication 은 정식 지원하지 않습니다. 그렇기에 정방향인 5.5 -> 8.0 replication 도 정식 지원을 따르려면, 중간 단계의 DB 를 하나씩 더 만들어서 5.5 -> 5.6 -> 5.7 -> 8.0 으로 한 단계씩 진행하는 것이 정확하긴 합니다.
+5.5 -> 8.0 의 경우, replication 설정을 하고 정합성 체크를 여러 번 돌려서 문제가 없다는 것을 확인하여 진행할 수 있었지만, 8.0 -> 5.5 는 binlog replication 이 되지 않았습니다. 그래서 AWS DMS 를 사용해서 replication 을 진행시켰습니다. AWS DMS 는 약간의 delay 가 있기 때문에 replication lag 를 따라잡는 데 5초 이상 걸렸지만, 이 롤백을 사용할 정도의 큰 문제가 생긴 이상 5초 이상의 replication lag 는 감수하기로 결정했었습니다. 실제로 이 롤백 플랜이 사용되지는 않았습니다.(이미지 첨부: 8.0 의 변경사항을 다시 5.5 로 받아두는 Rollback Plan)## 총평MySQL 의 경우, 버전 간의 변경사항들이 많아 새 버전에 대한 테스트를 상당히 많이 진행해야 했습니다. 대신 DB Proxy 인 ProxySQL 이 지원하는 기능들도 많아 DB 업그레이드에 사용하기에 편했습니다. QA, 벤치마크 등 수많은 테스트와 모의 실험을 통해 문제가 될 만한 부분들을 지워 나갔고, 그 덕분에 실제 DB 업그레이드는 문제없이 진행되었습니다.[^1]: 예외로 `SELECT @@tx_isolation`, `SELECT @@version` 은 많은 애플리케이션이 연결마다 실행하는 query 이기 때문에, Multiplexing 이 꺼지지 않도록 하드코딩되어 있습니다. ([ProxySQL 문서](https://proxysql.com/documentation/multiplexing/))[^2]: 정확하게는 앞단 연결이 사라지면, 뒷단 연결은 닫히거나 COM_CHANGE_USER 로 연결 상태가 초기화된 후에야 pool 로 돌아갑니다.---**무중단 DB 업그레이드 시리즈**1) [무중단 DB 업그레이드 - 1. 설계](https://developers.portone.io/blog/posts/2026-12/zero-downtime-db-upgrade-1)
+2) 무중단 DB 업그레이드 - 2. MySQL (현재 글)
+3) [무중단 DB 업그레이드 - 3. PostgreSQL](https://developers.portone.io/blog/posts/2026-12/zero-downtime-db-upgrade-3)
+
+
+# https://developers.portone.io/blog/posts/2026-12/zero-downtime-db-upgrade-3
+
+---
+title: 무중단 DB 업그레이드 - 3. PostgreSQL
+description: >-
+  Aurora logical replication 과 PgBouncer 를 사용해 PostgreSQL 을 무중단 업그레이드한 과정을
+  소개합니다.
+author: Rajin9601
+date: 2026-12-01T15:00:02.000Z
+tags:
+  - Infra
+  - Database
+  - PostgreSQL
+  - Aurora
+  - PgBouncer
+---
+
+/\* eslint-disable mdx/remark \*/## PostgreSQL DB 업그레이드포트원의 PostgreSQL DB 들은 AWS Aurora 를 사용 중이었습니다. 다음 LTS 로 업그레이드하여 몇 년간은 다시 업그레이드를 할 필요가 없도록 할 생각으로, 대부분의 PostgreSQL DB 들을 업그레이드하였습니다.### 새로운 DB 만들기Aurora 이기 때문에 새로운 DB 를 만드는 것은 AWS 에서 잘 지원해주고 있습니다. Create Clone 을 하면 클릭 몇 번으로 현재 데이터를 가지고 있는 새로운 DB 를 만들 수 있습니다. 하지만 clone 된 DB 는 기존 DB 와 연결되어 있지 않은 상태로 만들어집니다. DB 업그레이드에 필요한 것은 이전 DB 로부터 replication 을 받고 있는 새로운 버전의 DB 이기에, 약간의 절차를 거쳐야 합니다.#### logical replication 조건 확인다른 버전 간의 replication 을 하기 위해서는 logical replication 을 사용해야 합니다. 하지만 Aurora 의 기본 설정은 logical replication 이 꺼져 있기 때문에 이것을 켜야 합니다. (이것을 켜기 위해서는 DB 재시작이 필요하기 때문에, 만약 꺼져 있다면 이것을 무중단으로 켜기 위해 또 복잡한 과정을 거쳐야 합니다.) 포트원은 이미 켜놓은 상태로 DB 를 만들기 때문에 문제는 없었습니다. `show rds.logical_replication;` 으로 확인할 수 있습니다.또 다른 조건으로는, UPDATE/DELETE 가 일어나는 모든 table 에 Primary Key(PK)가 있어야 합니다. 만약 PK 가 없는 table 이 있다면 PK 를 만들어주거나, `REPLICA IDENTITY FULL` 설정을 해줘야 합니다. 해당 설정은 모든 column 을 PK 처럼 취급하는 설정이므로 replication 데이터가 증가하고, replica DB 의 부하가 증가할 수 있는 부작용이 있긴 합니다.[^1]<details>
+
+<summary>PK 검사하는 방법</summary>
+
+```sql
+SELECT
+  'ALTER TABLE "' || schemaname || '"."' || tablename || '" REPLICA IDENTITY FULL;'
+FROM pg_tables t
+WHERE t.schemaname NOT IN ('pg_catalog', 'information_schema')
+  AND NOT EXISTS (
+    SELECT 1
+    FROM pg_index i
+    JOIN pg_constraint c ON i.indexrelid = c.conindid
+    WHERE i.indrelid = (quote_ident(t.schemaname) || '.' || quote_ident(t.tablename))::regclass
+    AND c.contype = 'p'
+  )
+  AND EXISTS (
+    SELECT 1
+    FROM pg_class c
+    WHERE c.oid = (quote_ident(t.schemaname) || '.' || quote_ident(t.tablename))::regclass
+    AND c.relreplident = 'd'
+  )
+ORDER BY schemaname, tablename;
+```
+
+</details>#### replication 을 받는 새로운 DB 만들기Aurora cluster 로부터 logical replication 을 받는 새로운 Aurora cluster 를 만드는 방법은 다음과 같습니다.1) 이전 DB 에 publication 과 replication slot 을 만들고, replication slot 의 LSN 을 기록해두기 (미리 만들어둬야 이 시점부터 WAL 이 보존됩니다.)
+
+   <details>
+
+   <summary>Query</summary>
+
+   ```sql
+   -- 이전 DB 에서 실행
+   CREATE PUBLICATION psql_upgrade_publication FOR ALL TABLES;
+   SELECT pg_create_logical_replication_slot('psql_upgrade_replication_slot', 'pgoutput');
+   ```
+
+   </details>
+
+2) AWS 를 통해 이전 DB 로부터 clone DB 만들기
+
+3) 새로운 DB 의 초기 LSN 확인하기
+
+   <details>
+
+   <summary>Query</summary>
+
+   ```sql
+   -- 새로운 DB 에서 실행
+   SELECT aurora_volume_logical_start_lsn();
+   ```
+
+   </details>
+
+4) 새로운 DB 에 존재하는 publication 과 replication slot 삭제하기
+
+   <details>
+
+   <summary>Query</summary>
+
+   ```sql
+   -- 새로운 DB 에서 실행. Clone 할 때 이전 DB 의 것이 같이 복사되었기 때문에 지운다.
+   SELECT pg_drop_replication_slot('psql_upgrade_replication_slot');
+   DROP PUBLICATION psql_upgrade_publication;
+   ```
+
+   </details>
+
+5) AWS 콘솔에서 새로운 DB 의 버전 업그레이드하기
+
+6) 새로운 DB 에 이전 DB 로부터 replication 을 받는 subscription 생성하기 (`enabled = false` 로 만들어야 합니다.)
+
+   <details>
+
+   <summary>Query</summary>
+
+   ```sql
+   -- 새로운 DB 에서 실행. password 가 log 에 남지 않도록 log 설정을 잠시 끈다.
+   BEGIN;
+   SET LOCAL log_statement = 'none';
+   SET LOCAL log_min_duration_statement = -1;
+
+   CREATE SUBSCRIPTION psql_upgrade_subscription
+   CONNECTION 'host=<hostname> dbname=<dbname> user=<user> password=''<password>'''
+   PUBLICATION psql_upgrade_publication
+   WITH (
+     copy_data = false,
+     create_slot = false,
+     enabled = false,
+     connect = true,
+     slot_name = 'psql_upgrade_replication_slot'
+   );
+
+   COMMIT;
+   ```
+
+   </details>
+
+7) replication 을 받기 시작할 LSN 을 3번 단계에서 확인한 초기 LSN 으로 설정하기
+
+   <details>
+
+   <summary>Query</summary>
+
+   ```sql
+   -- 새로운 DB 에서 실행
+   SELECT * FROM pg_replication_origin;
+
+   -- <roname>: 위 쿼리의 roname 값
+   -- <initial LSN>: 3번 단계에서 확인한 새로운 DB 의 초기 LSN
+   SELECT pg_replication_origin_advance('<roname>', '<initial LSN>');
+   ```
+
+   </details>
+
+8) subscription 활성화하기
+
+   <details>
+
+   <summary>Query</summary>
+
+   ```sql
+   -- 새로운 DB 에서 실행
+   ALTER SUBSCRIPTION psql_upgrade_subscription ENABLE;
+   ```
+
+   </details>(이미지 첨부: Aurora Clone 으로 logical replication 을 받는 새 DB 만들기)### PgBouncerPostgreSQL 용 DB Proxy 를 찾다 보니 완벽하게 적합한 Proxy 를 찾을 수는 없었습니다. ProxySQL 은 PostgreSQL 지원을 시작한 지 DB 업그레이드 시점 기준으로 너무 얼마 되지 않아 믿음직스럽지 않았고, PgBouncer 는 오래되었고 많은 사람들이 사용해서 신뢰도는 높았지만 무중단 업그레이드에 필요한 기능들이 매우 제한적으로만 존재했습니다. 안정성이 가장 중요했기에 PgBouncer 를 선택하였으나, 만약 뒤에서 설명할 PgBouncer 의 한계점들을 우회하지 못하였다면 다른 DB Proxy 를 고민했을 것 같습니다.#### Transaction pool mode무중단 업그레이드 설계를 보면, 클라이언트와 DB Proxy 사이의 연결(앞단 연결)이 정상적인 상태에서 DB Proxy 와 DB 사이의 연결(뒷단 연결)이 바뀌어야 합니다. 그래야 서버(클라이언트) 입장에서는 아무 일도 없는 것처럼 느끼는 상태에서 뒷단의 DB 가 바뀔 수 있습니다. 하나의 앞단 연결에서 transaction 단위로 DB Proxy 뒷단의 연결을 자유롭게 바꿀 수 있는 기능을 PgBouncer 에서는 transaction pool mode 라고 합니다.PgBouncer 는 transaction pool mode 를 사용하면 transaction 단위로 뒷단 연결이 달라질 수 있기 때문에 [여러 기능들이 제대로 작동하지 않는다고 경고](https://www.pgbouncer.org/features.html)합니다. ProxySQL 은 이런 기능들을 우회하거나, 이런 기능을 사용하는 순간 Multiplexing 을 꺼서 동작에 문제가 없도록 해줍니다. 하지만 PgBouncer 는 항상 Multiplexing 이 켜진 상태로 동작하기 때문에, 이런 기능을 사용하는 query 는 에러 없이 실행되더라도 결과가 서버 개발자의 의도와 다를 수 있습니다. 따라서 PgBouncer 의 transaction pool mode 를 사용할 때는 문제가 되는 query 가 존재하는지 확인하고, 존재한다면 PgBouncer 설정이 아니라 서버 애플리케이션을 고쳐서 우회해야 합니다.문제가 되는 기능 중 서버가 사용하고 있던 것은 다행히 SET 하나뿐이었습니다.1) JDBC driver 의 startup query 로 들어오는 `SET application_name = 'PostgreSQL JDBC Driver'`
+   - application_name 이 제대로 설정되지 않아도 문제가 없기 때문에 무시할 수 있었습니다.
+2) `SET TRANSACTION ISOLATION LEVEL REPEATABLE READ` 같은, transaction isolation 을 설정하는 SET
+   - transaction 내에서만 유효하고 transaction 이 끝나면 기본 isolation level 로 돌아가기 때문에 문제가 없습니다.그리고 혹시 몰라서 `server_reset_query_always = 1` 도 설정하였습니다. 이 설정을 켜면 transaction pool mode 에서도 transaction 이 끝날 때마다 뒷단 연결에 `server_reset_query`(기본값 `DISCARD ALL`)를 실행합니다. 그래서 어떤 클라이언트가 우리가 모르는 session 단위의 SET 을 하더라도, 그 값이 같은 뒷단 연결을 이어서 쓰는 다른 클라이언트에게 퍼지지 않습니다. ([PgBouncer 문서](https://www.pgbouncer.org/config.html#server_reset_query_always))다행히 서버에서 DB 를 사용하는 방식이 PgBouncer 의 transaction pool mode 와 충돌하지 않았기 때문에 PgBouncer 를 사용할 수 있었습니다.#### 그 외의 PgBouncer 관련 이슈들1) **인증서**
+
+   PgBouncer 를 EC2 에 띄웠는데, SSL 을 사용하려면 PgBouncer 가 SSL 연결을 받아줘야 합니다. 앞단에 NLB 같은 것을 두어 TLS 를 처리하고 싶을 수 있지만, PostgreSQL 의 SSL 연결은 일반적인 TLS 와 시작 방식이 다르기 때문에 그렇게 사용할 수 없습니다. PostgreSQL 은 연결 초기에 평문으로 `SSLRequest` 메시지를 주고받은 후에 TLS handshake 를 시작하기 때문에, 처음부터 TLS handshake 를 기대하는 NLB 같은 장비는 이를 처리하지 못합니다. 그래서 PgBouncer 에 인증서를 설정해야 하는데, trusted CA 로부터 인증서를 발급받는 것이 번거로웠기 때문에 root CA 를 직접 만들고, 클라이언트의 인증서 검증 설정도 이에 맞게 조정했습니다.
+
+2) **`tcp_keepidle`**
+
+   `tcp_keepidle` 관련 설정을 하지 않으면 OS 의 기본값을 사용하는데, 이 값이 Aurora 의 기본값보다 너무 길기 때문에 문제가 생길 수 있습니다. PostgreSQL 에 설정되어 있던 `tcp_keepidle` 설정을 참고해서 PgBouncer 에 설정해줘야 합니다.
+
+3) **`ignore_startup_parameters`**
+
+   클라이언트는 연결 시 PostgreSQL 에 startup parameter 를 전송하는데, PgBouncer 가 모르는 parameter 를 받으면 연결을 거부합니다. 개발 환경에서 PgBouncer 를 사용하면서 PgBouncer 로그를 보면 어떤 startup parameter 때문에 문제가 생기는지 알려주기 때문에, 개발 환경에서 테스트하면서 `ignore_startup_parameters` 에 추가해줘야 합니다.
+
+   ```text
+   # PgBouncer 로그에서 아래 메시지 확인
+   # "unsupported startup parameter: <파라미터명>"
+   ```#### 결론: pgbouncer.ini최종적으로 사용했던 PgBouncer 설정 파일 하나를 참고용으로 첨부합니다.<details>
+
+<summary>pgbouncer.ini</summary>
+
+```ini
+[databases]
+* = pool_mode=transaction host=<blue db host>
+
+[pgbouncer]
+...
+
+tcp_keepalive = 1
+tcp_keepidle = 300
+
+...
+
+max_prepared_statements = 100
+ignore_startup_parameters = extra_float_digits,options
+server_reset_query_always = 1
+```
+
+</details>### Switchover#### 이전 DB 사용 drainingPgBouncer 에서는 DB 사용을 draining 하는 것을 [`PAUSE`, `RESUME` 이라는 명령어로 지원](https://www.pgbouncer.org/usage.html#pause-db)해줍니다. `PAUSE <db>` 를 하면 진행 중인 transaction 이 모두 끝날 때까지 기다리고, 새로운 transaction 은 delay 시킵니다.#### 변경사항을 모두 따라잡았는지 확인이전 DB 에 연결이 모두 사라지면, 더 이상 새로운 변경사항이 쌓이지 않습니다. 이제 남은 것은 이전 DB 의 변경사항들이 새로운 DB 에 모두 반영되었는지 확인하는 것입니다. MySQL 의 경우엔 새로운 DB 의 `Exec_Master_Log_Pos` 를 보면 어디까지 실행되었는지를 확인할 수 있었습니다. PostgreSQL 에서도 비슷하게 확인할 수 있습니다. 새로운 DB 는 이전 DB 의 변경사항을 어디까지 반영했는지를 이전 DB 에 계속 알려주고, 이 값은 이전 DB 에서 replication slot 의 `confirmed_flush_lsn` 으로 볼 수 있습니다. 따라서 이전 DB 의 현재 WAL 위치(`pg_current_wal_lsn()`)와 `confirmed_flush_lsn` 의 차이가 0 이 되면, 새로운 DB 가 변경사항을 모두 따라잡았다고 판단할 수 있습니다. (새로운 DB 에서는 `pg_replication_origin_status` 의 `remote_lsn` 으로 어디까지 반영했는지 볼 수 있습니다.)여기에 더해 확실하게 하기 위해, DB 데이터로도 한 번 더 확인하였습니다. DB 에 `switchover_marker` 라는 table 을 만들고, 이전 DB 에 연결이 모두 사라진 후에 이전 DB 의 `switchover_marker` table 에 row 를 추가합니다. 그리고 해당 row 가 새로운 DB 에 추가되었는지를 확인하여 변경사항을 모두 따라잡았는지 확인하였습니다.#### Sequence 처리PostgreSQL 에서 logical replication 으로는 sequence 가 동기화되지 않습니다. 따라서 sequence 는 Switchover 과정에서 따로 처리해줘야 합니다. 단순하게 모든 sequence 값을 가져와서 새로운 DB 의 sequence 값들을 변경해주면 됩니다.#### 결론: Switchover 과정실제 Switchover 스크립트의 과정은 다음과 같습니다.1) 이전 DB 사용 draining
+   - PgBouncer 에서 `PAUSE <db>` ← 진행 중인 transaction 이 끝날 때까지 기다리고, 새로운 transaction 은 대기
+   - 이전 DB 의 `pg_stat_activity` 에 서버 애플리케이션의 연결이 없는지 확인
+2) 이전 DB 의 `switchover_marker` table 에 row 추가
+3) 타임아웃 안에서 아래 조건들이 모두 만족될 때까지 polling
+   - 이전 DB 의 replication slot 의 lag 가 0 (`pg_wal_lsn_diff(pg_current_wal_lsn(), confirmed_flush_lsn)`)
+   - 2번에서 추가한 marker row 가 새로운 DB 에 존재
+4) 새로운 DB 사용
+   - 이전 DB 의 sequence 값들을 새로운 DB 에 `setval` 로 반영
+   - PgBouncer 설정 교체 ← `pgbouncer.ini` symlink 를 `green.pgbouncer.ini` 로 바꾸고 `RELOAD`
+   - PgBouncer 에서 `RESUME <db>` ← 대기하던 transaction 들이 새로운 DB 로 전달됨
+5) 1\~3 단계가 타임아웃을 넘기거나 중간에 에러가 나면, PgBouncer 설정을 이전 DB 로 되돌리고 `RESUME <db>` ← 롤백(이미지 첨부: PgBouncer 를 사용한 PostgreSQL Switchover 과정 (숫자는 예시))## 마무리MySQL 과 PostgreSQL DB 의 무중단 업그레이드를 실행하기 전에 상세한 runbook 을 만들어 놓았고, 실제 실행할 때에는 runbook 을 그대로 따라가며 실행하여 문제없이 모두 무중단 업그레이드를 완료하였습니다. 회사마다 DB 를 사용하는 방식이 모두 다르기 때문에, 이 글의 내용 외에도 고민해야 할 내용이 있을 것입니다. (예: data pipeline) 그래도 도움이 되었으면 좋겠습니다. 긴 글 읽어주셔서 감사합니다.[^1]: `REPLICA IDENTITY FULL` 인 table 에 UPDATE/DELETE 가 일어나면, replica DB 는 바뀔 row 를 찾아야 합니다. PostgreSQL 15 이하에서는 이때 index 를 사용하지 못하고 table 전체를 sequential scan 하기 때문에, table 이 크다면 replica DB 의 부하와 replication lag 가 크게 늘어날 수 있습니다. PostgreSQL 16 부터는 replica DB 에 있는 B-tree index 를 사용하여 row 를 찾을 수 있습니다.---**무중단 DB 업그레이드 시리즈**1) [무중단 DB 업그레이드 - 1. 설계](https://developers.portone.io/blog/posts/2026-12/zero-downtime-db-upgrade-1)
+2) [무중단 DB 업그레이드 - 2. MySQL](https://developers.portone.io/blog/posts/2026-12/zero-downtime-db-upgrade-2)
+3) 무중단 DB 업그레이드 - 3. PostgreSQL (현재 글)

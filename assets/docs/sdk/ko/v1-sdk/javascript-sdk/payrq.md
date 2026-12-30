@@ -9,17 +9,30 @@ versionVariants:
 
 ## 결제요청 파라미터 정의
 
-- channelKey: string
+`IMP.request_pay`의 일반 결제 요청을 기준으로 설명합니다. 이름 뒤에 `?`가 붙은 항목은 선택 사항입니다.
+PG사나 결제수단에 따라 일부 선택 항목이 필수일 수 있습니다.
+
+- 일반 결제와 빌링키 발급을 동반한 결제에는 `name`과 `amount`가 필요합니다.
+- 빌링키만 발급할 때는 `name`과 `amount`를 생략할 수 있습니다.
+- 빌링키를 발급하는 두 경우 모두 `customer_uid`가 필요합니다.
+
+* channelKey?: string
 
   **채널키**
 
-  결제를 진행할 채널을 지정합니다.
+  결제를 진행할 채널을 지정합니다. 신규 연동에서는 채널을 직접 지정할 때 `channelKey`를 사용하세요.
 
   포트원 콘솔 내 \[결제 연동] - \[연동 정보] - \[채널 관리] 에서 확인 가능합니다.
 
   최신 JavaScript SDK 버전부터 사용 가능합니다.
 
-- pg(deprecated)?: string
+* channelGroupId?: string
+
+  **채널 그룹 ID**
+
+  스마트 라우팅을 사용할 때 지정합니다. `channelKey`나 `pg`를 함께 지정하면 `channelGroupId`가 우선합니다.
+
+* pg(deprecated)?: string
 
   **PG사 구분코드**
 
@@ -82,7 +95,7 @@ versionVariants:
 
   </div>
 
-- pay_method?: string
+* pay_method?: string
 
   **결제수단 구분코드**
 
@@ -127,7 +140,7 @@ versionVariants:
 
   </details>
 
-- escrow?: boolean
+* escrow?: boolean
 
   **에스크로 결제창 활성화 여부**
 
@@ -139,7 +152,7 @@ versionVariants:
 
   </div>
 
-- products?: object\[]
+* products?: object\[]
 
   **상품 정보**
 
@@ -147,29 +160,25 @@ versionVariants:
 
   **1개의 주문 건에 여러 상품이 결제될 때 상품에 따라 배송이 다르게 이루어지는 경우, 1개의 주문에 여러 배송 정보를 넣기 위해 사용됩니다.**
 
-  상품을 나타내는 아래의 객체들을 갖는 **배열**을 전달해주세요.
+  상품 객체를 담은 **배열**을 전달하세요. 각 상품에는 `id`, `name`, `unitPrice`, `quantity`가 필요합니다.
 
-  - id?: string
+  - id: string
 
     상품 고유 ID
-
-  - name?: string
+  - name: string
 
     상품명
-
   - code?: string
 
     상품 코드
-
-  - unitPrice?: number
+  - unitPrice: number
 
     상품 단위 가격
-
-  - quantity?: number
+  - quantity: number
 
     수량
 
-- merchant_uid?: string
+* merchant_uid?: string
 
   **고객사 주문번호**
 
@@ -177,33 +186,33 @@ versionVariants:
   - **40자** 이내로 작성해주세요
   - 결제 승인완료 처리된 주문번호를 동일하게 재설정할 경우 **사전거절** 처리됩니다.
 
-- name?: string
+* name: string
 
   **주문명**
 
   - 40자 이내로 작성해주세요
 
-- amount?: number
+* amount: string | number
 
   **결제금액**
 
-  - 문자열이 아닌 숫자 타입으로 지정해야 하는 점에 유의하세요.
+  숫자(예: `1000`, `14.2`) 또는 문자열(예: `"14.20"`)로 전달할 수 있습니다.
+  소수점 허용 범위는 통화와 PG사에 따라 다릅니다.
 
-- custom_data?: object
+* custom_data?: json
 
   **사용자 정의 데이터**
 
-  - 결제 응답시 **echo** 로 받아보실 수 있는 필드 입니다.
-  - JSON notation(string)으로 저장됩니다.
-  - 주문 건에 대해 부가정보를 저장할 공간이 필요할 때 사용합니다
+  주문에 필요한 부가 정보를 JSON 객체로 전달합니다. 이 데이터는 JSON 문자열로 저장됩니다.
+  결제 콜백에서는 JSON 값으로 받을 수 있으며, PG사와 결제 결과에 따라 생략되거나 `null`일 수 있습니다.
 
-- tax_free?: number
+* tax_free?: number
 
   **면세금액**
 
   - 결제금액 중 면세금액에 해당하는 금액을 입력합니다.
 
-- vat_amount?: number
+* vat_amount?: number
 
   **부가세**
 
@@ -218,7 +227,7 @@ versionVariants:
 
   </details>
 
-- currency?: string
+* currency?: string
 
   **결제통화 구분코드**
 
@@ -247,7 +256,7 @@ versionVariants:
 
   </details>
 
-- language?: string
+* language?: string
 
   **결제창 언어 설정** (지원되지 않는 일부 PG사 존재)
 
@@ -261,44 +270,46 @@ versionVariants:
 
   </details>
 
-- buyer_name?: string
+* buyer_name?: string
 
   **주문자명**
 
-- buyer_tel?: string
+* buyer_tel?: string
 
   **주문자 연락처**
 
   - 일부 PG사에서 해당 필드 누락시 오류 발생
 
-- buyer_email?: string
+* buyer_email?: string
 
   **주문자 이메일**
 
   - 일부 PG사에서 해당 필드 누락시 오류 발생(페이먼트월)
 
-- buyer_addr?: string
+* buyer_addr?: string
 
   **주문자 주소**
 
-- buyer_postcode?: string
+* buyer_postcode?: string
 
   **주문자 우편번호**
 
-- confirm_url?: string
+* confirm_url?: string
 
   [**confirm_process**](https://developers.portone.io/opi/ko/extra/confirm-process/readme-v1) **에 사용할 고객사 endpoint URL**
 
   - 사용 시 기술지원 메일로 별도 요청이 필요합니다. (<tech.support@portone.io>)
 
-- notice_url?: string
+* notice_url?: string | string\[]
 
   **웹훅(Webhook) 수신 URL**
+
+  URL 하나 또는 여러 URL을 담은 배열을 전달할 수 있습니다.
 
   - 포트원 관리자 콘솔에 설정한 웹훅 URL 대신 사용할 웹훅 URL 을 결제 시마다 설정할 수 있습니다.
   - 해당 값 설정 시 관리자 콘솔에 설정한 URL 에는 웹훅 발송이 되지 않는 점에 유의해주세요.
 
-- customer_uid?: string
+* customer_uid?: string
 
   **고객사 정의 빌링키**
 
@@ -346,7 +357,7 @@ versionVariants:
 
   **사업자등록번호**
 
-  - 다날 가상계좌 결제수단 사용 시 필수 항목입니다.
+  다날(`danal_tpay`)에서 가상계좌(`vbank`)로 결제할 때는 사업자등록번호 10자리를 문자열로 전달해야 합니다.
 
 - useFreeInterestFromMall?: boolean
 
@@ -369,6 +380,8 @@ versionVariants:
 **파라미터 설명**
 
 - display?: object
+
+  **결제창 표시 옵션**
 
   - card_quota: number\[]
 
@@ -410,7 +423,11 @@ const param = {
 
 - card?: object
 
+  카드 결제 세부 옵션
+
   - direct?: object
+
+    카드사 다이렉트 호출시, 카드 옵션 정보
 
     - code?: string
 
@@ -450,7 +467,11 @@ const param = {
 
 - card?: object
 
+  카드 결제 세부 옵션
+
   - detail?: object\[]
+
+    카드사 렌더링 옵션 정보
 
     - card_code?: string
 
@@ -480,13 +501,21 @@ const param = {
 
 - card?: object
 
+  카드 결제 세부 옵션
+
   - detail?: object\[]
+
+    카드사 렌더링 옵션 정보
 
     - card_code?: string
 
       **카드사 금융결제원 표준 코드**
 
       [카드사 코드](https://developers.portone.io/opi/ko/support/code-info/card-code) 참조
+
+    - max_month?: number
+
+      **상점이 무이자 할부 비용을 부담하는 최대 개월 수**
 
     - enabled?: boolean
 
@@ -505,6 +534,37 @@ const param = {
 - 나이스페이(신모듈)
 - 웰컴페이먼츠
 - KSNET 카드 다이렉트
+- KG이니시스
+
+</details>
+
+### 카드 포인트 전용 결제창 바로 호출하기
+
+```json
+{
+  "pay_method": "card",
+  "card": {
+    "useCardPointOnly": true
+  }
+}
+```
+
+**파라미터 설명**
+
+- card?: object
+
+  카드 결제 세부 옵션
+
+  - useCardPointOnly?: boolean
+
+    **카드 포인트 전용 결제창 호출 여부**
+
+    `true`로 설정하면 카드 포인트 전용 결제창을 바로 호출합니다. `pay_method`가 `card`인 경우에만 적용됩니다.
+
+<details>
+
+<summary>지원되는 PG사</summary>
+
 - KG이니시스
 
 </details>

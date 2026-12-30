@@ -3,6 +3,7 @@ title: KG이니시스
 description: KG이니시스 결제 연동 방법을 안내합니다.
 targetVersions:
   - v2
+targetPg: inicis
 versionVariants:
   v1: /opi/ko/integration/pg/v1/inicis
 ---
@@ -111,112 +112,157 @@ function requestPayment() {
 
   **상점 아이디**
 
-  포트원 계정에 생성된 상점을 식별하는 고유한 값으로 관리자 콘솔에서 확인할 수 있습니다.
+  포트원 계정에 생성된 상점을 식별하는 고유한 값으로 [관리자 콘솔 > 연동 정보](https://admin.portone.io/integration-v2/manage/channel) 우측 상단에서 확인할 수 있습니다.
 
 - paymentId: string
 
-  **고객사 주문 고유 번호**
+  **결제 ID**
 
-  고객사에서 채번하는 주문 고유 번호로 매번 고유하게 채번되어야 합니다. 이미 승인 완료된 `paymentId`로 결제를 시도하는 경우 에러가 발생합니다.
+  고객사에서 결제마다 고유한 ID를 정합니다.
+
+  이미 결제 완료된 `paymentId`로 결제를 요청하는 경우 실패합니다.
+
+  KG이니시스에서는 40자 이하의 ASCII 문자를 사용할 수 있습니다.
 
 - orderName: string
 
   **주문명**
 
-  주문명으로 고객사에서 자유롭게 입력합니다.
+  KG이니시스에서는 최대 40바이트까지 입력할 수 있으며, 40바이트 초과시 37바이트에서 잘리고 "..."가 추가됩니다.
 
 - channelKey: string
 
   **채널 키**
 
-  포트원 콘솔 내 \[결제연동] > \[채널관리] 화면에서 채널 추가 시 생성되는 값입니다. 결제 호출 시 채널을 지정할 때 사용됩니다.
+  포트원에 등록된 결제 채널 중 하나를 지정합니다.
+
+  [관리자 콘솔 > 연동 정보](https://admin.portone.io/integration-v2/manage/channel)에서 채널 연동 후 채널 키를 확인할 수 있습니다.
+
+  채널 키와 채널 그룹 ID 중 하나를 지정해야 합니다.
 
 - totalAmount: number
 
   **결제 금액**
 
-  결제 금액으로 결제를 원하는 통화(currency)별 scale factor(소수점 몇번째 자리까지 유효한지)를 고려한 number 형식만 허용됩니다.
+  결제 금액을 정수로 나타냅니다.
+
+  해외 통화의 경우 통화의 최소 단위(minor unit)를 기준으로 합니다. 예를 들어, USD의 최소 단위는 센트(0.01 USD)이므로, 6 USD의 경우 100배하여 600으로 입력합니다.
+
+  최소 단위는 [ISO 4217](https://www.iso.org/iso-4217-currency-codes.html)에 표준화된 것을 기준으로 합니다.
+  - KRW: 1배
+  - USD: 100배
+  - JPY: 1배
 
 - currency: string
 
   **결제 통화**
 
-  결제통화로 원화 결제 시 `KRW`로 입력해야 합니다.
+  원화 결제 시 `KRW`입니다.
+
+  KG이니시스 카드 결제는 `KRW`와 `USD`를 지원합니다. 그 외 결제수단은 `KRW`만 지원합니다.
 
 - payMethod: string
 
   **결제수단 구분코드**
 
-  결제 호출 시 결제수단을 지정할 때 사용됩니다.
+  PG사별 지원되는 결제수단이 모두 상이합니다.
 
-  - 신용카드 : `CARD`
-  - 실시간 계좌이체 : `TRANSFER`
-  - 가상계좌 : `VIRTUAL_ACCOUNT`
-  - 휴대폰 소액결제 : `MOBILE`
-  - 간편 결제 : `EASY_PAY`
+  [각 PG사별 결제 연동 가이드](https://developers.portone.io/opi/ko/integration/pg/v2/readme?v=v2)를 참고하세요
+
+  지원하는 결제수단은 아래와 같습니다.
+  - 카드: `CARD`
+  - 실시간 계좌이체: `TRANSFER`
+  - 가상계좌: `VIRTUAL_ACCOUNT`
+  - 휴대폰 소액결제: `MOBILE`
+  - 상품권: `GIFT_CERTIFICATE`
+  - 간편결제: `EASY_PAY`
 
 - customer?: object
 
-  **고객 정보**
+  **구매자 정보**
 
   - fullName?: string
 
     **구매자 전체 이름**
 
-    - KG이니시스의 경우 fullName 혹은 (firstName + lastName)을 필수로 입력해야 합니다.
+    `fullName`이 사용되는 PG에서 `fullName`이 없고 `firstName`과 `lastName`이 있는 경우 `{firstName} {lastName}`이 대신 사용됩니다.
+    `fullName`과 `firstName`, `lastName`을 모두 입력하면 `fullName`을 사용합니다.
 
+    KG이니시스, 웰컴페이먼츠에서는 `fullName` 또는 `firstName`과 `lastName`이 필수입니다. 최대 30바이트입니다.
   - firstName?: string
 
-    **구매자 이름**
+    **구매자 성이 아닌 이름**
 
-    - KG이니시스의 경우 fullName 혹은 (firstName + lastName)을 필수로 입력해야 합니다.
+    `fullName` 없이 `firstName`을 입력하는 경우 `lastName`도 함께 입력해야 합니다.
 
+    `fullName`을 입력하지 않는 경우 `firstName`과 `lastName`이 필수입니다.
   - lastName?: string
 
     **구매자 성**
 
-    - KG이니시스의 경우 fullName 혹은 (firstName + lastName)을 필수로 입력해야 합니다.
+    `fullName` 없이 `lastName`을 입력하는 경우 `firstName`도 함께 입력해야 합니다.
 
+    `fullName`을 입력하지 않는 경우 `firstName`과 `lastName`이 필수입니다.
   - phoneNumber?: string
 
-    **구매자 연락처**
+    **구매자 휴대전화 번호**
 
-    - KG이니시스의 PC 결제의 경우 필수로 입력해야 합니다. (모바일인 경우에는 optional)
-
+    KG이니시스, 웰컴페이먼츠에서는 PC 결제, PC 빌링키 발급, 빌링키 발급 및 결제에서 필수입니다. 모바일 결제와 모바일 빌링키 발급에서는 선택입니다.
   - email?: string
 
-    **구매자 이메일**
+    **구매자 이메일 주소**
 
-    - KG이니시스의 PC 결제의 경우 필수로 입력해야 합니다. (모바일인 경우에는 optional)
+    올바른 형식의 이메일 주소여야 합니다.
+
+    KG이니시스, 웰컴페이먼츠에서는 PC 결제, PC 빌링키 발급, 빌링키 발급 및 결제에서 필수입니다. 모바일 결제와 모바일 빌링키 발급에서는 선택입니다.
+
+    KG이니시스에서는 특수문자 `@`, `.`만 사용할 수 있습니다.
+
+- card?: object
+
+  **카드 결제 설정**
+
+  - useCardPointOnly?: boolean
+
+    **카드 포인트 전용 결제창 호출 여부**
+
+    `true`로 설정하면 KG이니시스의 카드통합포인트 결제창을 바로 호출합니다. 자세한 내용은 아래 유의사항을 참고해주세요.
 
 - bypass?: oneof object
 
-  **PG사 결제창 호출 시 PG사로 그대로 bypass할 파라미터들의 모음**
+  **PG사 결제창 호출 시 PG사로 그대로 bypass할 값들의 모음**
 
   - inicis_v2?: InicisV2BypassOnPc & InicisV2BypassOnMobile
 
-    **이니시스 bypass 파라미터**
+    **KG이니시스 bypass 파라미터**
 
     KG이니시스는 PC 결제 모듈과 모바일 결제 모듈이 분리되어 있기 때문에 bypass 파라미터 또한 PC용과 모바일용이 분리되어 있습니다.
 
-    - **bypass 예시 코드**
+    예시:
 
-      ```json
-      {
-        "bypass": {
-          "inicis_v2": {
-            "logo_url": "https://portone.io/assets/portone.87061e94.avif",
-            "logo_2nd": "https://admin.portone.io/assets/img/auth/lock.png",
-            "parentemail": "parentemail",
-            "Ini_SSGPAY_MDN": "01012341234",
-            "acceptmethod": ["SKIN(#C1272C)", "below1000", "ocb"],
-            "P_CARD_OPTION": "selcode=14",
-            "P_MNAME": "포트원",
-            "P_RESERVED": ["below1000=Y", "noeasypay=Y"]
-          }
+    ```json
+    {
+      "bypass": {
+        "inicis_v2": {
+          "logo_url": "https://portone.io/assets/portone.87061e94.avif",
+          "logo_2nd": "https://admin.portone.io/assets/img/auth/lock.png",
+          "parentemail": "parentemail",
+          "Ini_SSGPAY_MDN": "01012341234",
+          "acceptmethod": [
+            "SKIN(#C1272C)",
+            "below1000",
+            "ocb"
+          ],
+          "P_CARD_OPTION": "selcode=14",
+          "P_MNAME": "포트원",
+          "P_RESERVED": [
+            "below1000=Y",
+            "noeasypay=Y"
+          ]
         }
       }
-      ```
+    }
+    ```
 
     - InicisV2BypassOnPc
 
@@ -435,6 +481,30 @@ KG이니시스의 경우 **포트원에서 관리하는 카드사 중 토스뱅�
 
 <details>
 
+<summary>카드통합포인트 결제창을 바로 호출할 수 있습니다.</summary>
+
+KG이니시스의 카드통합포인트는 구매자가 여러 카드사의 포인트로 결제하는 서비스입니다. 카드 결제창에서 구매자가 직접 선택할 수 있으며,
+`card.useCardPointOnly` 파라미터를 `true`로 설정하면 카드통합포인트 결제창을 바로 호출할 수 있습니다.
+
+```javascript
+PortOne.requestPayment({
+  // ... 생략
+  payMethod: "CARD",
+  card: {
+    useCardPointOnly: true,
+  },
+});
+```
+
+- `payMethod`가 `CARD`인 경우에만 적용됩니다.
+- 카드 결제 중에 포인트를 함께 사용하도록 하는 `card.useCardPoint`와는 다른 파라미터입니다.
+- 카드통합포인트로 결제한 건은 카드 결제로 처리되며, 결제 조회 시 카드번호, 카드사, 할부 개월 수, 승인번호 등 카드 상세 정보가 포함되지 않습니다.
+- KG이니시스의 카드통합포인트 서비스를 이용할 수 있는 상점에서만 사용할 수 있습니다.
+
+</details>
+
+<details>
+
 <summary>이니시스에서 지원하지 않는 카드 관련 파라미터</summary>
 
 KG이니시스의 경우 아래 파라미터들을 지원하지 않으며, 해당 파라미터들을 설정하더라도 결제 동작에 아무런 영향을 주지 않습니다.
@@ -592,85 +662,130 @@ function requestIssueBillingKey() {
 
   **상점 아이디**
 
-  포트원 계정에 생성된 상점을 식별하는 고유한 값으로 관리자 콘솔에서 확인할 수 있습니다.
+  포트원 계정에 생성된 상점을 식별하는 고유한 값으로 [관리자 콘솔 > 연동 정보](https://admin.portone.io/integration-v2/manage/channel) 우측 상단에서 확인할 수 있습니다.
 
 - channelKey: string
 
   **채널 키**
 
-  포트원 콘솔 내 \[결제연동] > \[채널관리] 화면에서 채널 추가 시 생성되는 값입니다. 결제 호출 시 채널을 지정할 때 사용됩니다.
+  포트원에 등록된 결제 채널 중 하나를 지정합니다.
+
+  [관리자 콘솔 > 연동 정보](https://admin.portone.io/integration-v2/manage/channel)에서 채널 연동 후 채널 키를 확인할 수 있습니다.
+
+  채널 키와 채널 그룹 ID 중 하나를 지정해야 합니다.
 
 - billingKeyMethod: string
 
-  **빌링키 발급수단**
+  **빌링키 발급 수단**
 
-  카드 빌링키 발급 시에는 `CARD`로 설정해야 합니다.
+  KG이니시스 카드 빌링키 발급은 `CARD`, 카카오페이 빌링키 발급은 `EASY_PAY`로 설정합니다.
 
 - issueId: string
 
   **빌링키 발급 건 고유 ID**
 
-  - 고객사에서 채번하여 사용해야 합니다.
-  - KG이니시스의 경우 필수 입력해야 합니다.
+  고객사에서 채번하는 고유 번호입니다.
+
+  KG이니시스, 웰컴페이먼츠, 페이레터에서는 필수입니다.
 
 - issueName: string
 
   **빌링키 발급 시 결제창에 표시되는 제목**
 
-  - KG이니시스의 경우 필수 입력해야 합니다.
+  갤럭시아머니트리, KG이니시스, 나이스페이먼츠, 웰컴페이먼츠에서는 필수입니다.
 
 - displayAmount?: number
 
-  **빌링키 발급 시 결제창에 표시되는 금액**
+  **결제창에 표시할 금액**
 
-  - 화면 표시용 금액이며, 빌링키 발급 시 실제 결제는 일어나지 않습니다.
-  - PC에서 공동인증서를 이용하지 않는 신규 결제창을 사용하려면 `currency`와 함께 입력해야 합니다.
+  빌링키 발급 창에 표시하는 금액입니다. 빌링키 발급 시 실제 결제는 일어나지 않습니다.
+
+  KG이니시스 PC에서 공동인증서를 이용하지 않는 신규 결제창을 사용하려면 `currency`와 함께 입력해야 합니다.
 
 - currency?: string
 
-  **displayAmount의 통화**
+  **`displayAmount`의 통화**
 
-  - PC에서 공동인증서를 이용하지 않는 신규 결제창을 사용하려면 `displayAmount`와 함께 입력해야 합니다.
+  KG이니시스 PC에서 공동인증서를 이용하지 않는 신규 결제창을 사용하려면 `displayAmount`와 함께 입력해야 합니다. `KRW`만 지원합니다.
 
 - customer?: object
 
-  **고객 정보**
+  **구매자 정보**
 
   - fullName?: string
 
     **구매자 전체 이름**
 
-    - KG이니시스의 경우 fullName 혹은 (firstName + lastName)을 필수로 입력해야 합니다.
+    `fullName`이 사용되는 PG에서 `fullName`이 없고 `firstName`과 `lastName`이 있는 경우 `{firstName} {lastName}`이 대신 사용됩니다.
+    `fullName`과 `firstName`, `lastName`을 모두 입력하면 `fullName`을 사용합니다.
 
+    KG이니시스, 웰컴페이먼츠에서는 `fullName` 또는 `firstName`과 `lastName`이 필수입니다. 최대 30바이트입니다.
   - firstName?: string
 
-    **구매자 이름**
+    **구매자 성이 아닌 이름**
 
-    - KG이니시스의 경우 fullName 혹은 (firstName + lastName)을 필수로 입력해야 합니다.
+    `fullName` 없이 `firstName`을 입력하는 경우 `lastName`도 함께 입력해야 합니다.
 
+    `fullName`을 입력하지 않는 경우 `firstName`과 `lastName`이 필수입니다.
   - lastName?: string
 
     **구매자 성**
 
-    - KG이니시스의 경우 fullName 혹은 (firstName + lastName)을 필수로 입력해야 합니다.
+    `fullName` 없이 `lastName`을 입력하는 경우 `firstName`도 함께 입력해야 합니다.
 
+    `fullName`을 입력하지 않는 경우 `firstName`과 `lastName`이 필수입니다.
   - phoneNumber?: string
 
-    **구매자 연락처**
+    **구매자 휴대전화 번호**
 
-    - KG이니시스의 PC 빌링키 발급의 경우 필수로 입력해야 합니다. (모바일인 경우에는 optional)
-
+    KG이니시스, 웰컴페이먼츠에서는 PC 결제, PC 빌링키 발급, 빌링키 발급 및 결제에서 필수입니다. 모바일 결제와 모바일 빌링키 발급에서는 선택입니다.
   - email?: string
 
-    **구매자 이메일**
+    **구매자 이메일 주소**
 
-    - KG이니시스의 PC 빌링키 발급의 경우 필수로 입력해야 합니다. (모바일인 경우에는 optional)
+    올바른 형식의 이메일 주소여야 합니다.
+
+    KG이니시스, 웰컴페이먼츠에서는 PC 결제, PC 빌링키 발급, 빌링키 발급 및 결제에서 필수입니다. 모바일 결제와 모바일 빌링키 발급에서는 선택입니다.
+
+    KG이니시스에서는 특수문자 `@`, `.`만 사용할 수 있습니다.
 
 - offerPeriod?: object
 
-  **제공 기간**
+  **서비스 제공 기간**
 
-  - KG이니시스 모바일 빌링키 발급의 경우 필수로 입력해야 합니다. (PC인 경우에는 optional)
+  range와 interval 중 하나를 입력해주세요.
+  - range: 제공 기간 범위
+  - interval: 제공 기간 주기
+
+  예1) 2023년 1월 1일 00시 00분 00초(KST) \~
+  ```js
+  range: {
+   from: '2023-01-01T00:00:00+09:00'
+  }
+  ```
+  예2) \~ 2023년 1월 1일 00시 00분 00초(KST)
+  ```js
+  range: {
+   to: '2023-01-01T00:00:00+09:00'
+  }
+  ```
+  예3) 2023년 1월 1일 00시 00분 00초(KST) \~ 2023년 12월 31일 23시 59분 59초(KST)
+  ```js
+  range: {
+   from: '2023-01-01T00:00:00+09:00',
+   to: '2023-12-31T23:59:59+09:00'
+  }
+  ```
+  예4) 30일 주기
+  `interval: '30d'`
+
+  예5) 6개월 주기
+  `interval: '6m'`
+
+  예6) 1년 주기
+  `interval: '1y'`
+
+  KG이니시스, 웰컴페이먼츠의 모바일 빌링키 발급, 모바일 빌링키 발급 및 결제에서는 필수입니다. PC에서는 선택입니다.
 
 - bypass?: oneof object
 
@@ -678,7 +793,7 @@ function requestIssueBillingKey() {
 
   - inicis_v2?: object
 
-    **이니시스에서 제공하는 파라미터 모음**
+    **KG이니시스 bypass 파라미터**
 
     - carduse?: 'percard' | 'cocard'
 
@@ -807,79 +922,106 @@ function requestIssueBillingKey() {
 
   **상점 아이디**
 
-  포트원 계정에 생성된 상점을 식별하는 고유한 값으로 관리자 콘솔에서 확인할 수 있습니다.
+  포트원 계정에 생성된 상점을 식별하는 고유한 값으로 [관리자 콘솔 > 연동 정보](https://admin.portone.io/integration-v2/manage/channel) 우측 상단에서 확인할 수 있습니다.
 
 - channelKey: string
 
   **채널 키**
 
-  포트원 콘솔 내 \[결제연동] > \[채널관리] 화면에서 채널 추가 시 생성되는 값입니다. 결제 호출 시 채널을 지정할 때 사용됩니다.
+  포트원에 등록된 결제 채널 중 하나를 지정합니다.
+
+  [관리자 콘솔 > 연동 정보](https://admin.portone.io/integration-v2/manage/channel)에서 채널 연동 후 채널 키를 확인할 수 있습니다.
+
+  채널 키와 채널 그룹 ID 중 하나를 지정해야 합니다.
 
 - billingKeyMethod: string
 
-  **빌링키 발급수단**
+  **빌링키 발급 수단**
 
-  카카오페이 빌링키 발급 시에는 `EASY_PAY`로 설정해야 합니다.
+  KG이니시스 카드 빌링키 발급은 `CARD`, 카카오페이 빌링키 발급은 `EASY_PAY`로 설정합니다.
 
 - issueId: string
 
   **빌링키 발급 건 고유 ID**
 
-  - 고객사에서 채번하여 사용해야 합니다.
+  고객사에서 채번하는 고유 번호입니다.
+
+  KG이니시스, 웰컴페이먼츠, 페이레터에서는 필수입니다.
 
 - issueName: string
 
   **빌링키 발급 시 결제창에 표시되는 제목**
 
+  갤럭시아머니트리, KG이니시스, 나이스페이먼츠, 웰컴페이먼츠에서는 필수입니다.
+
 - displayAmount: number
 
-  **빌링키 발급 시 결제창에 표시되는 금액**
+  **결제창에 표시할 금액**
 
-  - 화면 표시용 금액이며, 빌링키 발급 시 실제 결제는 일어나지 않습니다.
+  빌링키 발급 창에 표시하는 금액입니다. 빌링키 발급 시 실제 결제는 일어나지 않습니다.
+
+  KG이니시스 PC에서 공동인증서를 이용하지 않는 신규 결제창을 사용하려면 `currency`와 함께 입력해야 합니다.
 
 - currency: string
 
-  **displayAmount의 통화**
+  **`displayAmount`의 통화**
 
-  - `KRW`로 입력해야 합니다.
+  KG이니시스 PC에서 공동인증서를 이용하지 않는 신규 결제창을 사용하려면 `displayAmount`와 함께 입력해야 합니다. `KRW`만 지원합니다.
 
 - customer: object
 
-  **고객 정보**
+  **구매자 정보**
 
   - fullName?: string
 
     **구매자 전체 이름**
 
-    - fullName 혹은 (firstName + lastName)을 필수로 입력해야 합니다.
+    `fullName`이 사용되는 PG에서 `fullName`이 없고 `firstName`과 `lastName`이 있는 경우 `{firstName} {lastName}`이 대신 사용됩니다.
+    `fullName`과 `firstName`, `lastName`을 모두 입력하면 `fullName`을 사용합니다.
 
+    KG이니시스, 웰컴페이먼츠에서는 `fullName` 또는 `firstName`과 `lastName`이 필수입니다. 최대 30바이트입니다.
   - firstName?: string
 
-    **구매자 이름**
+    **구매자 성이 아닌 이름**
 
-    - fullName 혹은 (firstName + lastName)을 필수로 입력해야 합니다.
+    `fullName` 없이 `firstName`을 입력하는 경우 `lastName`도 함께 입력해야 합니다.
 
+    `fullName`을 입력하지 않는 경우 `firstName`과 `lastName`이 필수입니다.
   - lastName?: string
 
     **구매자 성**
 
-    - fullName 혹은 (firstName + lastName)을 필수로 입력해야 합니다.
+    `fullName` 없이 `lastName`을 입력하는 경우 `firstName`도 함께 입력해야 합니다.
 
+    `fullName`을 입력하지 않는 경우 `firstName`과 `lastName`이 필수입니다.
   - phoneNumber: string
 
-    **구매자 연락처**
+    **구매자 휴대전화 번호**
 
+    KG이니시스, 웰컴페이먼츠에서는 PC 결제, PC 빌링키 발급, 빌링키 발급 및 결제에서 필수입니다. 모바일 결제와 모바일 빌링키 발급에서는 선택입니다.
   - email: string
 
-    **구매자 이메일**
+    **구매자 이메일 주소**
+
+    올바른 형식의 이메일 주소여야 합니다.
+
+    KG이니시스, 웰컴페이먼츠에서는 PC 결제, PC 빌링키 발급, 빌링키 발급 및 결제에서 필수입니다. 모바일 결제와 모바일 빌링키 발급에서는 선택입니다.
+
+    KG이니시스에서는 특수문자 `@`, `.`만 사용할 수 있습니다.
 
 - easyPay: object
 
+  **간편결제 설정**
+
+  `billingKeyMethod`가 `EASY_PAY`일 때 사용합니다.
+
   - easyPayProvider: string
 
-    **간편 결제 수단**
+    **간편결제 수단**
 
-    - 카카오페이: `KAKAOPAY`
+    PG 제휴 간편결제로 빌링키를 발급할 간편결제 서비스를 지정합니다.
+
+    KG이니시스에서는 카카오페이(`KAKAOPAY`)만 지원합니다.
 
 ## SDK 구독 등록 요청하기
 
@@ -953,72 +1095,118 @@ function requestIssueBillingKeyAndPay() {
 
   **상점 아이디**
 
-  포트원 계정에 생성된 상점을 식별하는 고유한 값으로 관리자 콘솔에서 확인할 수 있습니다.
+  포트원 계정에 생성된 상점을 식별하는 고유한 값으로 [관리자 콘솔 > 연동 정보](https://admin.portone.io/integration-v2/manage/channel) 우측 상단에서 확인할 수 있습니다.
 
 - channelKey: string
 
   **채널 키**
 
-  포트원 콘솔 내 \[결제연동] > \[채널관리] 화면에서 채널 추가 시 생성되는 값입니다. 결제 호출 시 채널을 지정할 때 사용됩니다.
+  포트원에 등록된 결제 채널 중 하나를 지정합니다.
+
+  [관리자 콘솔 > 연동 정보](https://admin.portone.io/integration-v2/manage/channel)에서 채널 연동 후 채널 키를 확인할 수 있습니다.
+
+  채널 키와 채널 그룹 ID 중 하나를 지정해야 합니다.
 
 - billingKeyAndPayMethod: string
 
-  **빌링키 발급 및 결제수단**
+  **빌링키 발급 및 결제 수단**
 
-  KG이니시스는 빌링키 발급 및 결제 수단으로 휴대폰 소액 결제만을 지원하므로 해당 파라미터는 `PHONE`로 고정해야 합니다.
+  휴대폰 소액결제(`MOBILE`)만 지원합니다.
 
 - paymentId: string
 
-  **빌링키 발급 및 결제 건 고유 ID**
+  **결제 ID**
 
-  - 고객사에서 채번하여 사용해야 합니다.
-  - KG이니시스의 경우 필수 입력해야 합니다.
+  고객사에서 결제마다 고유한 ID를 정합니다.
+
+  이미 결제 완료된 `paymentId`로 결제를 요청하는 경우 실패합니다.
+
+  KG이니시스에서는 40자 이하의 ASCII 문자를 사용할 수 있습니다.
 
 - orderName: string
 
-  **빌링키 발급 및 결제 시 결제창에 표시되는 제목**
+  **주문명**
 
-  - KG이니시스의 경우 필수 입력해야 합니다.
+  KG이니시스에서는 최대 40바이트까지 입력할 수 있으며, 40바이트 초과시 37바이트에서 잘리고 "..."가 추가됩니다.
 
 - customer?: object
 
-  **고객 정보**
+  **구매자 정보**
 
   - fullName?: string
 
     **구매자 전체 이름**
 
-    - KG이니시스의 경우 fullName 혹은 (firstName + lastName)을 필수로 입력해야 합니다.
+    `fullName`이 사용되는 PG에서 `fullName`이 없고 `firstName`과 `lastName`이 있는 경우 `{firstName} {lastName}`이 대신 사용됩니다.
+    `fullName`과 `firstName`, `lastName`을 모두 입력하면 `fullName`을 사용합니다.
 
+    KG이니시스, 웰컴페이먼츠에서는 `fullName` 또는 `firstName`과 `lastName`이 필수입니다. 최대 30바이트입니다.
   - firstName?: string
 
-    **구매자 이름**
+    **구매자 성이 아닌 이름**
 
-    - KG이니시스의 경우 fullName 혹은 (firstName + lastName)을 필수로 입력해야 합니다.
+    `fullName` 없이 `firstName`을 입력하는 경우 `lastName`도 함께 입력해야 합니다.
 
+    `fullName`을 입력하지 않는 경우 `firstName`과 `lastName`이 필수입니다.
   - lastName?: string
 
     **구매자 성**
 
-    - KG이니시스의 경우 fullName 혹은 (firstName + lastName)을 필수로 입력해야 합니다.
+    `fullName` 없이 `lastName`을 입력하는 경우 `firstName`도 함께 입력해야 합니다.
 
+    `fullName`을 입력하지 않는 경우 `firstName`과 `lastName`이 필수입니다.
   - phoneNumber?: string
 
-    **구매자 연락처**
+    **구매자 휴대전화 번호**
 
-    - KG이니시스의 경우 필수 입력해야 합니다.
-
+    KG이니시스, 웰컴페이먼츠에서는 PC 결제, PC 빌링키 발급, 빌링키 발급 및 결제에서 필수입니다. 모바일 결제와 모바일 빌링키 발급에서는 선택입니다.
   - email?: string
 
-    **구매자 이메일**
+    **구매자 이메일 주소**
 
-    - KG이니시스의 경우 필수 입력해야 합니다.
+    올바른 형식의 이메일 주소여야 합니다.
+
+    KG이니시스, 웰컴페이먼츠에서는 PC 결제, PC 빌링키 발급, 빌링키 발급 및 결제에서 필수입니다. 모바일 결제와 모바일 빌링키 발급에서는 선택입니다.
+
+    KG이니시스에서는 특수문자 `@`, `.`만 사용할 수 있습니다.
 
 - offerPeriod?: object
 
-  **제공 기간**
+  **서비스 제공 기간**
 
-  - KG이니시스 모바일 빌링키 발급 및 결제의 경우 필수로 입력해야 합니다. (PC인 경우에는 optional)
+  range와 interval 중 하나를 입력해주세요.
+  - range: 제공 기간 범위
+  - interval: 제공 기간 주기
+
+  예1) 2023년 1월 1일 00시 00분 00초(KST) \~
+  ```js
+  range: {
+   from: '2023-01-01T00:00:00+09:00'
+  }
+  ```
+  예2) \~ 2023년 1월 1일 00시 00분 00초(KST)
+  ```js
+  range: {
+   to: '2023-01-01T00:00:00+09:00'
+  }
+  ```
+  예3) 2023년 1월 1일 00시 00분 00초(KST) \~ 2023년 12월 31일 23시 59분 59초(KST)
+  ```js
+  range: {
+   from: '2023-01-01T00:00:00+09:00',
+   to: '2023-12-31T23:59:59+09:00'
+  }
+  ```
+  예4) 30일 주기
+  `interval: '30d'`
+
+  예5) 6개월 주기
+  `interval: '6m'`
+
+  예6) 1년 주기
+  `interval: '1y'`
+
+  KG이니시스, 웰컴페이먼츠의 모바일 빌링키 발급, 모바일 빌링키 발급 및 결제에서는 필수입니다. PC에서는 선택입니다.
 
 ### 유의사항
 
@@ -1090,7 +1278,7 @@ SDK를 통한 빌링키 발급 및 결제 요청 파라미터에는 totalAmount�
 
 ## API 수기(키인)결제 요청하기
 
-수기(키인)로 결제하기 위해서는 `POST /payments/${PAYMENT_ID_HERE}/instant`를 이용하여 결제 요청을 해야합니다.
+수기(키인)로 결제하기 위해서는 `POST /payments/{paymentId}/instant`를 이용하여 결제 요청을 해야합니다.
 
 <div class="tabs-container">
 
@@ -1099,7 +1287,7 @@ SDK를 통한 빌링키 발급 및 결제 요청 파라미터에는 totalAmount�
 ```javascript
 // ... 수기(키인) 결제
 const issueResponse = await axios({
-  url: `https://api.portone.io/payments/${PAYMENT_ID_HERE}/instant`,
+  url: `https://api.portone.io/payments/${encodeURIComponent(PAYMENT_ID_HERE)}/instant`,
   method: "post",
   headers: { Authorization: `PortOne ${PORTONE_API_SECRET}` },
   data: {
@@ -1444,7 +1632,7 @@ const issueResponse = await axios({
 
 ## API 빌링키 단건 결제 요청하기
 
-발급된 빌링키로 단건 결제를 하기 위해 `POST /payments/${PAYMENT_ID_HERE}/billing-key`를 이용하여 결제를 요청합니다.
+발급된 빌링키로 단건 결제를 하기 위해 `POST /payments/{paymentId}/billing-key`를 이용하여 결제를 요청합니다.
 
 KG이니시스 기준으로 작성한 예시 코드는 아래와 같습니다.
 
@@ -1454,7 +1642,7 @@ KG이니시스 기준으로 작성한 예시 코드는 아래와 같습니다.
 
 ```ts
 const response = await axios({
-  url: `https://api.portone.io/payments/${PAYMENT_ID_HERE}/billing-key`,
+  url: `https://api.portone.io/payments/${encodeURIComponent(PAYMENT_ID_HERE)}/billing-key`,
   method: "post",
   headers: { Authorization: `PortOne ${PORTONE_API_SECRET}` },
   data: {
@@ -1561,7 +1749,7 @@ const response = await axios({
 
 ## API 빌링키 예약/반복 결제 요청하기
 
-예약 결제를 하기 위해서는 `POST /payments/${PAYMENT_ID_HERE}/schedule` 를 이용하여 결제를 예약합니다.
+예약 결제를 하기 위해서는 `POST /payments/{paymentId}/schedule` 를 이용하여 결제를 예약합니다.
 
 KG이니시스 기준으로 작성한 예시 코드는 아래와 같습니다.
 
@@ -1571,7 +1759,7 @@ KG이니시스 기준으로 작성한 예시 코드는 아래와 같습니다.
 
 ```ts
 const response = await axios({
-  url: `https://api.portone.io/payments/${PAYMENT_ID_HERE}/schedule`,
+  url: `https://api.portone.io/payments/${encodeURIComponent(PAYMENT_ID_HERE)}/schedule`,
   method: "post",
   headers: { Authorization: `PortOne ${PORTONE_API_SECRET}` },
   data: {

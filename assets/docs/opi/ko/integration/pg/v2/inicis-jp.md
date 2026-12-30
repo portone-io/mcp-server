@@ -3,6 +3,7 @@ title: KG이니시스 일본결제
 description: KG이니시스 일본결제 연동 방법을 안내합니다.
 targetVersions:
   - v2
+targetPg: inicis_jp
 ---
 
 ## 가능한 결제 수단
@@ -71,218 +72,253 @@ function requestPayment() {
 
   **상점 아이디**
 
-  포트원 계정에 생성된 상점을 식별하는 고유한 값으로 관리자 콘솔에서 확인할 수 있습니다.
+  포트원 계정에 생성된 상점을 식별하는 고유한 값으로 [관리자 콘솔 > 연동 정보](https://admin.portone.io/integration-v2/manage/channel) 우측 상단에서 확인할 수 있습니다.
 
 - paymentId: string
 
-  **고객사 주문 고유 번호**
+  **결제 ID**
 
-  고객사에서 채번하는 주문 고유 번호로 매번 고유하게 채번되어야 합니다. 이미 승인 완료된 `paymentId`로 결제를 시도하는 경우 에러가 발생합니다.
+  고객사에서 결제마다 고유한 ID를 정합니다.
+
+  이미 결제 완료된 `paymentId`로 결제를 요청하는 경우 실패합니다.
 
 - orderName: string
 
   **주문명**
 
-  주문명으로 고객사에서 자유롭게 입력합니다.
-
 - channelKey: string
 
   **채널 키**
 
-  포트원 콘솔 내 \[결제연동] > \[채널관리] 화면에서 채널 추가 시 생성되는 값입니다. 결제 호출 시 채널을 지정할 때 사용됩니다.
+  포트원에 등록된 결제 채널 중 하나를 지정합니다.
+
+  [관리자 콘솔 > 연동 정보](https://admin.portone.io/integration-v2/manage/channel)에서 채널 연동 후 채널 키를 확인할 수 있습니다.
+
+  채널 키와 채널 그룹 ID 중 하나를 지정해야 합니다.
 
 - totalAmount: number
 
   **결제 금액**
 
-  결제 금액으로 결제를 원하는 통화(currency)별 scale factor(소수점 몇번째 자리까지 유효한지)를 고려한 number 형식만 허용됩니다.
+  결제 금액을 정수로 나타냅니다.
+
+  해외 통화의 경우 통화의 최소 단위(minor unit)를 기준으로 합니다. 예를 들어, USD의 최소 단위는 센트(0.01 USD)이므로, 6 USD의 경우 100배하여 600으로 입력합니다.
+
+  최소 단위는 [ISO 4217](https://www.iso.org/iso-4217-currency-codes.html)에 표준화된 것을 기준으로 합니다.
+  - KRW: 1배
+  - USD: 100배
+  - JPY: 1배
 
 - currency: string
 
   **결제 통화**
 
-  결제통화로 엔화 결제만 허용하며 `CURRENCY_JPY`로 입력해야 합니다.
+  원화 결제 시 `KRW`입니다.
+
+  KG이니시스 일본결제는 `JPY`만 지원합니다.
 
 - payMethod: string
 
   **결제수단 구분코드**
 
-  결제 호출 시 결제수단을 지정할 때 사용됩니다.
+  PG사별 지원되는 결제수단이 모두 상이합니다.
 
-  - 신용카드 : `CARD`
-  - 편의점 결제 : `CONVENIENCE_STORE`
-  - 간편 결제 : `EASY_PAY`
+  [각 PG사별 결제 연동 가이드](https://developers.portone.io/opi/ko/integration/pg/v2/readme?v=v2)를 참고하세요
+
+  KG이니시스 일본결제에서 지원하는 결제수단은 아래와 같습니다.
+  - 카드: `CARD`
+  - 편의점 결제: `CONVENIENCE_STORE`
+  - 간편결제: `EASY_PAY`
 
 - card?: object
 
-  **카드 결제 시 파라미터**
+  **카드 결제 설정**
 
   - installment?: object
 
-    **할부 개월 수 설정**
+    **할부 설정**
+
+    KG이니시스 일본결제는 3, 5, 6, 10, 12개월 할부만 지원합니다.
+    예를 들어 구매자가 3개월과 6개월 중 선택하도록 하려면 `monthOption`에 `{ availableMonthList: [3, 6] }`을 지정합니다.
 
     - monthOption?: object
 
       **할부 개월 수 설정**
 
+      `fixedMonth`와 `availableMonthList` 중 하나만 입력합니다.
+
       - fixedMonth?: integer
 
-        **고정 할부 개월 수**
+        **구매자가 선택할 수 없도록 고정된 할부 개월수**
 
-        0을 입력한 경우 일시불만 표시됩니다.
+        구매자가 할부 개월 수를 선택할 수 있도록 하려면 `availableMonthList`를 사용해주세요.
 
+        일시불은 `0`으로 설정합니다.
       - availableMonthList?: integer\[]
 
-        **렌더링을 허용 할 할부 개월 수 리스트**
+        **구매자가 선택할 수 있는 할부 개월수 리스트**
 
-        목록에 0이 포함되어 있는 경우 일시불도 표시됩니다.
-        목록에 0만 있는 경우 일시불만 표시됩니다.
+        구매자가 할부 개월 수를 선택할 수 없도록 하려면 `fixedMonth`를 사용해주세요.
+
+        목록에 `0`을 포함하면 일시불도 선택할 수 있습니다. 예를 들어 `[0, 2, 3, 4, 5, 6]`이면 일시불과 2\~6개월 할부를 선택할 수 있습니다.
 
 - convenienceStore?: object
 
-  **편의점 결제 시 파라미터**
+  **편의점 결제 설정**
+
+  `payMethod`가 `CONVENIENCE_STORE`일 때 사용합니다.
 
   - paymentDeadline: object
 
-    **지불 기한**
+    **편의점결제 지불기한**
 
     - validHours?: integer
 
-      **유효 시간**
-
+      **유효 시간 (단위: 시간)**
     - dueDate?: string
 
-      **만료 시점**
+      **만료 시각**
 
-      시간은 ISO8601 형식으로 입력해야 합니다.
+      RFC 3339 date-time 형식(예: `2025-01-01T23:59:59+09:00`)으로 입력하며, 시간대를 반드시 포함해야 합니다. 미래 시각만 허용됩니다.
 
 - easyPay?: object
 
-  **간편 결제 시 파라미터**
+  **간편결제 설정**
+
+  `payMethod`가 `EASY_PAY`일 때 사용합니다.
 
   - easyPayProvider: string
 
-    **간편 결제 수단**
+    **간편결제 UI 직접 호출**
+
+    PG 제휴 간편결제의 UI를 직접 호출하기 위해, 간편결제 서비스를 지정합니다.
 
 - customer?: object
 
-  **고객 정보**
+  **구매자 정보**
 
   - customerId?: string
 
     **구매자 ID**
 
-    CBT 유형이 SBPS인 경우 필수 입력이며 최대 30자로 설정해야합니다.
+    고객사에서 구매자를 식별하기 위해 정한 고유한 ID입니다.
 
+    KG이니시스 SBPS 일본결제에서 필수입니다. 이 경우 30자 이내여야 합니다.
   - fullName?: string
 
     **구매자 전체 이름**
 
-    - 이니시스 일본결제의 경우 fullName 혹은 (firstName + lastName)을 필수로 입력해야 합니다.
+    `fullName`이 사용되는 PG에서 `fullName`이 없고 `firstName`과 `lastName`이 있는 경우 `{firstName} {lastName}`이 대신 사용됩니다.
+    `fullName`과 `firstName`, `lastName`을 모두 입력하면 `fullName`을 사용합니다.
 
+    KG이니시스 일본결제에서는 `fullName` 또는 `firstName`과 `lastName`이 필수입니다. `fullName`이 없으면 `{lastName}{firstName}`을 사용합니다.
   - firstName?: string
 
-    **구매자 이름**
+    **구매자 성이 아닌 이름**
 
-    - 이니시스 일본결제의 경우 fullName 혹은 (firstName + lastName)을 필수로 입력해야 합니다.
+    `fullName` 없이 `firstName`을 입력하는 경우 `lastName`도 함께 입력해야 합니다.
 
+    `fullName`을 입력하지 않는 경우 `firstName`과 `lastName`이 필수입니다.
   - lastName?: string
 
     **구매자 성**
 
-    - 이니시스 일본결제의 경우 fullName 혹은 (firstName + lastName)을 필수로 입력해야 합니다.
+    `fullName` 없이 `lastName`을 입력하는 경우 `firstName`도 함께 입력해야 합니다.
 
+    `fullName`을 입력하지 않는 경우 `firstName`과 `lastName`이 필수입니다.
   - firstNameKana?: string
 
-    **구매자 이름 (후리가나)**
+    **구매자 일본어 성이 아닌 이름 후리가나(읽는 법)**
 
-    - 편의점 결제의 경우 firstNameKana + lastNameKana를 필수로 입력해야 합니다.
-
+    KG이니시스 JPPG 일본 편의점 결제에서 필수입니다. 최대 20바이트입니다.
   - lastNameKana?: string
 
-    **구매자 성 (후리가나)**
+    **구매자 일본어 성 후리가나(읽는 법)**
 
-    - 편의점 결제의 경우 firstNameKana + lastNameKana를 필수로 입력해야 합니다.
-
+    KG이니시스 JPPG 일본 편의점 결제에서 필수입니다. 최대 20바이트입니다.
   - phoneNumber?: string
 
-    **구매자 연락처**
-
+    **구매자 휴대전화 번호**
   - email?: string
 
-    **구매자 이메일**
+    **구매자 이메일 주소**
+
+    올바른 형식의 이메일 주소여야 합니다.
 
 - storeDetails?: object
 
-  **상점 정보(가맹점 정보)**
+  **상점 정보**
+
+  KG이니시스 일본결제에서는 JPPG(gmoPayment) 결제의 상점 정보로 사용되거나, 편의점 결제 시 영수증 표시 정보로 사용됩니다.
 
   - storeName?: string
 
     **상점명**
 
-    CBT 유형이 JPPG인 경우 필수 입력입니다.
+    KG이니시스 일본결제에서 CBT 유형이 JPPG인 경우 필수입니다.
 
   - storeNameKana?: string
 
     **상점명 (후리가나)**
 
-    CBT 유형이 JPPG인 경우 필수 입력입니다.
-
     가타카나만 허용합니다.
+
+    KG이니시스 일본결제에서 CBT 유형이 JPPG인 경우 필수입니다.
 
   - storeNameEn?: string
 
     **상점명 (영문)**
 
-    CBT 유형이 JPPG인 경우 필수 입력입니다.
-
     알파벳만 허용합니다.
+
+    KG이니시스 일본결제에서 CBT 유형이 JPPG인 경우 필수입니다.
 
   - storeNameShort?: string
 
     **상점명 (약어)**
 
-    CBT 유형이 JPPG인 경우 필수 입력입니다.
+    KG이니시스 일본결제에서 CBT 유형이 JPPG인 경우 필수입니다.
 
   - contactName?: string
 
     **상점 연락처 정보 이름**
 
-    CBT 유형이 JPPG인 경우 필수 입력입니다.
+    ex: 문의창구, 연락처, 지원창구
+
+    KG이니시스 일본결제에서 CBT 유형이 JPPG인 경우 필수입니다.
 
   - email?: string
 
-    **상점 이메일**
+    **이메일**
 
-    CBT 유형이 JPPG인 경우 필수 입력입니다.
+    KG이니시스 일본결제에서 CBT 유형이 JPPG인 경우 필수입니다.
 
   - phoneNumber?: string
 
-    **상점 연락처**
+    **전화번호**
 
-    CBT 유형이 JPPG인 경우 필수 입력입니다.
+    KG이니시스 일본결제에서 CBT 유형이 JPPG인 경우 필수입니다.
 
   - openingHours?: object
 
     **상점 영업시간**
 
-    CBT 유형이 JPPG인 경우 필수 입력입니다.
+    KG이니시스 일본결제에서 CBT 유형이 JPPG인 경우 필수입니다.
 
     - open?: string
 
       **영업 시작 시간**
 
-      HH:mm 포맷으로 입력해야하며 00:00\~23:59 범위의 값만 허용합니다.
-
+      `HH:mm` 형식으로 `00:00`부터 `23:59`까지의 값만 허용합니다.
     - close?: string
 
       **영업 종료 시간**
 
-      HH:mm 포맷으로 입력해야하며 00:00\~23:59 범위의 값만 허용합니다.
+      `HH:mm` 형식으로 `00:00`부터 `23:59`까지의 값만 허용합니다.
 
 - bypass?: oneof object
 
-  **PG사 결제창 호출 시 PG사로 그대로 bypass할 파라미터들의 모음**
+  **PG사 결제창 호출 시 PG사로 그대로 bypass할 값들의 모음**
 
   - inicis_jp?: InicisJp
 

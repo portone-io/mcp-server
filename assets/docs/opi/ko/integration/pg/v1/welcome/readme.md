@@ -3,6 +3,7 @@ title: 웰컴페이먼츠
 description: 웰컴페이먼츠 연동 방법을 안내합니다.
 targetVersions:
   - v1
+targetPg: welcome
 ---
 
 ## 1. 웰컴페이먼츠 채널 설정하기
@@ -117,7 +118,7 @@ IMP.request_pay(
 
 - tax_free?: number
 
-  **면세 금액**
+  면세 금액
 
 - vat_amount?: number
 
@@ -141,15 +142,15 @@ IMP.request_pay(
 
 - buyer_email?: string
 
-  **구매자 이메일 주소**
+  구매자 이메일 주소
 
 - buyer_addr?: string
 
-  **구매자 주소**
+  구매자 주소
 
 - buyer_postcode?: string
 
-  **구매자 우편번호**
+  구매자 우편번호
 
 - m_redirect_url?: string
 
@@ -269,7 +270,37 @@ IMP.request_pay(
 
 - bypass?: object
 
+  결제창 호출시, PG사로 bypass 하는 값
+
   - welcome?: object
+
+    **웰컴페이먼츠 bypass 파라미터**
+
+    웰컴페이먼츠는 PC 결제 모듈과 모바일 결제 모듈이 분리되어 있기 때문에 bypass 파라미터 또한 PC용과 모바일용이 분리되어 있습니다.
+
+    예시:
+
+    ```json
+    {
+      "bypass": {
+        "welcome": {
+          "logo_url": "https://portone.io/assets/portone.87061e94.avif",
+          "logo_2nd": "https://admin.portone.io/assets/img/auth/lock.png",
+          "acceptmethod": [
+            "SKIN(#C1272C)",
+            "below1000",
+            "ocb"
+          ],
+          "P_CARD_OPTION": "selcode=14",
+          "P_MNAME": "포트원",
+          "P_RESERVED": [
+            "below1000=Y",
+            "noeasypay=Y"
+          ]
+        }
+      }
+    }
+    ```
 
     - logo_url?: string
 
@@ -279,7 +310,7 @@ IMP.request_pay(
 
       결제창에 노출 될 서브 로고 URL(크기: 64x13)로 **PC 전용** 파라미터입니다.
 
-    - P_CARD_OPTION?: object
+    - P_CARD_OPTION?: string
 
       **모바일 카드/간편결제 전용** 파라미터입니다.
 
@@ -296,9 +327,10 @@ IMP.request_pay(
          예2) selcode=14:onlycard=visa3d
 
          - 안심결제: visa3d
-         - ISP: isp
-         - 간편결제: easypay 중 선택 적 표시
-         - bypass.P_ONLY_EASYPAYCODE?: string
+         - ISP 결제: `isp`
+         - 간편결제: easypay
+
+    - P_ONLY_EASYPAYCODE?: string
 
       카드 결제창 내 렌더링 될 간편 결제 리스트를 의미하며 **모바일 전용** 파라미터입니다.
 
@@ -497,7 +529,7 @@ IMP.request_pay(
 
 - buyer_email?: string
 
-  **구매자 이메일 주소**
+  구매자 이메일 주소
 
 - m_redirect_url?: string
 
@@ -547,17 +579,19 @@ IMP.request_pay(
     - 1m: 매월 정기결제
     - 1y: 매년 정기결제
 
-  - bypass?: object
+- bypass?: object
 
-    - welcome?: object
+  - welcome?: object
 
-      - logo_url?: string
+    **웰컴페이먼츠 bypass 파라미터**
 
-        결제창에 노출 될 메인 로고 URL(크기: 89x19)로 **PC 전용** 파라미터입니다.
+    - logo_url?: string
 
-      - logo_2nd?: string
+      결제창에 노출 될 메인 로고 URL(크기: 89x19)로 **PC 전용** 파라미터입니다.
 
-        결제창에 노출 될 서브 로고 URL(크기: 64x13)로 **PC 전용** 파라미터입니다.
+    - logo_2nd?: string
+
+      결제창에 노출 될 서브 로고 URL(크기: 64x13)로 **PC 전용** 파라미터입니다.
 
 </details>
 
@@ -633,6 +667,8 @@ IMP.request_pay(
 
   웰컴페이먼츠의 경우, 빌링키 발급 동시에 결제 수단은 `phone`만 허용되며 **반드시 `phone`을 필수로 입력해주셔야** 합니다.
 
+- customer_uid: string
+
   **빌링키 발급 수단 고유 ID**
 
   고객사가 구매자의 빌링키 발급 수단을 특정하기 위해 채번한 고유 번호로 빌링키 발급시 필수 입력입니다.
@@ -657,7 +693,7 @@ IMP.request_pay(
 
 - buyer_email?: string
 
-  **구매자 이메일 주소**
+  구매자 이메일 주소
 
 - m_redirect_url?: string
 
@@ -665,7 +701,7 @@ IMP.request_pay(
 
   주의: 웰컴페이먼츠의 경우 **모바일 환경에서 필수 입력**입니다.
 
-- notice_url?: string 또는 **string\[]**
+- notice_url?: string | string\[]
 
   **트랜잭션 종료 후 웹훅이 발송 될 고객사 서버 URL**
 
@@ -725,7 +761,11 @@ IMP.request_pay(
 
 - bypass?: object
 
+  빌링키 발급 및 결제 창 호출시, PG사로 bypass 하는 값
+
   - welcome?: object
+
+    **웰컴페이먼츠 bypass 파라미터**
 
     - acceptmethod?: string\[]
 

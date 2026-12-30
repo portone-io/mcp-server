@@ -3,6 +3,7 @@ title: 스마트로(신모듈)
 description: 스마트로 연동 방법을 안내합니다.
 targetVersions:
   - v1
+targetPg: smartro
 versionVariants:
   v2: /opi/ko/integration/pg/v2/smartro-v2
 ---
@@ -129,11 +130,11 @@ IMP.request_pay(
 
 - buyer_name?: string
 
-  **구매자 이름**
+  구매자 이름
 
 - buyer_email?: string
 
-  **구매자 이메일**
+  구매자 이메일 주소
 
 - buyer_tel: string
 
@@ -143,15 +144,15 @@ IMP.request_pay(
 
 - buyer_addr?: string
 
-  **구매자 주소**
+  구매자 주소
 
 - buyer_postcode?: string
 
-  **구매자 우편번호**
+  구매자 우편번호
 
 - tax_free?: number
 
-  **면세금액**
+  면세 금액
 
 - vbank_due: string
 
@@ -193,17 +194,19 @@ IMP.request_pay(
 
 - notice_url?: string | string\[]
 
-  **웹훅 수신 URL**
+  웹훅 URL
 
 - confirm_url?: string
 
-  **Confirm process URL**
+  Confirm URL
 
 - custom_data?: object
 
   **가맹점 커스텀 데이터**
 
 - bypass?: object
+
+  결제창 호출시, PG사로 bypass 하는 값
 
   - cashReceiptType?: string
 
@@ -354,15 +357,15 @@ IMP.request_pay(
 
 - buyer_name?: string
 
-  **구매자 이름**
+  구매자 이름
 
 - buyer_email?: string
 
-  **구매자 이메일**
+  구매자 이메일 주소
 
 - buyer_tel?: string
 
-  **구매자 연락처**
+  구매자 연락처
 
 - m_redirect_url: string
 
@@ -374,7 +377,7 @@ IMP.request_pay(
 
 - notice_url?: string | string\[]
 
-  **웹훅 수신 URL**
+  웹훅 URL
 
 - custom_data?: object
 

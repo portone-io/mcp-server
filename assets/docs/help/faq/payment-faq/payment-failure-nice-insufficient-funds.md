@@ -20,7 +20,7 @@ datetime: 2025-09-08T03:16:52.465Z
 
 나이스정보통신 측으로 직접 취소 처리하신 이후 포트원 관리자 페이지 내 결제 상태(결제 완료->전액 취소/부분 취소) 변경을 원하시는 경우 해당 결제건의 정보를 [cs@portone.io↗](mailto:cs@portone.io) 으로 전달해 주시면 보정 처리 후 안내해 드리도록 하겠습니다.
 
-- imp\_uid or transaction\_id :
+- imp_uid or transaction_id :
 - 취소 일시 :
 - 취소 사유 :
 - 웹훅 발송 여부 (V2 모듈의 경우 별도 발송 X) :

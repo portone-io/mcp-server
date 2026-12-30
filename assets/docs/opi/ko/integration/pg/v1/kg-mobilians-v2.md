@@ -3,6 +3,7 @@ title: KG파이낸셜 (신모듈)
 description: KG파이낸셜 (신모듈) 결제 연동 방법을 안내합니다.
 targetVersions:
   - v1
+targetPg: mobilians
 ---
 
 ## 1. KG파이낸셜 채널 설정하기
@@ -122,7 +123,7 @@ IMP.request_pay(
 
 - tax_free?: number
 
-  **면세금액**
+  면세 금액
 
 - vat_amount?: number
 
@@ -514,7 +515,7 @@ IMP.request_pay(
 
 - name: string
 
-  **주문명**
+  주문명
 
 - amount: number
 
@@ -524,15 +525,15 @@ IMP.request_pay(
 
 - buyer_name?: string
 
-  **구매자 이름**
+  구매자 이름
 
 - buyer_tel?: string
 
-  **구매자 연락처**
+  구매자 연락처
 
 - buyer_email?: string
 
-  **구매자 이메일**
+  구매자 이메일 주소
 
 - phone?: object
 
@@ -719,15 +720,15 @@ IMP.request_pay(
 
 - buyer_name?: string
 
-  **구매자 이름**
+  구매자 이름
 
 - buyer_tel?: string
 
-  **구매자 연락처**
+  구매자 연락처
 
 - buyer_email?: string
 
-  **구매자 이메일**
+  구매자 이메일 주소
 
 - bypass?: object
 

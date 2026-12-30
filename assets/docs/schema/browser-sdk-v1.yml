@@ -1,0 +1,1656 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/portone-io/client-sdk-generator/refs/heads/main/schema.json
+
+sdkVersion: v1
+flags: {}
+resources:
+  entity:
+    Amount:
+      type: union
+      description: 결제 금액입니다. 소수점 허용 범위는 통화와 PG사에 따라 다릅니다.
+      types:
+        - type: string
+          alias: Text
+        - type: number
+          alias: Numeric
+    KiccProduct:
+      type: object
+      properties:
+        orderNumber:
+          type: string
+        name:
+          type: string
+        amount:
+          type: integer
+        quantity:
+          type: integer
+    KcpProduct:
+      type: resourceRef
+      $ref: '#/resources/entity/KiccProduct'
+    NaverProduct:
+      type: object
+      properties:
+        categoryType:
+          type: string
+        categoryId:
+          type: string
+        uid:
+          type: string
+        name:
+          type: string
+        payReferrer:
+          type: string
+          optional: true
+        sellerId:
+          type: string
+          optional: true
+        count:
+          type: integer
+    AlipayPlus:
+      type: object
+      properties:
+        wallet:
+          type: string
+          optional: true
+    ConvenienceStore:
+      type: object
+      properties:
+        payment_deadline:
+          type: resourceRef
+          $ref: '#/resources/entity/PaymentDeadline'
+          description: 지불 기한
+    PaymentDeadline:
+      type: object
+      properties:
+        valid_hours:
+          type: integer
+          optional: true
+          description: 유효 시간 (이니시스 일본결제)
+        due_date:
+          type: string
+          optional: true
+          description: 만료 시점. ISO8601 형식으로 입력 (이니시스 일본결제)
+    Bypass:
+      description: 결제창 호출시, PG사로 bypass 하는 값
+      type: object
+      properties:
+        isCulturalExpense:
+          type: boolean
+          optional: true
+          description: 문화비 지출 여부
+        cashReceiptType:
+          type: resourceRef
+          $ref: '#/resources/entity/CashReceiptType'
+          optional: true
+          description: 현금영수증 발급 유형
+        customerIdentifier:
+          type: string
+          optional: true
+          description: 현금영수증 발행 대상 식별 정보
+        chai:
+          type: resourceRef
+          $ref: '#/resources/entity/BypassChai'
+          optional: true
+        danal:
+          type: resourceRef
+          $ref: '#/resources/entity/BypassDanal'
+          optional: true
+          description: 사실 다날 - 휴대폰 소액결제용이 아니고, 다날 - 일반결제 용이다
+        daou:
+          type: resourceRef
+          $ref: '#/resources/entity/BypassDaou'
+          optional: true
+        eximbay:
+          type: resourceRef
+          $ref: '#/resources/entity/BypassEximbay'
+          optional: true
+        inicis:
+          type: resourceRef
+          $ref: '#/resources/entity/BypassInicis'
+          optional: true
+        kakaopay:
+          type: resourceRef
+          $ref: '#/resources/entity/BypassKakaopay'
+          optional: true
+        kcp:
+          type: resourceRef
+          $ref: '#/resources/entity/BypassKcp'
+          optional: true
+        kcpQuick:
+          type: resourceRef
+          $ref: '#/resources/entity/BypassKcpQuick'
+          optional: true
+        kicc:
+          type: resourceRef
+          $ref: '#/resources/entity/BypassKicc'
+          optional: true
+        settle:
+          type: resourceRef
+          $ref: '#/resources/entity/BypassSettle'
+          optional: true
+        settleFirm:
+          type: resourceRef
+          $ref: '#/resources/entity/BypassSettleFirm'
+          optional: true
+        paypal_v2:
+          type: resourceRef
+          $ref: '#/resources/entity/PaypalBypass'
+          optional: true
+        smartro_v2:
+          type: resourceRef
+          $ref: ./browser-sdk.yml#/resources/entity/bypass/payment/SmartroV2
+          optional: true
+        nice_v2:
+          type: resourceRef
+          $ref: ./browser-sdk.yml#/resources/entity/bypass/payment/NiceV2
+          optional: true
+        toss_brandpay:
+          type: resourceRef
+          $ref: ./browser-sdk.yml#/resources/entity/bypass/payment/TossBrandpay
+          optional: true
+        welcome:
+          type: resourceRef
+          $ref: ./browser-sdk.yml#/resources/entity/bypass/payment/Welcome
+          optional: true
+        tosspay_v2:
+          type: resourceRef
+          $ref: ./browser-sdk.yml#/resources/entity/bypass/payment/TosspayV2
+          optional: true
+        hyphen:
+          type: resourceRef
+          $ref: ./browser-sdk.yml#/resources/entity/bypass/payment/Hyphen
+          optional: true
+        mobilians_v2:
+          type: resourceRef
+          $ref: ./browser-sdk.yml#/resources/entity/bypass/payment/MobiliansV2
+          optional: true
+        inicis_jp:
+          type: resourceRef
+          $ref: ./browser-sdk.yml#/resources/entity/bypass/payment/InicisJp
+          optional: true
+    BypassChai:
+      type: object
+      properties:
+        metadata:
+          type: string
+          optional: true
+        cashReceipt:
+          type: boolean
+          optional: true
+    BypassDanal:
+      type: object
+      properties:
+        ISCASHRECEIPTUI:
+          type: string
+          optional: true
+        COLOR:
+          type: string
+          optional: true
+          description: 결제창 색상 지정 옵션
+    BypassDaou:
+      type: object
+      properties:
+        PRODUCTCODE:
+          type: string
+          optional: true
+        CASHRECEIPTFLAG:
+          type: integer
+          optional: true
+          description: 결제창 내 현금영수증 발급 허용 여부
+    BypassEximbay:
+      type: object
+      properties:
+        shipTo_city:
+          type: string
+          optional: true
+        shipTo_country:
+          type: string
+          optional: true
+        shipTo_firstName:
+          type: string
+          optional: true
+        shipTo_lastName:
+          type: string
+          optional: true
+        shipTo_phoneNumber:
+          type: string
+          optional: true
+        shipTo_state:
+          type: string
+          optional: true
+        billTo_city:
+          type: string
+          optional: true
+        billTo_country:
+          type: string
+          optional: true
+        billTo_firstName:
+          type: string
+          optional: true
+        billTo_lastName:
+          type: string
+          optional: true
+        billTo_phoneNumber:
+          type: string
+          optional: true
+        billTo_postalCode:
+          type: string
+          optional: true
+        billTo_state:
+          type: string
+          optional: true
+        billTo_street1:
+          type: string
+          optional: true
+        siteforeigncur:
+          type: string
+          optional: true
+        issuercountry:
+          type: string
+          optional: true
+    BypassInicis:
+      type: object
+      properties:
+        P_PAYSHOT_KEY:
+          type: string
+          optional: true
+        authtype:
+          type: string
+          optional: true
+          description: 빌링키 발급시에만 사용
+        P_RESERVED:
+          type: string
+          optional: true
+        acceptmethod:
+          type: string
+          optional: true
+    BypassKakaopay:
+      type: object
+      properties:
+        custom_message:
+          type: string
+          optional: true
+    BypassKcp:
+      type: object
+      properties:
+        target:
+          type: string
+          optional: true
+        skin_indx:
+          type: string
+          optional: true
+        site_logo:
+          type: string
+          optional: true
+        shop_user_id:
+          type: string
+          optional: true
+        complex_pnt_yn:
+          type: string
+          optional: true
+        pt_memcorp_cd:
+          type: string
+          optional: true
+    BypassKcpQuick:
+      type: object
+      properties:
+        actionType:
+          type: string
+          optional: true
+        installment:
+          type: integer
+          optional: true
+        noAuth:
+          type: boolean
+          optional: true
+        useCardPoint:
+          type: boolean
+          optional: true
+        memberCI:
+          type: string
+          optional: true
+        memberID:
+          type: string
+          optional: true
+        deviceID:
+          type: string
+          optional: true
+        coupon:
+          type: string
+          optional: true
+    BypassKicc:
+      type: object
+      properties:
+        disp_cash_yn:
+          type: string
+          optional: true
+    BypassSettle:
+      type: object
+      properties:
+        vbank010:
+          type: boolean
+          optional: true
+    BypassSettleFirm:
+      type: object
+      properties:
+        payGb:
+          type: string
+          optional: true
+    Card:
+      description: 카드 결제시, 카드 옵션 정보
+      type: object
+      properties:
+        direct:
+          type: resourceRef
+          $ref: '#/resources/entity/CardDirect'
+          optional: true
+          description: 카드사 다이렉트 호출시, 카드 옵션 정보
+        detail:
+          type: array
+          items:
+            type: resourceRef
+            $ref: '#/resources/entity/CardDetail'
+          optional: true
+          description: 카드사 렌더링 옵션 정보
+        interest_free:
+          type: integer
+          optional: true
+          description: 상점 부담 무이자 할부 최대 개월수(모든 카드에 대해 일괄 적용되며, 콘솔에 설정 된 값을 덮어 쓴다)
+        useInstallment:
+          type: boolean
+          optional: true
+          description: 할부 사용 가능 여부
+        useCardPointOnly:
+          type: boolean
+          optional: true
+          description: |-
+            카드 포인트 전용 결제창 호출 여부
+
+            true로 설정하면 카드 포인트 전용 결제창을 바로 호출한다.
+            카드 결제 중에 포인트를 함께 사용하는 옵션(direct.usePoint)과는 다르다.
+            현재 KG이니시스만 지원한다.
+    CardDirect:
+      description: 카드사 다이렉트 호출시, 카드 옵션 정보
+      type: object
+      properties:
+        code:
+          type: resourceRef
+          $ref: '#/resources/entity/CardCode'
+          optional: true
+          description: 카드사 코드
+        quota:
+          type: integer
+          optional: true
+          description: 지정 할부 개월수
+        usePoint:
+          type: resourceRef
+          $ref: '#/resources/entity/CardPoint'
+          optional: true
+          description: 카드사 포인트 사용 여부
+    CardDetail:
+      description: 카드사 렌더링 옵션 정보
+      type: object
+      properties:
+        card_code:
+          type: resourceRef
+          $ref: '#/resources/entity/CardCodeFilter'
+          optional: true
+          description: 카드사 코드. '*'는 모든 카드사를 지칭한다
+        max_month:
+          type: integer
+          optional: true
+          description: 상점 부담 무이자 할부 최대 할부 개월수
+        enabled:
+          type: boolean
+          optional: true
+          description: 결제창에 렌더링 시킬지 여부
+    CardCode:
+      description: 카드사 코드, 카드사 다이렉트 호출 등에 활용
+      type: enum
+      variants:
+        '361':
+          alias: Code361
+        '364':
+          alias: Code364
+        '365':
+          alias: Code365
+        '366':
+          alias: Code366
+        '367':
+          alias: Code367
+        '368':
+          alias: Code368
+        '369':
+          alias: Code369
+        '370':
+          alias: Code370
+        '371':
+          alias: Code371
+        '372':
+          alias: Code372
+        '373':
+          alias: Code373
+        '374':
+          alias: Code374
+        '381':
+          alias: Code381
+        '002':
+          alias: Code002
+        '041':
+          alias: Code041
+        '045':
+          alias: Code045
+        '048':
+          alias: Code048
+        '089':
+          alias: Code089
+        '090':
+          alias: Code090
+        '071':
+          alias: Code071
+        VIS: {}
+        MAS: {}
+        DIN: {}
+        AMX: {}
+        JCB: {}
+        UNI: {}
+    Carrier:
+      description: 휴대폰 본인인증시, 통신사 유형
+      type: enum
+      variants:
+        SKT:
+          description: SKT
+        KTF:
+          description: KT
+        LGT:
+          description: LG 유플러스
+        CJH:
+          description: 알뜰폰 CJ 헬로 모바일
+        KCT:
+          description: 알뜰폰 티플러스
+        SKL:
+          description: 알뜰폰 SK 세븐 모바일
+    CashReceiptType:
+      description: |-
+        현금성 결제시 사용되는 현금영수증 발행 용도
+        미 입력시, 결제창에서 선택 가능
+      type: enum
+      variants:
+        personal:
+          description: 소득공제
+        corporate:
+          description: 지출증빙
+        anonymous:
+          description: 자진발급 = 미발행
+    Currency:
+      description: 결제시 사용되는 통화
+      type: enum
+      variants:
+        KRW: {}
+        USD: {}
+        EUR: {}
+        JPY: {}
+        CNY: {}
+        VND: {}
+        THB: {}
+        SGD: {}
+        AUD: {}
+        HKD: {}
+        AED: {}
+        AFN: {}
+        ALL: {}
+        AMD: {}
+        ANG: {}
+        AOA: {}
+        ARS: {}
+        AWG: {}
+        AZN: {}
+        BAM: {}
+        BBD: {}
+        BDT: {}
+        BGN: {}
+        BHD: {}
+        BIF: {}
+        BMD: {}
+        BND: {}
+        BOB: {}
+        BOV: {}
+        BRL: {}
+        BSD: {}
+        BTN: {}
+        BWP: {}
+        BYN: {}
+        BZD: {}
+        CAD: {}
+        CDF: {}
+        CHE: {}
+        CHF: {}
+        CHW: {}
+        CLF: {}
+        CLP: {}
+        COP: {}
+        COU: {}
+        CRC: {}
+        CUC: {}
+        CUP: {}
+        CVE: {}
+        CZK: {}
+        DJF: {}
+        DKK: {}
+        DOP: {}
+        DZD: {}
+        EGP: {}
+        ERN: {}
+        ETB: {}
+        FJD: {}
+        FKP: {}
+        GBP: {}
+        GEL: {}
+        GHS: {}
+        GIP: {}
+        GMD: {}
+        GNF: {}
+        GTQ: {}
+        GYD: {}
+        HNL: {}
+        HRK: {}
+        HTG: {}
+        HUF: {}
+        IDR: {}
+        ILS: {}
+        INR: {}
+        IQD: {}
+        IRR: {}
+        ISK: {}
+        JMD: {}
+        JOD: {}
+        KES: {}
+        KGS: {}
+        KHR: {}
+        KMF: {}
+        KPW: {}
+        KWD: {}
+        KYD: {}
+        KZT: {}
+        LAK: {}
+        LBP: {}
+        LKR: {}
+        LRD: {}
+        LSL: {}
+        LYD: {}
+        MAD: {}
+        MDL: {}
+        MGA: {}
+        MKD: {}
+        MMK: {}
+        MNT: {}
+        MOP: {}
+        MRU: {}
+        MUR: {}
+        MVR: {}
+        MWK: {}
+        MXN: {}
+        MXV: {}
+        MZN: {}
+        NAD: {}
+        NGN: {}
+        NIO: {}
+        NOK: {}
+        NPR: {}
+        NZD: {}
+        OMR: {}
+        PAB: {}
+        PEN: {}
+        PGK: {}
+        PHP: {}
+        PKR: {}
+        PLN: {}
+        PYG: {}
+        QAR: {}
+        RON: {}
+        RSD: {}
+        RUB: {}
+        RWF: {}
+        SAR: {}
+        SBD: {}
+        SCR: {}
+        SDG: {}
+        SEK: {}
+        SHP: {}
+        SLE: {}
+        SLL: {}
+        SOS: {}
+        SRD: {}
+        SSP: {}
+        STN: {}
+        SVC: {}
+        SYP: {}
+        SZL: {}
+        TJS: {}
+        TMT: {}
+        TND: {}
+        TOP: {}
+        TRY: {}
+        TTD: {}
+        TWD: {}
+        TZS: {}
+        UAH: {}
+        UGX: {}
+        USN: {}
+        UYI: {}
+        UYU: {}
+        UYW: {}
+        UZS: {}
+        VED: {}
+        VES: {}
+        VUV: {}
+        WST: {}
+        XAF: {}
+        XAG: {}
+        XAU: {}
+        XBA: {}
+        XBB: {}
+        XBC: {}
+        XBD: {}
+        XCD: {}
+        XDR: {}
+        XOF: {}
+        XPD: {}
+        XPF: {}
+        XPT: {}
+        XSU: {}
+        XTS: {}
+        XUA: {}
+        XXX: {}
+        YER: {}
+        ZAR: {}
+        ZMW: {}
+        ZWL: {}
+    Display:
+      description: |-
+        결제창 옵션
+        결제창을 제어하는 옵션을 담는 객체로 설계했으나, PG사별 정규화에 실패해 결국 card_quota만 남게 됐다
+      type: object
+      properties:
+        card_quota:
+          type: array
+          items:
+            type: integer
+          description: 결제창에 렌더링 될 할부 개월수 리스트
+    IssueBillingKeyAndPayBypass:
+      description: 빌링키 발급 및 결제 창 호출시, PG사로 bypass 하는 값
+      type: object
+      properties:
+        isCulturalExpense:
+          type: boolean
+          optional: true
+          description: 문화비 지출 여부
+        welcome:
+          type: resourceRef
+          $ref: ./browser-sdk.yml#/resources/entity/bypass/issueBillingKeyAndPay/Welcome
+          optional: true
+    IssueBillingKeyBypass:
+      type: object
+      properties:
+        paypal_v2:
+          type: resourceRef
+          $ref: ./browser-sdk.yml#/resources/entity/bypass/loadIssueBillingKeyUI/PaypalV2
+          optional: true
+        smartro_v2:
+          type: resourceRef
+          $ref: ./browser-sdk.yml#/resources/entity/bypass/issueBillingKey/SmartroV2
+          optional: true
+        welcome:
+          type: resourceRef
+          $ref: ./browser-sdk.yml#/resources/entity/bypass/issueBillingKey/Welcome
+          optional: true
+        tosspay_v2:
+          type: resourceRef
+          $ref: ./browser-sdk.yml#/resources/entity/bypass/issueBillingKey/TosspayV2
+          optional: true
+    Language:
+      description: 결제창 언어 유형
+      type: enum
+      variants:
+        ko:
+          description: 한국어
+        en:
+          description: 영어
+        zh:
+          description: 중국어
+    PayMethod:
+      type: enum
+      description: 결제 수단
+      variants:
+        card:
+          description: 카드
+        vbank:
+          description: 가상계좌
+        trans:
+          description: 계좌이체
+        phone:
+          description: 휴대폰 소액결제
+        booknlife:
+          description: 도서문화상품권
+        smartculture:
+          description: 스마트문상
+        cultureland:
+          description: 컬쳐랜드
+        happymoney:
+          description: 해피머니
+        culturegift:
+          description: 문화상품권
+        lpay:
+          description: LPAY
+        lgpay:
+          description: LGPAY
+        samsungpay:
+          description: 삼성페이
+        ssgpay:
+          description: SSG페이
+        kakaopay:
+          description: 카카오페이
+        naverpay:
+          description: 네이버페이
+        payco:
+          description: 페이코
+        chai:
+          description: 차이페이
+        tosspay:
+          description: 토스간편결제
+        kpay:
+          description: KPAY
+        applepay:
+          description: APPLEPAY
+        pinpay:
+          description: 현대카드 핀페이
+        skpay:
+          description: SKPAY
+        naverpay_card:
+          description: 네이버페이 카드
+        naverpay_point:
+          description: 네이버페이 포인트
+        ssgpay_point:
+          description: SSG페이 포인트
+        ssgpay_bank:
+          description: SSG페이 은행 계좌
+        toss_brandpay:
+          description: 토스페이먼츠 브랜드페이
+        tosspay_card:
+          description: 토스페이 카드
+        tosspay_money:
+          description: 토스페이 머니
+        paypal:
+          description: 페이팔
+        alipay:
+          description: 알리페이
+        tmoney:
+          description: 티머니
+        moneytree:
+          description: 머니트리
+        alipayplus:
+          description: 알리페이 플러스
+        wechat:
+          description: 위챗페이
+        linepay:
+          description: 라인페이
+        cvs:
+          description: 편의점 결제
+        paypay:
+          description: PayPay
+        amazonpay:
+          description: 아마존페이
+        rakutenpay:
+          description: 라쿠텐페이
+        dbarai:
+          description: dBarai
+        aupay:
+          description: auPAY
+        merpay:
+          description: Merpay
+    Period:
+      description: 서비스 제공 기한 옵션
+      type: object
+      properties:
+        from:
+          type: string
+        to:
+          type: string
+        interval:
+          type: string
+          optional: true
+    Pg:
+      type: enum
+      description: PG사
+      variants:
+        html5_inicis: {}
+        paypal: {}
+        inicis: {}
+        danal: {}
+        nice: {}
+        danal_tpay: {}
+        uplus: {}
+        naverpay: {}
+        settle: {}
+        kcp: {}
+        mobilians: {}
+        kakaopay: {}
+        naverco: {}
+        kicc: {}
+        eximbay: {}
+        smilepay: {}
+        payco: {}
+        kcp_billing: {}
+        alipay: {}
+        chai: {}
+        bluewalnut: {}
+        smartro: {}
+        paymentwall: {}
+        tosspayments: {}
+        kcp_quick: {}
+        daou: {}
+        galaxia: {}
+        tosspay: {}
+        kcp_direct: {}
+        settle_acc: {}
+        settle_firm: {}
+        inicis_unified: {}
+        ksnet: {}
+        paypal_v2: {}
+        smartro_v2: {}
+        nice_v2: {}
+        toss_brandpay: {}
+        tosspay_v2: {}
+        hyphen: {}
+    Phone:
+      type: object
+      properties:
+        carrier:
+          type: resourceRef
+          $ref: '#/resources/entity/Carrier'
+          optional: true
+          description: 통신사를 고정하여 휴대폰 결제창 호출 시 고정할 통신사 구분 값
+        detail:
+          type: array
+          items:
+            type: resourceRef
+            $ref: '#/resources/entity/PhoneDetail'
+          optional: true
+    PhoneDetail:
+      type: object
+      properties:
+        carrier:
+          type: resourceRef
+          $ref: '#/resources/entity/CarrierFilter'
+          optional: true
+          description: 통신사 코드. '*'는 모든 통신사를 지칭한다
+        enabled:
+          type: boolean
+          optional: true
+          description: 결제창에 렌더링 시킬지 여부
+    Product:
+      description: 주문 정보(에스크로 결제 정보 포함)
+      type: object
+      properties:
+        id:
+          type: string
+          description: 상품 고유 ID
+        name:
+          type: string
+          description: 상품명
+        code:
+          type: string
+          optional: true
+          description: 상품 코드
+        unitPrice:
+          type: integer
+          description: 상품 단위 가격
+        quantity:
+          type: integer
+          description: 수량
+        tag:
+          type: string
+          optional: true
+          description: 상품 태그
+    NoticeUrl:
+      type: union
+      types:
+        - type: string
+          alias: Single
+        - type: array
+          alias: Multiple
+          items:
+            type: string
+    PaypalBypass:
+      type: union
+      types:
+        - type: resourceRef
+          $ref: ./browser-sdk.yml#/resources/entity/bypass/payment/PaypalV2
+        - type: resourceRef
+          $ref: ./browser-sdk.yml#/resources/entity/bypass/loadPaymentUI/PaypalV2
+    CardPoint:
+      type: union
+      types:
+        - type: boolean
+        - type: stringLiteral
+          value: Y
+        - type: stringLiteral
+          value: F
+    IgnorePromotionUI:
+      type: booleanLiteral
+      value: true
+    Wildcard:
+      type: enum
+      variants:
+        '*':
+          alias: All
+    CardCodeFilter:
+      type: union
+      types:
+        - type: resourceRef
+          $ref: '#/resources/entity/CardCode'
+        - type: resourceRef
+          $ref: '#/resources/entity/Wildcard'
+    CarrierFilter:
+      type: union
+      types:
+        - type: resourceRef
+          $ref: '#/resources/entity/Carrier'
+        - type: resourceRef
+          $ref: '#/resources/entity/Wildcard'
+  request:
+    ClientCredentialsRequest:
+      type: object
+      properties:
+        userCode:
+          type: string
+        tierCode:
+          type: string
+          optional: true
+        pg:
+          type: string
+          optional: true
+        channelKey:
+          type: string
+          optional: true
+    IssueBillingKeyAndPayRequest:
+      description: |-
+        IMP.request_pay의 첫번째 파라미터
+        빌링키 발급 및 결제 요청시 필요한 주문 정보
+      type: object
+      properties:
+        name:
+          type: string
+          description: 주문명
+        amount:
+          type: resourceRef
+          $ref: '#/resources/entity/Amount'
+          description: 결제 금액
+        merchant_uid:
+          type: string
+          optional: true
+          description: 주문 번호
+        pg:
+          type: string
+          optional: true
+          deprecated: true
+          description: PG사 식별값입니다. 결제 채널을 지정할 때는 `channelKey`를 사용하세요.
+        pay_method:
+          type: resourceRef
+          $ref: '#/resources/entity/PayMethod'
+          optional: true
+          description: 빌링키 발급 및 결제 수단
+        tax_free:
+          type: integer
+          optional: true
+          description: 면세 금액
+        vat_amount:
+          type: integer
+          optional: true
+          description: 부가세
+        customer_id:
+          type: string
+          optional: true
+          description: 구매자 고유 ID
+        customer_uid:
+          type: string
+          description: 빌링키 발급 수단 고유 ID
+        buyer_name:
+          type: string
+          optional: true
+          description: 구매자 이름
+        buyer_tel:
+          type: string
+          optional: true
+          description: 구매자 연락처
+        buyer_email:
+          type: string
+          optional: true
+          description: 구매자 이메일 주소
+        buyer_addr:
+          type: string
+          optional: true
+          description: 구매자 주소
+        buyer_postcode:
+          type: string
+          optional: true
+          description: 구매자 우편번호
+        popup:
+          type: boolean
+          optional: true
+          description: PG 창 팝업 여부
+        m_redirect_url:
+          type: string
+          optional: true
+          description: '[REDIRECTION 방식 전용] 빌링키 발급 및 결제 프로세스 종료 후 리디렉션 될 URL'
+        notice_url:
+          type: resourceRef
+          $ref: '#/resources/entity/NoticeUrl'
+          optional: true
+          description: 웹훅 URL
+        confirm_url:
+          type: string
+          optional: true
+          description: Confirm URL
+        app_scheme:
+          type: string
+          optional: true
+          description: 가맹점 앱 커스텀 URL Scheme
+        currency:
+          type: resourceRef
+          $ref: '#/resources/entity/Currency'
+          optional: true
+          description: 결제 통화
+        language:
+          type: resourceRef
+          $ref: '#/resources/entity/Language'
+          optional: true
+          description: PG 창 언어
+        custom_data:
+          type: json
+          optional: true
+          description: 가맹점 Custom Data
+        digital:
+          type: boolean
+          optional: true
+          description: 실물 컨텐츠 여부
+        period:
+          type: resourceRef
+          $ref: '#/resources/entity/Period'
+          optional: true
+          description: 제공 기간
+        storeDetails:
+          type: resourceRef
+          $ref: ./browser-sdk.yml#/resources/entity/StoreDetails
+          optional: true
+        phone:
+          type: resourceRef
+          $ref: '#/resources/entity/Phone'
+          optional: true
+        bypass:
+          type: resourceRef
+          $ref: '#/resources/entity/IssueBillingKeyAndPayBypass'
+          optional: true
+        channelKey:
+          type: string
+          optional: true
+          description: V2 요청시의 Channel Key에 대응, 결제 채널 식별을 위한 값
+        channelGroupId:
+          type: string
+          optional: true
+          description: 스마트 라우팅을 위한 채널 그룹 아이디
+    IssueBillingKeyRequest:
+      description: |-
+        IMP.request_pay의 첫번째 파라미터
+        빌링키 발급 요청시 필요한 주문 정보
+      type: object
+      properties:
+        name:
+          type: string
+          optional: true
+          description: 주문명
+        amount:
+          type: resourceRef
+          $ref: '#/resources/entity/Amount'
+          optional: true
+          description: 빌링키 발급 창 표기 금액
+        merchant_uid:
+          type: string
+          optional: true
+          description: 주문 번호
+        pg:
+          type: string
+          optional: true
+          deprecated: true
+          description: PG사 식별값입니다. 결제 채널을 지정할 때는 `channelKey`를 사용하세요.
+        pay_method:
+          type: resourceRef
+          $ref: '#/resources/entity/PayMethod'
+          optional: true
+          description: 빌링키 발급 수단
+        customer_id:
+          type: string
+          optional: true
+          description: 구매자 고유 ID
+        customer_uid:
+          type: string
+          description: 빌링키 발급 수단 고유 ID
+        buyer_name:
+          type: string
+          optional: true
+          description: 구매자 이름
+        buyer_tel:
+          type: string
+          optional: true
+          description: 구매자 연락처
+        buyer_email:
+          type: string
+          optional: true
+          description: 구매자 이메일 주소
+        buyer_addr:
+          type: string
+          optional: true
+          description: 구매자 주소
+        buyer_postcode:
+          type: string
+          optional: true
+          description: 구매자 우편번호
+        popup:
+          type: boolean
+          optional: true
+          description: 빌링키 발급 창 팝업 여부
+        m_redirect_url:
+          type: string
+          optional: true
+          description: '[REDIRECTION 방식 전용] 빌링키 발급 프로세스 종료 후 리디렉션 될 URL'
+        notice_url:
+          type: resourceRef
+          $ref: '#/resources/entity/NoticeUrl'
+          optional: true
+          description: 웹훅 URL
+        app_scheme:
+          type: string
+          optional: true
+          description: 가맹점 앱 커스텀 URL Scheme
+        currency:
+          type: resourceRef
+          $ref: '#/resources/entity/Currency'
+          optional: true
+          description: 빌링키 발급 통화
+        language:
+          type: resourceRef
+          $ref: '#/resources/entity/Language'
+          optional: true
+          description: 빌링키 발급 언어
+        custom_data:
+          type: json
+          optional: true
+          description: 가맹점 Custom Data
+        bypass:
+          type: resourceRef
+          $ref: '#/resources/entity/IssueBillingKeyBypass'
+          optional: true
+        appCard:
+          type: boolean
+          optional: true
+          description: 앱 카드만 허용할지 여부
+        card:
+          type: resourceRef
+          $ref: '#/resources/entity/Card'
+          optional: true
+          description: 카드 빌링키 발급 세부 옵션
+        phone:
+          type: resourceRef
+          $ref: '#/resources/entity/Phone'
+          optional: true
+        digital:
+          type: boolean
+          optional: true
+          description: 실물 컨텐츠 여부
+        channelKey:
+          type: string
+          optional: true
+          description: V2 요청시의 Channel Key에 대응, 결제 채널 식별을 위한 값
+        channelGroupId:
+          type: string
+          optional: true
+          description: 스마트 라우팅을 위한 채널 그룹 아이디
+    PaymentRequest:
+      description: |-
+        IMP.request_pay의 첫번째 파라미터
+        결제창 호출 요청시 필요한 주문 정보
+      type: object
+      properties:
+        name:
+          type: string
+          description: 주문명
+        amount:
+          type: resourceRef
+          $ref: '#/resources/entity/Amount'
+          description: 결제 금액
+        merchant_uid:
+          type: string
+          optional: true
+          description: 주문 번호
+        pg:
+          type: string
+          optional: true
+          deprecated: true
+          description: PG사 식별값입니다. 결제 채널을 지정할 때는 `channelKey`를 사용하세요.
+        pay_method:
+          type: resourceRef
+          $ref: '#/resources/entity/PayMethod'
+          optional: true
+          description: 결제수단
+        tax_free:
+          type: integer
+          optional: true
+          description: 면세 금액
+        vat_amount:
+          type: integer
+          optional: true
+          description: 부가세
+        customer_id:
+          type: string
+          optional: true
+          description: 구매자 고유 ID
+        customer_uid:
+          type: string
+          optional: true
+          description: 결제수단 고유 ID
+        buyer_name:
+          type: string
+          optional: true
+          description: 구매자 이름
+        buyer_tel:
+          type: string
+          optional: true
+          description: 구매자 연락처
+        buyer_email:
+          type: string
+          optional: true
+          description: 구매자 이메일 주소
+        buyer_addr:
+          type: string
+          optional: true
+          description: 구매자 주소
+        buyer_postcode:
+          type: string
+          optional: true
+          description: 구매자 우편번호
+        popup:
+          type: boolean
+          optional: true
+          description: 결제창 팝업 여부
+        m_redirect_url:
+          type: string
+          optional: true
+          description: '[REDIRECTION 방식 전용] 결제 프로세스 종료 후 리디렉션 될 URL'
+        notice_url:
+          type: resourceRef
+          $ref: '#/resources/entity/NoticeUrl'
+          optional: true
+          description: 웹훅 URL
+        confirm_url:
+          type: string
+          optional: true
+          description: Confirm URL
+        app_scheme:
+          type: string
+          optional: true
+          description: 가맹점 앱 커스텀 URL Scheme
+        escrow:
+          type: boolean
+          optional: true
+          description: 에스크로 결제 여부
+        products:
+          type: array
+          items:
+            type: resourceRef
+            $ref: '#/resources/entity/Product'
+          optional: true
+          description: 주문 상품 정보
+        currency:
+          type: resourceRef
+          $ref: '#/resources/entity/Currency'
+          optional: true
+          description: 결제 통화
+        language:
+          type: resourceRef
+          $ref: '#/resources/entity/Language'
+          optional: true
+          description: 결제창 언어
+        useBuyerTelAsPhoneNumber:
+          type: boolean
+          optional: true
+          description: '[다날 전용] 휴대폰 소액결제시 휴대폰 번호에 buyer_tel을 지정할지 여부'
+        isPromotion:
+          type: boolean
+          optional: true
+          description: 프로모션 여부
+        promotion_id:
+          type: string
+          optional: true
+          description: 프로모션 고유 ID
+        auth_mode:
+          type: string
+          optional: true
+          description: '[다날 전용]'
+        niceMobileV2:
+          type: boolean
+          optional: true
+          description: '[나이스 전용]'
+        kakaopayMobileAsPC:
+          type: boolean
+          optional: true
+          description: '[카카오페이 전용]'
+        custom_data:
+          type: json
+          optional: true
+          description: 가맹점 Custom Data
+        bypass:
+          type: resourceRef
+          $ref: '#/resources/entity/Bypass'
+          optional: true
+        vbank_due:
+          type: string
+          optional: true
+          description: 가상계좌 입금기한
+        biz_num:
+          type: string
+          optional: true
+          description: 다날(`danal_tpay`) 가상계좌 결제 시 필수인 사업자등록번호 10자리입니다.
+        display:
+          type: resourceRef
+          $ref: '#/resources/entity/Display'
+          optional: true
+        digital:
+          type: boolean
+          optional: true
+          description: 실물 컨텐츠 여부
+        useCardPoint:
+          type: boolean
+          optional: true
+          description: 카드사 포인트 사용 여부
+        appCard:
+          type: boolean
+          optional: true
+          description: 앱카드만 허용할지 여부
+        card:
+          type: resourceRef
+          $ref: '#/resources/entity/Card'
+          optional: true
+          description: 카드 결제 세부 옵션
+        company:
+          type: string
+          optional: true
+          description: 회사명
+        company_en:
+          type: string
+          optional: true
+          description: '[헥토파이넨셜 전용]'
+        chrome80:
+          type: boolean
+          optional: true
+          description: '[스마일페이 전용]'
+        period:
+          type: resourceRef
+          $ref: '#/resources/entity/Period'
+          optional: true
+          description: 제공기간
+        use_test_method:
+          type: boolean
+          optional: true
+          description: '[페이먼트월 전용]'
+        naverPopupMode:
+          type: boolean
+          optional: true
+        naverUseCfm:
+          type: string
+          optional: true
+        naverPurchaserName:
+          type: string
+          optional: true
+        naverPurchaserBirthday:
+          type: string
+          optional: true
+        naverChainId:
+          type: string
+          optional: true
+        naverMerchantUserKey:
+          type: string
+          optional: true
+        naverInterface:
+          type: string
+          optional: true
+        naverCultureBenefit:
+          type: string
+          optional: true
+        naverActionType:
+          type: string
+          optional: true
+        naverProductCode:
+          type: string
+          optional: true
+        naverV2:
+          type: boolean
+          optional: true
+        naverProducts:
+          type: array
+          items:
+            type: resourceRef
+            $ref: '#/resources/entity/NaverProduct'
+          optional: true
+          description: '[네이버페이 주문형 전용] 네이버페이 결제 정보'
+        naver_products:
+          type: array
+          items:
+            type: resourceRef
+            $ref: '#/resources/entity/NaverProduct'
+          optional: true
+        kiccProducts:
+          type: array
+          items:
+            type: resourceRef
+            $ref: '#/resources/entity/KiccProduct'
+          optional: true
+          description: '[헥토파이넨셜 전용] 에스크로 정보'
+        kcpProducts:
+          type: array
+          items:
+            type: resourceRef
+            $ref: '#/resources/entity/KcpProduct'
+          optional: true
+          description: '[KCP 전용] 에스크로 정보'
+        storeDetails:
+          type: resourceRef
+          $ref: ./browser-sdk.yml#/resources/entity/StoreDetails
+          optional: true
+        ignorePromotionUI:
+          type: resourceRef
+          $ref: '#/resources/entity/IgnorePromotionUI'
+          optional: true
+          description: 구 브릿지페이지 무시 여부
+        useFreeInterestFromMall:
+          type: boolean
+          optional: true
+          description: 상점 부담 무이자 할부 적용 여부
+        shippingAddress:
+          type: resourceRef
+          $ref: ./browser-sdk.yml#/resources/entity/Address
+          optional: true
+          description: 배송지 주소 (토스 브랜드페이의 FDS를 위해 사용됨)
+        phone:
+          type: resourceRef
+          $ref: '#/resources/entity/Phone'
+          optional: true
+        channelKey:
+          type: string
+          optional: true
+          description: V2 요청시의 Channel Key에 대응, 결제 채널 식별을 위한 값
+        promotionGroupId:
+          type: string
+          optional: true
+          description: 프로모션 group id
+        promotionIds:
+          type: array
+          items:
+            type: string
+          optional: true
+        channelGroupId:
+          type: string
+          optional: true
+          description: 스마트 라우팅을 위한 채널 그룹 아이디
+        order_description:
+          type: string
+          optional: true
+          description: 주문 상세 내용 (알리페이 플러스 결제시 필수)
+        alipay_plus:
+          type: resourceRef
+          $ref: '#/resources/entity/AlipayPlus'
+          optional: true
+        cvs:
+          type: resourceRef
+          $ref: '#/resources/entity/ConvenienceStore'
+          optional: true
+          description: 편의점 결제 시 파라미터 (이니시스 일본결제)
+        buyer_first_name_kana:
+          type: string
+          optional: true
+          description: 구매자 이름 (후리가나) (이니시스 일본결제)
+        buyer_last_name_kana:
+          type: string
+          optional: true
+          description: 구매자 성 (후리가나) (이니시스 일본결제)
+    V1Request:
+      type: union
+      types:
+        - type: resourceRef
+          $ref: '#/resources/request/IssueBillingKeyAndPayRequest'
+        - type: resourceRef
+          $ref: '#/resources/request/IssueBillingKeyRequest'
+        - type: resourceRef
+          $ref: '#/resources/request/PaymentRequest'
+  response:
+    PaymentResponse:
+      description: |-
+        `IMP.request_pay` 콜백으로 전달되는 결제 또는 빌링키 발급 결과입니다.
+
+        PG사, 결제수단, 거래 유형과 처리 결과에 따라 반환되는 필드가 다릅니다.
+        일부 PG사는 결제 시 `imp_uid`, `merchant_uid`, `error_code`, `error_msg`만 제공합니다.
+      type: object
+      properties:
+        imp_uid:
+          type: union
+          types:
+            - type: string
+            - type: nullLiteral
+          optional: true
+          description: 아임포트 결제 고유 번호
+        merchant_uid:
+          type: string
+          optional: true
+          description: 가맹점 채번 주문 고유번호
+        customer_uid:
+          type: union
+          types:
+            - type: string
+            - type: nullLiteral
+          optional: true
+          description: 결제 수단 고유 번호
+        error_code:
+          type: string
+          optional: true
+          description: 에러 코드
+        error_msg:
+          type: string
+          optional: true
+          description: 에러 메시지
+        success:
+          type: boolean
+          optional: true
+          description: 결제 승인 또는 가상계좌 발급 성공 여부입니다. PG사나 결제수단에 따라 `imp_success`로 전달되거나 생략될 수 있습니다.
+        imp_success:
+          type: boolean
+          optional: true
+          description: 일부 결제 콜백에서 `success` 대신 전달되는 성공 여부입니다.
+        pay_method:
+          type: string
+          optional: true
+          description: 결제수단 구분 코드
+        paid_amount:
+          type: number
+          optional: true
+          description: 결제 금액입니다. 통화에 따라 소수점이 포함될 수 있습니다.
+        paid_at:
+          type: integer
+          optional: true
+          description: 결제 승인 시각을 초 단위의 Unix 타임스탬프로 나타냅니다. 승인 시각이 없으면 0일 수 있습니다.
+        pg_provider:
+          type: string
+          optional: true
+          description: 결제대행사 구분 코드
+        pg_tid:
+          type: string
+          optional: true
+          description: 결제대행사가 발급한 거래 번호
+        status:
+          type: string
+          optional: true
+          description: 결제 상태
+        name:
+          type: string
+          optional: true
+          description: 주문명
+        currency:
+          type: string
+          optional: true
+          description: 결제 통화
+        buyer_name:
+          type: string
+          optional: true
+          description: 구매자 이름
+        buyer_email:
+          type: string
+          optional: true
+          description: 구매자 이메일
+        buyer_tel:
+          type: string
+          optional: true
+          description: 구매자 연락처
+        buyer_addr:
+          type: string
+          optional: true
+          description: 구매자 주소
+        buyer_postcode:
+          type: string
+          optional: true
+          description: 구매자 우편번호
+        custom_data:
+          type: jsonValue
+          optional: true
+          description: 고객사가 지정한 부가 정보입니다. PG사와 결제 결과에 따라 생략되거나 null일 수 있습니다.
+        receipt_url:
+          type: string
+          optional: true
+          description: 영수증 URL
+        apply_num:
+          type: string
+          optional: true
+          description: 신용카드 승인번호
+        vbank_num:
+          type: string
+          optional: true
+          description: 가상계좌 번호
+        vbank_name:
+          type: string
+          optional: true
+          description: 가상계좌 은행명
+        vbank_holder:
+          type: string
+          optional: true
+          description: 가상계좌 예금주
+        vbank_date:
+          type: string
+          optional: true
+          description: 가상계좌 입금 기한 (Unix 타임스탬프)
+methods: {}

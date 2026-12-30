@@ -36,7 +36,7 @@ searchTags:
 
 신용카드 일반결제 를 지원하는 결제대행사 중
 
-포트원에서 추천드리는 곳은 <Highlight text="&quot;KG이니시스&quot; 와 &quot;한국결제네트웍스(KPN)&quot;" /> 입니다.
+포트원에서 추천드리는 곳은 <Highlight text="&quot;KG이니시스&quot; 와 &quot;이지페이(KICC)&quot;" /> 입니다.
 
 <Callout icon="" title="일반결제 가이드 자세히 보러가기↗" />
 

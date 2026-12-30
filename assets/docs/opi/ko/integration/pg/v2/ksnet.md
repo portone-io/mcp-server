@@ -3,6 +3,7 @@ title: KSNET
 description: KSNET 결제 연동 방법을 안내합니다.
 targetVersions:
   - v2
+targetPg: ksnet
 versionVariants:
   v1: /opi/ko/integration/pg/v1/ksnet/readme
 ---
@@ -68,9 +69,9 @@ function requestPayment() {
 
 ## API 수기(키인)결제 및 빌링키 발급 및 예약/반복 결제 요청하기
 
-수기(키인)로 결제하기 위해서는 `POST /payments/${PAYMENT_ID_HERE}/instant/pay`를 이용하여 결제
+수기(키인)로 결제하기 위해서는 `POST /payments/{paymentId}/instant`를 이용하여 결제
 요청을 해야합니다. 그리고 빌링키를 발급하기 위해서는 `POST /billing-keys`를 이용하여 빌링키 발급
-요청을 해야합니다. 이후 발급된 빌링키로 예약/반복 결제를 하기위해 `POST /schedules` 를 이용하여
+요청을 해야합니다. 이후 발급된 빌링키로 예약/반복 결제를 하기위해 `POST /payments/{paymentId}/schedule` 를 이용하여
 결제를 예약합니다.
 
 <div class="tabs-container">
@@ -182,32 +183,69 @@ async function schedulePayment() {
 
 - storeId: string
 
-  고객사의 상점을 식별하는 고유한 값입니다.
+  **상점 아이디**
+
+  포트원 계정에 생성된 상점을 식별하는 고유한 값으로 [관리자 콘솔 > 연동 정보](https://admin.portone.io/integration-v2/manage/channel) 우측 상단에서 확인할 수 있습니다.
 
 - paymentId: string
 
-  고객사가 채번하는 주문 고유 번호로 매번 고유하게 채번되어야 합니다.
+  **결제 ID**
+
+  고객사에서 결제마다 고유한 ID를 정합니다.
+
+  이미 결제 완료된 `paymentId`로 결제를 요청하는 경우 실패합니다.
 
 - orderName: string
 
-  주문명으로 고객사에서 자유롭게 입력합니다.
+  **주문명**
+
+  KSNET에서는 EUC-KR 기준 최대 50바이트까지 입력할 수 있습니다.
 
 - channelKey: string
 
-  콘솔 결제 연동 화면에서 채널 연동 시 생성된 채널 키로 호출하고자 하는 채널을 지정합니다.
+  **채널 키**
+
+  포트원에 등록된 결제 채널 중 하나를 지정합니다.
+
+  [관리자 콘솔 > 연동 정보](https://admin.portone.io/integration-v2/manage/channel)에서 채널 연동 후 채널 키를 확인할 수 있습니다.
+
+  채널 키와 채널 그룹 ID 중 하나를 지정해야 합니다.
 
 - totalAmount: number
 
-  결제 금액으로 결제를 원하는 통화(currency)별 scale factor(소수점 몇번째 자리까지 유효한지)를
-  고려한 number 형식만 허용됩니다.
+  **결제 금액**
+
+  결제 금액을 정수로 나타냅니다.
+
+  해외 통화의 경우 통화의 최소 단위(minor unit)를 기준으로 합니다. 예를 들어, USD의 최소 단위는 센트(0.01 USD)이므로, 6 USD의 경우 100배하여 600으로 입력합니다.
+
+  최소 단위는 [ISO 4217](https://www.iso.org/iso-4217-currency-codes.html)에 표준화된 것을 기준으로 합니다.
+  - KRW: 1배
+  - USD: 100배
+  - JPY: 1배
 
 - currency: string
 
-  결제통화로 원화 결제를 원할 시 `KRW`로 입력해야 합니다. KSNET의 경우 `KRW`와 `USD`를 지원합니다.
+  **결제 통화**
+
+  원화 결제 시 `KRW`입니다.
+
+  KSNET은 `KRW`와 `USD`를 지원합니다.
 
 - payMethod: string
 
-  결제수단을 구분하는 코드로 원하는 결제수단 값을 입력해야 합니다.
+  **결제수단 구분코드**
+
+  PG사별 지원되는 결제수단이 모두 상이합니다.
+
+  [각 PG사별 결제 연동 가이드](https://developers.portone.io/opi/ko/integration/pg/v2/readme?v=v2)를 참고하세요
+
+  지원하는 결제수단은 아래와 같습니다.
+  - 카드: `CARD`
+  - 실시간 계좌이체: `TRANSFER`
+  - 가상계좌: `VIRTUAL_ACCOUNT`
+  - 휴대폰 소액결제: `MOBILE`
+  - 간편결제: `EASY_PAY`
 
 - customer.fullName: string
 
@@ -215,9 +253,13 @@ async function schedulePayment() {
 
 - taxFreeAmount?: number
 
-  면세 금액으로 KSNET과 상점아이디 계약시 복합과세로 계약한 경우 면세 처리를 위해 면세금액을
-  반드시 입력해야 합니다. 면세금액 미 입력 시 면세금액은 0원으로 자동 처리되며, 결제 요청 금액은
-  모두 과세 처리 되오니 이 점 유의하시기 바랍니다.
+  **면세 금액**
+
+  결제 금액 중 면세 금액에 해당하는 금액입니다. 결제 금액과 같이 통화의 최소 단위를 기준으로 입력합니다.
+
+  미입력 시 0으로 취급됩니다.
+
+  KSNET과 복합과세로 계약한 경우 면세 처리를 위해 반드시 입력해야 합니다. 입력하지 않으면 결제 금액이 모두 과세 처리됩니다.
 
 - card.cardCompany: string
 
@@ -262,46 +304,63 @@ async function schedulePayment() {
 
 - productType?: string
 
-  휴대폰 결제인 경우 필수로 입력해야 하며, KSNET의 상점아이디에 설정된 상품 유형과 일치해야합니다.
-  디지털 상품유형으로 설정된 경우 항상 `PRODUCT_TYPE_DIGITAL`로 입력해야 합니다.
+  **상품 유형**
 
-  - `PRODUCT_TYPE_REAL`: 실물 상품
-  - `PRODUCT_TYPE_DIGITAL` : 디지털 상품
+  휴대폰 소액결제 시 필수입니다. 상점에 설정된 상품 유형과 입력한 상품 유형이 다르면 결제가 실패합니다.
+
+  KSNET 상점 아이디에 디지털 상품 유형으로 설정된 경우 항상 `PRODUCT_TYPE_DIGITAL`로 입력해야 합니다.
 
 - bypass?: object
 
+  **PG사 결제창 호출 시 PG사로 그대로 bypass할 값들의 모음**
+
   - ksnet?: object
+
+    KSNET bypass 파라미터
 
     - sndQpayType?: string
 
-      카드 결제 시 결제창에 간편 결제 수단 표시 여부를 설정할 수 있습니다.
+      **간편결제 표시 구분**
 
-      - `0` : 간편결제 수단 표시 하지 않음
-      - `1` : 간편결제 수단 표시함
+      카드 결제 시 결제창에 간편결제 수단을 표시할지 설정합니다.
+      - `0`: 표시하지 않음
+      - `1`: 표시
 
     - sndKakaopayType?: string
 
-      카카오페이 결제시 허용할 결제수단
-
+      **카카오페이 결제 시 허용할 결제수단**
       - `CARD`: 카드 결제만 허용
       - `MONEY`: 카카오머니 결제만 허용
-      - 미입력시 모든 결제수단 허용
+
+      입력하지 않으면 모든 결제수단을 허용합니다.
 
 ### 카드 다이렉트 호출
 
 - customer?: object
 
+  **구매자 정보**
+
   - fullName?: string
 
-    - KSNET을 통한 카드사 다이렉트 호출 시, 구매자명 파라미터는 필수 입력입니다.
+    **구매자 전체 이름**
 
+    `fullName`이 사용되는 PG에서 `fullName`이 없고 `firstName`과 `lastName`이 있는 경우 `{firstName} {lastName}`이 대신 사용됩니다.
+    `fullName`과 `firstName`, `lastName`을 모두 입력하면 `fullName`을 사용합니다.
+
+    KSNET에서는 필수입니다. 최대 50바이트입니다.
   - phoneNumber?: string
 
-    - 모바일 환경에서 **BC카드, 수협카드, 전북카드, 광주카드, 카카오뱅크카드** 를 다이렉트 호출하는 경우, 필수 입력입니다.
+    **구매자 휴대전화 번호**
+
+    KSNET 모바일 결제에서 BC카드, 수협카드, 전북카드, 광주카드, 카카오뱅크카드를 다이렉트 호출하는 경우 필수입니다.
 
 - bypass?: object
 
+  **PG사 결제창 호출 시 PG사로 그대로 bypass할 값들의 모음**
+
   - ksnet?: object
+
+    KSNET bypass 파라미터
 
     - tcode?: string
 
@@ -314,13 +373,20 @@ async function schedulePayment() {
 
 - storeDetails?: object
 
+  **상점 정보**
+
+  KSNET 카카오페이 UI를 직접 호출할 때 `ceoFullName`, `address`, `phoneNumber`가 필수입니다.
+
   - businessName?: string
 
-    - **국민카드, 우리카드, 하나카드, 농협카드, 삼성카드, 현대카드, 롯데카드, 신한카드, 씨티카드** 를 다이렉트 호출하는 경우, 필수 입력입니다.
+    **사업자명 (상호)**
 
+    KSNET에서 국민카드, 우리카드, 하나카드, 농협카드, 삼성카드, 현대카드, 롯데카드, 신한카드, 씨티카드를 다이렉트 호출하는 경우 필수입니다.
   - businessRegistrationNumber?: string
 
-    - **국민카드, 우리카드, 하나카드, 농협카드, 삼성카드, 현대카드, 롯데카드, 신한카드, 씨티카드** 를 다이렉트 호출하는 경우, 필수 입력입니다.
+    **사업자 등록 번호**
+
+    KSNET에서 국민카드, 우리카드, 하나카드, 농협카드, 삼성카드, 현대카드, 롯데카드, 신한카드, 씨티카드를 다이렉트 호출하는 경우 필수입니다.
 
 - installments?: object
 
@@ -491,7 +557,7 @@ async function schedulePayment() {
   거래 후 30분\~ 1시간 뒤 확인이 가능합니다. 에스크로 정보 수정의 경우도 등록이 완료된 이후부터
   가능하오니 유의해서 사용이 필요합니다.
 
-- 에스크로 배송정보 등록/변경 API (POST `/payments/${PAYMENT_ID_HERE}/escrow/logis`)에 사용되는
+- 에스크로 배송정보 등록/변경 API (POST/PATCH `/payments/{paymentId}/escrow/logistics`)에 사용되는
   배송정보 발송일시 `logistics_form.send_at` 파라미터는 ISO8601 형식으로 입력해야 합니다.
 
 <details>
